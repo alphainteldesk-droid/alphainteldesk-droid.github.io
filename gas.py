@@ -77,11 +77,14 @@ if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
         if m:
             out["aaa"] = {"at": NOW, "price": float(m.group(1))}
             print("GAS AAA:", m.group(1))
+            day = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%d")      # Nov 28 (James): daily AAA for the chart
+            h = [x for x in (prev.get("aaa_hist") or []) if x[0] != day] + [[day, float(m.group(1))]]
+            out["aaa_hist"] = h[-120:]
         else:
             print("  GAS AAA: price not found (page %d bytes)" % len(t))
 
 # ---------------------------------------------------------------- 3. RBOB gasoline futures -> pump pressure (every run)
-d = get("https://query1.finance.yahoo.com/v8/finance/chart/RB%3DF?range=1mo&interval=1d")
+d = get("https://query1.finance.yahoo.com/v8/finance/chart/RB%3DF?range=3mo&interval=1d")
 try:
     r = d["chart"]["result"][0]
     cl = [c for c in r["indicators"]["quote"][0]["close"]]
@@ -91,7 +94,7 @@ try:
     prevc = float(r["meta"].get("chartPreviousClose") or pts[-2][1])
     five = pts[-6][1] if len(pts) >= 6 else pts[0][1]
     out["rbob"] = {"price": round(px, 4), "chg1d": round((px - pts[-2][1]) * 100, 1) if len(pts) > 1 else None,
-                   "chg5d": round((px - five) * 100, 1), "series": pts[-22:]}
+                   "chg5d": round((px - five) * 100, 1), "series": pts[-66:]}
     # Retail follows wholesale with a lag of about 1-2 weeks; a 10¢+ futures move over 5 days is a strong push
     c5 = out["rbob"]["chg5d"]
     out["pressure"] = {"cents": c5, "dir": "up" if c5 >= 3 else "down" if c5 <= -3 else "flat",
@@ -101,7 +104,7 @@ except Exception as e:
     print("  GAS RBOB failed:", str(e)[:80])
 
 # ---------------------------------------------------------------- 4. gas-price markets (every run)
-mk = []
+mk, lad = [], {}
 for series in ("KXAAAGASW", "KXAAAGASM", "KXAAAGASD"):
     d = get("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=60&series_ticker=" + series)
     for m in (d or {}).get("markets") or []:
@@ -119,6 +122,14 @@ for series in ("KXAAAGASW", "KXAAAGASM", "KXAAAGASD"):
             vol = round(float(m.get("volume_24h_fp") or m.get("volume_24h") or 0))
         except (TypeError, ValueError):
             vol = 0
+        try:                                                             # Nov 28: bid/ask middle for the forecast
+            bd, ak = float(m.get("yes_bid_dollars") or 0), float(m.get("yes_ask_dollars") or 0)
+            mid = round((bd + ak) / 2 * 100, 1) if bd > 0 and ak > 0 else yes
+        except (TypeError, ValueError):
+            mid = yes
+        lad.setdefault((series, m.get("event_ticker") or ""), {"close": m.get("close_time"), "vol": 0, "outs": {}})
+        lad[(series, m.get("event_ticker") or "")]["outs"][m.get("yes_sub_title") or m.get("subtitle") or ""] = mid
+        lad[(series, m.get("event_ticker") or "")]["vol"] += vol
         mk.append({"site": "kalshi", "title": {"KXAAAGASW": "US gas price (AAA) at the end of this week", "KXAAAGASM": "US gas price (AAA) at the end of the month",
                                                "KXAAAGASD": "US gas price (AAA) tomorrow"}[series], "sub": m.get("yes_sub_title") or m.get("subtitle"),
                    "price": yes, "vol": vol, "close": m.get("close_time"),
@@ -147,6 +158,26 @@ try:
                        "url": "https://www.alphaarcade.com/market/" + (m.get("slug") or "")})
 except Exception as e:
     print("  GAS alpha failed:", str(e)[:80])
+# Nov 28 (James): what traders expect the AAA average to be (tomorrow / end of week / end of month), read from
+# Kalshi's "Above $X" ladders the same way as the GPU tab: where the odds cross 50% = best guess, 75% / 25% = likely range
+try:
+    import gpu
+    fc = []
+    for key, series, name in (("d", "KXAAAGASD", "Tomorrow"), ("w", "KXAAAGASW", "End of this week"), ("m", "KXAAAGASM", "End of the month")):
+        evs_ = sorted([(v["close"] or "9", t, v) for (s_, t), v in lad.items() if s_ == series and v["close"]])
+        for close, t, v in evs_[:1]:                   # the soonest-closing event of each kind
+            pts_ = gpu.ladder(v["outs"])
+            if not pts_:
+                continue
+            mid_, edge = gpu.crossing(pts_, 0.5)
+            fc.append({"key": key, "name": name, "close": close, "mid": round(mid_, 3), "edge": edge,
+                       "lo": round(gpu.crossing(pts_, 0.75)[0], 3), "hi": round(gpu.crossing(pts_, 0.25)[0], 3),
+                       "vol": v["vol"], "url": "https://kalshi.com/markets/" + series.lower() + "/" + t.lower()})
+    if fc:
+        out["forecast"] = fc
+    print("GAS forecast:", [(x["name"], x["mid"], x["edge"]) for x in fc])
+except Exception as e:
+    print("  GAS forecast failed:", str(e)[:120])
 # one row per market (event): its most likely outcome, closing soonest first
 ev = {}
 for x in mk:

@@ -1101,6 +1101,17 @@
   .wr-fr { display:flex; flex-direction:column; gap:0.9cqw; } .wr-big span { display:block; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
   .wr-big b { font:800 3.375cqw "Space Grotesk",sans-serif; color:#fff; margin-right:0.9cqw; } .wr-big small { font-size:1.575cqw; font-weight:700; }
   .wr-pp b { font-size:2.25cqw; margin-right:0.675cqw; } .wr-pp.up b { color:#ff7a7a; } .wr-pp.down b { color:#3ee88a; }
+  /* Nov 28 (James): GAS PRICES additions (year-ago, oil supply risk, traders' forecast, futures chart) */
+  .wr-big small.gx-ya { display:block; font-size:1.35cqw; color:#a9bccf; font-weight:600; margin-top:0.225cqw; }
+  .gx-risk { display:flex; flex-wrap:wrap; gap:0.45cqw 0.675cqw; align-items:center; } .gx-risk > span { flex:1 1 100%; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
+  .gx-risk small { flex:1 1 100%; font-size:1.17cqw; color:#7f93a8; } .gx-r { font-size:1.35cqw; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.3); border-radius:3px; padding:0.18cqw 0.585cqw; white-space:nowrap; }
+  .gx-r.r { border-color:#ff7a7a; color:#ffb0b0; } .gx-r.a { border-color:#ffb347; color:#ffd08a; } .gx-r.y { border-color:#e6d36a; } .gx-r.g { border-color:rgba(62,232,138,.6); } .gx-r:hover { background:rgba(63,219,230,.06); }
+  .gx-fc { display:grid; grid-template-columns:repeat(3,1fr); gap:1.125cqw; } .gx-fc a { display:block; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:0.9cqw 1.125cqw; background:rgba(10,24,38,.55); }
+  .gx-fc a:hover { border-color:#3fdbe6; } .gx-fc span { display:block; font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; }
+  .gx-fc b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; color:#fff; margin:0.225cqw 0; } .gx-fc em { display:block; font-style:normal; font-weight:700; font-size:1.44cqw; color:#a9bccf; } .gx-fc small { display:block; font-size:1.26cqw; color:#8fa3b8; margin-top:0.225cqw; }
+  .gx-n { font-size:1.35cqw; color:#8fa3b8; margin:0.45cqw 0 0; line-height:1.4; }
+  @media (max-width: 760px) { .wr-big small.gx-ya { font-size:11px; } .gx-risk > span, .gx-risk small { font-size:10px; } .gx-r { font-size:11px; padding:1px 6px; }
+    .gx-fc { grid-template-columns:1fr; gap:6px; } .gx-fc a { padding:8px 10px; } .gx-fc span { font-size:10px; } .gx-fc b { font-size:22px; } .gx-fc em { font-size:12px; } .gx-fc small { font-size:11px; } .gx-n { font-size:11px; } }
   /* Nov 28 (James): GPU PRICES tab: market-implied monthly averages from Alpha Arcade, Kalshi and Polymarket */
   #wr-gpu .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
   .gp-g { display:flex; gap:0.675cqw; flex-wrap:wrap; margin:0.45cqw 0; } .gp-g button { background:none; border:1px solid rgba(143,163,184,.35); color:#a9bccf;
@@ -1749,10 +1760,44 @@
       var cl = x.close ? new Date(x.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
       return '<a class="wr-mk" href="' + E(x.url) + '" target="_blank" rel="noopener"><span class="s ' + x.site + '">' + SITE[x.site] + '</span><b>' + E(x.title) + (cl ? ' &middot; ' + cl : '') + '</b><em>' +
         (x.lead ? E(x.lead.sub || 'Yes') + ' ' + Math.round(x.lead.price) + '&cent;' : '') + '</em></a>'; }).join('');
+    /* Nov 28 (James): year-ago, oil supply risk (context only, not part of Pump Pressure), traders' forecast, futures chart */
+    var ya = e.year_ago || {};
+    var hs = {}; ((W && W.hotspots) || []).forEach(function (h) { hs[h.id] = h; });
+    var hz = W && W.chokepoints && W.chokepoints['Strait of Hormuz'], hzp = hz && (hz.normal90 || hz.normal30) ? Math.round((hz.ma7 / (hz.normal90 || hz.normal30) - 1) * 100) : null;
+    var lvc = function (l) { return l === 'HOT' ? 'r' : l === 'ELEVATED' ? 'a' : l === 'ACTIVE' ? 'y' : 'g'; };
+    var rp = [['gulf', 'Iran &amp; the Gulf'], ['redsea', 'Red Sea']].filter(function (x) { return hs[x[0]]; }).map(function (x) {
+      var h = hs[x[0]]; return '<a href="#war-room" class="gx-r ' + lvc(h.level) + '">' + x[1] + ' <b>' + h.score + '</b> ' + E(h.level) + '</a>'; });
+    if (hzp != null) rp.push('<a href="#shipping-traffic" class="gx-r ' + (hzp <= -25 ? 'r' : hzp <= -10 ? 'a' : 'g') + '">Hormuz ships <b>' + (hzp > 0 ? '+' : '') + hzp + '%</b> vs usual</a>');
+    var risk = rp.length ? '<div class="wr-g gx-risk"><span>OIL SUPPLY RISK</span>' + rp.join('') + '<small>Context from the Intel Hub. Futures already price in war risk, so this is not part of Pump Pressure.</small></div>' : '';
+    var fc = g.forecast || [], aaaNow = g.aaa ? g.aaa.price : null;
+    var fcast = fc.length ? '<p class="lb">WHAT TRADERS EXPECT THE AAA AVERAGE TO BE</p><div class="gx-fc">' + fc.map(function (x) {
+      var d = aaaNow != null ? Math.round((x.mid - aaaNow) * 100) : null, cl = x.close ? new Date(x.close).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+      return '<a href="' + E(x.url) + '" target="_blank" rel="noopener"><span>' + E(x.name).toUpperCase() + '</span><b>' + (x.edge === 'above' ? 'over ' : x.edge === 'below' ? 'under ' : '') + '$' + x.mid.toFixed(2) + '</b>' +
+        (d != null ? '<em class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d > 0 ? '&#9650; +' : d < 0 ? '&#9660; ' : '') + d + '&cent; vs today</em>' : '') +
+        '<small>likely $' + x.lo.toFixed(2) + '&ndash;$' + x.hi.toFixed(2) + ' &middot; Kalshi &rarr;</small></a>'; }).join('') + '</div>' +
+      '<p class="gx-n">Read from Kalshi\'s gas price markets, which settle on the AAA national average. Where the odds cross 50% is the best guess; 75% and 25% give the likely range.</p>' : '';
+    var us = (e.series && e.series.us) || [], rb = (g.rbob && g.rbob.series) || [], ah = g.aaa_hist || [];
+    var t0 = rb.length ? rb[0][0] : null, usw = us.filter(function (x) { return !t0 || x[0] >= t0; }), ahw = ah.filter(function (x) { return !t0 || x[0] >= t0; });
+    var chart = '';
+    if (rb.length > 5 && usw.length > 1) {
+      var all = rb.concat(usw).concat(ahw), T = function (d) { return new Date(d + 'T12:00:00Z').getTime(); };
+      var x0 = T(all.reduce(function (a, b) { return a[0] < b[0] ? a : b; })[0]), x1 = T(all.reduce(function (a, b) { return a[0] > b[0] ? a : b; })[0]);
+      var v = all.map(function (p) { return p[1]; }), lo2 = Math.floor(Math.min.apply(null, v) * 4) / 4, hi2 = Math.ceil(Math.max.apply(null, v) * 4) / 4;
+      var CW = 640, CH = 200, cL = 42, cR = 10, cT = 10, cB = 24, X2 = function (d) { return cL + (T(d) - x0) / Math.max(1, x1 - x0) * (CW - cL - cR); }, Y2 = function (p) { return cT + (hi2 - p) / (hi2 - lo2) * (CH - cT - cB); };
+      var ln = function (pts, col, w, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.map(function (p) { return X2(p[0]).toFixed(1) + ',' + Y2(p[1]).toFixed(1); }).join(' ') + '"/>'; };
+      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#ffb347"></i>Pump price, US average (EIA, weekly)</span>' +
+        (ahw.length ? '<span><i style="background:#ff8a8a"></i>AAA (daily)</span>' : '') + '<span><i style="background:#3fdbe6"></i>Gasoline futures (wholesale)</span></div>' +
+        '<svg class="gp-ch" viewBox="0 0 ' + CW + ' ' + CH + '" role="img" aria-label="Pump prices and gasoline futures, last 3 months">';
+      for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
+      [0, 0.5, 1].forEach(function (f) { var dd = new Date(x0 + f * (x1 - x0)); chart += '<text x="' + (cL + f * (CW - cL - cR)).toFixed(1) + '" y="' + (CH - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '">' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</text>'; });
+      chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#ffb347', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
+        '<p class="gx-n">Pump prices sit about $1 above futures (taxes, shipping, station margins) but follow the futures line up and down, usually 1&ndash;2 weeks later. That lag is what Pump Pressure reads.</p>';
+    }
     document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
       (g.aaa ? '<div class="wr-big"><span>AAA NATIONAL AVERAGE (WHAT KALSHI SETTLES ON)</span><b>$' + g.aaa.price.toFixed(3) + '</b></div>' : '') +
-      (now.us ? '<div class="wr-big"><span>EIA US AVERAGE, WEEK OF ' + new Date(e.week + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() + '</span><b>$' + now.us.toFixed(3) + '</b>' + dl(now.us, wk.us) + '</div>' : '') +
-      pr + '</div></div><p class="lb">GAS PRICE MARKETS, CLOSING SOONEST</p>' + mk +
+      (now.us ? '<div class="wr-big"><span>EIA US AVERAGE, WEEK OF ' + new Date(e.week + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() + '</span><b>$' + now.us.toFixed(3) + '</b>' + dl(now.us, wk.us) +
+        (ya.us != null ? '<small class="gx-ya">' + (now.us >= ya.us ? '+' : '&minus;') + Math.abs(Math.round((now.us - ya.us) * 100)) + '&cent; vs a year ago ($' + ya.us.toFixed(2) + ')</small>' : '') + '</div>' : '') +
+      pr + risk + '</div></div>' + fcast + chart + '<p class="lb">GAS PRICE MARKETS, CLOSING SOONEST</p>' + mk +
       '<div class="wr-li"><small>Regional prices: EIA weekly survey (Mondays) &middot; AAA daily &middot; futures delayed ~15 min. Not financial advice.</small></div>';
   }
   function load() {
