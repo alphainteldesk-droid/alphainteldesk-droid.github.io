@@ -1122,6 +1122,10 @@
   .gp-t { width:100%; border-collapse:collapse; font-size:1.71cqw; } .gp-t th { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; text-align:left; padding:0.45cqw 0.45cqw 0.45cqw 0; border-bottom:1px solid rgba(143,163,184,.25); }
   .gp-t td { padding:0.675cqw 0.45cqw 0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; vertical-align:top; } .gp-t td b { font-weight:800; }
   .gp-t td a { color:#e8eef5; text-decoration:none; } .gp-t td a:hover { color:#3fdbe6; } .gp-t td small { display:block; color:#8fa3b8; font-size:1.395cqw; }
+  .gp-cw { position:relative; } .gp-hit { cursor:pointer; }
+  .gp-tip { position:absolute; pointer-events:none; background:#0b1b2b; border:1px solid rgba(143,163,184,.45); border-radius:4px; padding:0.45cqw 0.9cqw; white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.45); z-index:3; }
+  .gp-tip small { display:block; font-size:1.26cqw; color:#a9bccf; } .gp-tip b { display:block; font:800 2.25cqw "Space Grotesk",sans-serif; }
+  @media (max-width: 760px) { .gp-tip { padding:4px 8px; } .gp-tip small { font-size:11px; } .gp-tip b { font-size:17px; } }
   .gp-more { margin:0.9cqw 0 0.225cqw; background:none; border:1px solid rgba(63,219,230,.5); color:#3fdbe6; font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.45cqw 1.125cqw; border-radius:3px; cursor:pointer; }
   .gp-more:hover { background:rgba(63,219,230,.08); } @media (max-width: 760px) { .gp-more { font-size:11px; padding:5px 10px; } }
   .gp-t .na { color:#5d7186; } .gp-x { font-size:1.62cqw; color:#c9d6e3; line-height:1.45; margin:0.675cqw 0; } .gp-x b { color:#fff; }
@@ -1837,13 +1841,11 @@
     GORD.forEach(function (s) {
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
       if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
-      var lab = months.length <= 3 || s === 'alpha';   // Nov 28 (James): labels only where they fit (Alpha always); the table has every number
-      pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;
+      pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
+        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + (r.thin ? ' &middot; thin market' : '');
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
-          '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"><title>' + GNAME[s] + ' ' + mlab(r.month) + ': ' + usd(r.mid) + ' (likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + ')' + (r.thin ? ', thin market' : '') + '</title></circle>' +
-          (!lab ? '' : s === 'alpha' ? '<text class="gp-v" x="' + (p[0] - 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="end"'   /* labels: Alpha left, Kalshi above, Polymarket right */
-           : s === 'kalshi' ? '<text class="gp-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle"'
-           : '<text class="gp-v" x="' + (p[0] + 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '"') + (lab ? ' opacity="' + op + '">' + usd(r.mid) + '</text>' : ''); });
+          '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
+          '<circle class="gp-hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="transparent" data-c="' + GCOL[s] + '" data-t="' + tip + '"/>'; });
     });
     svg += '</svg>';
     var used = GORD.filter(function (s) { return rs.some(function (r) { return r.site === s; }); });
@@ -1854,8 +1856,8 @@
         return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + (r.thin ? ' &middot; thin market' : '') + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     el.innerHTML = '<p class="lb">GPU RENTAL PRICES &middot; WHAT TRADERS EXPECT THE MONTHLY AVERAGE TO BE ($ PER GPU-HOUR)</p>' +
       '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
-      '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span>Dot = best guess &middot; line = likely range</span></div>' +
-      svg + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
+      '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span>Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
+      '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
       '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
       'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
       '<p class="gp-x"><b>As a forecast, it\'s usually good.</b> These markets pay out on the Ornn index, so traders have real money riding on getting it right. ' +
@@ -1865,6 +1867,14 @@
       '<div class="wr-li"><small>Built from each site\'s market prices' + (GP.updated ? ', updated ' + new Date(GP.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Always check each site\'s rules before you trade. Not financial advice.</small></div>';
     [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); GALL = false; gpuDraw(); }; });
     var mb = el.querySelector('.gp-more'); if (mb) mb.onclick = function () { GALL = !GALL; gpuDraw(); };
+    var cw = el.querySelector('.gp-cw'), tp = el.querySelector('.gp-tip');
+    var show = function (c) { var t = c.getAttribute('data-t').split('|'), bx = cw.getBoundingClientRect(), cb = c.getBoundingClientRect();
+      tp.innerHTML = '<small>' + t[0] + '</small><b style="color:' + c.getAttribute('data-c') + '">' + t[1] + '</b><small>' + t[2] + '</small>'; tp.hidden = false;
+      var x = cb.left + cb.width / 2 - bx.left, y = cb.top - bx.top; tp.style.left = Math.max(4, Math.min(bx.width - tp.offsetWidth - 4, x - tp.offsetWidth / 2)) + 'px';
+      tp.style.top = (y - tp.offsetHeight - 4 < 0 ? y + cb.height + 4 : y - tp.offsetHeight - 4) + 'px'; };
+    cw.addEventListener('mouseover', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); });
+    cw.addEventListener('mouseout', function (ev) { if (ev.target.closest('.gp-hit')) tp.hidden = true; });
+    cw.addEventListener('click', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); else tp.hidden = true; });
   }
   load(); setInterval(load, 5 * 60000);
 })();
