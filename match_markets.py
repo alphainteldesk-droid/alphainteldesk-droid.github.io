@@ -72,7 +72,8 @@ who of to a an in on at by be is it for and or de del la el los las le les u21 u
 ufc wta atp nba nfl nhl mlb ncaa ncaaf ncaab epl mls lal ser bun cs2 counter strike dota lol valorant
 esports bo1 bo3 bo5 2025 2026 2027 2028 jan feb mar apr may jun jul aug sep oct nov dec
 how high low get what when which much many more than above below before after end year this next new
-happen out again any does did do reach hit price yes no there between during until into become becomes""".split())
+happen out again any does did do reach hit price yes no there between during until into become becomes
+his her their another""".split())        # Nov 28: filler ("announce his campaign", "another Fed hike")
 # place/scope words: "in the US" and worldwide are different markets
 SCOPE = set("""us usa uk america american global worldwide world international europe european eu
 canada china india japan russia mexico brazil france germany state states federal national""".split())
@@ -107,8 +108,21 @@ for pair in re.findall(r"([a-z0-9]+(?: sox| jays)?):([a-z ]+?)(?= [a-z0-9]+(?: s
     ALIAS[pair[0]] = pair[1].split()
 
 
+# Nov 28: same thing, different words (applied to the lower-cased text before it is split)
+PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A. -> usa
+           (re.compile(r"\bu\.\s?s\b\.?"), " us "),                        # U.S. / U.S -> us (was dropped as one-letter words)
+           (re.compile(r"\bunited states\b"), " us "),
+           (re.compile(r"\bu\.\s?k\b\.?"), " uk "),
+           (re.compile(r"\b(?:white house|trump)\s+(?:next\s+)?press secretary"), " next press secretary "),
+           (re.compile(r"\bpresidential campaign\b"), " presidential run ")]
+GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
+
+
 def words(s):
-    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"(\w)[\u2019'\u02bc]s\b", r"\1", s or "")          # Nov 28: possessive "Trump’s" -> "Trump" (curly apostrophe too)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    for pat, rep in PHRASES:
+        s = pat.sub(rep, s)
     s = s.replace("&", " and ")
     return [w for w in re.findall(r"[a-z0-9]+", s)]
 
@@ -749,7 +763,11 @@ def score(a, e):
             if not aw or not ew or (an and en and an != en):
                 continue                                        # different line or threshold
             both = {w for w in aw if any(same_word(w, x) for x in ew)}
-            if (aw ^ ew) & SCOPE:
+            diff = (aw ^ ew) & SCOPE
+            if diff == {"us"} and not ((aw | ew) & (SCOPE - {"us"})) and not ((aw | ew) & GLOBAL_CHARTS):
+                diff = set()                                    # Nov 28: one names the US, the other names no place (Kalshi
+                                                                # often drops it; "U.S." used to vanish and pass this way)
+            if diff:
                 continue                                        # one says "US", the other doesn't
             j = len(both) / (len(aw) + len(ew) - len(both))
             if j >= 0.6 and len(both) >= min(2, len(aw)):
