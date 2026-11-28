@@ -406,8 +406,10 @@ if SLOW:
         ma7 = [round(sum(r["n"] for r in rows[max(0, i - 6):i + 1]) / len(rows[max(0, i - 6):i + 1]), 1) for i in range(len(rows))]
         n30 = sorted(r["n"] for r in rows[-37:-7]) or [rows[-1]["n"]]
         n90 = sorted(r["n"] for r in rows[-97:-7]) or n30
+        tk = [r["tk"] for r in rows[-7:] if r.get("tk") is not None]          # Nov 28: oil tankers (7-day average)
         choke[nm] = {"latest": rows[-1]["d"], "day": rows[-1]["n"], "ma7": ma7[-1], "normal30": n30[len(n30) // 2],
-                     "normal90": n90[len(n90) // 2], "series": [[r["d"], r["n"], m] for r, m in zip(rows[-60:], ma7[-60:])]}
+                     "normal90": n90[len(n90) // 2], "tk7": round(sum(tk) / len(tk), 1) if tk else None,
+                     "series": [[r["d"], r["n"], m, r.get("tk")] for r, m in zip(rows[-60:], ma7[-60:])]}
     print("WR chokepoints:", {k: (v["latest"], v["ma7"]) for k, v in choke.items()})
 
 # ---------------------------------------------------------------- 6b. live ships (aisstream.io, hourly, needs AISSTREAM_KEY)
@@ -462,6 +464,19 @@ for m in alpha:
         hormuz_mkts.append({"title": m["title"], "url": "https://www.alphaarcade.com/market/" + m["slug"], "vol": round(m.get("volume") or 0),
                             "target": int(tgt.group(1)) if tgt else None, "options": alpha_prices(m)})
 hormuz_mkts.sort(key=lambda r: -r["vol"])
+# Nov 28 (James): shipping markets on all three sites for the SHIPPING TRAFFIC tab (cross-site rows from matches.json)
+ship_mkts = []
+try:
+    _SH = re.compile(r"hormuz|suez|red sea|houthi|bab el|panama canal|shipping lane|strait", re.I)
+    for r in json.load(open("matches.json")).get("matches", []):
+        ts_ = " ".join([r["title"]] + [x.get("title") or "" for x in r["sites"].values()])
+        if not _SH.search(ts_) or re.search(r"taiwan strait", ts_, re.I) or r.get("label") != "SAME":
+            continue                              # SAME only: a "similar" pair's prices aren't comparable
+        ship_mkts.append({"title": r["title"], "outcome": r.get("outcome"), "label": r.get("label"), "close": r.get("close"),
+                          "prices": r.get("prices") or {}, "urls": {k: x.get("url") for k, x in r["sites"].items()}})
+    ship_mkts = ship_mkts[:8]
+except Exception as e:
+    print("  WR shipping markets:", e)
 
 # ---------------------------------------------------------------- 7. USDC on Algorand (hourly)
 usdc = prev.get("usdc") or {}
@@ -755,7 +770,7 @@ print("WR emerging:", [(x["name"], x["score"]) for x in emerging])
 
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
-       "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
+       "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
        "news_raw": news, "trends_raw": trends, "aircraft": len(ac),
        "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News: GDELT Project · Searches: Google Trends · "
                   "Shipping: IMF PortWatch · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}

@@ -1071,6 +1071,27 @@
   .wr-sh b { font-weight:700; } .wr-sh span { text-align:right; font-weight:700; color:#fff; } .wr-sh em { font-style:normal; text-align:right; font-weight:700; color:#a9bccf; }
   .wr-sp { width:100%; height:3.6cqw; display:block; } .wr-shm { grid-column:1 / -1; font-size:1.485cqw; color:var(--amber); }
   @media (max-width: 760px) { .wr-sh { grid-template-columns:110px minmax(0,1fr) 54px 92px; font-size:12px; gap:6px; } .wr-sp { height:22px; } .wr-shm { font-size:12px; } }
+  /* Nov 28 (James): SHIPPING TRAFFIC cards */
+  #wr-ship .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+  .sx-c { display:grid; grid-template-columns:1fr 1fr; gap:1.35cqw; }
+  .sx-card { border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:1.125cqw 1.35cqw; background:rgba(10,24,38,.55); display:flex; flex-direction:column; gap:0.675cqw; }
+  .sx-h { display:flex; justify-content:space-between; align-items:flex-start; gap:0.9cqw; } .sx-h b { font-size:1.912cqw; color:#fff; } .sx-h b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; }
+  .sx-st { font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; font-style:normal; padding:0.225cqw 0.675cqw; border-radius:2px; white-space:nowrap; color:#071522; }
+  .sx-st.r { background:#ff7a7a; } .sx-st.a { background:#ffb347; } .sx-st.g { background:#3ee88a; } .sx-st.c { background:#3fdbe6; }
+  .sx-n { display:flex; align-items:baseline; gap:0.9cqw; } .sx-n b { font:800 3.6cqw "Space Grotesk",sans-serif; color:#fff; line-height:1; }
+  .sx-n span { font-size:1.53cqw; color:#c9d6e3; font-weight:700; } .sx-n small { display:block; font-weight:500; font-size:1.26cqw; color:#8fa3b8; }
+  .sx-n em { margin-left:auto; font-style:normal; font:800 2.25cqw "Space Grotesk",sans-serif; text-align:right; color:#a9bccf; } .sx-n em small { font:500 1.26cqw system-ui,sans-serif; color:#8fa3b8; }
+  .sx-sp { width:100%; height:5.4cqw; display:block; } .sx-ax { display:flex; justify-content:space-between; font-size:1.17cqw; color:#7f93a8; margin-top:-0.225cqw; }
+  .sx-l { display:flex; flex-wrap:wrap; gap:0.45cqw 1.35cqw; font-size:1.44cqw; color:#a9bccf; } .sx-l b { color:#fff; }
+  .sx-q { font-size:1.53cqw; color:var(--amber); text-decoration:none; } .sx-q:hover { text-decoration:underline; }
+  .sx-m { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.125cqw; align-items:center; padding:0.9cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.71cqw; color:#e8eef5; }
+  .sx-m b { font-weight:600; } .sx-m b small { display:block; font-weight:500; font-size:1.35cqw; color:#8fa3b8; } .sx-m span { display:flex; gap:0.675cqw; flex-wrap:wrap; justify-content:flex-end; }
+  .sx-m .s { font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.04em; padding:0.27cqw 0.675cqw; border-radius:2px; color:#111; background:#3fdbe6; text-decoration:none; white-space:nowrap; }
+  .sx-m .s.polymarket { background:#8fa8ff; } .sx-m .s.kalshi { background:#3ee88a; } .sx-m .s.alpha { background:var(--amber); }
+  @media (max-width: 760px) { #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .sx-c { grid-template-columns:1fr; gap:8px; } .sx-card { padding:9px 10px; gap:6px; }
+    .sx-h b { font-size:14px; } .sx-h b small { font-size:11px; } .sx-st { font-size:9px; padding:2px 5px; } .sx-n b { font-size:26px; } .sx-n span { font-size:12px; } .sx-n small, .sx-n em small { font-size:10px; }
+    .sx-n em { font-size:16px; } .sx-sp { height:34px; } .sx-ax { font-size:10px; } .sx-l { font-size:12px; gap:3px 10px; } .sx-q { font-size:12px; }
+    .sx-m { font-size:13px; gap:8px; } .sx-m b small { font-size:11px; } .sx-m .s { font-size:10px; padding:2px 5px; } }
   #wr-ship .wr-sh { grid-template-columns:24.75cqw minmax(0,1fr) 10.125cqw 15.75cqw; padding:1.238cqw 0; font-size:1.912cqw; }
   #wr-ship .wr-sh b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; } #wr-ship .wr-sp { height:5.85cqw; } #wr-ship .wr-shm { font-size:1.688cqw; }
   @media (max-width: 760px) { #wr-ship .wr-sh { grid-template-columns:120px minmax(0,1fr) 56px 92px; font-size:13px; padding:8px 0; } #wr-ship .wr-sh b small { font-size:11px; } #wr-ship .wr-sp { height:30px; } #wr-ship .wr-shm { font-size:12px; } }
@@ -1676,19 +1697,39 @@
   var G = null, SHIPHTML = '';
   var WHY = { 'Strait of Hormuz': 'About a fifth of the world\'s oil', 'Bab el-Mandeb Strait': 'Red Sea gateway to Suez',
              'Suez Canal': 'Europe&ndash;Asia shortcut', 'Panama Canal': 'Atlantic&ndash;Pacific link' };
-  function SHIP() {   // Nov 24 (James): shipping chokepoints live on the GAS & SHIPPING tab
-    var ch = (W && W.chokepoints) || {}, hm = (W && W.hormuz_markets || [])[0], ks = Object.keys(ch);
+  function SHIP() {   // Nov 24 (James): shipping chokepoints. Nov 28 (James): explainer on top, cleaner cards, markets on all three sites
+    var ch = (W && W.chokepoints) || {}, hm = (W && W.hormuz_markets || [])[0], sm = (W && W.ship_markets) || [], ks = Object.keys(ch);
     if (!ks.length) { SHIPHTML = ''; return; }
-    SHIPHTML = '<p class="lb">SHIPPING TRAFFIC THROUGH THE WORLD\'S CHOKEPOINTS &middot; SHIPS A DAY (7-DAY AVERAGE, IMF PORTWATCH)</p>' + ks.map(function (k) {
-      var c = ch[k], pts = (c.series || []).map(function (x) { return x[2]; }).filter(function (v) { return v != null; }),
-          mx = Math.max.apply(null, pts.concat([c.normal90 || 1])), pct = c.normal90 ? Math.round((c.ma7 / c.normal90 - 1) * 100) : null;
-      var sp = pts.length > 1 ? '<svg class="wr-sp" viewBox="0 0 100 24" preserveAspectRatio="none"><line x1="0" x2="100" y1="' + (24 - c.normal90 / mx * 22).toFixed(1) + '" y2="' + (24 - c.normal90 / mx * 22).toFixed(1) +
-        '" stroke="#7f93a8" stroke-dasharray="2 2" stroke-width=".8"/><polyline fill="none" stroke="' + (pct != null && pct <= -25 ? '#ff7a7a' : '#3fdbe6') + '" stroke-width="1.6" points="' +
-        pts.map(function (v, i) { return (i / (pts.length - 1) * 100).toFixed(1) + ',' + (24 - v / mx * 22).toFixed(1); }).join(' ') + '"/></svg>' : '';
-      var mk = k === 'Strait of Hormuz' && hm ? '<a class="wr-shm" href="' + E(hm.url) + '" target="_blank" rel="noopener">Alpha market: back to ' + hm.target + '/day? Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
-      return '<div class="wr-sh"><b>' + E(k) + '<small>' + (WHY[k] || '') + '</small></b>' + sp + '<span>' + c.ma7 + '/day</span><em class="' + (pct <= -25 ? 'dn' : pct >= 25 ? 'up' : '') + '">' +
-        (pct == null ? '' : (pct > 0 ? '+' : '') + pct + '% vs normal') + '</em>' + mk + '</div>'; }).join('') +
-      '<div class="wr-li"><small>Dashed line = 90-day normal. Data runs about 2 days behind.</small></div>';
+    var fd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+    var last = ks.map(function (k) { return ch[k].latest; }).sort().pop(), ex = ch[ks[0]];
+    var intro = '<p class="lb">WHAT YOU\'RE LOOKING AT</p><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
+      '<b>The big number</b> is the average number of ships a day over the last 7 days: ' + E(ks[0]) + ' at <b>' + ex.ma7 + ' a day</b> means about ' + Math.round(ex.ma7) + ' ship' + (Math.round(ex.ma7) === 1 ? '' : 's') + ' a day. ' +
+      '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p>';
+    var cards = ks.map(function (k) {
+      var c = ch[k], ser = c.series || [], pts = ser.map(function (x) { return x[2]; }).filter(function (v) { return v != null; }),
+          nm = c.normal90 || c.normal30, pct = nm ? Math.round((c.ma7 / nm - 1) * 100) : null;
+      var st = pct == null ? ['', ''] : pct <= -25 ? ['FAR BELOW NORMAL', 'r'] : pct <= -10 ? ['BELOW NORMAL', 'a'] : pct >= 15 ? ['ABOVE NORMAL', 'c'] : ['NORMAL', 'g'];
+      var mx = Math.max.apply(null, pts.concat([nm || 1])) * 1.1, mn = 0, yy = function (v) { return (40 - (v - mn) / (mx - mn) * 36).toFixed(1); };
+      var sp = pts.length > 1 ? '<svg class="sx-sp" viewBox="0 0 100 42" preserveAspectRatio="none">' + (nm ? '<line x1="0" x2="100" y1="' + yy(nm) + '" y2="' + yy(nm) + '" stroke="#7f93a8" stroke-dasharray="2 2" stroke-width=".8" vector-effect="non-scaling-stroke"/>' : '') +
+        '<polyline fill="none" stroke="' + (st[1] === 'r' ? '#ff7a7a' : st[1] === 'a' ? '#ffb347' : '#3fdbe6') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' +
+        pts.map(function (v, i) { return (i / (pts.length - 1) * 100).toFixed(1) + ',' + yy(v); }).join(' ') + '"/></svg>' +
+        '<div class="sx-ax"><span>' + fd(ser[0][0]) + '</span><span>' + fd(ser[ser.length - 1][0]) + '</span></div>' : '';
+      var mk = k === 'Strait of Hormuz' && hm && hm.target ? '<a class="sx-q" href="' + E(hm.url) + '" target="_blank" rel="noopener">Markets ask: back to <b>' + hm.target + ' a day</b>? Alpha Arcade Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
+      return '<div class="sx-card"><div class="sx-h"><b>' + E(k) + '<small>' + (WHY[k] || '') + '</small></b>' + (st[0] ? '<i class="sx-st ' + st[1] + '">' + st[0] + '</i>' : '') + '</div>' +
+        '<div class="sx-n"><b>' + c.ma7 + '</b><span>ships a day<small>7-day average</small></span>' + (pct == null ? '' : '<em class="' + (pct <= -10 ? 'dn' : pct >= 15 ? 'up' : '') + '">' + (pct > 0 ? '+' : '') + pct + '%<small>vs usual</small></em>') + '</div>' +
+        sp + '<div class="sx-l">' + (nm ? '<span>Usual <b>' + nm + '/day</b></span>' : '') + '<span>' + fd(c.latest) + ': <b>' + c.day + '</b> ship' + (c.day === 1 ? '' : 's') + '</span>' +
+        (c.tk7 != null ? '<span>Oil tankers <b>' + c.tk7 + '/day</b></span>' : '') + '</div>' + mk + '</div>';
+    }).join('');
+    var rows = (hm ? [{ title: hm.title, outcome: hm.target ? 'Back to ' + hm.target + ' ships a day' : 'Yes', prices: { alpha: (hm.options || {}).Yes }, urls: { alpha: hm.url } }] : [])
+      .concat(sm.filter(function (r) { return r.label === 'SAME'; }));
+    var mkts = rows.length ? '<p class="lb">SHIPPING MARKETS ON THE THREE SITES</p>' + rows.map(function (r) {
+      var cl = r.close ? new Date(r.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      return '<div class="sx-m"><b>' + E(r.title) + '<small>' + E(r.outcome || '') + (r.label === 'SIMILAR' ? ' &middot; similar, not identical: check each site\'s rules' : '') + '</small></b><span>' +
+        ['alpha', 'kalshi', 'polymarket'].filter(function (x) { return r.urls && r.urls[x]; }).map(function (x) {
+          var p = (r.prices || {})[x];
+          return '<a class="s ' + x + '" href="' + E(r.urls[x]) + '" target="_blank" rel="noopener">' + SITE[x] + ' ' + (p == null ? '&ndash;' : Math.round(p) + '&cent;') + '</a>'; }).join('') + '</span></div>'; }).join('') : '';
+    SHIPHTML = intro + '<div class="sx-c">' + cards + '</div>' + mkts +
+      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes these counts several days late, so a sudden closure shows up here a few days after the news. Prices in cents = chance of Yes. Not financial advice.</small></div>';
   }
   function fuel(g) { G = g; fuelDraw(); }
   function fuelDraw() {
