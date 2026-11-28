@@ -114,7 +114,9 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\bunited states\b"), " us "),
            (re.compile(r"\bu\.\s?k\b\.?"), " uk "),
            (re.compile(r"\b(?:white house|trump)\s+(?:next\s+)?press secretary"), " next press secretary "),
-           (re.compile(r"\bpresidential campaign\b"), " presidential run ")]
+           (re.compile(r"\bpresidential campaign\b"), " presidential run "),
+           (re.compile(r"\bnvidia\s+(?=(?:gb|[hab]|rtx\s?)\d)"), " "),              # "NVIDIA B200" = "B200"
+           (re.compile(r"\baverage hourly (?:rental )?price\b"), " average rental price ")]   # Kalshi vs Alpha/Polymarket GPU wording
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
 
 
@@ -535,6 +537,13 @@ def period_clash(t1, t2):
     return any(x and y and not (x & y) for x, y in zip(a, b))
 
 
+def same_month(t1, t2):
+    """Nov 28: both titles are about the same named month ("... in December 2026" / "... in December"):
+    the month is the contract, the listed close is only when it settles (often days later)."""
+    a, b = periods(t1), periods(t2)
+    return bool(a[0] and b[0] and a[0] & b[0]) and not period_clash(t1, t2)
+
+
 _NEG = re.compile(r"\b(no|not|none|never|nobody|neither|without)\b")
 
 
@@ -555,6 +564,16 @@ def by_date_label(label, outs, ends, a_end=0):
     return by_deadline(real, ends, d)
 
 
+_UP = re.compile(r"\b(above|over|more|higher|at least|or more|greater)\b|\u2265|\u2191|\+|>")
+_DOWN = re.compile(r"\b(below|under|less|lower|at most|or less|fewer)\b|\u2264|\u2193|<")
+
+
+def direction(label):
+    """Nov 28: 'up' / 'down' / '' for a price-level outcome ("Above $8.40" = up, "Below 3%" = down)."""
+    t = (label or "").lower()
+    return "up" if _UP.search(t) else "down" if _DOWN.search(t) else ""
+
+
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
     if label.lower() in ("draw", "tie"):
@@ -568,6 +587,10 @@ def map_outcome(label, outs, ends=None, a_end=0):
     k = by_date_label(label, outs, ends, a_end)
     if k:
         return k
+    if numbers(label) and not key_words(label):        # Nov 28: a bare price level ("Above $10.00") had no words left to
+        for k in outs:                                 # compare, so it never lined up: same number + same direction = same
+            if numbers(k) == numbers(label) and not key_words(k) and direction(k) == direction(label):
+                return k
     best, bs = None, (0.0, 0)
     for k in outs:
         kw = words(k)
@@ -742,8 +765,9 @@ def fine_print(ra, rb):
     return out
 
 
-def score(a, e):
-    """(score 0-100, flags, outcome map) for Alpha market a vs other-site event e."""
+def score(a, e, alt_ok=False):
+    """(score 0-100, flags, outcome map) for Alpha market a vs other-site event e.
+    alt_ok (Alpha rows only): when the leading level isn't listed there, score on a level both list."""
     if period_clash(a["title"], e["title"]):
         return 0, [], {}                                        # Nov 12: different month / year / quarter
     sd = sides(a["title"])
@@ -784,8 +808,15 @@ def score(a, e):
     lead = lead_of(a["outcomes"])
     s = name + (20 if omap.get(lead) is not None else 0)
     mo = omap.get(lead)
+    if mo is None and alt_ok:                                   # Nov 28: lead price level not listed there (Alpha $8.40 vs
+        alt = [l for l in a["outcomes"] if omap.get(l) is not None]     # Kalshi 50c steps): score on a shared level
+        if alt:
+            mo = omap[max(alt, key=lambda l: a["outcomes"][l] or 0)]
+            s += 15
     e_end = (label_date(mo) if mo else None) or (e.get("ends") or {}).get(mo) or e["end"]
     hours = abs(a["end"] - e_end) / 3600 if a["end"] and e_end else 9999
+    if same_month(a["title"], e["title"]):
+        hours = 0                                               # Nov 28: same named month = same period
     away = max(0.0, (a["end"] - n.timestamp()) / 3600)          # hours until the Alpha market ends
     s += 20 if hours <= max(12, away * 0.03) else 10 if hours <= max(36, away * 0.06) else 0
     mapped = sum(v is not None for v in omap.values())
@@ -849,9 +880,10 @@ def best_match(a, events, idx, loose=False):
                 [label_date(k) for k in list(e["outcomes"])[:40]] if x]
         gap_s = min(abs(a["end"] - x) for x in ends) if a["end"] and ends else 0
         if gap_s > max(4 * 86400, away * 0.15) and not (
-                loose and gap_s <= LOOSE_DAYS * 86400 and same_question(a["title"], e["title"])):
+                loose and gap_s <= LOOSE_DAYS * 86400 and same_question(a["title"], e["title"])) and not (
+                gap_s <= 16 * 86400 and same_month(a["title"], e["title"])):   # Nov 28: monthly contracts settle days later
             continue                                   # Nov 14: for Alpha rows, word-for-word the same question still gets scored
-        s, fl, om = score(a, e)
+        s, fl, om = score(a, e, alt_ok=loose)
         if s > best[0]:
             best = (s, fl, om, e)
     return best
@@ -1342,6 +1374,7 @@ def main():
         lead = lead_of(a["outcomes"])
         row["outcome"] = lead
         row["prices"] = {"alpha": a["outcomes"][lead]}
+        oms = {}                                       # Nov 28: site -> (outcome map, event), for the shared-level fallback
         for name, evs in sites.items():
             s, fl, om, e = best_match(a, evs, idxs[name], loose=True)
             if name == "polymarket" and e and s >= 70 and any("end dates differ" in x for x in fl) \
@@ -1350,7 +1383,7 @@ def main():
                 e_end = (label_date(mo) if mo else None) or (e.get("ends") or {}).get(mo) or e["end"]
                 if e_end:                              # only the listed end date differs, so line this row up on Polymarket's date
                     a = dict(a, end=e_end)
-                    s, fl, om = score(a, e)
+                    s, fl, om = score(a, e, alt_ok=True)
                     twins.append("%s (twin %.2f -> %d)" % (a["title"][:40], rules_twin(a["rules"], e["rules"]), s))
             if name == "kalshi" and (not e or s < 70) and a["volume"] >= 1000 and not sporty(a):
                 if not e:                              # nothing scored: show the Kalshi title sharing the most words
@@ -1366,6 +1399,7 @@ def main():
                                   "label": "SAME" if s >= 90 else "SIMILAR", "fine": fine_print(a["rules"], e["rules"]),
                                   "volume": round(e["volume"]), "volume24h": round(e["volume24h"])}
             row["sites"][name]["matched_outcome"] = om.get(lead)
+            oms[name] = (om, e)
             row["sites"][name]["fr"] = site_fee(e, om.get(lead))
             # this site's price for every Alpha outcome it lines up with
             row["sites"][name]["outcomes"] = {l: e["outcomes"][k] for l, k in om.items() if k is not None}
@@ -1374,6 +1408,17 @@ def main():
             row["prices"][name] = e["outcomes"][om[lead]] if om.get(lead) is not None else None
             row["score"] = min(row["score"], s)
             row["flags"] += [x for x in fl if x not in row["flags"]]
+        if oms and all(row["prices"].get(nm) is None for nm in oms):
+            shared = [l for l in a["outcomes"] if any(om.get(l) is not None for om, _ in oms.values())]
+            if shared:                                 # Nov 28: lead level not listed anywhere else: compare on the
+                alt = max(shared, key=lambda l: (sum(om.get(l) is not None for om, _ in oms.values()),
+                                                 a["outcomes"][l] or 0))     # level most sites share
+                row["outcome"], row["prices"] = alt, {"alpha": a["outcomes"][alt]}
+                for nm, (om, e) in oms.items():
+                    mo = om.get(alt)
+                    row["sites"][nm]["matched_outcome"] = mo
+                    row["sites"][nm]["fr"] = site_fee(e, mo)
+                    row["prices"][nm] = e["outcomes"][mo] if mo is not None else None
         if len(row["sites"]) < 2:
             continue
         row["label"] = "SAME" if row["score"] >= 90 else "SIMILAR"
