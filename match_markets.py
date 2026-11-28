@@ -1341,6 +1341,11 @@ def main():
         print("Alpha-first lookup failed:", err)
     print("Matcher: %d Alpha Arcade markets | %d Polymarket events | %d Kalshi events"
           % (len(alpha), len(sites["polymarket"]), len(sites["kalshi"])))
+    try:                                           # Nov 28 (James): Intel Hub GPU PRICES tab (market-implied, not Ornn data)
+        import gpu
+        gpu.build(alpha, sites)
+    except Exception as err:
+        print("GPU prices failed:", err)
     try:
         try:
             alpha_trades(alpha)

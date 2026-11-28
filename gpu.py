@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Nov 28 (James): GPU PRICES tab in the Intel Hub -> gpu.json.
+
+What traders expect each GPU's monthly average rental price to be, read from the "Above $X" ladders on
+Alpha Arcade, Kalshi and Polymarket (the markets settle on the Ornn index). This is NOT the Ornn index:
+Ornn's terms don't allow republishing it, so no Ornn data is read or stored here, only the markets' own prices.
+
+How: each level's Yes price is the chance the month's average ends above that level. Where the chance crosses
+50% is the market's best guess (the median); 75% and 25% give the likely range. Run by match_markets.py,
+which already has every market from all three sites loaded.
+"""
+import json
+import re
+from datetime import datetime, timezone
+
+GPUS = ["H100", "H200", "B200", "B300", "GB200", "A100", "RTX 5090"]
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+          "november", "december"]
+_GPU = re.compile(r"\b(GB200|[HB][123]00|A100|RTX\s?5090)\b", re.I)
+_AVG = re.compile(r"\baverage\b.*\bprice\b|\bprice\b.*\baverage\b", re.I)          # monthly-average markets only
+_MON = re.compile(r"\b(" + "|".join(MONTHS) + r")\b(?:\s+(20\d\d))?", re.I)
+_LEVEL = re.compile(r"\$?\s*(\d+(?:\.\d+)?)")
+_UP = re.compile(r"\b(above|over|more than|higher than|at least|or (?:more|higher|above))\b|≥|↑|\+|>", re.I)
+_DOWN = re.compile(r"\b(below|under|less than|lower than|at most|or (?:less|lower|below))\b|≤|↓|<", re.I)
+MIN_VOL = {"alpha": 50, "kalshi": 200, "polymarket": 200}     # below this a site's guess is shown as "thin"
+HIST_DAYS = 45
+
+
+def gpu_of(title):
+    m = _GPU.search(title or "")
+    if not m:
+        return None
+    g = re.sub(r"\s+", "", m.group(1).upper())
+    return "RTX 5090" if g.startswith("RTX") else g
+
+
+def month_of(title, end_ts):
+    """'2026-12' for '... in December 2026' / '... in December' (year from the close date: settles soon after)."""
+    m = _MON.search(title or "")
+    if not m:
+        return None
+    mo = MONTHS.index(m.group(1).lower()) + 1
+    if m.group(2):
+        return "%s-%02d" % (m.group(2), mo)
+    if not end_ts:
+        return None
+    end = datetime.fromtimestamp(end_ts, timezone.utc)
+    y = end.year if mo <= end.month else end.year - 1
+    return "%d-%02d" % (y, mo)
+
+
+def ladder(outcomes):
+    """[(level, chance above)] from 'Above $8.40': 83 style outcomes; None if it isn't a clean 'above' ladder."""
+    pts = []
+    for label, p in (outcomes or {}).items():
+        if p is None:
+            continue
+        lv = _LEVEL.search(label or "")
+        if not lv or _DOWN.search(label) or not _UP.search(label):
+            continue
+        pts.append((float(lv.group(1)), max(0.0, min(100.0, float(p))) / 100))
+    pts.sort()
+    if len(pts) < 2:
+        return None
+    out, lo = [], 1.0                                   # a higher level can't be MORE likely: smooth any wobble
+    for lvl, p in pts:
+        lo = min(lo, p)
+        out.append((lvl, lo))
+    return out
+
+
+def crossing(pts, q):
+    """Price where the chance of 'above' falls to q (linear between levels); (value, 'below'/'above'/'')."""
+    if pts[0][1] < q:
+        return pts[0][0], "below"                       # even the lowest level is less likely than q
+    for (l1, p1), (l2, p2) in zip(pts, pts[1:]):
+        if p1 >= q >= p2:
+            return (l1 if p1 == p2 else l1 + (p1 - q) / (p1 - p2) * (l2 - l1)), ""
+    return pts[-1][0], "above"                          # even the highest level is more likely than q
+
+
+def build(alpha, sites, now=None, path="gpu.json"):
+    now = now or datetime.now(timezone.utc)
+    rows = []
+    pools = [("alpha", alpha)] + [(k, v) for k, v in sites.items()]
+    for site, evs in pools:
+        for e in evs:
+            t = e.get("title") or ""
+            g = gpu_of(t)
+            if not g or not _AVG.search(t):
+                continue                                  # end-of-month brackets and "hit" markets ask other questions
+            mo = month_of(t, e.get("end"))
+            pts = ladder(e.get("outcomes"))
+            if not mo or not pts:
+                continue
+            mid, flag = crossing(pts, 0.5)
+            lo, _ = crossing(pts, 0.75)
+            hi, _ = crossing(pts, 0.25)
+            vol = max(float(e.get("volume") or 0), float(e.get("volume24h") or 0))   # Alpha often reports 0 total
+            rows.append({"gpu": g, "month": mo, "site": site, "mid": round(mid, 2), "edge": flag,
+                         "lo": round(lo, 2), "hi": round(hi, 2), "levels": [[l, round(p * 100, 1)] for l, p in pts],
+                         "vol": round(vol), "thin": vol < MIN_VOL.get(site, 200),
+                         "url": e.get("url"), "title": t,
+                         "close": datetime.fromtimestamp(e["end"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if e.get("end") else None})
+    best = {}                                             # one row per site, GPU and month (the busiest)
+    for r in rows:
+        k = (r["gpu"], r["month"], r["site"])
+        if k not in best or r["vol"] > best[k]["vol"]:
+            best[k] = r
+    rows = sorted(best.values(), key=lambda r: (GPUS.index(r["gpu"]) if r["gpu"] in GPUS else 99, r["month"], r["site"]))
+    this_month = now.strftime("%Y-%m")
+    rows = [r for r in rows if r["month"] >= this_month]
+
+    try:
+        hist = json.load(open(path)).get("hist", {})
+    except Exception:
+        hist = {}
+    day = now.strftime("%Y-%m-%d")
+    for r in rows:                                        # one reading a day per GPU / month / site, for the trend line
+        if r["edge"] or r["thin"]:
+            continue
+        h = hist.setdefault("%s|%s|%s" % (r["gpu"], r["month"], r["site"]), [])
+        if h and h[-1][0] == day:
+            h[-1] = [day, r["mid"]]
+        else:
+            h.append([day, r["mid"]])
+    for k in list(hist):
+        hist[k] = hist[k][-HIST_DAYS:]
+        mo = k.split("|")[1]
+        if mo < this_month:
+            del hist[k]
+    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rows": rows, "hist": hist,
+               "note": "Market-implied monthly average (what traders expect), from each site's 'Above $X' odds. "
+                       "Not the Ornn index."}, open(path, "w"), separators=(",", ":"))
+    from collections import Counter
+    print("GPU prices: %d monthly markets %s | %s" % (len(rows), dict(Counter(r["site"] for r in rows)),
+          " ".join("%s %s %s $%.2f%s" % (r["gpu"], r["month"], r["site"][0].upper(), r["mid"],
+                                          "(" + r["edge"] + ")" if r["edge"] else "") for r in rows[:12])))
+    return rows
