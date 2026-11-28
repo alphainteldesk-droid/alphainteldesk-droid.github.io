@@ -1130,7 +1130,7 @@
   .gp-more:hover { background:rgba(63,219,230,.08); } @media (max-width: 760px) { .gp-more { font-size:11px; padding:5px 10px; } }
   .gp-t .na { color:#5d7186; } .gp-x { font-size:1.62cqw; color:#c9d6e3; line-height:1.45; margin:0.675cqw 0; } .gp-x b { color:#fff; }
   @media (max-width: 760px) {
-    #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
+    #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-k span.gp-h { white-space:normal; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
     .gp-t { font-size:13px; } .gp-t th { font-size:10px; } .gp-t td small { font-size:11px; } .gp-x { font-size:13px; }
     .wr-c { font-size:11px; } .wr-det { position:fixed; inset:8% 4% auto; max-height:80vh; padding:12px; } .wr-det .lb, #wr-fuel .lb { font-size:11px; margin:10px 0 4px; }
     #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .wr-x { font-size:20px; padding:2px 9px; } .wr-dh > b { width:34px; height:34px; font-size:14px; } .wr-bar { grid-template-columns:110px 1fr 30px; font-size:12px; gap:6px; } .wr-bar i { height:6px; }
@@ -1842,7 +1842,7 @@
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
       if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
       pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
-        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + (r.thin ? ' &middot; thin market' : '');
+        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '');
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
           '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
           '<circle class="gp-hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="transparent" data-c="' + GCOL[s] + '" data-t="' + tip + '"/>'; });
@@ -1853,10 +1853,10 @@
       return '<tr><td><b>' + mlab(m) + '</b></td>' + GORD.map(function (s) { var r = cell[m + '|' + s];
         if (!r) return '<td class="na">&mdash;</td>';
         var big = r.edge === 'above' ? 'over ' + usd(r.mid) : r.edge === 'below' ? 'under ' + usd(r.mid) : usd(r.mid);
-        return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + (r.thin ? ' &middot; thin market' : '') + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+        return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     el.innerHTML = '<p class="lb">GPU RENTAL PRICES &middot; WHAT TRADERS EXPECT THE MONTHLY AVERAGE TO BE ($ PER GPU-HOUR)</p>' +
       '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
-      '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span>Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
+      '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span class="gp-h">Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
       '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
       '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
       'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
