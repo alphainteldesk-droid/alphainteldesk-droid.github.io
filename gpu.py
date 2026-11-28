@@ -22,6 +22,7 @@ _MON = re.compile(r"\b(" + "|".join(MONTHS) + r")\b(?:\s+(20\d\d))?", re.I)
 _LEVEL = re.compile(r"\$?\s*(\d+(?:\.\d+)?)")
 _UP = re.compile(r"\b(above|over|more than|higher than|at least|or (?:more|higher|above))\b|≥|↑|\+|>", re.I)
 _DOWN = re.compile(r"\b(below|under|less than|lower than|at most|or (?:less|lower|below))\b|≤|↓|<", re.I)
+MAX_SPREAD = 15          # Nov 28: a level whose buy/sell offers are further apart than this isn't really trading
 MIN_VOL = {"alpha": 50, "kalshi": 200, "polymarket": 200}     # below this a site's guess is shown as "thin"
 HIST_DAYS = 45
 
@@ -90,16 +91,25 @@ def build(alpha, sites, now=None, path="gpu.json"):
             if not g or not _AVG.search(t):
                 continue                                  # end-of-month brackets and "hit" markets ask other questions
             mo = month_of(t, e.get("end"))
-            pts = ladder(e.get("outcomes"))
+            outs = e.get("outcomes") or {}
+            spr = e.get("spr")
+            if isinstance(spr, dict):                     # Kalshi: drop levels with no real two-sided market (1c bid / 99c ask
+                outs = {k: v for k, v in outs.items()     # reads as a fake 50c); a level with no bid or ask at all is dropped too
+                        if spr.get(k) is not None and spr[k] <= MAX_SPREAD}
+                if len(outs) < 4:
+                    continue
+            pts = ladder(outs)
             if not mo or not pts:
                 continue
             mid, flag = crossing(pts, 0.5)
             lo, _ = crossing(pts, 0.75)
             hi, _ = crossing(pts, 0.25)
+            gap = next((l2 - l1 for (l1, p1), (l2, p2) in zip(pts, pts[1:]) if p1 >= 0.5 >= p2), 0)
+            wide = mid and gap / mid > 0.2                # Nov 28: best guess sits in a wide jump between levels = rough
             vol = max(float(e.get("volume") or 0), float(e.get("volume24h") or 0))   # Alpha often reports 0 total
             rows.append({"gpu": g, "month": mo, "site": site, "mid": round(mid, 2), "edge": flag,
                          "lo": round(lo, 2), "hi": round(hi, 2), "levels": [[l, round(p * 100, 1)] for l, p in pts],
-                         "vol": round(vol), "thin": vol < MIN_VOL.get(site, 200),
+                         "vol": round(vol), "thin": vol < MIN_VOL.get(site, 200) or bool(wide),
                          "url": e.get("url"), "title": t,
                          "close": datetime.fromtimestamp(e["end"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if e.get("end") else None})
     best = {}                                             # one row per site, GPU and month (the busiest)

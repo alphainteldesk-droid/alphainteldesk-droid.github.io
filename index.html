@@ -1122,6 +1122,8 @@
   .gp-t { width:100%; border-collapse:collapse; font-size:1.71cqw; } .gp-t th { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; text-align:left; padding:0.45cqw 0.45cqw 0.45cqw 0; border-bottom:1px solid rgba(143,163,184,.25); }
   .gp-t td { padding:0.675cqw 0.45cqw 0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; vertical-align:top; } .gp-t td b { font-weight:800; }
   .gp-t td a { color:#e8eef5; text-decoration:none; } .gp-t td a:hover { color:#3fdbe6; } .gp-t td small { display:block; color:#8fa3b8; font-size:1.395cqw; }
+  .gp-more { margin:0.9cqw 0 0.225cqw; background:none; border:1px solid rgba(63,219,230,.5); color:#3fdbe6; font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.45cqw 1.125cqw; border-radius:3px; cursor:pointer; }
+  .gp-more:hover { background:rgba(63,219,230,.08); } @media (max-width: 760px) { .gp-more { font-size:11px; padding:5px 10px; } }
   .gp-t .na { color:#5d7186; } .gp-x { font-size:1.62cqw; color:#c9d6e3; line-height:1.45; margin:0.675cqw 0; } .gp-x b { color:#fff; }
   @media (max-width: 760px) {
     #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
@@ -1811,7 +1813,7 @@
   }
   /* Nov 28 (James): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
      Alpha Arcade, Kalshi and Polymarket (gpu.py -> gpu.json). Market-implied, NOT the Ornn index (Ornn's terms don't allow republishing it). */
-  var GP = null, GSEL = null, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ee88a', polymarket: '#8fa8ff' },
+  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ee88a', polymarket: '#8fa8ff' },
       GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
   var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
   var usd = function (v) { return '$' + (+v).toFixed(2); };
@@ -1822,6 +1824,7 @@
     if (gpus.indexOf(GSEL) < 0) { GSEL = gpus.filter(function (g) { return rows.some(function (r) { return r.gpu === g && r.site === 'alpha'; }); })[0] || gpus[0]; }
     var rs = rows.filter(function (r) { return r.gpu === GSEL; }), months = [];
     rs.forEach(function (r) { if (months.indexOf(r.month) < 0) months.push(r.month); }); months.sort();
+    var more = months.length - 6; if (!GALL && more > 0) { months = months.slice(0, 6); rs = rs.filter(function (r) { return months.indexOf(r.month) >= 0; }); }   // Nov 28 (James): next 6 months unless asked
     var cell = {}; rs.forEach(function (r) { cell[r.month + '|' + r.site] = r; });
     var vals = []; rs.forEach(function (r) { if (!r.thin) vals.push(r.lo, r.hi, r.mid); });
     if (!vals.length) rs.forEach(function (r) { vals.push(r.lo, r.hi, r.mid); });
@@ -1834,12 +1837,13 @@
     GORD.forEach(function (s) {
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
       if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+      var lab = months.length <= 3 || s === 'alpha';   // Nov 28 (James): labels only where they fit (Alpha always); the table has every number
       pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
           '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"><title>' + GNAME[s] + ' ' + mlab(r.month) + ': ' + usd(r.mid) + ' (likely ' + usd(r.lo) + '&ndash;' + usd(r.hi) + ')' + (r.thin ? ', thin market' : '') + '</title></circle>' +
-          (s === 'alpha' ? '<text class="gp-v" x="' + (p[0] - 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="end"'   /* labels: Alpha left, Kalshi above, Polymarket right */
+          (!lab ? '' : s === 'alpha' ? '<text class="gp-v" x="' + (p[0] - 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="end"'   /* labels: Alpha left, Kalshi above, Polymarket right */
            : s === 'kalshi' ? '<text class="gp-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle"'
-           : '<text class="gp-v" x="' + (p[0] + 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '"') + ' opacity="' + op + '">' + usd(r.mid) + '</text>'; });
+           : '<text class="gp-v" x="' + (p[0] + 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '"') + (lab ? ' opacity="' + op + '">' + usd(r.mid) + '</text>' : ''); });
     });
     svg += '</svg>';
     var used = GORD.filter(function (s) { return rs.some(function (r) { return r.site === s; }); });
@@ -1851,7 +1855,7 @@
     el.innerHTML = '<p class="lb">GPU RENTAL PRICES &middot; WHAT TRADERS EXPECT THE MONTHLY AVERAGE TO BE ($ PER GPU-HOUR)</p>' +
       '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
       '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span>Dot = best guess &middot; line = likely range</span></div>' +
-      svg + tbl +
+      svg + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
       '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
       'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
       '<p class="gp-x"><b>As a forecast, it\'s usually good.</b> These markets pay out on the Ornn index, so traders have real money riding on getting it right. ' +
@@ -1859,7 +1863,8 @@
       '<p class="gp-x">It is a forecast, not today\'s price, and <b>not the Ornn index</b> itself. For the official index, see <a href="https://ornn.com" target="_blank" rel="noopener">Ornn</a>. ' +
       'Markets with few trades are marked thin. Different numbers on different sites for the same month can mean a price gap.</p>' +
       '<div class="wr-li"><small>Built from each site\'s market prices' + (GP.updated ? ', updated ' + new Date(GP.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Always check each site\'s rules before you trade. Not financial advice.</small></div>';
-    [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); gpuDraw(); }; });
+    [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); GALL = false; gpuDraw(); }; });
+    var mb = el.querySelector('.gp-more'); if (mb) mb.onclick = function () { GALL = !GALL; gpuDraw(); };
   }
   load(); setInterval(load, 5 * 60000);
 })();
