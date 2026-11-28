@@ -78,7 +78,8 @@ his her their another""".split())        # Nov 28: filler ("announce his campaig
 SCOPE = set("""us usa uk america american global worldwide world international europe european eu
 canada china india japan russia mexico brazil france germany state states federal national""".split())
 PROPS = set("""total totals spread over under handicap points goals corners cards half quarter set sets
-map maps rounds exact score btts both margin first anytime player props period periods inning innings""".split())
+map maps rounds exact score btts both margin first anytime player props period periods inning innings
+place runner""".split())        # Nov 28: "4th place" / "runner-up" is not "who wins"
 
 # US team nicknames -> city / region words (Kalshi often names teams by city)
 TEAMS = """76ers:philadelphia sixers:philadelphia celtics:boston nets:brooklyn knicks:new york raptors:toronto
@@ -203,7 +204,9 @@ def load_alpha():
             continue
         opts = m.get("options") or []
         vol = float(m.get("volume") or 0)
-        if vol < 100 or (vol < 2000 and not m.get("twentyFourHrVolume")):
+        if not vol and not m.get("twentyFourHrVolume") and not any(o.get("volume") for o in opts):
+            opts = [dict(o, yesProb=None) for o in opts]   # Nov 28: never traded: the listed price is only the starting price
+        elif vol < 100 or (vol < 2000 and not m.get("twentyFourHrVolume")):
             # thin and no trades today: exactly 50/50 is just the starting price
             opts = [dict(o, yesProb=None) if o.get("yesProb") == 500000 else o for o in opts]
         if len(opts) == 1 or all((o.get("label") or "").lower() in ("yes", "no") for o in opts):
@@ -788,9 +791,9 @@ def score(a, e, alt_ok=False):
                 continue                                        # different line or threshold
             both = {w for w in aw if any(same_word(w, x) for x in ew)}
             diff = (aw ^ ew) & SCOPE
-            if diff == {"us"} and not ((aw | ew) & (SCOPE - {"us"})) and not ((aw | ew) & GLOBAL_CHARTS):
-                diff = set()                                    # Nov 28: one names the US, the other names no place (Kalshi
-                                                                # often drops it; "U.S." used to vanish and pass this way)
+            if diff == {"us"} and (aw ^ ew) == {"us"} and not ((aw | ew) & GLOBAL_CHARTS):
+                diff = set()                                    # Nov 28: the ONLY difference is that one names the US (Kalshi
+                                                                # often drops it); "Xi visit US" vs "Xi visit Taiwan" stays apart
             if diff:
                 continue                                        # one says "US", the other doesn't
             j = len(both) / (len(aw) + len(ew) - len(both))
