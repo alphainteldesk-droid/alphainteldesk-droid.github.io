@@ -517,6 +517,18 @@ def main():
         g.sort(key=lambda x: (not x.get("all3"), bool(x.get("fill")) and not x["fill"].get("usd")))
     except Exception as err:
         print("Fillable step failed:", err)
+    # Nov 29 (James) STANDING RULE: the day's biggest gap at the top of the homepage (and the Gap Scanner) includes Alpha
+    # Arcade whenever it can: the best gap where Alpha is the cheap or the expensive side, at the same 2c+ after fees an
+    # Alpha row needs for its reserved spot, and not one the order books show can't be traded right now ($0), goes first.
+    al = [x for x in g if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
+          and x.get("net", 0) >= ALPHA_RESERVED_MIN and not (x.get("fill") and not x["fill"].get("usd"))]
+    if al:
+        top = max(al, key=lambda x: x["net"])
+        g.remove(top)
+        g.insert(0, top)
+        print("Gaps: top gap = Alpha Arcade gap %s / %s, %.1fc after fees" % (top["title"][:40], top["outcome"][:20], top["net"]))
+    else:
+        print("Gaps: no Alpha Arcade gap at %.0fc+ after fees, top gap is the biggest overall" % ALPHA_RESERVED_MIN)
     try:                                             # price change per site since the last update (shown as ▲ / ▼)
         old = {(o["title"], o["outcome"]): o["prices"] for o in json.load(open("gaps.json")).get("gaps", [])}
     except Exception:
