@@ -116,6 +116,7 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\bu\.\s?k\b\.?"), " uk "),
            (re.compile(r"\b(?:white house|trump)\s+(?:next\s+)?press secretary"), " next press secretary "),
            (re.compile(r"\bpresidential campaign\b"), " presidential run "),
+           (re.compile(r"\b(?:trump|biden|he|she)\s+(?:pick|choose|nominate|name)s?\s+as\s+(?:the\s+)?next\b"), " next "),   # Nov 29: "who will Trump pick as the next X" = "who will be Trump's next X"
            (re.compile(r"\bnvidia\s+(?=(?:gb|[hab]|rtx\s?)\d)"), " "),              # "NVIDIA B200" = "B200"
            (re.compile(r"\baverage hourly (?:rental )?price\b"), " average rental price ")]   # Kalshi vs Alpha/Polymarket GPU wording
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
@@ -836,6 +837,10 @@ def score(a, e, alt_ok=False):
         return 0, [], {}                                        # different line or threshold
     omap = {l: map_outcome(l, e["outcomes"], e.get("ends"), a["end"]) for l in a["outcomes"]}
     lead = lead_of(a["outcomes"])
+    if lead.lower() == "yes" and omap.get(lead) is None and not sd:
+        k = name_answer(a["title"], e)                          # Nov 29 (James): "SpaceX largest IPO..." Yes = "SpaceX" on
+        if k:                                                   # "Largest IPO by market cap in 2026?"
+            omap[lead] = k
     s = name + (20 if omap.get(lead) is not None else 0)
     mo = omap.get(lead)
     if mo is None and alt_ok:                                   # Nov 28: lead price level not listed there (Alpha $8.40 vs
@@ -864,6 +869,26 @@ def score(a, e, alt_ok=False):
     if fp["src"] == "differ":
         flags.append("resolution sources differ (%s)" % ", ".join(fp["srcs"][:4]))
     return min(100, round(s)), flags, omap
+
+
+def name_answer(a_title, e):
+    """Nov 29: the answer on the other site named in Alpha's yes/no title: the words Alpha's title has that the other
+    title doesn't ("spacex") must be exactly one listed answer's name. None if no answer, or more than one, fits."""
+    extra = set(key_words(a_title)) - set(key_words(e["title"]))
+    if not extra:
+        return None
+    hits = [k for k in e["outcomes"] if k.lower() not in ("yes", "no") and key_words(k)
+            and all(any(same_word(w, x) for x in extra) for w in key_words(k))]
+    return hits[0] if len(hits) == 1 else None
+
+
+NAMEQ = re.compile(r"(?i)^\s*(who\b|next\b|which person\b)")
+
+
+def shared_names(a, e):
+    """Nov 29: how many of Alpha's named answers (people, parties) are also answers on the other site."""
+    names = [l for l in a["outcomes"] if l.lower() not in ("yes", "no", "other") and key_words(l) and not numbers(l)]
+    return sum(1 for l in names if any(covers(l, key_words(k)) >= 1.0 for k in e["outcomes"]))
 
 
 def build_index(events):
@@ -920,6 +945,7 @@ def best_match(a, events, idx, loose=False):
         gap_s = min(abs(a["end"] - x) for x in ends) if a["end"] and ends else 0
         if gap_s > max(4 * 86400, away * 0.15) and not (
                 loose and gap_s <= LOOSE_DAYS * 86400 and twin_question(a, e)) and not (
+                loose and NAMEQ.match(a["title"] or "") and shared_names(a, e) >= 3) and not (   # Nov 29: "who will be next X"
                 gap_s <= 16 * 86400 and same_month(a["title"], e["title"])):   # Nov 28: monthly contracts settle days later
             continue                                   # Nov 14: for Alpha rows, word-for-word the same question still gets scored
         s, fl, om = score(a, e, alt_ok=loose)
