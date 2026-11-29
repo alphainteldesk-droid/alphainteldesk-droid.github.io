@@ -69,6 +69,17 @@
     var pts = sp.map(function (v, i) { return (i / (sp.length - 1) * (wd - 4) + 2).toFixed(1) + ',' + (ht - 2 - v / 100 * (ht - 4)).toFixed(1); }).join(' ');
     return '<svg class="wr-trl" viewBox="0 0 ' + wd + ' ' + ht + '" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="' + (COL[h.level] || COL.CALM) + '" stroke-width="2" points="' + pts + '"/></svg>';
   }
+  /* Nov 29 (James): ON THE GROUND. Recent local-press reports of conflict events in this area, from GDELT's files: where,
+     what kind of event, which outlet, how long ago. Local-language papers are machine-translated by GDELT; state-run
+     outlets are labelled. Context next to the score, not a verdict on any outlet. */
+  function localHTML(h) {
+    var L = h.local || []; if (!L.length) return '';
+    var ago = function (t) { var m = Math.max(1, Math.round((Date.now() / 1000 - t) / 60)); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+    return '<p class="lb">ON THE GROUND: LOCAL PRESS, LAST 36 HOURS</p>' + L.map(function (x) {
+      return '<a class="wr-lp" href="' + E(x.u) + '" target="_blank" rel="noopener nofollow"><b>' + E(x.w) + '</b><span>' + E(x.p || 'In the area') + '</span>' +
+        '<small>' + E(x.d) + (x.tr ? ' &middot; local language' : '') + (x.st ? ' &middot; <i class="wr-sm">STATE MEDIA</i>' : '') + ' &middot; ' + ago(x.t) + '</small></a>'; }).join('') +
+      '<p class="gx-n">Reports from outlets based in the region, including local-language papers machine-translated by GDELT. Closer to events, but check them against other sources; state-run outlets are labelled.</p>';
+  }
   function detail(id) {
     var h = ALL.filter(function (x) { return x.id === id; })[0], d = document.getElementById('wr-det'); if (!h) return;
     var c = COL[h.level] || COL.CALM, p = h.parts || {}, L = h.lift || {};
@@ -86,7 +97,7 @@
       ((h.trend || {}).spark && h.trend.spark.length ? '<p class="lb">LAST 7 DAYS (DAILY AVERAGE, THEN NOW)</p><div class="wr-trd">' + trLine(h, 300, 40) + '<span>' +
         (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
       '<p class="lb">WHAT GOES INTO THE SCORE</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
-      '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>');
+      '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h);
     d.hidden = false; d.scrollTop = 0;
   }
   box.addEventListener('click', function (e) {

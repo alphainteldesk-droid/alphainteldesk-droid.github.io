@@ -253,8 +253,20 @@ for h in HOTSPOTS:
 
 # ---------------------------------------------------------------- 2. news surge (GDELT, hourly)
 news = prev.get("news_raw") or {}
+# Nov 29 (James): GDELT's raw 15-minute files first (gdelt_files.py: no search API, so no 429s), with local "on the
+# ground" reports per area. The search-API query below stays as a backup for areas the files can't read yet.
+gd_state, gd_local, gd_ok = prev.get("gd_state") or {}, {}, set()
+try:
+    import gdelt_files
+    gd_state, gd_read, gd_local = gdelt_files.run(gd_state, HOTSPOTS, NOW, get)
+    for _i, _r in gd_read.items():
+        news[_i] = _r
+        gd_ok.add(_i)
+except Exception as _e:
+    print("  GDELT files failed:", str(_e)[:120])
 # GDELT limits shared servers hard, so each run refreshes ONE hotspot (the stalest); its data is daily anyway.
-todo = sorted(HOTSPOTS, key=lambda h: (news.get(h["id"]) or {}).get("at", 0))[:1 if "--all" not in sys.argv else 8]
+todo = sorted([h for h in HOTSPOTS if h["id"] not in gd_ok],
+              key=lambda h: (news.get(h["id"]) or {}).get("at", 0))[:1 if "--all" not in sys.argv else 8]
 def news_normal(days):
     """Nov 27 (James): GDELT sometimes loses most of a day's stories. Days below 30% of a typical busy day (75th
     percentile) are treated as broken and left out, so they can't drag 'normal' down and make every region look 3x."""
@@ -644,7 +656,8 @@ for h in HOTSPOTS:
                     "u": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"])})
     if i in news:
         r = (news[i]["day"] + 5) / (news[i]["normal"] + 5)
-        why.append({"k": "news", "t": "%s conflict stories in the last day, %s" % (format(news[i]["day"], ","),
+        why.append({"k": "news", "t": ("%s conflict events reported in the area in the last day" if news[i].get("src") == "files"
+                                       else "%s conflict stories in the last day") % format(news[i]["day"], ",") + ", %s" % (
                     ("%.1f× normal" % r) if r >= 1.3 else ("about normal" if r > 0.77 else "below normal"))})
     if trends.get(i):
         why.append({"k": "trends", "t": "Trending searches: " + " · ".join("“%s” (%s)" % (t["q"], t["geo"]) for t in trends[i][:3]),
@@ -708,7 +721,8 @@ for h in HOTSPOTS:
     hot.append({"id": i, "name": h["name"], "lat": h["lat"], "lon": h["lon"], "score": score, "level": lvl, "parts": parts,
                 "raw_score": raw_score, "raw_level": raw, "strong": strong, "baseline_days": bdays,
                 "why": why, "calibrating": calib, "markets": mk[i], "flights": f, "news": news.get(i), "trends": trends.get(i) or [],
-                "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date}})
+                "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date},
+                "local": gd_local.get(i) or []})            # Nov 29 (James): local press reports from GDELT's files
 hot.sort(key=lambda x: -x["score"])
 
 # Nov 29 (James): which way each hotspot is moving. The score is saved every run (score:<id>, 35 days); the page shows the
@@ -796,8 +810,8 @@ print("WR emerging:", [(x["name"], x["score"]) for x in emerging])
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
-       "news_raw": news, "trends_raw": trends, "aircraft": len(ac),
-       "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News: GDELT Project · Searches: Google Trends · "
+       "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
+       "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))

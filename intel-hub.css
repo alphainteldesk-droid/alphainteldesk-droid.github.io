@@ -168,3 +168,9 @@
 @media (max-width: 760px) { .wr-tr { font-size:10px; } .wr-trl { height:18px; } .wr-trd svg { height:30px; } .wr-trd span { font-size:12px; }
   .wr-all .lb { font-size:11px; } .wr-ar { grid-template-columns:32px minmax(0,1fr) 70px 70px; font-size:13px; gap:8px; } .wr-ar > b { font-size:15px; } .wr-ar i { font-size:9px; } .wr-ar em .wr-tr { font-size:10px; }
   .tk-h { font-size:9px; } .tk-r { font-size:12px; gap:6px; } .tk-r > span small { font-size:9px; } .tk-sp { height:18px; } }
+/* Nov 29 (James): ON THE GROUND local press list in each area's pop-up */
+.wr-lp { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.125cqw; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.14); color:#e8eef5; text-decoration:none; font-size:1.71cqw; }
+.wr-lp:hover { background:rgba(63,219,230,.05); text-decoration:none; } .wr-lp b { color:#ffb347; font-weight:700; white-space:nowrap; }
+.wr-lp span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .wr-lp small { grid-column:1 / -1; color:#8fa3b8; font-size:1.35cqw; }
+.wr-sm { font-style:normal; font-weight:800; color:#ff8a8a; letter-spacing:.04em; }
+@media (max-width: 760px) { .wr-lp { font-size:13px; column-gap:8px; } .wr-lp small { font-size:11px; } }
