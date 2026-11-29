@@ -31,12 +31,12 @@ MIN_DAYS = 5
 # outlets based in each region (country web endings + well-known local outlets on .com)
 LOCAL = {
     "gulf": ("ir", "ae", "sa", "om", "qa", "kw", "bh", "iq", "iranintl.com", "thenationalnews.com", "arabnews.com", "gulfnews.com", "khaleejtimes.com", "tehrantimes.com", "iranwire.com"),
-    "levant": ("il", "lb", "ps", "jo", "sy", "timesofisrael.com", "jpost.com", "haaretz.com", "ynetnews.com", "lorientlejour.com", "naharnet.com", "middleeasteye.net"),
+    "levant": ("il", "lb", "ps", "jo", "sy", "timesofisrael.com", "jpost.com", "haaretz.com", "ynetnews.com", "ynet.co.il", "walla.co.il", "maariv.co.il", "israelhayom.com", "lorientlejour.com", "annahar.com", "naharnet.com", "middleeasteye.net"),
     "redsea": ("ye", "sa", "eg", "er", "dj", "so", "sd", "almasdaronline.com", "arabnews.com", "english.ahram.org.eg"),
     "ukraine": ("ua", "ru", "by", "pl", "md", "kyivindependent.com", "kyivpost.com", "pravda.com.ua", "ukrinform.net", "meduza.io", "novayagazeta.eu", "themoscowtimes.com"),
     "taiwan": ("tw", "ph", "cn", "hk", "vn", "taipeitimes.com", "focustaiwan.tw", "scmp.com", "inquirer.net", "rappler.com"),
     "korea": ("kr", "kp", "jp", "koreaherald.com", "koreatimes.co.kr", "yna.co.kr", "nknews.org", "dailynk.com", "japantimes.co.jp"),
-    "southasia": ("in", "pk", "dawn.com", "thehindu.com", "hindustantimes.com", "indianexpress.com", "tribune.com.pk", "geo.tv", "thenews.com.pk"),
+    "southasia": ("in", "pk", "dawn.com", "thehindu.com", "hindustantimes.com", "indianexpress.com", "tribune.com.pk", "geo.tv", "thenews.com.pk", "haribhoomi.com", "jagran.com", "bhaskar.com", "amarujala.com", "aajtak.in", "jang.com.pk", "express.com.pk"),
     "caribbean": ("ve", "co", "cu", "pa", "elnacional.com", "efectococuyo.com", "eltiempo.com", "14ymedio.com", "cibercuba.com"),
 }
 STATE = ("irna.ir", "presstv.ir", "tasnimnews.com", "farsnews.ir", "mehrnews.com", "tass.ru", "tass.com", "ria.ru", "rt.com", "sputniknews",
@@ -50,8 +50,8 @@ def _domain(url):
 
 
 def is_local(hid, dom, translated):
-    if translated:
-        return True
+    """Nov 29: local = an outlet based in the region (its country web ending or a known local outlet). A translated
+    paper from elsewhere (a Greek site on Taiwan) is not on the ground, so `translated` only labels, it doesn't qualify."""
     ends = LOCAL.get(hid, ())
     return any(dom == e or dom.endswith("." + e) or dom.endswith(e) and "." in e for e in ends)
 
@@ -177,11 +177,14 @@ def run(state, hotspots, now, get):
             st["days"][hid][yday] = round(sum(yd) * 96 / len(yd))
         st["slots"][hid] = [x for x in st["slots"][hid] if now - x[0] < 26 * 3600]
     for hid in list(st["local"]):              # newest first, one per link, 36 h, 8 per area
-        seen, keep = set(), []
+        seen, keep, per = set(), [], {}
         for x in sorted(st["local"][hid], key=lambda x: (-x["t"], -x["n"])):
-            if x["u"] in seen or now - x["t"] > 36 * 3600:
+            if per.get(x["d"], 0) >= 2:                 # Nov 29: at most 2 reports per outlet, so the list stays varied
+                continue
+            if x["u"] in seen or now - x["t"] > 36 * 3600 or not is_local(hid, x["d"], x.get("tr")):   # Nov 29: re-check saved ones
                 continue
             seen.add(x["u"])
+            per[x["d"]] = per.get(x["d"], 0) + 1
             keep.append(x)
         st["local"][hid] = keep[:8]
     # 2. one daily file per run: yesterday first, then backfill older days for the normal
