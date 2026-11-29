@@ -75,7 +75,12 @@ def score(r):
     (a stronger one pushed nearly every Polymarket geopolitics market out, since most say "consensus of credible reporting")."""
     w = EXIT_W.get((r.get("ex") or {}).get("g"), 0.6)
     rw = RULES_W.get((r.get("st") or {}).get("g"), 0.9)
-    return min(r["ret"], 10) * w * rw * min(1, math.log10(max(r.get("volume") or 0, 10)) / 5.3)
+    try:                                             # Nov 29 (James): a gentle nudge toward contracts no single headline decides
+        from dz_grade import story_part
+        sw = 1.0 if story_part(r)[0] == "A" else 0.8
+    except Exception:
+        sw = 1.0
+    return min(r["ret"], 10) * w * rw * sw * min(1, math.log10(max(r.get("volume") or 0, 10)) / 5.3)
 
 
 def curate(rows):

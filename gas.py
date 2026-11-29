@@ -164,7 +164,8 @@ try:
     import gpu
     fc = []
     for key, series, name in (("d", "KXAAAGASD", "Tomorrow"), ("w", "KXAAAGASW", "End of this week"), ("m", "KXAAAGASM", "End of the month")):
-        evs_ = sorted([(v["close"] or "9", t, v) for (s_, t), v in lad.items() if s_ == series and v["close"]])
+        now_ = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")      # Nov 29: skip contracts already closed
+        evs_ = sorted([(v["close"] or "9", t, v) for (s_, t), v in lad.items() if s_ == series and v["close"] and v["close"] > now_])
         for close, t, v in evs_[:1]:                   # the soonest-closing event of each kind
             pts_ = gpu.ladder(v["outs"])
             if not pts_:
@@ -175,6 +176,8 @@ try:
                        "vol": v["vol"], "url": "https://kalshi.com/markets/" + series.lower() + "/" + t.lower()})
     if fc:
         out["forecast"] = fc
+    else:
+        out.pop("forecast", None)    # Nov 29: no open contracts (e.g. between Kalshi's listings) = no forecast, never yesterday's
     print("GAS forecast:", [(x["name"], x["mid"], x["edge"]) for x in fc])
 except Exception as e:
     print("  GAS forecast failed:", str(e)[:120])

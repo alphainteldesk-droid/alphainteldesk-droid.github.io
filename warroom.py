@@ -711,6 +711,31 @@ for h in HOTSPOTS:
                 "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date}})
 hot.sort(key=lambda x: -x["score"])
 
+# Nov 29 (James): which way each hotspot is moving. The score is saved every run (score:<id>, 35 days); the page shows the
+# change since about a day and a week ago plus a 7-day line. The first days come from warroom_score_seed.json (scores rebuilt
+# from warroom.json's history), used once while a hotspot has no saved scores of its own.
+try:
+    seed = load("warroom_score_seed.json", {}).get("score") or {}
+except Exception:
+    seed = {}
+for h_ in hot:
+    key = "score:" + h_["id"]
+    if key not in hist["obs"] and seed.get(h_["id"]):
+        hist["obs"][key] = [[int(t), v] for t, v in seed[h_["id"]] if NOW - t < 35 * 86400]
+    remember(key, h_["score"])
+    s_ = hist["obs"][key]
+    def ago(hours, s_=s_):                           # the score about `hours` ago (the newest reading at least that old, within 12 h of it)
+        old = [(t, v) for t, v in s_ if NOW - t >= hours * 3600]
+        return old[-1][1] if old and NOW - old[-1][0] < (hours + 12) * 3600 else None
+    d1, d7 = ago(24), ago(24 * 6.5)
+    day = {}
+    for t, v in s_:
+        if NOW - t <= 7 * 86400:
+            day.setdefault(int((NOW - t) // 86400), []).append(v)   # each day's average, oldest day first
+    h_["trend"] = {"d1": None if d1 is None else h_["score"] - d1, "d7": None if d7 is None else h_["score"] - d7,
+                   "spark": [round(sum(day[k]) / len(day[k])) for k in sorted(day, reverse=True)], "since": int(min(t for t, v in s_))}
+print("WR trend:", [(h_["id"], h_["trend"]["d1"], h_["trend"]["d7"]) for h_ in hot])
+
 # ---------------------------------------------------------------- 9. emerging dots: signals converging outside the hotspots
 def in_hotspot(lat, lon):
     return any(b[0] <= lat <= b[1] and b[2] <= lon <= b[3] for h in HOTSPOTS for b in h["boxes"])

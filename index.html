@@ -1012,146 +1012,6 @@
   .glass[data-screen="gap"] { font-size:12px; line-height:1.45; }
   /* Nov 24 (James): WAR ROOM on the photo's dark wall (where Conflict Radar, Trending and the scanners were) */
   .glass[data-screen="gap"], .glass[data-screen="trend"] { display:none !important; }   /* their feeds now live in the War Room tabs */
-  /* same left edge and width as the scanners box below (.split: max 1400px, 16px padding, 18px gap) */
-  .wrp { position:absolute; left:calc((100% - min(100%, 1400px)) / 2 + 16px); top:0; width:calc((min(100%, 1400px) - 50px) / 2); height:100%; container-type:inline-size;   /* James: flush with the tickers above and below */ box-sizing:border-box; z-index:3; display:flex; flex-direction:column;
-    background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.55); border-width:0 1px; border-radius:0; box-shadow:0 0 24px rgba(255,92,92,.14), inset 0 0 22px rgba(255,92,92,.04);
-    padding:9px 12px; color:#e8eef5; font:500 13px/1.3 "Space Grotesk",system-ui,sans-serif; }
-  .wr-hd { display:flex; align-items:center; gap:1.575cqw; }
-  .wr-t { font:800 2.587cqw "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#ff6b6b; text-shadow:0 0 8px rgba(255,92,92,.5); white-space:nowrap; }
-  .wr-live { font-style:normal; font-size:1.395cqw; margin-left:0.787cqw; vertical-align:0.27cqw; animation:wrbl 1.4s infinite; }
-  @keyframes wrbl { 50% { opacity:.25; } }
-  .wr-hd { flex-wrap:wrap; row-gap:0.787cqw; } .wr-tabs { display:flex; gap:0.787cqw; flex:1 1 100%; order:3; } .wr-tabs button { flex:1 1 auto; }
-  .wr-tabs button { background:none; border:1px solid rgba(143,163,184,.35); color:#a9bccf; font:800 1.62cqw "Space Grotesk",system-ui,sans-serif;
-    letter-spacing:.02em; padding:.675cqw .72cqw; border-radius:3px; cursor:pointer; white-space:nowrap; }
-  .wr-tabs button:hover { color:#e8eef5; } .wr-tabs button.on { color:#ff8a8a; border-color:#ff6b6b; }
-  .wr-upd { display:none; font:700 1.35cqw "Space Grotesk",system-ui,sans-serif; color:#7f93a8; letter-spacing:.05em; white-space:nowrap; }
-  .wr-body { flex:1; min-height:0; margin-top:0.9cqw; position:relative; }
-  .wr-pane { display:none; position:absolute; inset:0; } .wr-pane.on { display:flex; flex-direction:column; gap:0.9cqw; }
-  .wr-map { width:100%; flex:1; min-height:0; background:#071522; border-radius:4px; display:block; }
-  .wr-pulse { animation:wrpu 2.2s infinite; transform-box:fill-box; transform-origin:center; }
-  @keyframes wrpu { 50% { transform:scale(1.55); opacity:.04; } }
-  .wr-lab { font:700 15px "Space Grotesk",sans-serif; fill:#e8eef5; paint-order:stroke; stroke:#071522; stroke-width:4px; }
-  .wr-top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35cqw; }
-  .wr-r { display:flex; gap:1.012cqw; align-items:flex-start; min-width:0; }
-  .wr-r > b { flex:none; width:4.5cqw; height:4.5cqw; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font:800 1.912cqw "Space Grotesk",sans-serif; }
-  .wr-n { font-weight:700; font-size:2.205cqw; line-height:1.2; } .wr-n span { font-size:1.305cqw; letter-spacing:.06em; margin-left:0.45cqw; }
-  .wr-w { font-size:1.8cqw; color:#a9bccf; line-height:1.28; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .wr-gs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35cqw; }
-  .wr-g { position:relative; border:1px solid rgba(63,219,230,.22); border-radius:3px; padding:0.495cqw 1.012cqw 0.787cqw; font-size:1.395cqw; line-height:1.3; overflow:hidden; min-width:0; }
-  .wr-g span { display:block; color:#3fdbe6; font-weight:800; letter-spacing:.06em; font-size:1.26cqw; }
-  .wr-g a { color:inherit; } .wr-g i { position:absolute; left:0; bottom:0; height:2px; background:var(--amber); }
-  .wr-list { overflow-y:auto; height:100%; padding-right:0.675cqw; }
-  .wr-li { display:block; padding:0.9cqw 0; border-bottom:1px solid rgba(143,163,184,.14); font-size:1.912cqw; color:#e8eef5; text-decoration:none; }
-  .wr-li:hover { color:#fff; text-decoration:none; } .wr-li small { display:block; color:#8fa3b8; font-size:1.665cqw; margin-top:0.225cqw; }
-  .wr-li .rg { display:inline-block; background:#d93a3a; color:#fff; font:800 1.305cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.113cqw 0.675cqw; border-radius:2px; margin-right:0.9cqw; vertical-align:0.18cqw; }
-  .wr-li .rg.c { background:#1f8a96; } .wr-li .rg.h { background:#a07a2c; }
-  .wr-ft { font-size:1.53cqw; color:#7f93a8; margin-top:0.787cqw; }
-  @media (max-width: 760px) {
-    .wrp { position:static; width:auto; height:auto; margin:10px; padding:12px; font-size:13px; }
-    .wr-hd { flex-wrap:wrap; gap:6px; } .wr-t { font-size:15px; } .wr-live { font-size:10px; } .wr-upd { font-size:11px; }
-    .wr-tabs { order:3; flex-basis:100%; overflow-x:auto; } .wr-tabs button { font-size:11px; padding:5px 8px; flex:none; }
-    .wr-body { margin-top:8px; } .wr-pane { position:static; } .wr-pane.on { gap:8px; } .wr-map { height:190px; flex:none; }
-    .wr-top, .wr-gs { grid-template-columns:1fr; gap:8px; } .wr-r > b { width:30px; height:30px; font-size:13px; }
-    .wr-n { font-size:14px; } .wr-n span { font-size:10px; } .wr-w { font-size:12px; } .wr-g { font-size:12px; padding:5px 8px; } .wr-g span { font-size:10px; }
-    .wr-list { max-height:360px; } .wr-li { font-size:14px; padding:8px 0; } .wr-li small { font-size:12px; } .wr-li .rg { font-size:10px; padding:1px 5px; }
-    .wr-ft { font-size:11px; }
-  }
-  .wr-dot { cursor:pointer; } .wr-dot:hover circle:nth-child(3) { stroke:#fff; stroke-width:1.5; } .wr-r { cursor:pointer; border-radius:4px; } .wr-r:hover { background:rgba(255,255,255,.04); }
-  .wr-c { font-size:1.575cqw; color:#7f93a8; margin-top:0.337cqw; line-height:1.3; } .wr-c b { color:#e8eef5; font-weight:700; }
-  .wr-det { position:absolute; inset:0; z-index:5; background:rgba(5,12,20,.97); border:1px solid rgba(255,92,92,.45); border-radius:4px; padding:1.35cqw 1.8cqw; overflow-y:auto; }
-  .wr-det .lb, #wr-ship .lb, #wr-fuel .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
-  .wr-x { position:sticky; float:right; top:0; background:none; border:1px solid rgba(143,163,184,.35); color:#e8eef5; border-radius:3px; font-size:2.25cqw; line-height:1; padding:0.225cqw 1.012cqw; cursor:pointer; }
-  .wr-dh { display:flex; gap:1.35cqw; align-items:center; } .wr-dh > b { flex:none; width:5.4cqw; height:5.4cqw; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font:800 2.25cqw "Space Grotesk",sans-serif; }
-  .wr-bar { display:grid; grid-template-columns:19.125cqw 1fr 4.95cqw; gap:0.9cqw; align-items:center; font-size:1.8cqw; margin:0.27cqw 0; }
-  .wr-bar i { height:1.012cqw; background:rgba(143,163,184,.15); border-radius:2px; overflow:hidden; } .wr-bar i b { display:block; height:100%; background:var(--amber); }
-  .wr-bar em { font-style:normal; text-align:right; font-weight:700; }
-  .wr-ev { margin:0; padding-left:2.25cqw; font-size:1.845cqw; color:#c3d2e2; } .wr-ev li { margin:0.337cqw 0; } .wr-ev a { color:#7fdde6; }
-  .wr-mk { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.012cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; text-decoration:none; font-size:1.845cqw; }
-  .wr-mk:hover { text-decoration:none; background:rgba(63,219,230,.05); } .wr-mk b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .wr-mk em { font-style:normal; color:var(--amber); font-weight:700; white-space:nowrap; } .wr-mk small { font-weight:600; } .up { color:#3ee88a; } .dn { color:#ff7a7a; }
-  .wr-mk .s { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.18cqw 0.675cqw; border-radius:2px; color:#111; background:#3fdbe6; }
-  .wr-mk .s.polymarket { background:#8fa8ff; } .wr-mk .s.kalshi { background:#3ee88a; } .wr-mk .s.alpha { background:var(--amber); }
-  /* heat scale: a strip under the map (Nov 24, James) */
-  .wr-scale { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.575cqw; align-items:center; padding:0.337cqw 0.45cqw 0; }
-  .wr-sc-t { font:800 1.395cqw "Space Grotesk",sans-serif; letter-spacing:.08em; color:#a9bccf; grid-row:1 / 3; }
-  .wr-sc-b { position:relative; height:1.238cqw; margin-top:4.05cqw; border-radius:0.675cqw; background:linear-gradient(90deg,#3fdbe6 0%,#3fdbe6 22%,#ffb347 30%,#ff8a3d 55%,#ff3b3b 80%,#b3001b 100%); }
-  .wr-sc-b i { position:absolute; top:-0.675cqw; width:2px; height:2.587cqw; margin-left:-1px; background:#fff; box-shadow:0 0 3px #000; }
-  .wr-sc-b i em { position:absolute; bottom:calc(2.7cqw + var(--r, 0) * 1.688cqw); left:50%; transform:translateX(-50%); font:700 1.35cqw "Space Grotesk",sans-serif; font-style:normal; color:#e8eef5; white-space:nowrap; }
-  .wr-sc-l { display:flex; justify-content:space-between; margin-top:0.562cqw; font:600 1.485cqw "Space Grotesk",sans-serif; color:#8fa3b8; }
-  .wr-sc-l br { display:none; } .wr-sc-l span::after { content:""; }
-  @media (max-width: 760px) { .wr-scale { grid-template-columns:1fr; padding:4px 2px 0; } .wr-sc-t { grid-row:auto; font-size:10px; } .wr-sc-b { height:8px; margin-top:30px; border-radius:4px; }
-    .wr-sc-b i { top:-4px; height:16px; } .wr-sc-b i em { font-size:10px; bottom:calc(17px + var(--r, 0) * 12px); } .wr-sc-l { font-size:10px; margin-top:4px; } .wr-sc-l br { display:inline; } }
-  .wr-sh { display:grid; grid-template-columns:19.125cqw minmax(0,1fr) 9cqw 14.625cqw; gap:1.125cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.62cqw; }
-  .wr-sh b { font-weight:700; } .wr-sh span { text-align:right; font-weight:700; color:#fff; } .wr-sh em { font-style:normal; text-align:right; font-weight:700; color:#a9bccf; }
-  .wr-sp { width:100%; height:3.6cqw; display:block; } .wr-shm { grid-column:1 / -1; font-size:1.485cqw; color:var(--amber); }
-  @media (max-width: 760px) { .wr-sh { grid-template-columns:110px minmax(0,1fr) 54px 92px; font-size:12px; gap:6px; } .wr-sp { height:22px; } .wr-shm { font-size:12px; } }
-  /* Nov 28 (James): SHIPPING TRAFFIC cards */
-  #wr-ship .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
-  .sx-c { display:grid; grid-template-columns:1fr 1fr; gap:1.35cqw; }
-  .sx-card { border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:1.125cqw 1.35cqw; background:rgba(10,24,38,.55); display:flex; flex-direction:column; gap:0.675cqw; }
-  .sx-h { display:flex; justify-content:space-between; align-items:flex-start; gap:0.9cqw; } .sx-h b { font-size:1.912cqw; color:#fff; } .sx-h b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; }
-  .sx-st { font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; font-style:normal; padding:0.225cqw 0.675cqw; border-radius:2px; white-space:nowrap; color:#071522; }
-  .sx-st.r { background:#ff7a7a; } .sx-st.a { background:#ffb347; } .sx-st.g { background:#3ee88a; } .sx-st.c { background:#3fdbe6; }
-  .sx-n { display:flex; align-items:baseline; gap:0.9cqw; } .sx-n b { font:800 3.6cqw "Space Grotesk",sans-serif; color:#fff; line-height:1; }
-  .sx-n span { font-size:1.53cqw; color:#c9d6e3; font-weight:700; } .sx-n small { display:block; font-weight:500; font-size:1.26cqw; color:#8fa3b8; }
-  .sx-n em { margin-left:auto; font-style:normal; font:800 2.25cqw "Space Grotesk",sans-serif; text-align:right; color:#a9bccf; } .sx-n em small { font:500 1.26cqw system-ui,sans-serif; color:#8fa3b8; }
-  .sx-sp { width:100%; height:5.4cqw; display:block; } .sx-ax { display:flex; justify-content:space-between; font-size:1.17cqw; color:#7f93a8; margin-top:-0.225cqw; }
-  .sx-l { display:flex; flex-wrap:wrap; gap:0.45cqw 1.35cqw; font-size:1.44cqw; color:#a9bccf; } .sx-l b { color:#fff; }
-  .sx-q { font-size:1.53cqw; color:var(--amber); text-decoration:none; } .sx-q:hover { text-decoration:underline; }
-  .sx-m { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.125cqw; align-items:center; padding:0.9cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.71cqw; color:#e8eef5; }
-  .sx-m b { font-weight:600; } .sx-m b small { display:block; font-weight:500; font-size:1.35cqw; color:#8fa3b8; } .sx-m span { display:flex; gap:0.675cqw; flex-wrap:wrap; justify-content:flex-end; }
-  .sx-m .s { font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.04em; padding:0.27cqw 0.675cqw; border-radius:2px; color:#111; background:#3fdbe6; text-decoration:none; white-space:nowrap; }
-  .sx-m .s.polymarket { background:#8fa8ff; } .sx-m .s.kalshi { background:#3ee88a; } .sx-m .s.alpha { background:var(--amber); }
-  @media (max-width: 760px) { #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .sx-c { grid-template-columns:1fr; gap:8px; } .sx-card { padding:9px 10px; gap:6px; }
-    .sx-h b { font-size:14px; } .sx-h b small { font-size:11px; } .sx-st { font-size:9px; padding:2px 5px; } .sx-n b { font-size:26px; } .sx-n span { font-size:12px; } .sx-n small, .sx-n em small { font-size:10px; }
-    .sx-n em { font-size:16px; } .sx-sp { height:34px; } .sx-ax { font-size:10px; } .sx-l { font-size:12px; gap:3px 10px; } .sx-q { font-size:12px; }
-    .sx-m { font-size:13px; gap:8px; } .sx-m b small { font-size:11px; } .sx-m .s { font-size:10px; padding:2px 5px; } }
-  #wr-ship .wr-sh { grid-template-columns:24.75cqw minmax(0,1fr) 10.125cqw 15.75cqw; padding:1.238cqw 0; font-size:1.912cqw; }
-  #wr-ship .wr-sh b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; } #wr-ship .wr-sp { height:5.85cqw; } #wr-ship .wr-shm { font-size:1.688cqw; }
-  @media (max-width: 760px) { #wr-ship .wr-sh { grid-template-columns:120px minmax(0,1fr) 56px 92px; font-size:13px; padding:8px 0; } #wr-ship .wr-sh b small { font-size:11px; } #wr-ship .wr-sp { height:30px; } #wr-ship .wr-shm { font-size:12px; } }
-  .wr-fl { display:grid; grid-template-columns:1.15fr 1fr; gap:1.575cqw; align-items:center; } .wr-us { width:100%; display:block; }
-  .wr-ul { font:700 15px "Space Grotesk",sans-serif; fill:#e8eef5; text-anchor:middle; paint-order:stroke; stroke:#071522; stroke-width:4px; letter-spacing:.05em; }
-  .wr-up { font:800 24px "Space Grotesk",sans-serif; fill:#fff; text-anchor:middle; paint-order:stroke; stroke:#071522; stroke-width:5px; }
-  .wr-fr { display:flex; flex-direction:column; gap:0.9cqw; } .wr-big span { display:block; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
-  .wr-big b { font:800 3.375cqw "Space Grotesk",sans-serif; color:#fff; margin-right:0.9cqw; } .wr-big small { font-size:1.575cqw; font-weight:700; }
-  .wr-pp b { font-size:2.25cqw; margin-right:0.675cqw; } .wr-pp.up b { color:#ff7a7a; } .wr-pp.down b { color:#3ee88a; }
-  /* Nov 28 (James): GAS PRICES additions (year-ago, oil supply risk, traders' forecast, futures chart) */
-  .wr-big small.gx-ya { display:block; font-size:1.35cqw; color:#a9bccf; font-weight:600; margin-top:0.225cqw; }
-  .gx-risk { display:flex; flex-wrap:wrap; gap:0.45cqw 0.675cqw; align-items:center; } .gx-risk > span { flex:1 1 100%; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
-  .gx-risk small { flex:1 1 100%; font-size:1.17cqw; color:#7f93a8; } .gx-r { font-size:1.35cqw; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.3); border-radius:3px; padding:0.18cqw 0.585cqw; white-space:nowrap; }
-  .gx-r.r { border-color:#ff7a7a; color:#ffb0b0; } .gx-r.a { border-color:#ffb347; color:#ffd08a; } .gx-r.y { border-color:#e6d36a; } .gx-r.g { border-color:rgba(62,232,138,.6); } .gx-r:hover { background:rgba(63,219,230,.06); }
-  .gx-fc { display:grid; grid-template-columns:repeat(3,1fr); gap:1.125cqw; } .gx-fc a { display:block; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:0.9cqw 1.125cqw; background:rgba(10,24,38,.55); }
-  .gx-fc a:hover { border-color:#3fdbe6; } .gx-fc span { display:block; font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; }
-  .gx-fc b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; color:#fff; margin:0.225cqw 0; } .gx-fc em { display:block; font-style:normal; font-weight:700; font-size:1.44cqw; color:#a9bccf; } .gx-fc small { display:block; font-size:1.26cqw; color:#8fa3b8; margin-top:0.225cqw; }
-  .gx-n { font-size:1.35cqw; color:#8fa3b8; margin:0.45cqw 0 0; line-height:1.4; }
-  @media (max-width: 760px) { .wr-big small.gx-ya { font-size:11px; } .gx-risk > span, .gx-risk small { font-size:10px; } .gx-r { font-size:11px; padding:1px 6px; }
-    .gx-fc { grid-template-columns:1fr; gap:6px; } .gx-fc a { padding:8px 10px; } .gx-fc span { font-size:10px; } .gx-fc b { font-size:22px; } .gx-fc em { font-size:12px; } .gx-fc small { font-size:11px; } .gx-n { font-size:11px; } }
-  /* Nov 28 (James): GPU PRICES tab: market-implied monthly averages from Alpha Arcade, Kalshi and Polymarket */
-  #wr-gpu .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
-  .gp-g { display:flex; gap:0.675cqw; flex-wrap:wrap; margin:0.45cqw 0; } .gp-g button { background:none; border:1px solid rgba(143,163,184,.35); color:#a9bccf;
-    font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.36cqw 1.012cqw; border-radius:3px; cursor:pointer; }
-  .gp-g button.on { color:#3fdbe6; border-color:#3fdbe6; } .gp-ch { width:100%; display:block; }
-  .gp-ch text { font:700 11px "Space Grotesk",sans-serif; fill:#8fa3b8; } .gp-ch .gp-v { fill:#e8eef5; font-size:10.5px; }
-  .gp-k { display:flex; flex-wrap:wrap; gap:0.45cqw 1.575cqw; font-size:1.53cqw; color:#a9bccf; margin:0.225cqw 0 0.45cqw; } .gp-k i { display:inline-block; width:1.35cqw; height:1.35cqw; border-radius:50%; margin-right:0.45cqw; vertical-align:-0.18cqw; }
-  .gp-t { width:100%; border-collapse:collapse; font-size:1.71cqw; } .gp-t th { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; text-align:left; padding:0.45cqw 0.45cqw 0.45cqw 0; border-bottom:1px solid rgba(143,163,184,.25); }
-  .gp-t td { padding:0.675cqw 0.45cqw 0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; vertical-align:top; } .gp-t td b { font-weight:800; }
-  .gp-t td a { color:#e8eef5; text-decoration:none; } .gp-t td a:hover { color:#3fdbe6; } .gp-t td small { display:block; color:#8fa3b8; font-size:1.395cqw; }
-  .gp-cw { position:relative; } .gp-hit { cursor:pointer; }
-  .gp-tip { position:absolute; pointer-events:none; background:#0b1b2b; border:1px solid rgba(143,163,184,.45); border-radius:4px; padding:0.675cqw 1.125cqw; white-space:nowrap; box-shadow:0 4px 18px rgba(0,0,0,.6); z-index:3; border-color:#3fdbe6; }
-  .gp-tip small { display:block; font-size:1.71cqw; color:#c9d6e3; } .gp-tip b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; }
-  .gp-hit:hover { stroke:#fff; stroke-width:2.5; }   /* Nov 28 (James): bigger pop-up + a ring on the dot under the mouse */
-  @media (max-width: 760px) { .gp-tip { padding:4px 8px; } .gp-tip small { font-size:11px; } .gp-tip b { font-size:17px; } }
-  .gp-more { margin:0.9cqw 0 0.225cqw; background:none; border:1px solid rgba(63,219,230,.5); color:#3fdbe6; font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.45cqw 1.125cqw; border-radius:3px; cursor:pointer; }
-  .gp-more:hover { background:rgba(63,219,230,.08); } @media (max-width: 760px) { .gp-more { font-size:11px; padding:5px 10px; } }
-  .gp-t .na { color:#5d7186; } .gp-x { font-size:1.62cqw; color:#c9d6e3; line-height:1.45; margin:0.675cqw 0; } .gp-x b { color:#fff; }
-  @media (max-width: 760px) {
-    #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-k span.gp-h { white-space:normal; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
-    .gp-t { font-size:13px; } .gp-t th { font-size:10px; } .gp-t td small { font-size:11px; } .gp-x { font-size:13px; }
-    .wr-c { font-size:11px; } .wr-det { position:fixed; inset:8% 4% auto; max-height:80vh; padding:12px; } .wr-det .lb, #wr-fuel .lb { font-size:11px; margin:10px 0 4px; }
-    #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .wr-x { font-size:20px; padding:2px 9px; } .wr-dh > b { width:34px; height:34px; font-size:14px; } .wr-bar { grid-template-columns:110px 1fr 30px; font-size:12px; gap:6px; } .wr-bar i { height:6px; }
-    .wr-ev { font-size:13px; padding-left:16px; } .wr-mk { font-size:13px; gap:6px; padding:6px 0; } .wr-mk .s { font-size:10px; padding:1px 4px; }
-    .wr-fl { grid-template-columns:1fr; } .wr-big span { font-size:10px; } .wr-big b { font-size:22px; } .wr-big small { font-size:12px; } .wr-pp b { font-size:16px; }
-  }
   /* Nov 24: scanners box beside the Danger Zone. The scanner styles size themselves off the photo's width (cqw), so the
      inner wrapper is made 225% wide (44.4% of it = the column) to keep the same text sizes; Alpha Arcade's busiest markets fill the rest */
   .gbw { display:flex; flex-direction:column; overflow:hidden; border-radius:6px; background:rgba(5,12,20,.9); border:1px solid rgba(255,179,71,.5);
@@ -1184,6 +1044,7 @@
   .dos-prev a small { display:block; color:#8fa3b8; font-weight:500; font-size:.8rem; margin-top:2px; }
   @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; } }
 </style>
+<link rel="stylesheet" href="/intel-hub.css?v=1">
 <link rel="canonical" href="https://alphainteldesk.com/">
 <meta property="og:url" content="https://alphainteldesk.com/">
 <meta property="og:type" content="website">
@@ -1204,7 +1065,7 @@
       <a href="/expiry-returns.html">Danger Zone</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
-      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/#calendar">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
+      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/intel-hub.html">Intel Hub<small>Conflict heat map, gas, shipping and GPU prices, live</small></a><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/#calendar">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
       <a href="/guides.html">Guides</a>
       <a class="nav-tg" href="https://t.me/alphainteldesk" rel="noopener">Telegram</a>
     </nav>
@@ -1223,7 +1084,7 @@
       <a class="hx-t" href="/gap-scanner.html"><b>GAP SCANNER</b><span>The same market priced differently across all three sites. We find the gap, after fees.</span><em id="hx-t-gap">Live price gaps</em></a>
       <a class="hx-t" href="/momentum-scanner.html"><b>MOMENTUM &amp; TOP TRADERS</b><span>The biggest odds moves with the news behind them, and who's winning this week.</span><em>Updated all day</em></a>
       <a class="hx-t dz" href="/expiry-returns.html"><b>DANGER ZONE</b><span>Big risk, big reward: 80¢+ contracts close to settling. One miss can cost it all.</span><em id="hx-rec">Public track record</em></a>
-      <a class="hx-t" href="#warroom"><b>INTEL HUB</b><span>Live data streams: conflict heat map, Conflict Radar, gas prices, shipping traffic and GPU prices.</span><em>Live now</em></a>
+      <a class="hx-t" href="/intel-hub.html"><b>INTEL HUB</b><span>Live data streams: conflict heat map, Conflict Radar, gas prices, shipping traffic and GPU prices.</span><em>Live now</em></a>
     </div>
     <div class="hx-cta"><a class="hx-tg" href="https://t.me/alphainteldesk" rel="noopener">Get the 7 AM brief on Telegram</a></div>
     <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules graded A–D</span><span>✓ Free, no sign-up</span></p>
@@ -1422,7 +1283,7 @@
   </div>
 </div>
 <section class="wrp" id="warroom" aria-label="Intel Hub: where conflict signals are adding up">   <!-- Nov 24 (James) -->
-  <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span>
+  <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span><a class="wr-open" href="/intel-hub.html" data-goatcounter-click="hub-open-full">FULL PAGE &rarr;</a>
     <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="hist">WEEK IN HISTORY</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
@@ -1600,299 +1461,8 @@
 })();
 </script>
 
+<script src="/intel-hub.js?v=1"></script>
 <script>
-(function () {   /* Nov 24 (James): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
-                    Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
-  var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff3b3b', ELEVATED: '#ff8a3d', ACTIVE: '#ffb347', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil' };
-  var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
-  var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
-  var box = document.getElementById('warroom'); if (!box) return;
-  function align() {   // James: exactly as wide as the scanners box below it, same left edge (CSS calc is the fallback)
-    var g = document.querySelector('.gbw'), dw = box.parentNode;
-    var bk = document.getElementById('brk');   // Nov 25 (James): LATEST line matches the hub's width, sitting right on top of it
-    if (!g || innerWidth <= 760) { box.style.left = box.style.width = ''; if (bk) { bk.classList.remove('hubw'); bk.style.width = bk.style.marginLeft = ''; }
-      var wb0 = document.getElementById('wire-bar'); if (wb0) wb0.style.width = wb0.style.marginLeft = wb0.style.maxWidth = '';
-      var sd0 = document.getElementById('brk-side'); if (sd0) sd0.hidden = true; return; }
-    var r = g.getBoundingClientRect(), d = dw.getBoundingClientRect();
-    if (r.width) { box.style.left = (r.left - d.left) + 'px'; box.style.width = r.width + 'px';
-      if (bk) { var pb = bk.parentNode.getBoundingClientRect(); bk.classList.add('hubw'); bk.style.marginLeft = (r.left - pb.left) + 'px'; bk.style.width = r.width + 'px'; } }
-    var sd = document.getElementById('brk-side'), c2s = document.querySelector('.split > :last-child');   // Nov 25: DESK IS OPEN sign beside the LATEST line
-    if (sd && bk && c2s) { var w2 = d.right - r.right;   /* to the photo's right edge, so the whole top of the photo is covered */ sd.hidden = bk.hidden || w2 < 120; sd.style.width = w2 + 'px'; }
-    var wb = document.getElementById('wire-bar'), c1 = document.querySelector('.split > :first-child'), c2 = document.querySelector('.split > :last-child');
-    if (wb && c1 && c2) { var a1 = c1.getBoundingClientRect(), a2 = c2.getBoundingClientRect(), pw = wb.parentNode.getBoundingClientRect();
-      if (a2.right > a1.left) { wb.style.marginLeft = (a1.left - pw.left) + 'px'; wb.style.width = (a2.right - a1.left) + 'px'; wb.style.maxWidth = 'none'; } }
-  }
-  addEventListener('resize', align); addEventListener('load', align); setTimeout(align, 0);
-  var bkw = document.getElementById('brk'); if (bkw && window.MutationObserver) new MutationObserver(align).observe(bkw, { attributes: true, attributeFilter: ['hidden'] });
-  var W = null, ALL = [];
-  box.querySelector('.wr-tabs').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    [].forEach.call(box.querySelectorAll('.wr-tabs button'), function (x) { x.classList.toggle('on', x === b); });
-    [].forEach.call(box.querySelectorAll('.wr-pane'), function (x) { x.classList.toggle('on', x.getAttribute('data-w') === b.getAttribute('data-w')); });
-  });
-  var HASH = { 'gpu-prices': 'gpu', 'gpu': 'gpu', 'gas-prices': 'fuel', 'gas': 'fuel', 'shipping-traffic': 'ship', 'shipping': 'ship', 'war-room': 'map', 'situation-room': 'map', 'intel-hub': 'map' };
-  function fromHash() {
-    var w = HASH[(location.hash || '').slice(1).toLowerCase()]; if (!w) return;
-    var b = box.querySelector('.wr-tabs button[data-w="' + w + '"]'); if (b) b.click();
-    box.scrollIntoView({ block: 'center' });
-  }
-  addEventListener('hashchange', fromHash); setTimeout(fromHash, 300);
-  var when = function (d) { return d === 0 ? 'today' : d > 0 ? 'in ' + d + ' day' + (d > 1 ? 's' : '') : -d + ' day' + (d < -1 ? 's' : '') + ' ago'; };
-  var lk = function (u, t) { return u ? '<a href="' + E(u) + '" target="_blank" rel="noopener">' + t + '</a>' : t; };
-  function chips(h) {
-    var p = h.parts || {};
-    return Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) { return SIG[k] + ' <b>' + p[k] + '</b>'; }).join(' &middot; ');
-  }
-  function detail(id) {
-    var h = ALL.filter(function (x) { return x.id === id; })[0], d = document.getElementById('wr-det'); if (!h) return;
-    var c = COL[h.level] || COL.CALM, p = h.parts || {}, L = h.lift || {};
-    var bars = Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) {
-      return '<div class="wr-bar"><span>' + SIG[k] + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '</em></div>'; }).join('') +
-      (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#ff8a8a"></b></i><em>+' + L.fear + '</em></div>' : '') +
-      (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#d4b06a"></b></i><em>+' + L.date + '</em></div>' : '');
-    var ev = (h.why || []).map(function (w) { return '<li>' + lk(w.u, E(w.t)) + '</li>'; }).join('');
-    var m = h.markets || {}, rows = Array.isArray(m) ? m : (m.alpha || []).concat(m.other || []);
-    var mk = rows.slice(0, 6).map(function (r) {
-      var pr = r.price != null ? Math.round(r.price) + '&cent;' : '', mv = r.move ? ' <small class="' + (r.move > 0 ? 'up' : 'dn') + '">' + (r.move > 0 ? '+' : '') + Math.round(r.move) + '&cent; 24h</small>' : '';
-      return '<a class="wr-mk" href="' + E(r.url) + '" target="_blank" rel="noopener"><span class="s ' + r.site + '">' + SITE[r.site] + '</span><b>' + E(r.title) + '</b><em>' + pr + mv + '</em></a>'; }).join('');
-    d.innerHTML = '<button class="wr-x" aria-label="Close">&times;</button><div class="wr-dh"><b style="background:' + c + '">' + h.score + '</b><div><div class="wr-n">' + E(h.name) +
-      ' <span style="color:' + c + '">' + h.level + '</span></div><div class="wr-w">' + (h.level === 'EMERGING' ? 'New dot: two or more signals are pointing here.' : 'Score out of 100, from the signals below.') + '</div></div></div>' +
-      '<p class="lb">WHAT GOES INTO THE SCORE</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
-      '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>');
-    d.hidden = false; d.scrollTop = 0;
-  }
-  box.addEventListener('click', function (e) {
-    if (e.target.closest('.wr-x')) { document.getElementById('wr-det').hidden = true; return; }
-    var t = e.target.closest('[data-h]'); if (t && !e.target.closest('a')) detail(t.getAttribute('data-h'));
-  });
-  function draw(w) {
-    W = w; ALL = (w.hotspots || []).concat(w.emerging || []);
-    var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });   // hottest drawn last (on top)
-    var TOP3 = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (h) { return h.id; });   // the 3 cards always get a number on the map
-    document.getElementById('wr-dots').innerHTML = hs.map(function (h) {
-      var c = COL[h.level] || COL.CALM, x = X(h.lon).toFixed(0), y = Y(h.lat).toFixed(0), em = h.level === 'EMERGING';
-      return '<g class="wr-dot" data-h="' + E(h.id) + '" tabindex="0" role="button"><title>' + E(h.name + ': ' + h.score + '/100 ' + h.level + ' (click for details)') + '</title>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + h.score * .5).toFixed(0) + '" fill="' + c + '" opacity=".22" class="wr-pulse"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (3.5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#071522' : c) + '"' + (em ? ' stroke="#e8eef5" stroke-width="2.5"' : '') + '/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="16" fill="transparent"/>' +
-        (h.score >= 20 || em || TOP3.indexOf(h.id) >= 0 ? '<text class="wr-lab" x="' + (+x + 9 + h.score * .12).toFixed(0) + '" y="' + (+y + 5) + '">' + (em ? 'NEW ' : '') + h.score + '</text>' : '') + '</g>';
-    }).join('');
-    var top = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
-    var lastAt = [-99, -99];   // stack a label one row up when two scores sit close together
-    document.getElementById('wr-sc-b').innerHTML = top.slice().sort(function (a, b) { return a.score - b.score; }).map(function (h) {   // where the 3 hottest sit on the 0-100 scale
-      var r = h.score - lastAt[0] >= 14 ? 0 : h.score - lastAt[1] >= 14 ? 1 : 0; lastAt[r] = h.score;
-      return '<i style="left:' + Math.min(100, h.score) + '%;--r:' + r + '" title="' + E(h.name + ': ' + h.score) + '"><em>' + E(h.name.split(/[ ,&]/)[0]) + ' ' + h.score + '</em></i>'; }).join('');
-    document.getElementById('wr-top').innerHTML = top.map(function (h) {
-      var c = COL[h.level] || COL.CALM;
-      return '<div class="wr-r" data-h="' + E(h.id) + '" role="button" tabindex="0"><b style="background:' + c + '">' + h.score + '</b><div style="min-width:0"><div class="wr-n">' + E(h.name) +
-        ' <span style="color:' + c + '">' + h.level + '</span></div><div class="wr-w">' + ((h.why || [])[0] ? E(h.why[0].t) : 'Quiet so far') + '</div>' +
-        '<div class="wr-c">' + chips(h) + '</div></div></div>';
-    }).join('');
-    var g = [], m = w.macro || {}, ch = (w.chokepoints || {})['Strait of Hormuz'], hm = (w.hormuz_markets || [])[0], tw = w.this_week || [];
-    if (m.fear != null) g.push('<div class="wr-g"><span>FEAR GAUGE ' + m.fear + '/100</span>' +
-      [m.vix && m.vix.price ? 'VIX ' + (+m.vix.price).toFixed(1) : '', m.gold && m.gold.change != null ? 'Gold ' + (m.gold.change > 0 ? '+' : '') + m.gold.change.toFixed(1) + '%' : '',
-       m.oil && m.oil.change != null ? 'Oil ' + (m.oil.change > 0 ? '+' : '') + m.oil.change.toFixed(1) + '%' : ''].filter(Boolean).join(' &middot; ') +
-      '<i style="width:' + m.fear + '%"></i></div>');
-    if (ch) { var tgt = (hm && hm.target) || 60;
-      g.push('<div class="wr-g"><span>STRAIT OF HORMUZ SHIPPING</span>' + lk(hm && hm.url, ch.ma7 + ' ships/day (7-day avg) vs ' + tgt + ' the Alpha market needs') +
-        '<i style="width:' + Math.min(100, ch.ma7 / tgt * 100).toFixed(1) + '%;background:#ff5c5c"></i></div>'); }
-    var near = [];
-    (w.hotspots || []).forEach(function (h) { (h.dates || []).forEach(function (d) { if (d.kind !== 'scheduled') near.push({ days: d.days, what: d.what }); }); });
-    tw.forEach(function (x) { if (!x.hotspot) near.push({ days: x.days, what: x.what + ' (' + x.year + ')' }); });
-    near.sort(function (a, b) { return Math.abs(a.days) - Math.abs(b.days); });
-    if (near.length) g.push('<div class="wr-g"><span>THIS WEEK IN HISTORY</span>' + near.slice(0, 2).map(function (x) { return E(x.what.replace(/^Anniversary: /, '')) + ', ' + when(x.days); }).join(' &middot; ') + '</div>');
-    SHIP(); fuelDraw();
-    var hist = near.map(function (x) { return '<div class="wr-li"><span class="rg h">' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</span>' + E(x.what) + '</div>'; });
-    document.getElementById('wr-hist').innerHTML = hist.length ? hist.join('') + '<div class="wr-li"><small>Anniversaries and past shocks near today. They add a little heat only to a region that is already active. Full list on the calendar under HISTORY.</small></div>'
-      : '<div class="wr-li"><small>No anniversaries or past shocks this week.</small></div>';
-    document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-    var cal = (w.hotspots || []).some(function (h) { return (h.calibrating || []).length; }),
-        bd = Math.min.apply(null, (w.hotspots || []).map(function (h) { return h.baseline_days == null ? 99 : h.baseline_days; }).concat([99]));   // Nov 27 (James)
-    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#ffb347">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
-      'ELEVATED needs 2 signals well above normal, HOT needs 3. ' +
-      'Click a dot for its evidence and markets. White dots = new places where 2+ signals agree.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
-  }
-  function feeds(d) {
-    var cf = (d.conflict || []).slice(0, 10), tr = (d.trends || []).slice(0, 10);
-    document.getElementById('wr-news').innerHTML = cf.length ? cf.map(function (x) {
-      return '<a class="wr-li" href="' + E(x.url) + '" target="_blank" rel="noopener"><span class="rg">' + E((x.region || 'WORLD').replace(/[^A-Z]/g, '')) + '</span>' + E(x.title) + '<small>' + E(x.source || '') + '</small></a>'; }).join('')
-      + '<a class="wr-li" href="/conflict-radar.html"><small>OPEN CONFLICT RADAR &rarr;</small></a>' : '<div class="wr-li"><small>Loading headlines&hellip;</small></div>';
-    var seen = {};
-    document.getElementById('wr-trend').innerHTML = tr.filter(function (x) { var k = (x.title || '').toLowerCase(); if (!k || seen[k]) return false; return seen[k] = 1; }).map(function (x) {
-      return '<a class="wr-li" href="https://trends.google.com/trending?geo=' + (x.geo === 'UK' ? 'GB' : 'US') + '" target="_blank" rel="noopener"><span class="rg c">' + (x.geo === 'UK' ? 'UK' : 'US') + '</span>' + E(x.title) + '</a>'; }).join('')
-      || '<div class="wr-li"><small>Loading trends&hellip;</small></div>';
-  }
-  var REG = null, RN = { east: 'East Coast', midwest: 'Midwest', gulf: 'Gulf Coast', rockies: 'Rockies', west: 'West Coast' };
-  var LAB = { east: [560, 175], midwest: [440, 120], gulf: [395, 285], rockies: [220, 120], west: [85, 170] };
-  var G = null, SHIPHTML = '';
-  var WHY = { 'Strait of Hormuz': 'About a fifth of the world\'s oil', 'Bab el-Mandeb Strait': 'Red Sea gateway to Suez',
-             'Suez Canal': 'Europe&ndash;Asia shortcut', 'Panama Canal': 'Atlantic&ndash;Pacific link' };
-  function SHIP() {   // Nov 24 (James): shipping chokepoints. Nov 28 (James): explainer on top, cleaner cards, markets on all three sites
-    var ch = (W && W.chokepoints) || {}, hm = (W && W.hormuz_markets || [])[0], sm = (W && W.ship_markets) || [], ks = Object.keys(ch);
-    if (!ks.length) { SHIPHTML = ''; return; }
-    var fd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-    var last = ks.map(function (k) { return ch[k].latest; }).sort().pop(), ex = ch[ks[0]];
-    var intro = '<p class="lb">WHAT YOU\'RE LOOKING AT</p><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
-      '<b>The big number</b> is the average number of ships a day over the last 7 days: ' + E(ks[0]) + ' at <b>' + ex.ma7 + ' a day</b> means about ' + Math.round(ex.ma7) + ' ship' + (Math.round(ex.ma7) === 1 ? '' : 's') + ' a day. ' +
-      '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p>';
-    var cards = ks.map(function (k) {
-      var c = ch[k], ser = c.series || [], pts = ser.map(function (x) { return x[2]; }).filter(function (v) { return v != null; }),
-          nm = c.normal90 || c.normal30, pct = nm ? Math.round((c.ma7 / nm - 1) * 100) : null;
-      var st = pct == null ? ['', ''] : pct <= -25 ? ['FAR BELOW NORMAL', 'r'] : pct <= -10 ? ['BELOW NORMAL', 'a'] : pct >= 15 ? ['ABOVE NORMAL', 'c'] : ['NORMAL', 'g'];
-      var mx = Math.max.apply(null, pts.concat([nm || 1])) * 1.1, mn = 0, yy = function (v) { return (40 - (v - mn) / (mx - mn) * 36).toFixed(1); };
-      var sp = pts.length > 1 ? '<svg class="sx-sp" viewBox="0 0 100 42" preserveAspectRatio="none">' + (nm ? '<line x1="0" x2="100" y1="' + yy(nm) + '" y2="' + yy(nm) + '" stroke="#7f93a8" stroke-dasharray="2 2" stroke-width=".8" vector-effect="non-scaling-stroke"/>' : '') +
-        '<polyline fill="none" stroke="' + (st[1] === 'r' ? '#ff7a7a' : st[1] === 'a' ? '#ffb347' : '#3fdbe6') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' +
-        pts.map(function (v, i) { return (i / (pts.length - 1) * 100).toFixed(1) + ',' + yy(v); }).join(' ') + '"/></svg>' +
-        '<div class="sx-ax"><span>' + fd(ser[0][0]) + '</span><span>' + fd(ser[ser.length - 1][0]) + '</span></div>' : '';
-      var mk = k === 'Strait of Hormuz' && hm && hm.target ? '<a class="sx-q" href="' + E(hm.url) + '" target="_blank" rel="noopener">Markets ask: back to <b>' + hm.target + ' a day</b>? Alpha Arcade Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
-      return '<div class="sx-card"><div class="sx-h"><b>' + E(k) + '<small>' + (WHY[k] || '') + '</small></b>' + (st[0] ? '<i class="sx-st ' + st[1] + '">' + st[0] + '</i>' : '') + '</div>' +
-        '<div class="sx-n"><b>' + c.ma7 + '</b><span>ships a day<small>7-day average</small></span>' + (pct == null ? '' : '<em class="' + (pct <= -10 ? 'dn' : pct >= 15 ? 'up' : '') + '">' + (pct > 0 ? '+' : '') + pct + '%<small>vs usual</small></em>') + '</div>' +
-        sp + '<div class="sx-l">' + (nm ? '<span>Usual <b>' + nm + '/day</b></span>' : '') + '<span>' + fd(c.latest) + ': <b>' + c.day + '</b> ship' + (c.day === 1 ? '' : 's') + '</span>' +
-        (c.tk7 != null ? '<span>Oil tankers <b>' + c.tk7 + '/day</b></span>' : '') + '</div>' + mk + '</div>';
-    }).join('');
-    var rows = (hm ? [{ title: hm.title, outcome: hm.target ? 'Back to ' + hm.target + ' ships a day' : 'Yes', prices: { alpha: (hm.options || {}).Yes }, urls: { alpha: hm.url } }] : [])
-      .concat(sm.filter(function (r) { return r.label === 'SAME'; }));
-    var mkts = rows.length ? '<p class="lb">SHIPPING MARKETS ON THE THREE SITES</p>' + rows.map(function (r) {
-      var cl = r.close ? new Date(r.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-      return '<div class="sx-m"><b>' + E(r.title) + '<small>' + E(r.outcome || '') + (r.label === 'SIMILAR' ? ' &middot; similar, not identical: check each site\'s rules' : '') + '</small></b><span>' +
-        ['alpha', 'kalshi', 'polymarket'].filter(function (x) { return r.urls && r.urls[x]; }).map(function (x) {
-          var p = (r.prices || {})[x];
-          return '<a class="s ' + x + '" href="' + E(r.urls[x]) + '" target="_blank" rel="noopener">' + SITE[x] + ' ' + (p == null ? '&ndash;' : Math.round(p) + '&cent;') + '</a>'; }).join('') + '</span></div>'; }).join('') : '';
-    SHIPHTML = intro + '<div class="sx-c">' + cards + '</div>' + mkts +
-      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes these counts several days late, so a sudden closure shows up here a few days after the news. Prices in cents = chance of Yes. Not financial advice.</small></div>';
-  }
-  function fuel(g) { G = g; fuelDraw(); }
-  function fuelDraw() {
-    var g = G || {}, e = g.eia || {}, now = e.now || {}, wk = e.week_ago || {}, ks = Object.keys(RN).filter(function (k) { return now[k] != null; });
-    if (SHIPHTML) document.getElementById('wr-ship').innerHTML = SHIPHTML;
-    if (!ks.length || !REG) return;
-    var lo = Math.min.apply(null, ks.map(function (k) { return now[k]; })), hi = Math.max.apply(null, ks.map(function (k) { return now[k]; }));
-    var col = function (v) { var t = hi > lo ? (v - lo) / (hi - lo) : 0; return 'hsl(' + (130 - 130 * t).toFixed(0) + ',70%,' + (34 + 8 * t).toFixed(0) + '%)'; };
-    var dl = function (a, b) { if (a == null || b == null) return ''; var c = (a - b) * 100; return '<small class="' + (c > 0 ? 'up' : 'dn') + '">' + (c > 0 ? '+' : '') + c.toFixed(1) + '&cent; wk</small>'; };
-    var svg = '<svg class="wr-us" viewBox="0 0 660 360" role="img" aria-label="Average gas price by US region">' + ks.map(function (k) {
-      return '<path d="' + REG[k] + '" fill="' + col(now[k]) + '" stroke="#071522" stroke-width="2"><title>' + RN[k] + ': $' + now[k].toFixed(2) + '</title></path>'; }).join('') +
-      ks.map(function (k) { return '<text class="wr-ul" x="' + LAB[k][0] + '" y="' + LAB[k][1] + '">' + RN[k].toUpperCase() + '</text><text class="wr-up" x="' + LAB[k][0] + '" y="' + (LAB[k][1] + 26) + '">$' + now[k].toFixed(2) + '</text>'; }).join('') + '</svg>';
-    var p = g.pressure || {}, r = g.rbob || {}, arrow = p.dir === 'up' ? '&#9650;' : p.dir === 'down' ? '&#9660;' : '&#9654;';
-    var pr = p.dir ? '<div class="wr-g wr-pp ' + p.dir + '"><span>PUMP PRESSURE</span><b>' + arrow + '</b> Gasoline futures ' + (r.chg5d > 0 ? '+' : '') + r.chg5d + '&cent; in 5 days: pump prices likely ' +
-      (p.dir === 'up' ? 'to rise' : p.dir === 'down' ? 'to keep falling' : 'to hold steady') + ' over the next 1&ndash;2 weeks</div>' : '';
-    var mk = (g.markets || []).slice(0, 4).map(function (x) {
-      var cl = x.close ? new Date(x.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
-      return '<a class="wr-mk" href="' + E(x.url) + '" target="_blank" rel="noopener"><span class="s ' + x.site + '">' + SITE[x.site] + '</span><b>' + E(x.title) + (cl ? ' &middot; ' + cl : '') + '</b><em>' +
-        (x.lead ? E(x.lead.sub || 'Yes') + ' ' + Math.round(x.lead.price) + '&cent;' : '') + '</em></a>'; }).join('');
-    /* Nov 28 (James): year-ago, oil supply risk (context only, not part of Pump Pressure), traders' forecast, futures chart */
-    var ya = e.year_ago || {};
-    var hs = {}; ((W && W.hotspots) || []).forEach(function (h) { hs[h.id] = h; });
-    var hz = W && W.chokepoints && W.chokepoints['Strait of Hormuz'], hzp = hz && (hz.normal90 || hz.normal30) ? Math.round((hz.ma7 / (hz.normal90 || hz.normal30) - 1) * 100) : null;
-    var lvc = function (l) { return l === 'HOT' ? 'r' : l === 'ELEVATED' ? 'a' : l === 'ACTIVE' ? 'y' : 'g'; };
-    var rp = [['gulf', 'Iran &amp; the Gulf'], ['redsea', 'Red Sea']].filter(function (x) { return hs[x[0]]; }).map(function (x) {
-      var h = hs[x[0]]; return '<a href="#war-room" class="gx-r ' + lvc(h.level) + '">' + x[1] + ' <b>' + h.score + '</b> ' + E(h.level) + '</a>'; });
-    if (hzp != null) rp.push('<a href="#shipping-traffic" class="gx-r ' + (hzp <= -25 ? 'r' : hzp <= -10 ? 'a' : 'g') + '">Hormuz ships <b>' + (hzp > 0 ? '+' : '') + hzp + '%</b> vs usual</a>');
-    var risk = rp.length ? '<div class="wr-g gx-risk"><span>OIL SUPPLY RISK</span>' + rp.join('') + '<small>Context from the Intel Hub. Futures already price in war risk, so this is not part of Pump Pressure.</small></div>' : '';
-    var fc = g.forecast || [], aaaNow = g.aaa ? g.aaa.price : null;
-    var fcast = fc.length ? '<p class="lb">WHAT TRADERS EXPECT THE AAA AVERAGE TO BE</p><div class="gx-fc">' + fc.map(function (x) {
-      var d = aaaNow != null ? Math.round((x.mid - aaaNow) * 100) : null, cl = x.close ? new Date(x.close).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '';
-      return '<a href="' + E(x.url) + '" target="_blank" rel="noopener"><span>' + E(x.name).toUpperCase() + '</span><b>' + (x.edge === 'above' ? 'over ' : x.edge === 'below' ? 'under ' : '') + '$' + x.mid.toFixed(2) + '</b>' +
-        (d != null ? '<em class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d > 0 ? '&#9650; +' : d < 0 ? '&#9660; ' : '') + d + '&cent; vs today</em>' : '') +
-        '<small>likely $' + x.lo.toFixed(2) + '&ndash;$' + x.hi.toFixed(2) + ' &middot; Kalshi &rarr;</small></a>'; }).join('') + '</div>' +
-      '<p class="gx-n">Read from Kalshi\'s gas price markets, which settle on the AAA national average. Where the odds cross 50% is the best guess; 75% and 25% give the likely range.</p>' : '';
-    var us = (e.series && e.series.us) || [], rb = (g.rbob && g.rbob.series) || [], ah = g.aaa_hist || [];
-    var t0 = rb.length ? rb[0][0] : null, usw = us.filter(function (x) { return !t0 || x[0] >= t0; }), ahw = ah.filter(function (x) { return !t0 || x[0] >= t0; });
-    var chart = '';
-    if (rb.length > 5 && usw.length > 1) {
-      var all = rb.concat(usw).concat(ahw), T = function (d) { return new Date(d + 'T12:00:00Z').getTime(); };
-      var x0 = T(all.reduce(function (a, b) { return a[0] < b[0] ? a : b; })[0]), x1 = T(all.reduce(function (a, b) { return a[0] > b[0] ? a : b; })[0]);
-      var v = all.map(function (p) { return p[1]; }), lo2 = Math.floor(Math.min.apply(null, v) * 4) / 4, hi2 = Math.ceil(Math.max.apply(null, v) * 4) / 4;
-      var CW = 640, CH = 200, cL = 42, cR = 10, cT = 10, cB = 24, X2 = function (d) { return cL + (T(d) - x0) / Math.max(1, x1 - x0) * (CW - cL - cR); }, Y2 = function (p) { return cT + (hi2 - p) / (hi2 - lo2) * (CH - cT - cB); };
-      var ln = function (pts, col, w, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.map(function (p) { return X2(p[0]).toFixed(1) + ',' + Y2(p[1]).toFixed(1); }).join(' ') + '"/>'; };
-      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#ffb347"></i>Pump price, US average (EIA, weekly)</span>' +
-        (ahw.length ? '<span><i style="background:#ff8a8a"></i>AAA (daily)</span>' : '') + '<span><i style="background:#3fdbe6"></i>Gasoline futures (wholesale)</span></div>' +
-        '<svg class="gp-ch" viewBox="0 0 ' + CW + ' ' + CH + '" role="img" aria-label="Pump prices and gasoline futures, last 3 months">';
-      for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
-      [0, 0.5, 1].forEach(function (f) { var dd = new Date(x0 + f * (x1 - x0)); chart += '<text x="' + (cL + f * (CW - cL - cR)).toFixed(1) + '" y="' + (CH - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '">' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</text>'; });
-      chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#ffb347', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
-        '<p class="gx-n">Pump prices sit about $1 above futures (taxes, shipping, station margins) but follow the futures line up and down, usually 1&ndash;2 weeks later. That lag is what Pump Pressure reads.</p>';
-    }
-    document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
-      (g.aaa ? '<div class="wr-big"><span>AAA NATIONAL AVERAGE (WHAT KALSHI SETTLES ON)</span><b>$' + g.aaa.price.toFixed(3) + '</b></div>' : '') +
-      (now.us ? '<div class="wr-big"><span>EIA US AVERAGE, WEEK OF ' + new Date(e.week + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() + '</span><b>$' + now.us.toFixed(3) + '</b>' + dl(now.us, wk.us) +
-        (ya.us != null ? '<small class="gx-ya">' + (now.us >= ya.us ? '+' : '&minus;') + Math.abs(Math.round((now.us - ya.us) * 100)) + '&cent; vs a year ago ($' + ya.us.toFixed(2) + ')</small>' : '') + '</div>' : '') +
-      pr + risk + '</div></div>' + fcast + chart + '<p class="lb">GAS PRICE MARKETS, CLOSING SOONEST</p>' + mk +
-      '<div class="wr-li"><small>Regional prices: EIA weekly survey (Mondays) &middot; AAA daily &middot; futures delayed ~15 min. Not financial advice.</small></div>';
-  }
-  function load() {
-    fetch('warroom.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(draw).catch(function () {
-      document.getElementById('wr-top').innerHTML = '<div class="wr-w" style="grid-column:1/-1">The Intel Hub is warming up: first readings arrive within the hour.</div>'; });
-    fetch('desk.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(feeds).catch(function () {});
-    (REG ? Promise.resolve(REG) : fetch('/us-regions.json').then(function (r) { return r.json(); }).then(function (x) { return REG = x; }))
-      .then(function () { return fetch('gas.json?v=' + Date.now()); }).then(function (r) { return r.json(); }).then(fuel).catch(function () {});
-    fetch('gpu.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (g) { GP = g; gpuDraw(); }).catch(function () {
-      document.getElementById('wr-gpu').innerHTML = '<div class="wr-li"><small>GPU prices arrive with the next update (within 20 minutes).</small></div>'; });
-  }
-  /* Nov 28 (James): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
-     Alpha Arcade, Kalshi and Polymarket (gpu.py -> gpu.json). Market-implied, NOT the Ornn index (Ornn's terms don't allow republishing it). */
-  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ee88a', polymarket: '#8fa8ff' },
-      GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
-  var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
-  var usd = function (v) { return '$' + (+v).toFixed(2); };
-  function gpuDraw() {
-    var el = document.getElementById('wr-gpu'), rows = (GP && GP.rows) || [];
-    if (!rows.length) { el.innerHTML = '<div class="wr-li"><small>No monthly GPU price markets are open right now.</small></div>'; return; }
-    var gpus = []; rows.forEach(function (r) { if (gpus.indexOf(r.gpu) < 0) gpus.push(r.gpu); });
-    if (gpus.indexOf(GSEL) < 0) { GSEL = gpus.filter(function (g) { return rows.some(function (r) { return r.gpu === g && r.site === 'alpha'; }); })[0] || gpus[0]; }
-    var rs = rows.filter(function (r) { return r.gpu === GSEL; }), months = [];
-    rs.forEach(function (r) { if (months.indexOf(r.month) < 0) months.push(r.month); }); months.sort();
-    var more = months.length - 6; if (!GALL && more > 0) { months = months.slice(0, 6); rs = rs.filter(function (r) { return months.indexOf(r.month) >= 0; }); }   // Nov 28 (James): next 6 months unless asked
-    var cell = {}; rs.forEach(function (r) { cell[r.month + '|' + r.site] = r; });
-    var vals = []; rs.forEach(function (r) { if (!r.thin) vals.push(r.lo, r.hi, r.mid); });
-    if (!vals.length) rs.forEach(function (r) { vals.push(r.lo, r.hi, r.mid); });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = Math.max((hi - lo) * 0.12, 0.1); lo -= pad; hi += pad;
-    var ph = innerWidth <= 760, Wd = ph ? 380 : 640, Ht = ph ? 230 : 210, L = 46, R = 14, T = 14, B = 30, xw = (Wd - L - R) / months.length;
-    var Xm = function (i, s) { return L + xw * (i + 0.5) + (GORD.indexOf(s) - 1) * Math.min(22, xw / 5); }, Yv = function (v) { return T + (hi - v) / (hi - lo) * (Ht - T - B); };
-    var tick = (hi - lo) > 4 ? 1 : (hi - lo) > 1.6 ? 0.5 : 0.25, svg = '<svg class="gp-ch" viewBox="0 0 ' + Wd + ' ' + Ht + '" role="img" aria-label="' + GSEL + ' expected monthly average rental price by site">';
-    for (var v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) svg += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + usd(v) + '</text>';
-    months.forEach(function (m, i) { svg += '<text x="' + (L + xw * (i + 0.5)).toFixed(1) + '" y="' + (Ht - 9) + '" text-anchor="middle">' + mlab(m).toUpperCase() + '</text>'; });
-    GORD.forEach(function (s) {
-      var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
-      if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
-      pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
-        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '');
-        svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
-          '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
-          '<circle class="gp-hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="transparent" data-c="' + GCOL[s] + '" data-t="' + tip + '"/>'; });
-    });
-    svg += '</svg>';
-    var used = GORD.filter(function (s) { return rs.some(function (r) { return r.site === s; }); });
-    var tbl = '<table class="gp-t"><tr><th>MONTH</th>' + GORD.map(function (s) { return '<th>' + GNAME[s].toUpperCase() + '</th>'; }).join('') + '</tr>' + months.map(function (m) {
-      return '<tr><td><b>' + mlab(m) + '</b></td>' + GORD.map(function (s) { var r = cell[m + '|' + s];
-        if (!r) return '<td class="na">&mdash;</td>';
-        var big = r.edge === 'above' ? 'over ' + usd(r.mid) : r.edge === 'below' ? 'under ' + usd(r.mid) : usd(r.mid);
-        return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
-    el.innerHTML = '<p class="lb">GPU RENTAL PRICES &middot; WHAT TRADERS EXPECT THE MONTHLY AVERAGE TO BE ($ PER GPU-HOUR)</p>' +
-      '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
-      '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span class="gp-h">Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
-      '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
-      '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
-      'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
-      '<p class="gp-x"><b>As a forecast, it\'s usually good.</b> These markets pay out on the Ornn index, so traders have real money riding on getting it right. ' +
-      'As the month goes on, more of the average is already known, and the market number moves toward the real one. By the last few days it\'s normally very close.</p>' +
-      '<p class="gp-x">It is a forecast, not today\'s price, and <b>not the Ornn index</b> itself. For the official index, see <a href="https://ornn.com" target="_blank" rel="noopener">Ornn</a>. ' +
-      'Markets with few trades are marked thin. Different numbers on different sites for the same month can mean a price gap.</p>' +
-      '<div class="wr-li"><small>Built from each site\'s market prices' + (GP.updated ? ', updated ' + new Date(GP.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Always check each site\'s rules before you trade. Not financial advice.</small></div>';
-    [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); GALL = false; gpuDraw(); }; });
-    var mb = el.querySelector('.gp-more'); if (mb) mb.onclick = function () { GALL = !GALL; gpuDraw(); };
-    var cw = el.querySelector('.gp-cw'), tp = el.querySelector('.gp-tip');
-    var show = function (c) { var t = c.getAttribute('data-t').split('|'), bx = cw.getBoundingClientRect(), cb = c.getBoundingClientRect();
-      tp.innerHTML = '<small>' + t[0] + '</small><b style="color:' + c.getAttribute('data-c') + '">' + t[1] + '</b><small>' + t[2] + '</small>'; tp.hidden = false;
-      var x = cb.left + cb.width / 2 - bx.left, y = cb.top - bx.top; tp.style.left = Math.max(4, Math.min(bx.width - tp.offsetWidth - 4, x - tp.offsetWidth / 2)) + 'px';
-      tp.style.top = (y - tp.offsetHeight - 4 < 0 ? y + cb.height + 4 : y - tp.offsetHeight - 4) + 'px'; };
-    cw.addEventListener('mouseover', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); });
-    cw.addEventListener('mouseout', function (ev) { if (ev.target.closest('.gp-hit')) tp.hidden = true; });
-    cw.addEventListener('click', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); else tp.hidden = true; });
-  }
-  load(); setInterval(load, 5 * 60000);
-})();
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var SP = /^(NFL|NBA|NHL|MLB|WNBA|UFC|NCAA[A-Z]*|EPL|MLS)\b|\bvs\.?\b|\bbeat the\b|\bwin the (super bowl|world series|stanley cup)/i;
@@ -2028,6 +1598,8 @@
       var l = x.ex ? (x.ex.usd ? L[x.ex.g] : 1) : 0, r = x.st ? R[x.st.g] : 0;
       if (!l || !r) return '<span class="dzg n" title="' + 'Not graded yet' + '">–</span>';
       var g = (x.dz && x.dz.g) || G[Math.floor((l + r) / 2)];   /* Nov 27 (James): v2 = + Type + Flip risk, worked out by the update */
+      var p3 = x.dz && x.dz.v === 3 && x.dz.parts;   /* Nov 29 (James): v3 = Rules + Cushion + Story (liquidity is the EXIT bar) */
+      if (p3) return '<span class="dzg ' + g.toLowerCase() + '" title="DZ Grade ' + g + ': Rules ' + p3.rules + (p3.flip ? ' + Cushion ' + p3.flip : '') + ' + Story ' + p3.story + '. Details on the Danger Zone page.">' + g + '</span>';
       return '<span class="dzg ' + g.toLowerCase() + '" title="DZ Grade ' + g + ': Liquidity ' + G[l] + ' + Rules ' + G[r] + (x.dz && x.dz.parts ? ' + Type ' + x.dz.parts.type + (x.dz.parts.flip ? ' + Flip risk ' + x.dz.parts.flip : '') : '') + '. Details on the Danger Zone page.">' + g + '</span>'; }
     function expRow(x) {   // Nov 15 (James): just the side, the price now, the return if right, and the close date
       var cd = new Date(x.close), y = cd.getFullYear() !== new Date().getFullYear();
@@ -2054,9 +1626,9 @@
       if (hubTab === 'soon') {
         hubCols.innerHTML = '<span>MARKET</span><span>SITE</span><span>YES</span><span>CLOSES</span>';
         hubRows.innerHTML = soonList.length ? soonList.slice(0, 10).map(soonRow).join('') : '<p class="cal-none">No markets closing in the next few days.</p>';
-        return;
+        fillHub(soonList.slice(10, 20).map(soonRow)); return;
       }
-      hubCols.innerHTML = '<span>CONTRACT</span><span>SIDE</span><span>PRICE</span><span title="After fees, if it resolves this way">RETURN</span><span title="DZ Grade: Liquidity + Rules" class="dzh">DZ<br>GRADE</span><span>CLOSES</span>';
+      hubCols.innerHTML = '<span>CONTRACT</span><span>SIDE</span><span>PRICE</span><span title="After fees, if it resolves this way">RETURN</span><span title="DZ Grade: Rules + Cushion + Story" class="dzh">DZ<br>GRADE</span><span>CLOSES</span>';
       if (!exp) { hubRows.innerHTML = '<p class="cal-none">Loading&hellip;</p>'; return; }
       var long = hubTab === 'long';
       var list = exp.filter(function (x) { var dd = (new Date(x.close) - Date.now()) / 86400000;
@@ -2064,9 +1636,26 @@
       // 1-6 months: steadiest first (most traded), then the return; under 1 month: soonest first
       list.sort(long ? function (a, b) { return b.volume - a.volume; } : function (a, b) { return new Date(a.close) - new Date(b.close); });
       var seen = {};
-      list = list.filter(function (x) { if (seen[x.title]) return false; seen[x.title] = 1; return true; }).slice(0, 10);
-      hubRows.innerHTML = list.length ? list.map(expRow).join('') : '<p class="cal-none">Nothing fits right now. Checked every 20 minutes.</p>';
+      list = list.filter(function (x) { if (seen[x.title]) return false; seen[x.title] = 1; return true; }).slice(0, 20);
+      hubRows.innerHTML = list.length ? list.slice(0, 10).map(expRow).join('') : '<p class="cal-none">Nothing fits right now. Checked every 20 minutes.</p>';
+      fillHub(list.slice(10).map(expRow));
     }
+    // Nov 29 (James): no empty gap at the bottom of the Danger Zone box. After the first 10 rows, keep adding
+    // contracts while they fit beside the scanners column; a row that would make the box taller comes back out.
+    // On phones (one column) every extra row would grow the box, so nothing is added there.
+    function fillHub(extra) {
+      var side = document.querySelector('.gbw');
+      if (!extra.length || !side || Math.abs(side.getBoundingClientRect().top - hub.getBoundingClientRect().top) > 2) return;   // side by side only
+      var tmp = document.createElement('div');
+      for (var i = 0; i < extra.length; i++) {
+        var h0 = hub.getBoundingClientRect().height; tmp.innerHTML = extra[i];
+        var el = tmp.firstChild; hubRows.appendChild(el);
+        if (hub.getBoundingClientRect().height > h0 + 1) { hubRows.removeChild(el); break; }
+      }
+    }
+    var hubT = null, refill = function () { clearTimeout(hubT); hubT = setTimeout(drawHub, 250); };
+    window.addEventListener('resize', refill);
+    if (window.ResizeObserver) ['gb-rows', 'alx-rows'].forEach(function (id) { var n = document.getElementById(id); if (n) new ResizeObserver(refill).observe(n); });
     document.getElementById('hub-f').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; hubTab = b.getAttribute('data-h'); drawHub(); });
     drawHub();

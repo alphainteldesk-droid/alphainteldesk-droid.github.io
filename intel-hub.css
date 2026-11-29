@@ -1,0 +1,170 @@
+/* Intel Hub styles, shared by the homepage (desk panel) and /intel-hub.html (Nov 29, 2026: moved out of index.html unchanged).
+   Sizes use cqw = % of the hub box width, so the hub looks the same wherever its box is about 675px wide. */
+/* same left edge and width as the scanners box below (.split: max 1400px, 16px padding, 18px gap) */
+.wrp { position:absolute; left:calc((100% - min(100%, 1400px)) / 2 + 16px); top:0; width:calc((min(100%, 1400px) - 50px) / 2); height:100%; container-type:inline-size;   /* James: flush with the tickers above and below */ box-sizing:border-box; z-index:3; display:flex; flex-direction:column;
+  background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.55); border-width:0 1px; border-radius:0; box-shadow:0 0 24px rgba(255,92,92,.14), inset 0 0 22px rgba(255,92,92,.04);
+  padding:9px 12px; color:#e8eef5; font:500 13px/1.3 "Space Grotesk",system-ui,sans-serif; }
+.wr-hd { display:flex; align-items:center; gap:1.575cqw; }
+.wr-t { font:800 2.587cqw "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#ff6b6b; text-shadow:0 0 8px rgba(255,92,92,.5); white-space:nowrap; }
+.wr-live { font-style:normal; font-size:1.395cqw; margin-left:0.787cqw; vertical-align:0.27cqw; animation:wrbl 1.4s infinite; }
+@keyframes wrbl { 50% { opacity:.25; } }
+.wr-hd { flex-wrap:wrap; row-gap:0.787cqw; } .wr-tabs { display:flex; gap:0.787cqw; flex:1 1 100%; order:3; } .wr-tabs button { flex:1 1 auto; }
+.wr-tabs button { background:none; border:1px solid rgba(143,163,184,.35); color:#a9bccf; font:800 1.62cqw "Space Grotesk",system-ui,sans-serif;
+  letter-spacing:.02em; padding:.675cqw .72cqw; border-radius:3px; cursor:pointer; white-space:nowrap; }
+.wr-tabs button:hover { color:#e8eef5; } .wr-tabs button.on { color:#ff8a8a; border-color:#ff6b6b; }
+.wr-upd { display:none; font:700 1.35cqw "Space Grotesk",system-ui,sans-serif; color:#7f93a8; letter-spacing:.05em; white-space:nowrap; }
+.wr-body { flex:1; min-height:0; margin-top:0.9cqw; position:relative; }
+.wr-pane { display:none; position:absolute; inset:0; } .wr-pane.on { display:flex; flex-direction:column; gap:0.9cqw; }
+.wr-map { width:100%; flex:1; min-height:0; background:#071522; border-radius:4px; display:block; }
+.wr-pulse { animation:wrpu 2.2s infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes wrpu { 50% { transform:scale(1.55); opacity:.04; } }
+.wr-lab { font:700 15px "Space Grotesk",sans-serif; fill:#e8eef5; paint-order:stroke; stroke:#071522; stroke-width:4px; }
+.wr-top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35cqw; }
+.wr-r { display:flex; gap:1.012cqw; align-items:flex-start; min-width:0; }
+.wr-r > b { flex:none; width:4.5cqw; height:4.5cqw; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font:800 1.912cqw "Space Grotesk",sans-serif; }
+.wr-n { font-weight:700; font-size:2.205cqw; line-height:1.2; } .wr-n span { font-size:1.305cqw; letter-spacing:.06em; margin-left:0.45cqw; }
+.wr-w { font-size:1.8cqw; color:#a9bccf; line-height:1.28; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.wr-gs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35cqw; }
+.wr-g { position:relative; border:1px solid rgba(63,219,230,.22); border-radius:3px; padding:0.495cqw 1.012cqw 0.787cqw; font-size:1.395cqw; line-height:1.3; overflow:hidden; min-width:0; }
+.wr-g span { display:block; color:#3fdbe6; font-weight:800; letter-spacing:.06em; font-size:1.26cqw; }
+.wr-g a { color:inherit; } .wr-g i { position:absolute; left:0; bottom:0; height:2px; background:var(--amber); }
+.wr-list { overflow-y:auto; height:100%; padding-right:0.675cqw; }
+.wr-li { display:block; padding:0.9cqw 0; border-bottom:1px solid rgba(143,163,184,.14); font-size:1.912cqw; color:#e8eef5; text-decoration:none; }
+.wr-li:hover { color:#fff; text-decoration:none; } .wr-li small { display:block; color:#8fa3b8; font-size:1.665cqw; margin-top:0.225cqw; }
+.wr-li .rg { display:inline-block; background:#d93a3a; color:#fff; font:800 1.305cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.113cqw 0.675cqw; border-radius:2px; margin-right:0.9cqw; vertical-align:0.18cqw; }
+.wr-li .rg.c { background:#1f8a96; } .wr-li .rg.h { background:#a07a2c; }
+.wr-ft { font-size:1.53cqw; color:#7f93a8; margin-top:0.787cqw; }
+@media (max-width: 760px) {
+  .wrp { position:static; width:auto; height:auto; margin:10px; padding:12px; font-size:13px; }
+  .wr-hd { flex-wrap:wrap; gap:6px; } .wr-t { font-size:15px; } .wr-live { font-size:10px; } .wr-upd { font-size:11px; }
+  .wr-tabs { order:3; flex-basis:100%; overflow-x:auto; } .wr-tabs button { font-size:11px; padding:5px 8px; flex:none; }
+  .wr-body { margin-top:8px; } .wr-pane { position:static; } .wr-pane.on { gap:8px; } .wr-map { height:190px; flex:none; }
+  .wr-top, .wr-gs { grid-template-columns:1fr; gap:8px; } .wr-r > b { width:30px; height:30px; font-size:13px; }
+  .wr-n { font-size:14px; } .wr-n span { font-size:10px; } .wr-w { font-size:12px; } .wr-g { font-size:12px; padding:5px 8px; } .wr-g span { font-size:10px; }
+  .wr-list { max-height:360px; } .wr-li { font-size:14px; padding:8px 0; } .wr-li small { font-size:12px; } .wr-li .rg { font-size:10px; padding:1px 5px; }
+  .wr-ft { font-size:11px; }
+}
+.wr-dot { cursor:pointer; } .wr-dot:hover circle:nth-child(3) { stroke:#fff; stroke-width:1.5; } .wr-r { cursor:pointer; border-radius:4px; } .wr-r:hover { background:rgba(255,255,255,.04); }
+.wr-c { font-size:1.575cqw; color:#7f93a8; margin-top:0.337cqw; line-height:1.3; } .wr-c b { color:#e8eef5; font-weight:700; }
+.wr-det { position:absolute; inset:0; z-index:5; background:rgba(5,12,20,.97); border:1px solid rgba(255,92,92,.45); border-radius:4px; padding:1.35cqw 1.8cqw; overflow-y:auto; }
+.wr-det .lb, #wr-ship .lb, #wr-fuel .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+.wr-x { position:sticky; float:right; top:0; background:none; border:1px solid rgba(143,163,184,.35); color:#e8eef5; border-radius:3px; font-size:2.25cqw; line-height:1; padding:0.225cqw 1.012cqw; cursor:pointer; }
+.wr-dh { display:flex; gap:1.35cqw; align-items:center; } .wr-dh > b { flex:none; width:5.4cqw; height:5.4cqw; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font:800 2.25cqw "Space Grotesk",sans-serif; }
+.wr-bar { display:grid; grid-template-columns:19.125cqw 1fr 4.95cqw; gap:0.9cqw; align-items:center; font-size:1.8cqw; margin:0.27cqw 0; }
+.wr-bar i { height:1.012cqw; background:rgba(143,163,184,.15); border-radius:2px; overflow:hidden; } .wr-bar i b { display:block; height:100%; background:var(--amber); }
+.wr-bar em { font-style:normal; text-align:right; font-weight:700; }
+.wr-ev { margin:0; padding-left:2.25cqw; font-size:1.845cqw; color:#c3d2e2; } .wr-ev li { margin:0.337cqw 0; } .wr-ev a { color:#7fdde6; }
+.wr-mk { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.012cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; text-decoration:none; font-size:1.845cqw; }
+.wr-mk:hover { text-decoration:none; background:rgba(63,219,230,.05); } .wr-mk b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wr-mk em { font-style:normal; color:var(--amber); font-weight:700; white-space:nowrap; } .wr-mk small { font-weight:600; } .up { color:#3ee88a; } .dn { color:#ff7a7a; }
+.wr-mk .s { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.18cqw 0.675cqw; border-radius:2px; color:#111; background:#3fdbe6; }
+.wr-mk .s.polymarket { background:#8fa8ff; } .wr-mk .s.kalshi { background:#3ee88a; } .wr-mk .s.alpha { background:var(--amber); }
+/* heat scale: a strip under the map (Nov 24, James) */
+.wr-scale { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.575cqw; align-items:center; padding:0.337cqw 0.45cqw 0; }
+.wr-sc-t { font:800 1.395cqw "Space Grotesk",sans-serif; letter-spacing:.08em; color:#a9bccf; grid-row:1 / 3; }
+.wr-sc-b { position:relative; height:1.238cqw; margin-top:4.05cqw; border-radius:0.675cqw; background:linear-gradient(90deg,#3fdbe6 0%,#3fdbe6 22%,#ffb347 30%,#ff8a3d 55%,#ff3b3b 80%,#b3001b 100%); }
+.wr-sc-b i { position:absolute; top:-0.675cqw; width:2px; height:2.587cqw; margin-left:-1px; background:#fff; box-shadow:0 0 3px #000; }
+.wr-sc-b i em { position:absolute; bottom:calc(2.7cqw + var(--r, 0) * 1.688cqw); left:50%; transform:translateX(-50%); font:700 1.35cqw "Space Grotesk",sans-serif; font-style:normal; color:#e8eef5; white-space:nowrap; }
+.wr-sc-l { display:flex; justify-content:space-between; margin-top:0.562cqw; font:600 1.485cqw "Space Grotesk",sans-serif; color:#8fa3b8; }
+.wr-sc-l br { display:none; } .wr-sc-l span::after { content:""; }
+@media (max-width: 760px) { .wr-scale { grid-template-columns:1fr; padding:4px 2px 0; } .wr-sc-t { grid-row:auto; font-size:10px; } .wr-sc-b { height:8px; margin-top:30px; border-radius:4px; }
+  .wr-sc-b i { top:-4px; height:16px; } .wr-sc-b i em { font-size:10px; bottom:calc(17px + var(--r, 0) * 12px); } .wr-sc-l { font-size:10px; margin-top:4px; } .wr-sc-l br { display:inline; } }
+.wr-sh { display:grid; grid-template-columns:19.125cqw minmax(0,1fr) 9cqw 14.625cqw; gap:1.125cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.62cqw; }
+.wr-sh b { font-weight:700; } .wr-sh span { text-align:right; font-weight:700; color:#fff; } .wr-sh em { font-style:normal; text-align:right; font-weight:700; color:#a9bccf; }
+.wr-sp { width:100%; height:3.6cqw; display:block; } .wr-shm { grid-column:1 / -1; font-size:1.485cqw; color:var(--amber); }
+@media (max-width: 760px) { .wr-sh { grid-template-columns:110px minmax(0,1fr) 54px 92px; font-size:12px; gap:6px; } .wr-sp { height:22px; } .wr-shm { font-size:12px; } }
+/* Nov 28 (James): SHIPPING TRAFFIC cards */
+#wr-ship .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+.sx-c { display:grid; grid-template-columns:1fr 1fr; gap:1.35cqw; }
+.sx-card { border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:1.125cqw 1.35cqw; background:rgba(10,24,38,.55); display:flex; flex-direction:column; gap:0.675cqw; }
+.sx-h { display:flex; justify-content:space-between; align-items:flex-start; gap:0.9cqw; } .sx-h b { font-size:1.912cqw; color:#fff; } .sx-h b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; }
+.sx-st { font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; font-style:normal; padding:0.225cqw 0.675cqw; border-radius:2px; white-space:nowrap; color:#071522; }
+.sx-st.r { background:#ff7a7a; } .sx-st.a { background:#ffb347; } .sx-st.g { background:#3ee88a; } .sx-st.c { background:#3fdbe6; }
+.sx-n { display:flex; align-items:baseline; gap:0.9cqw; } .sx-n b { font:800 3.6cqw "Space Grotesk",sans-serif; color:#fff; line-height:1; }
+.sx-n span { font-size:1.53cqw; color:#c9d6e3; font-weight:700; } .sx-n small { display:block; font-weight:500; font-size:1.26cqw; color:#8fa3b8; }
+.sx-n em { margin-left:auto; font-style:normal; font:800 2.25cqw "Space Grotesk",sans-serif; text-align:right; color:#a9bccf; } .sx-n em small { font:500 1.26cqw system-ui,sans-serif; color:#8fa3b8; }
+.sx-sp { width:100%; height:5.4cqw; display:block; } .sx-ax { display:flex; justify-content:space-between; font-size:1.17cqw; color:#7f93a8; margin-top:-0.225cqw; }
+.sx-l { display:flex; flex-wrap:wrap; gap:0.45cqw 1.35cqw; font-size:1.44cqw; color:#a9bccf; } .sx-l b { color:#fff; }
+.sx-q { font-size:1.53cqw; color:var(--amber); text-decoration:none; } .sx-q:hover { text-decoration:underline; }
+.sx-m { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.125cqw; align-items:center; padding:0.9cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.71cqw; color:#e8eef5; }
+.sx-m b { font-weight:600; } .sx-m b small { display:block; font-weight:500; font-size:1.35cqw; color:#8fa3b8; } .sx-m span { display:flex; gap:0.675cqw; flex-wrap:wrap; justify-content:flex-end; }
+.sx-m .s { font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.04em; padding:0.27cqw 0.675cqw; border-radius:2px; color:#111; background:#3fdbe6; text-decoration:none; white-space:nowrap; }
+.sx-m .s.polymarket { background:#8fa8ff; } .sx-m .s.kalshi { background:#3ee88a; } .sx-m .s.alpha { background:var(--amber); }
+@media (max-width: 760px) { #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .sx-c { grid-template-columns:1fr; gap:8px; } .sx-card { padding:9px 10px; gap:6px; }
+  .sx-h b { font-size:14px; } .sx-h b small { font-size:11px; } .sx-st { font-size:9px; padding:2px 5px; } .sx-n b { font-size:26px; } .sx-n span { font-size:12px; } .sx-n small, .sx-n em small { font-size:10px; }
+  .sx-n em { font-size:16px; } .sx-sp { height:34px; } .sx-ax { font-size:10px; } .sx-l { font-size:12px; gap:3px 10px; } .sx-q { font-size:12px; }
+  .sx-m { font-size:13px; gap:8px; } .sx-m b small { font-size:11px; } .sx-m .s { font-size:10px; padding:2px 5px; } }
+#wr-ship .wr-sh { grid-template-columns:24.75cqw minmax(0,1fr) 10.125cqw 15.75cqw; padding:1.238cqw 0; font-size:1.912cqw; }
+#wr-ship .wr-sh b small { display:block; font-weight:500; font-size:1.395cqw; color:#8fa3b8; } #wr-ship .wr-sp { height:5.85cqw; } #wr-ship .wr-shm { font-size:1.688cqw; }
+@media (max-width: 760px) { #wr-ship .wr-sh { grid-template-columns:120px minmax(0,1fr) 56px 92px; font-size:13px; padding:8px 0; } #wr-ship .wr-sh b small { font-size:11px; } #wr-ship .wr-sp { height:30px; } #wr-ship .wr-shm { font-size:12px; } }
+.wr-fl { display:grid; grid-template-columns:1.15fr 1fr; gap:1.575cqw; align-items:center; } .wr-us { width:100%; display:block; }
+.wr-ul { font:700 15px "Space Grotesk",sans-serif; fill:#e8eef5; text-anchor:middle; paint-order:stroke; stroke:#071522; stroke-width:4px; letter-spacing:.05em; }
+.wr-up { font:800 24px "Space Grotesk",sans-serif; fill:#fff; text-anchor:middle; paint-order:stroke; stroke:#071522; stroke-width:5px; }
+.wr-fr { display:flex; flex-direction:column; gap:0.9cqw; } .wr-big span { display:block; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
+.wr-big b { font:800 3.375cqw "Space Grotesk",sans-serif; color:#fff; margin-right:0.9cqw; } .wr-big small { font-size:1.575cqw; font-weight:700; }
+.wr-pp b { font-size:2.25cqw; margin-right:0.675cqw; } .wr-pp.up b { color:#ff7a7a; } .wr-pp.down b { color:#3ee88a; }
+/* Nov 28 (James): GAS PRICES additions (year-ago, oil supply risk, traders' forecast, futures chart) */
+.wr-big small.gx-ya { display:block; font-size:1.35cqw; color:#a9bccf; font-weight:600; margin-top:0.225cqw; }
+.gx-risk { display:flex; flex-wrap:wrap; gap:0.45cqw 0.675cqw; align-items:center; } .gx-risk > span { flex:1 1 100%; font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; }
+.gx-risk small { flex:1 1 100%; font-size:1.17cqw; color:#7f93a8; } .gx-r { font-size:1.35cqw; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.3); border-radius:3px; padding:0.18cqw 0.585cqw; white-space:nowrap; }
+.gx-r.r { border-color:#ff7a7a; color:#ffb0b0; } .gx-r.a { border-color:#ffb347; color:#ffd08a; } .gx-r.y { border-color:#e6d36a; } .gx-r.g { border-color:rgba(62,232,138,.6); } .gx-r:hover { background:rgba(63,219,230,.06); }
+.gx-fc { display:grid; grid-template-columns:repeat(3,1fr); gap:1.125cqw; } .gx-fc a { display:block; text-decoration:none; color:#e8eef5; border:1px solid rgba(143,163,184,.22); border-radius:4px; padding:0.9cqw 1.125cqw; background:rgba(10,24,38,.55); }
+.gx-fc a:hover { border-color:#3fdbe6; } .gx-fc span { display:block; font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; }
+.gx-fc b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; color:#fff; margin:0.225cqw 0; } .gx-fc em { display:block; font-style:normal; font-weight:700; font-size:1.44cqw; color:#a9bccf; } .gx-fc small { display:block; font-size:1.26cqw; color:#8fa3b8; margin-top:0.225cqw; }
+.gx-n { font-size:1.35cqw; color:#8fa3b8; margin:0.45cqw 0 0; line-height:1.4; }
+@media (max-width: 760px) { .wr-big small.gx-ya { font-size:11px; } .gx-risk > span, .gx-risk small { font-size:10px; } .gx-r { font-size:11px; padding:1px 6px; }
+  .gx-fc { grid-template-columns:1fr; gap:6px; } .gx-fc a { padding:8px 10px; } .gx-fc span { font-size:10px; } .gx-fc b { font-size:22px; } .gx-fc em { font-size:12px; } .gx-fc small { font-size:11px; } .gx-n { font-size:11px; } }
+/* Nov 28 (James): GPU PRICES tab: market-implied monthly averages from Alpha Arcade, Kalshi and Polymarket */
+#wr-gpu .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+.gp-g { display:flex; gap:0.675cqw; flex-wrap:wrap; margin:0.45cqw 0; } .gp-g button { background:none; border:1px solid rgba(143,163,184,.35); color:#a9bccf;
+  font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.36cqw 1.012cqw; border-radius:3px; cursor:pointer; }
+.gp-g button.on { color:#3fdbe6; border-color:#3fdbe6; } .gp-ch { width:100%; display:block; }
+.gp-ch text { font:700 11px "Space Grotesk",sans-serif; fill:#8fa3b8; } .gp-ch .gp-v { fill:#e8eef5; font-size:10.5px; }
+.gp-k { display:flex; flex-wrap:wrap; gap:0.45cqw 1.575cqw; font-size:1.53cqw; color:#a9bccf; margin:0.225cqw 0 0.45cqw; } .gp-k i { display:inline-block; width:1.35cqw; height:1.35cqw; border-radius:50%; margin-right:0.45cqw; vertical-align:-0.18cqw; }
+.gp-t { width:100%; border-collapse:collapse; font-size:1.71cqw; } .gp-t th { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#8fa3b8; text-align:left; padding:0.45cqw 0.45cqw 0.45cqw 0; border-bottom:1px solid rgba(143,163,184,.25); }
+.gp-t td { padding:0.675cqw 0.45cqw 0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; vertical-align:top; } .gp-t td b { font-weight:800; }
+.gp-t td a { color:#e8eef5; text-decoration:none; } .gp-t td a:hover { color:#3fdbe6; } .gp-t td small { display:block; color:#8fa3b8; font-size:1.395cqw; }
+.gp-cw { position:relative; } .gp-hit { cursor:pointer; }
+.gp-tip { position:absolute; pointer-events:none; background:#0b1b2b; border:1px solid rgba(143,163,184,.45); border-radius:4px; padding:0.675cqw 1.125cqw; white-space:nowrap; box-shadow:0 4px 18px rgba(0,0,0,.6); z-index:3; border-color:#3fdbe6; }
+.gp-tip small { display:block; font-size:1.71cqw; color:#c9d6e3; } .gp-tip b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; }
+.gp-hit:hover { stroke:#fff; stroke-width:2.5; }   /* Nov 28 (James): bigger pop-up + a ring on the dot under the mouse */
+@media (max-width: 760px) { .gp-tip { padding:4px 8px; } .gp-tip small { font-size:11px; } .gp-tip b { font-size:17px; } }
+.gp-more { margin:0.9cqw 0 0.225cqw; background:none; border:1px solid rgba(63,219,230,.5); color:#3fdbe6; font:800 1.26cqw "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.45cqw 1.125cqw; border-radius:3px; cursor:pointer; }
+.gp-more:hover { background:rgba(63,219,230,.08); } @media (max-width: 760px) { .gp-more { font-size:11px; padding:5px 10px; } }
+.gp-t .na { color:#5d7186; } .gp-x { font-size:1.62cqw; color:#c9d6e3; line-height:1.45; margin:0.675cqw 0; } .gp-x b { color:#fff; }
+@media (max-width: 760px) {
+  #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-k span.gp-h { white-space:normal; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
+  .gp-t { font-size:13px; } .gp-t th { font-size:10px; } .gp-t td small { font-size:11px; } .gp-x { font-size:13px; }
+  .wr-c { font-size:11px; } .wr-det { position:fixed; inset:8% 4% auto; max-height:80vh; padding:12px; } .wr-det .lb, #wr-fuel .lb { font-size:11px; margin:10px 0 4px; }
+  #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .wr-x { font-size:20px; padding:2px 9px; } .wr-dh > b { width:34px; height:34px; font-size:14px; } .wr-bar { grid-template-columns:110px 1fr 30px; font-size:12px; gap:6px; } .wr-bar i { height:6px; }
+  .wr-ev { font-size:13px; padding-left:16px; } .wr-mk { font-size:13px; gap:6px; padding:6px 0; } .wr-mk .s { font-size:10px; padding:1px 4px; }
+  .wr-fl { grid-template-columns:1fr; } .wr-big span { font-size:10px; } .wr-big b { font-size:22px; } .wr-big small { font-size:12px; } .wr-pp b { font-size:16px; }
+}
+/* Nov 29 (James): gas PACE CHECK line */
+.gx-pace { margin:0 0 0.9cqw; font-size:1.44cqw; line-height:1.45; color:#c9d6e3; } .gx-pace b { color:#fff; }
+.gx-pace small { display:block; font-size:1.17cqw; color:#7f93a8; margin-top:0.225cqw; }
+@media (max-width: 760px) { .gx-pace { font-size:12px; margin-bottom:8px; } .gx-pace small { font-size:10px; } }
+/* Nov 29 (James): link from the homepage hub to the full page (/intel-hub.html) */
+.wr-open { margin-left:auto; font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; border:1px solid rgba(63,219,230,.5); border-radius:3px; padding:0.27cqw 0.9cqw; white-space:nowrap; }
+.wr-open:hover { background:rgba(63,219,230,.1); text-decoration:none; }
+.ih-page .wr-open { display:none; }
+@media (max-width: 760px) { .wr-open { font-size:11px; padding:3px 8px; } }
+/* Nov 29 (James): heat map trend (arrow + 24h change, 7-day line), every-area list on the full page, oil tanker table */
+.wr-tr { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.04em; margin-left:0.45cqw; white-space:nowrap; }
+.wr-tr.up { color:#ff7a7a; } .wr-tr.dn { color:#3ee88a; } .wr-tr.fl { color:#8fa3b8; }
+.wr-trl { width:100%; height:2.7cqw; display:block; }
+.wr-trd { display:flex; align-items:center; gap:1.35cqw; } .wr-trd svg { flex:1; height:4.5cqw; } .wr-trd span { font-size:1.62cqw; color:#c9d6e3; white-space:nowrap; } .wr-trd b { color:#fff; }
+.wr-all { margin-top:0.45cqw; } .wr-all .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:0.9cqw 0 0.45cqw; }
+.wr-ar { display:grid; grid-template-columns:4.5cqw minmax(0,1fr) 18cqw 12cqw; gap:1.35cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.14); cursor:pointer; font-size:1.71cqw; }
+.wr-ar:hover { background:rgba(255,255,255,.04); } .wr-ar > b { font:800 2.25cqw "Space Grotesk",sans-serif; text-align:right; }
+.wr-ar i { font-style:normal; font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.05em; margin-left:0.45cqw; } .wr-ar em { font-style:normal; text-align:right; } .wr-ar em .wr-tr { margin:0; font-size:1.35cqw; }
+.tk-h, .tk-r { display:grid; grid-template-columns:minmax(0,1.1fr) 0.8fr 0.7fr 0.7fr 1.4fr; gap:1.125cqw; align-items:center; }
+.tk-h { font:800 1.08cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#7f93a8; padding-bottom:0.45cqw; border-bottom:1px solid rgba(143,163,184,.2); }
+.tk-h span:not(:first-child), .tk-r > span, .tk-r > em { text-align:right; }
+.tk-r { padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); font-size:1.71cqw; } .tk-r b { font-weight:700; color:#fff; }
+.tk-r > span { font-weight:800; color:#fff; } .tk-r > span small { font-weight:500; color:#8fa3b8; font-size:1.17cqw; } .tk-r > span.u { color:#a9bccf; font-weight:600; }
+.tk-r > em { font-style:normal; font-weight:800; color:#a9bccf; } .tk-r > em.dn { color:#ff7a7a; } .tk-r > em.up { color:#3fdbe6; }
+.tk-sp { width:100%; height:2.7cqw; display:block; }
+@media (max-width: 760px) { .wr-tr { font-size:10px; } .wr-trl { height:18px; } .wr-trd svg { height:30px; } .wr-trd span { font-size:12px; }
+  .wr-all .lb { font-size:11px; } .wr-ar { grid-template-columns:32px minmax(0,1fr) 70px 70px; font-size:13px; gap:8px; } .wr-ar > b { font-size:15px; } .wr-ar i { font-size:9px; } .wr-ar em .wr-tr { font-size:10px; }
+  .tk-h { font-size:9px; } .tk-r { font-size:12px; gap:6px; } .tk-r > span small { font-size:9px; } .tk-sp { height:18px; } }

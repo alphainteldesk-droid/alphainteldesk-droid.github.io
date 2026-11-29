@@ -14,6 +14,11 @@ Nov 27 update (James): counting, price-target and live-vote markets are no longe
 the grade is Liquidity + Rules + Cushion (flip() below, shown on the site as "Cushion"): the average, rounded toward the
 weaker, and a very thin cushion (D) caps it at C. market_type() is still used for that filter. Every row also gets a "story" (story_keys): contracts that ride on the same news. The top 50 keeps one per story.
 
+Nov 29 update (James), v3: the grade is Rules + Cushion + Story (Story counts twice). Story = does one named news story decide it (A no, C yes).
+Liquidity left the letter (it's still the EXIT bar on every row): in our first 81 results the busiest order books missed
+most, so it was pulling good contracts down and propping risky ones up. Weekly AAA gas/diesel markets are a "Measured
+average", not a price path, so they can be listed again (6 of 6 paid out; Cushion covers how much they move).
+
 Public data only. Nothing here raises: a row that can't be graded keeps no "dz".
 """
 import math
@@ -32,6 +37,7 @@ PRICE = re.compile(r"bitcoin|\bbtc\b|ethereum|\beth\b|solana|\bxrp\b|dogecoin|\b
                    r"treasury|\byield\b|valuation|market cap|\bipo price\b|\bstock\b|\bshares?\b", re.I)
 LIVE = re.compile(r"eliminat|voted off|dancing with the stars|the voice|american idol|survivor|big brother|bachelor|"
                   r"love island|traitors|\bepisode\s+\d+", re.I)
+AVG = re.compile(r"\b(us |u\.s\. |national )?(gas|gasoline|diesel) prices? (this week|this month|on|at the end)|\baaa\b.*\b(gas|diesel)\b|\b(gas|diesel)\b.*\baaa\b", re.I)
 OFFICIAL = re.compile(r"\bcpi\b|inflation|jobs report|nonfarm|payrolls|unemployment rate|\bgdp\b|\bfed\b|fomc|"
                       r"interest rate|rate decision|bank of (canada|england|japan)|\becb\b|central bank|\bpce\b", re.I)
 
@@ -44,6 +50,8 @@ def market_type(r):
         return "D", "Live vote", "decided by a live vote or a judges' call on the night; these have missed most often for their price"
     if COUNT.search(t) or RANGE_OUT.search(o):
         return "D", "Count or range", "one more post, one more point or a few dollars can flip it; count and range markets are our most common miss"
+    if AVG.search(t):                                # Nov 29 (James): AAA weekly gas/diesel = a slow published average
+        return "B", "Measured average", "settled on a published average (AAA) that moves a cent or two a day; the Cushion check covers how much it moves"
     if PRICE.search(tc):
         return "D", "Price path", "rides on a price that can move fast (crypto, stocks, commodities); one bad day can end it"
     if OFFICIAL.search(t):
@@ -138,6 +146,22 @@ def same_story(a, b, ta=None, tb=None):
     return bool(wa and wb and len(wa & wb) / len(wa | wb) >= 0.6)
 
 
+# ---------------------------------------------------------------- story (v3, Nov 29)
+SCORE = re.compile(r"rotten tomatoes|metacritic|\bimdb\b|box office|opening weekend", re.I)   # a published score, not a headline
+def story_part(r):
+    """Nov 29 (James): does one news story decide this? Our first 81 results: all 33 contracts on a measured number with
+    no named person, company or country (weekly shipping traffic, AAA gas, review scores, token usage) paid out; the 48
+    tied to a named story paid out 71%, and all 14 misses were among them (4 on one Jensen Huang headline).
+    A = a measured number or a scheduled official release, C = rides on a named news story. -> (letter, name, text)."""
+    names = sorted(story_tokens(r))
+    if market_type(r)[1] in ("Scheduled official number", "Measured average") or SCORE.search(r.get("title") or ""):
+        return "A", "", "settled on a measured number or a scheduled official release, not on a headline"
+    if not names:
+        return "A", "", "settled on a measured number, with no single person, company or country in the news deciding it"
+    nm = " / ".join(names[:2])
+    return "C", nm, "rides on a news story (%s): one headline can flip it, so it needs more cushion than its price suggests" % nm
+
+
 # ---------------------------------------------------------------- the grade
 def grade(r):
     """-> r["dz"] = {"g", "parts": {"liq","rules","type","flip"}, "why": {...}, "type": name, "flip": {...}} or None."""
@@ -153,10 +177,15 @@ def grade(r):
         parts["flip"], why["flip"] = f["g"], f["t"]
     if "liq" not in parts or "rules" not in parts:
         return None
-    g = LET[math.floor(sum(N[v] for v in parts.values()) / len(parts))]   # Liquidity + Rules + Cushion, toward the weaker
+    sg, sname, stxt = story_part(r)                 # Nov 29 (James): v3 = Rules + Cushion + Story. Liquidity stays on the row
+    parts["story"], why["story"] = sg, stxt          # (EXIT bar) but is no longer in the letter: in our first 81 results the
+    used = [parts[k] for k in ("rules", "flip", "story") if k in parts]   # busiest books missed MOST (liquidity A paid 71%, D 100%)
+    used.append(sg)                                  # Nov 29 (James): Story counts twice. Named-story contracts paid 71% (all 14 misses),
+                                                     # so at best they reach B, and only with clear rules and a comfortable cushion
+    g = LET[math.floor(sum(N[v] for v in used) / len(used))]              # average, rounded toward the weaker
     if parts.get("flip") == "D" and N[g] > N["C"]:        # a very thin cushion caps the grade at C
         g = "C"
-    return {"g": g, "parts": parts, "why": why, "type": tname, "flip": f, "v": 2}
+    return {"g": g, "parts": parts, "why": why, "type": tname, "flip": f, "story_name": sname, "v": 3}
 
 
 # ---------------------------------------------------------------- exit watch
@@ -202,7 +231,7 @@ def apply(rows):
             except Exception as err:
                 print("Exit watch: %s skipped (%s)" % ((r.get("title") or "")[:30], err))
     from collections import Counter
-    print("DZ grade v2: %d of %d rows graded %s | types %s | flip %s" % (
+    print("DZ grade v3: %d of %d rows graded %s | types %s | flip %s" % (
         n, len(rows), dict(Counter(r["dz"]["g"] for r in rows if r.get("dz"))),
         dict(Counter(r["dz"]["type"] for r in rows if r.get("dz"))),
         dict(Counter((r["dz"]["flip"] or {}).get("lvl", "-") for r in rows if r.get("dz")))))

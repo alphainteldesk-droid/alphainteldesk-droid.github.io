@@ -121,7 +121,23 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
 
 
+_MONEY = re.compile(r"\$\s?(\d+(?:,\d{3})*(?:\.\d+)?)\s?(trillion|tn|t|billion|bn|b|million|mn|m|k)\b"
+                    r"|(?<![\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s?(trillion|billion|million)\b", re.I)
+_MULT = {"t": 1e12, "tn": 1e12, "trillion": 1e12, "b": 1e9, "bn": 1e9, "billion": 1e9, "m": 1e6, "mn": 1e6, "million": 1e6, "k": 1e3}
+
+
+def money(s):
+    """Nov 29: "$1.0T" = "$1T" = "1 trillion" -> " 1000000000000 " (Alpha "↑$1.0T" never lined up with "↑ $1T", and
+    "1.0T" split into the words "1" and "0t"). Only with a $ sign for the one-letter units, so "5 m" stays as it is."""
+    def rep(m):
+        num, unit = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        v = float(num.replace(",", "")) * _MULT[unit.lower()]
+        return " %d " % round(v)
+    return _MONEY.sub(rep, s or "")
+
+
 def words(s):
+    s = money(s)                                                       # Nov 29: $1.0T / $900B / $100K as one number
     s = re.sub(r"(\w)[\u2019'\u02bc]s\b", r"\1", s or "")          # Nov 28: possessive "Trump’s" -> "Trump" (curly apostrophe too)
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     for pat, rep in PHRASES:
@@ -135,8 +151,19 @@ def key_words(s):
 
 
 def numbers(s):
+    s = money(s)                                                       # Nov 29: same amount, same number
     s = re.sub(r"(?i)\((?:h\.?\s?r\.?|s\.?|h\.?\s?j\.?\s?res\.?)\s?\d+\)", " ", s or "")   # Nov 14: "(H.R.3633)" is a bill number
     return set(re.findall(r"(?<![a-z0-9])\d+(?:\.\d+)?(?![a-z0-9])", (s or "").lower().replace(",", "")))
+
+
+_MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_DATES = re.compile(r"\b" + _MONTHS + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s*,?\s*20\d\d)?\b|\b20[2-3]\d\b", re.I)
+
+
+def title_numbers(s):
+    """Nov 29: a title's thresholds, without its dates and years. "...hit ___ by December 31, 2026?" and "...hit __ by
+    December 31?" are the same ladder; years and dates are checked elsewhere (period_clash and the end-date gate)."""
+    return numbers(_DATES.sub(" ", s or ""))
 
 
 def same_word(a, b):
@@ -784,9 +811,9 @@ def score(a, e, alt_ok=False):
             return 0, [], {}
         name = 50 * (c[0] + c[1]) / 2
     else:
-        aw, an, best_j = set(key_words(a["title"])), numbers(a["title"]), 0.0
+        aw, an, best_j = set(key_words(a["title"])), title_numbers(a["title"]), 0.0
         for t in [e["title"], e.get("alt") or ""] + list((e.get("qs") or {}).values())[:8]:
-            ew, en = set(key_words(t)), numbers(t)
+            ew, en = set(key_words(t)), title_numbers(t)
             if not aw or not ew or (an and en and an != en):
                 continue                                        # different line or threshold
             both = {w for w in aw if any(same_word(w, x) for x in ew)}
@@ -804,7 +831,7 @@ def score(a, e, alt_ok=False):
         name = 50 * best_j
     if (PROPS & set(words(e["title"]))) and not (PROPS & set(words(a["title"]))):
         return 0, [], {}                                        # totals/spreads are a different market
-    an, en = numbers(a["title"]), numbers(e["title"])
+    an, en = title_numbers(a["title"]), title_numbers(e["title"])
     if sd and an and en and an != en:
         return 0, [], {}                                        # different line or threshold
     omap = {l: map_outcome(l, e["outcomes"], e.get("ends"), a["end"]) for l in a["outcomes"]}
@@ -866,6 +893,15 @@ def same_question(t1, t2):
     return len(k1) >= 2 and k1 == k2 and numbers(t1) == numbers(t2)
 
 
+def twin_question(a, e):
+    """Nov 29: the same question, either word for word (2+ key words) or, for a short title like "10.0 or above
+    earthquake before 2027?", the same key words AND the same rules text (Alpha copied Polymarket's rules)."""
+    if same_question(a["title"], e["title"]):
+        return True
+    k1, k2 = set(key_words(a["title"])), set(key_words(e["title"]))
+    return bool(k1) and k1 == k2 and numbers(a["title"]) == numbers(e["title"]) and rules_twin(a.get("rules"), e.get("rules")) >= 0.95
+
+
 def rules_twin(r1, r2):
     """0-1: how alike the opening of two rule texts is (Alpha Arcade often copies Polymarket's rules)."""
     c = lambda t: " ".join(words(t))[:260]
@@ -883,7 +919,7 @@ def best_match(a, events, idx, loose=False):
                 [label_date(k) for k in list(e["outcomes"])[:40]] if x]
         gap_s = min(abs(a["end"] - x) for x in ends) if a["end"] and ends else 0
         if gap_s > max(4 * 86400, away * 0.15) and not (
-                loose and gap_s <= LOOSE_DAYS * 86400 and same_question(a["title"], e["title"])) and not (
+                loose and gap_s <= LOOSE_DAYS * 86400 and twin_question(a, e)) and not (
                 gap_s <= 16 * 86400 and same_month(a["title"], e["title"])):   # Nov 28: monthly contracts settle days later
             continue                                   # Nov 14: for Alpha rows, word-for-word the same question still gets scored
         s, fl, om = score(a, e, alt_ok=loose)
@@ -1386,7 +1422,7 @@ def main():
         for name, evs in sites.items():
             s, fl, om, e = best_match(a, evs, idxs[name], loose=True)
             if name == "polymarket" and e and s >= 70 and any("end dates differ" in x for x in fl) \
-                    and same_question(a["title"], e["title"]) and rules_twin(a["rules"], e["rules"]) >= 0.9:
+                    and twin_question(a, e) and rules_twin(a["rules"], e["rules"]) >= 0.9:
                 mo = om.get(lead)                      # Nov 14: same question AND the same rules text = the same contract;
                 e_end = (label_date(mo) if mo else None) or (e.get("ends") or {}).get(mo) or e["end"]
                 if e_end:                              # only the listed end date differs, so line this row up on Polymarket's date

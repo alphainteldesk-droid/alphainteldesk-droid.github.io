@@ -102,7 +102,7 @@ def grades(x):
 
 
 RESULT_COLS = ["site", "title", "outcome", "side", "price", "days", "close", "g", "liq", "rules", "g2", "type_g", "flip_g",
-               "type", "story", "chop_max", "won", "settled_at"]
+               "type", "story", "chop_max", "won", "settled_at", "g3", "story_g"]
 
 
 def grades2(x):
@@ -111,8 +111,13 @@ def grades2(x):
     if not z.get("g"):
         return {}
     p = z.get("parts") or {}
-    return {"g2": z["g"], "tg": p.get("type", "-"), "fg": p.get("flip", "-"), "ty": z.get("type") or "",
-            "sto": (x.get("story") or {}).get("name") or ""}
+    out = {"tg": p.get("type", "-"), "fg": p.get("flip", "-"), "ty": z.get("type") or "",
+           "sto": (x.get("story") or {}).get("name") or ""}
+    if z.get("v") == 3:                               # Nov 29 (James): v3 (Rules + Cushion + Story) is counted on its own,
+        out.update(g3=z["g"], sg=p.get("story", "-"), lq=p.get("liq", "-"))   # never mixed into the v2 cards
+    else:
+        out["g2"] = z["g"]
+    return out
 
 
 def bucket(days):
@@ -152,8 +157,9 @@ def main():
                 st["open"][k]["cm"] = max(sw, st["open"][k].get("cm", 0))
             if "g" not in st["open"][k]:              # Nov 17: contracts logged before grades were saved get today's grade
                 st["open"][k].update(grades(x), gl=1)
-            if "g2" not in st["open"][k] and x.get("dz"):   # Nov 27: same for DZ Grade v2 (marked g2l = graded later)
-                st["open"][k].update(grades2(x), g2l=1)
+            if "g3" not in st["open"][k] and (x.get("dz") or {}).get("v") == 3:   # Nov 29: v3 for contracts already listed
+                g3 = grades2(x)                                                   # (g3l = graded later); their v2 grade stays
+                st["open"][k].update(g3=g3["g3"], sg=g3["sg"], lq=g3["lq"], g3l=1)
             continue
         if k in st.get("done", {}):
             continue
@@ -224,8 +230,11 @@ def main():
             cg["won"] += won
             cg["pl"] += v["r"] / 100 if won else -1.0
         cost = v["a"] + (v.get("f") or 0)                # Nov 27: what you paid per contract, for the break-even line
-        if not v["px"] and v.get("g2"):           # Nov 27: results by DZ Grade v2, by market type and by flip risk
-            for name, key in (("by_grade2", v["g2"]), ("by_type", v.get("ty") or "?"), ("by_flip", v.get("fg") or "-")):
+        if not v["px"] and (v.get("g2") or v.get("g3")):   # Nov 27: results by DZ Grade v2, by market type and by flip risk
+            for name, key in (("by_grade2", v.get("g2")), ("by_type", v.get("ty") or "?"), ("by_flip", v.get("fg") or "-"),
+                              ("by_grade3", v.get("g3")), ("by_story", v.get("sg")), ("by_liq3", v.get("lq"))):
+                if not key:
+                    continue                      # Nov 29: v3 buckets only for contracts graded by v3
                 a = st.setdefault(name, {}).setdefault(key, {"n": 0, "won": 0, "pl": 0.0, "cost": 0.0})
                 a["n"] += 1
                 a["won"] += won
@@ -234,7 +243,7 @@ def main():
         if not v["px"]:                           # Nov 27 (James): keep every settled contract with its details, so we can
             st.setdefault("results", []).insert(0, [   # test which signals really predict a miss (only totals were kept)
                 k.split("|")[0], v["t"][:60], v["o"][:30], v["s"], v["a"], round(v["d"], 1), v["c"][:10], v.get("g"), v.get("lg"),
-                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now)])
+                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now), v.get("g3"), v.get("sg")])
         settled += 1
         paid += won
         if not won:
@@ -263,9 +272,10 @@ def main():
                            "ret": round(100 * g["pl"] / g["n"], 2)} for k, g in sorted((st.get("by_chop") or {}).items()) if g["n"]}
     rnd = lambda g: {"n": g["n"], "won": g["won"], "pct": round(100 * g["won"] / g["n"], 1), "ret": round(100 * g["pl"] / g["n"], 2),
                      "be": round(g["cost"] / g["n"], 1)}       # be = average price paid incl. fee = the % you need to break even
-    for name in ("by_grade2", "by_type", "by_flip"):
+    for name in ("by_grade2", "by_type", "by_flip", "by_grade3", "by_story", "by_liq3"):
         summ[name] = {k: rnd(g) for k, g in sorted((st.get(name) or {}).items()) if g["n"]}
-    summ["waiting_by_grade2"] = dict(__import__("collections").Counter(v.get("g2", "?") for v in st["open"].values() if not v["px"]))
+    summ["waiting_by_grade2"] = dict(__import__("collections").Counter(v.get("g2", "?") for v in st["open"].values() if not v["px"] and "g2" in v))
+    summ["waiting_by_grade3"] = dict(__import__("collections").Counter(v["g3"] for v in st["open"].values() if not v["px"] and v.get("g3")))
     summ["waiting_by_grade"] = dict(__import__("collections").Counter(v.get("g", "?") for v in st["open"].values() if not v["px"]))
     if st.get("removed"):
         summ["removed"] = st["removed"]               # Nov 21: results taken out (shown on the page, so it's open about it)
