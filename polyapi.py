@@ -7,6 +7,7 @@
 #   4. and if BOTH event lists refuse (seen Nov 12: 406 on both), rebuilds events from the /markets list,
 #      which kept working: markets are grouped by the event each one belongs to.
 # Used by match_markets.py (Gap Scanner, Movers) and make_markets.py (New markets).
+import gzip
 import json
 import time
 import urllib.error
@@ -14,7 +15,8 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://gamma-api.polymarket.com"
-HEADERS = {"User-Agent": "AlphaIntelDesk/1.0 (+https://alphainteldesk.com)", "Accept": "application/json"}
+HEADERS = {"User-Agent": "AlphaIntelDesk/1.0 (+https://alphainteldesk.com)", "Accept": "application/json",
+           "Accept-Encoding": "gzip"}   # Nov 29: Polymarket sends /events pages over 50 only compressed ("gzip_required" = the 406 since Nov 12)
 _mode = {"keyset": True, "events": True}   # remembers within one run which lists work
 
 
@@ -24,7 +26,10 @@ def get(url):
         req = urllib.request.Request(url, headers=HEADERS)
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                body = r.read()
+                if body[:2] == b"\x1f\x8b":                 # compressed (gzip): unpack before reading the JSON
+                    body = gzip.decompress(body)
+                return json.loads(body.decode("utf-8"))
         except urllib.error.HTTPError as err:
             if err.code != 429 or attempt == 3:
                 raise
