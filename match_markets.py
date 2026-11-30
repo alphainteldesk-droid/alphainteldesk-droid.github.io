@@ -648,7 +648,7 @@ SOURCES = [
     ("BLS", "gov", r"bureau of labor statistics|\bbls\b"), ("BEA", "gov", r"bureau of economic analysis|\bbea\b"),
     ("Federal Reserve", "gov", r"federal reserve|\bfomc\b"), ("US Treasury", "gov", r"treasury"),
     ("Census Bureau", "gov", r"census bureau"), ("Congress", "gov", r"congress\.gov|clerk of the house|senate\.gov|library of congress|resolution source: (?:the )?us senate|resolution source:[^.]*united states congress"),
-    ("Federal Register", "gov", r"federal register"), ("NOAA / NWS", "gov", r"\bnoaa\b|national weather service"),
+    ("Federal Register", "gov", r"federal register"), ("NOAA / NWS", "gov", r"\bnoaa\b|national weather service|national oceanic and atmospheric|aviationweather|aviation weather center"),
     ("Binance", "crypto", r"binance"), ("Coinbase", "crypto", r"coinbase"), ("CoinGecko", "crypto", r"coingecko"),
     ("CoinMarketCap", "crypto", r"coinmarketcap"), ("Kraken", "crypto", r"kraken"), ("Chainlink", "crypto", r"chainlink"),
     ("Pyth", "crypto", r"\bpyth\b"), ("Yahoo Finance", "data", r"yahoo finance"),
@@ -671,7 +671,7 @@ SOURCES = [
     ("OpenAI", "data", r"resolution source: openai|official (?:information|announcements?) from openai"),
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
-    ("LMArena", "data", r"lm ?arena|resolution source for this market is the arena"),
+    ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
     ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board"),
     ("BBC", "news", r"\bbbc\b"), ("Prime Minister's Office", "gov", r"prime minister's office|resolution source: prime minister of"),
     ("Office of the Presidency", "election", r"office of the presidency"),
@@ -683,7 +683,7 @@ SOURCES = [
     ("Tesla", "data", r"resolution source: tesla|official (?:information|announcements?) from tesla|statements and materials from tesla"),
     ("National Archives", "gov", r"national archives"), ("USGS", "gov", r"\busgs\b|geological survey"),
     ("AAA", "data", r"published by aaa|gasprices\.aaa"), ("NBER", "data", r"\bnber\b|national bureau of economic research"),
-    ("White House", "gov", r"resolution source: (?:the )?white house"), ("New York Times", "news", r"new york times|nytimes"),
+    ("White House", "gov", r"resolution source: (?:the )?white house|resolution source: donald trump|public statements from donald trump|official information from the trump administration"), ("New York Times", "news", r"new york times|nytimes"),
     ("Hits Daily Double", "data", r"hits ?daily ?double"), ("Miss Universe Org", "data", r"miss universe organization"),
     ("Governing league", "sports", r"resolution source: the governing league"),
     ("Exchange listing", "data", r"official company filings|exchange.s official listing page|resolution source:[^.]*\bnyse\b"),
@@ -707,6 +707,13 @@ SOURCES = [
     ("NZ Governor-General", "gov", r"governor-general of new zealand|department of the prime minister and cabinet"),
     ("Swedish Social Democrats", "gov", r"swedish social democratic party"),
     ("State election office", "election", r"resolution source:[^.]*\b(?:[a-z]+ )+secretary of state|board of state canvassers"),
+    # Nov 30 grade check (unrecognised wording in fine_watch.json; Statistics Canada held back: Polymarket names Trading Economics):
+    ("The Weather Company", "data", r"the weather company"), ("Critics Choice Awards", "data", r"critics choice"),
+    ("Humanity's Last Exam", "data", r"last exam leaderboard|agi\.safe\.ai|lastexam\.ai"), ("XTracker", "data", r"xtracker"),
+    ("Roll Call", "news", r"resolution source(?: for this market)?(?: is|:) roll call|rollcall\.com"),
+    ("RealClearPolling", "data", r"realclear ?polling|realclearpolitics"), ("Silver Bulletin", "data", r"silver bulletin"),
+    ("VoteHub", "data", r"votehub"), ("Company earnings materials", "data", r"official company earnings materials"),
+    ("arXiv / IACR", "data", r"\barxiv\b|\biacr\b|eprint archive"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
