@@ -224,6 +224,22 @@ def normal(key, min_points=12):
     return xs[len(xs) // 2]
 
 
+def normal_tod(key, min_points=12, window_h=1.5):
+    """Dec 1 (James): 'normal' for this time of day (readings within +-1.5 h of now's clock hour, any day).
+    Gulf flights run ~11 at 2 AM ET and ~0 at 4 PM ET, so one all-day median made nights look alarming.
+    Falls back to the all-day median until there are enough same-time readings."""
+    hr = (NOW % 86400) / 3600
+    xs = sorted(v for t, v in hist["obs"].get(key, []) if NOW - t > 7200
+                and min(abs((t % 86400) / 3600 - hr), 24 - abs((t % 86400) / 3600 - hr)) <= window_h)
+    return xs[len(xs) // 2] if len(xs) >= min_points else normal(key, min_points)
+
+
+def recent_avg(key, cur, mins=70):
+    """Dec 1 (James): average of this run and the runs in the last ~70 min, so one plane passing can't swing the bar."""
+    xs = [v for t, v in hist["obs"].get(key, []) if NOW - t <= mins * 60] + [cur]
+    return sum(xs) / len(xs)
+
+
 def unusual(cur, base, floor=1.0):
     """0..1: how far above normal. 1x -> 0, 3x -> 1 (log scale). floor keeps tiny baselines from exploding."""
     if base is None:
@@ -233,14 +249,17 @@ def unusual(cur, base, floor=1.0):
 
 
 # ---------------------------------------------------------------- 1. military flights (every run, ~1 s)
-ac, seen = [], set()
-for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"):
+ac, seen, per_feed = [], set(), {}
+# Dec 1 (James): airplanes.live added as a third free feed (more receivers, same open ADS-B data)
+for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil", "https://api.airplanes.live/v2/mil"):
     d = get(u, 25, tries=1)
-    for a in (d or {}).get("ac") or []:
-        if a.get("lat") is None or a.get("hex") in seen:
+    got = [a for a in (d or {}).get("ac") or [] if a.get("lat") is not None]
+    per_feed[u.split("/")[2]] = len(got) if d else "fail"
+    for a in got:
+        if a.get("hex") in seen:
             continue
         seen.add(a.get("hex")); ac.append(a)
-print("WR flights:", len(ac), "military aircraft with a position")
+print("WR flights:", len(ac), "military aircraft with a position", per_feed)
 flights = {}
 for h in HOTSPOTS:
     near = [a for a in ac if any(b[0] <= a["lat"] <= b[1] and b[2] <= a["lon"] <= b[3] for b in h["boxes"])]
@@ -595,8 +614,12 @@ if oilchg is not None:
     remember("g:oilabs", round(abs(oilchg), 2))
 for h in HOTSPOTS:
     i = h["id"]
-    c = {"flights": flights[i]["w"], "radar": len(radar[i]), "trends": len(trends.get(i) or []),
+    c = {"flights": round(recent_avg(i + ":flights", flights[i]["w"]), 1), "radar": len(radar[i]), "trends": len(trends.get(i) or []),
          "markets": abs((mk[i]["big"] or {}).get("move") or 0)}
+    fh = [v for t, v in hist["obs"].get(i + ":flights", [])]
+    if len(fh) >= 100 and not any(fh) and not flights[i]["w"]:
+        del c["flights"]                                     # Dec 1 (James): no plane ever seen here (Red Sea): the bar can't speak, leave it out
+        flights[i]["dark"] = True
     if i in news:
         c["news"] = news[i]["day"]
     drops = [1 - choke[n]["ma7"] / choke[n]["normal90"] for n in h["choke"] if n in choke and choke[n]["normal90"]]
@@ -605,7 +628,8 @@ for h in HOTSPOTS:
     if h["oil"] and oilchg is not None:
         c["oil"] = max(0.0, oilchg)                          # oil up today, % (a fall counts as calm)
     cur[i] = c
-    for k in ("flights", "radar", "trends"):
+    remember(i + ":flights", flights[i]["w"])               # raw reading (smoothing is applied when scoring)
+    for k in ("radar", "trends"):
         remember(i + ":" + k, c[k])
     mk_norm[i] = normal(i + ":markets")                  # Nov 27: each region's usual biggest daily move
     remember(i + ":markets", c["markets"])
@@ -635,12 +659,25 @@ for h in HOTSPOTS:
             level, u = clamp(c[k] / FLOOR["oil"]), clamp((c[k] - 1) / 4)  # +1% = 0, +5% = 1
             if oil_norm is not None and c[k] > 0:                      # Nov 27: and vs a usual day's oil move
                 u = min(u, unusual(c[k], oil_norm, floor=0.75)) if c[k] < 5 else u
+        elif k == "flights":
+            u = unusual(c[k], normal_tod(i + ":flights"))
         else:
             u = unusual(c[k], normal(i + ":" + k))
             if u is None:
                 calib.append(k); u = level * 0.5                       # until we know "normal", lean on the level
         parts[k] = round(100 * ((1 - MIX) * level + MIX * u))
         us[k] = u
+    # Dec 1 (James): cross-check a flight spike against a different kind of evidence. Backed by conflict news or Conflict
+    # Radar running above normal = "confirmed by news"; not backed = the flight bar counts at half.
+    fcheck = None
+    if us.get("flights", 0) >= 0.5:
+        nr = (news[i]["day"] + 5) / (news[i]["normal"] + 5) if i in news else 0
+        if nr >= 1.3 or (us.get("radar") or 0) >= 0.3:
+            fcheck = "confirmed by news"
+        else:
+            fcheck = "not backed by news yet, counted at half"
+            parts["flights"] = round(parts["flights"] / 2)
+    flights[i]["check"] = fcheck
     wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) for k in parts}
     score = round(sum(parts[k] * wt[k] for k in parts) / sum(wt.values())) if parts and sum(wt.values()) else 0
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
@@ -652,7 +689,8 @@ for h in HOTSPOTS:
     f = flights[i]
     if f["n"]:
         nt = ", ".join("%d %s%s" % (v, k, "s" if v > 1 else "") for k, v in sorted(f["notable"].items(), key=lambda kv: -kv[1]))
-        why.append({"k": "flights", "t": "%d military aircraft broadcasting near the region%s" % (f["n"], (" incl. " + nt) if nt else ""),
+        why.append({"k": "flights", "t": "%d military aircraft broadcasting near the region%s%s" % (f["n"], (" incl. " + nt) if nt else "",
+                    (" · " + f["check"]) if f.get("check") else ""),
                     "u": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"])})
     if i in news:
         r = (news[i]["day"] + 5) / (news[i]["normal"] + 5)
