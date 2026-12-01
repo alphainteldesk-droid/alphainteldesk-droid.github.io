@@ -54,7 +54,7 @@
   var lk = function (u, t) { return u ? '<a href="' + E(u) + '" target="_blank" rel="noopener">' + t + '</a>' : t; };
   function chips(h) {
     var p = h.parts || {};
-    return Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) { return SIG[k] + ' <b>' + p[k] + '</b>'; }).join(' &middot; ');
+    return Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) { return SIG[k] + ' <b>' + p[k] + '</b>'; }).join(' &middot; ') + ' <small>(each out of 100)</small>';
   }
   /* Nov 29 (James): which way each area is moving (warroom.py saves the score every run): arrow + 24 h change, 7-day line */
   function trTag(h) {
@@ -83,8 +83,12 @@
   function detail(id) {
     var h = ALL.filter(function (x) { return x.id === id; })[0], d = document.getElementById('wr-det'); if (!h) return;
     var c = COL[h.level] || COL.CALM, p = h.parts || {}, L = h.lift || {};
+    /* Dec 1 (James): bars are 0-100 ratings, not counts. Show the real count under the name so "70" isn't read as 70 planes */
+    var f = h.flights || {}, nw = h.news || {}, RAW = {
+      flights: f.n != null ? f.n + ' plane' + (f.n === 1 ? '' : 's') + ' now' : '',
+      news: nw.day != null ? Number(nw.day).toLocaleString('en-US') + ' events today' : '' };
     var bars = Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) {
-      return '<div class="wr-bar"><span>' + SIG[k] + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '</em></div>'; }).join('') +
+      return '<div class="wr-bar"><span>' + SIG[k] + (RAW[k] ? '<small>' + RAW[k] + '</small>' : '') + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '<small>/100</small></em></div>'; }).join('') +
       (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#ff8a8a"></b></i><em>+' + L.fear + '</em></div>' : '') +
       (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#d4b06a"></b></i><em>+' + L.date + '</em></div>' : '');
     var ev = (h.why || []).map(function (w) { return '<li>' + lk(w.u, E(w.t)) + '</li>'; }).join('');
@@ -96,7 +100,7 @@
       ' <span style="color:' + c + '">' + h.level + '</span></div><div class="wr-w">' + (h.level === 'EMERGING' ? 'New dot: two or more signals are pointing here.' : 'Score out of 100, from the signals below.') + '</div></div></div>' +
       ((h.trend || {}).spark && h.trend.spark.length ? '<p class="lb">LAST 7 DAYS (DAILY AVERAGE, THEN NOW)</p><div class="wr-trd">' + trLine(h, 300, 40) + '<span>' +
         (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
-      '<p class="lb">WHAT GOES INTO THE SCORE</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
+      '<p class="lb">WHAT GOES INTO THE SCORE</p><p class="wr-w">Each bar rates one signal from 0 to 100 by how unusual it is for this area. They are ratings, not counts.</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
       '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h);
     d.hidden = false; d.scrollTop = 0;
   }
