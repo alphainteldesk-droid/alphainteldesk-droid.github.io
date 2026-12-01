@@ -2,7 +2,14 @@ name: Telegram daily digest
 on:
   schedule:
       - cron: "0 10 * * *"     # starts early on purpose (GitHub often runs schedules 45+ min late); the wait step below posts at 7:00 AM New York time
-  workflow_dispatch:           # manual run posts right away
+  workflow_dispatch:           # manual run posts right away. Dec 1 (James): a Claude scheduled task starts it at 7:00 AM ET,
+                               # because GitHub has been starting the schedule 6-13 hours late. The check below stops a second post.
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: telegram-digest       # never two at once: a second run waits, then sees today's post and skips
+  cancel-in-progress: false
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -13,9 +20,29 @@ jobs:
         run: |
           target=$(TZ=America/New_York date -d 'today 07:00' +%s); now=$(date +%s)
           if [ "$now" -lt "$target" ]; then echo "Waiting $(( (target-now)/60 )) min"; sleep $((target-now)); fi
+      - name: Skip if today's digest already went out (only one post per New York day)
+        id: once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list -R "$GITHUB_REPOSITORY" -w telegram-digest.yml -s success -L 30 --json createdAt,databaseId > runs.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          et = ZoneInfo("America/New_York")
+          today = datetime.now(et).date()
+          me = int(os.environ["GITHUB_RUN_ID"])
+          done = [r for r in json.load(open("runs.json")) if r["databaseId"] != me and
+                  datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")).astimezone(et).date() == today]
+          print("skip=%s" % ("true" if done else "false"))
+          PY
+          cat "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4   # after the wait, so the digest uses the freshest data
         with:
           ref: main
+        if: steps.once.outputs.skip != 'true'
       - run: python3 post_telegram.py
+        if: steps.once.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

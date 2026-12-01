@@ -951,6 +951,7 @@
   .hx-net { display:flex !important; align-items:center; gap:12px; }
   .hx-net b { font:800 2.3rem "Space Grotesk",system-ui,sans-serif; color:var(--amber); text-shadow:0 0 14px rgba(255,179,71,.45); }
   .hx-net span { color:var(--muted); font-size:.85rem; line-height:1.3; } .hx-net em { font-style:normal; color:#3ee88a; }
+  .hx-real { margin-top:6px; color:var(--muted); font-size:.84rem; } .hx-real b { color:#c9d3dc; font-family:"Space Grotesk",system-ui,sans-serif; }
   .hx-more { margin-top:10px; border-top:1px dashed rgba(143,163,184,.25); }
   .hx-more span { display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:.86rem; color:#c9d3dc; }
   .hx-more em { font-style:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hx-more b { font-family:"Space Grotesk",system-ui,sans-serif; color:var(--amber); }
@@ -1095,6 +1096,7 @@
     <span class="hx-o" id="hx-o"></span>
     <span class="hx-px" id="hx-px"></span>
     <span class="hx-net"><b id="hx-net">—</b><span>gap after fees<br><em id="hx-gr"></em></span><span class="hx-chart" id="hx-chart"></span></span>
+    <span class="hx-real" id="hx-real"></span>
     <span class="hx-more" id="hx-more"></span>
     <span class="hx-foot">Open the Gap Scanner &rarr; <small>Not guaranteed: always check both sites' rules.</small></span>
   </a>
@@ -1117,6 +1119,9 @@
         '</b><small>' + (v == null ? 'not listed' : lo ? 'cheapest' : hi ? 'highest' : '') + '</small></span>'; }).join('');
     document.getElementById('hx-net').textContent = g.net.toFixed(1) + '¢';
     document.getElementById('hx-gr').textContent = g.grade ? 'Rules graded ' + g.grade : '';
+    var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
+    document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
+      '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
     document.getElementById('hx-card').href = '/gap-scanner.html#g=' + gkey(g);
     document.getElementById('hx-more').innerHTML = gs.slice(1, 3).map(function (x) {
       return '<span><em>' + e(x.title) + '</em><b>' + x.net.toFixed(1) + '¢</b></span>'; }).join('');

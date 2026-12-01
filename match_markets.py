@@ -232,6 +232,10 @@ def load_alpha():
             continue
         opts = m.get("options") or []
         vol = float(m.get("volume") or 0)
+        # Dec 1 (James): Alpha's top-level "volume" is 0 on most multi-answer markets (43 of 145, incl. its busiest,
+        # Anthropic valuation); the real total is the sum of the answers' volumes. Without this, those markets
+        # failed the $50 volume floor and never reached the Gap Scanner.
+        vol = max(vol, sum(float(o.get("volume") or 0) for o in opts))
         if not vol and not m.get("twentyFourHrVolume") and not any(o.get("volume") for o in opts):
             opts = [dict(o, yesProb=None) for o in opts]   # Nov 28: never traded: the listed price is only the starting price
         elif vol < 100 or (vol < 2000 and not m.get("twentyFourHrVolume")):
@@ -1068,7 +1072,8 @@ def alpha_trades(alpha):
     for a in alpha:
         u, v = a["url"], a["volume"]
         old = st.get(u) or {}
-        traded = a["volume24h"] > 0 or (old and v > old.get("vol", 0) + 0.5)
+        # Dec 1: a total that was read as 0 (Alpha's multi-answer markets, see load_alpha) is a new baseline, not a trade
+        traded = a["volume24h"] > 0 or (old and old.get("vol", 0) > 0 and v > old["vol"] + 0.5)
         last = now if traded else old.get("last", now - 24 * 3600)
         out[u] = {"last": round(last), "vol": round(v, 2)}
     json.dump(out, open("alpha_trades.json", "w"), separators=(",", ":"))

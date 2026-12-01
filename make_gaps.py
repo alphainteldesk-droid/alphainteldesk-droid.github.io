@@ -22,8 +22,8 @@ MIN_NET_GAP = 1.0                     # points left after estimated fees
 MIN_VOLUME = {"alpha": 50, "polymarket": 5000, "kalshi": 500}   # $ / $ / contracts traded
 MAX_SPREAD = 10                       # Nov 14: cents between best bid and ask; wider = the midpoint is not a price anyone can trade
 MIN_HOURS_LEFT = 2                    # markets about to close move too fast to compare
-TOP = 10
-MIN_ALPHA_ROWS = 4                    # Alpha Arcade is our edge: keep at least this many Alpha rows in the top 10
+TOP = 12                              # Dec 1 (James): 10 -> 12 so the extra Alpha rows don't push out Polymarket-Kalshi gaps
+MIN_ALPHA_ROWS = 6                    # Alpha Arcade is our edge: keep up to this many Alpha rows (2c+ after fees) in the top 12 (Dec 1: 4 -> 6)
 # James, Nov 8: gaps priced on ALL THREE sites come first (tagged all3); two-site gaps fill in after them,
 # so the homepage box is always full and the full page shows "On all 3 sites" then "More price gaps (2 sites)".
 
@@ -150,6 +150,7 @@ def lean_ok(row):
 
 _BOOKS = {}
 ALPHA_RESERVED_MIN = 2.0               # Nov 21 (James): an Alpha gap only gets the reserved spot at 2c+ after fees
+MIN_TOP_FILL = 100                     # Dec 1 (James): the top gap must be fillable for $100+ at real prices
 MIN_BOOK_USD = 10                      # Nov 21: Alpha book price must have at least $10 of orders behind it
 
 
@@ -520,15 +521,37 @@ def main():
     # Nov 29 (James) STANDING RULE: the day's biggest gap at the top of the homepage (and the Gap Scanner) includes Alpha
     # Arcade whenever it can: the best gap where Alpha is the cheap or the expensive side, at the same 2c+ after fees an
     # Alpha row needs for its reserved spot, and not one the order books show can't be traded right now ($0), goes first.
+    # Dec 1 (James): the top spot goes to the best gap a trader can ACTUALLY take, not the best midpoint gap: it needs
+    # $MIN_TOP_FILL+ fillable at real buy/sell prices (when the books were read), and is ranked by the real average gap
+    # over that size (fill["avg"]). An Alpha Arcade gap also needs an Alpha trade in the last 24 h (a stale Alpha price
+    # can look like a 20c+ gap). Order of the rest of the board is unchanged.
+    try:
+        last = json.load(open("alpha_trades.json"))
+    except Exception:
+        last = {}
+    def real_gap(x):
+        fl = x.get("fill")
+        if not fl:
+            return x["net"]                            # books not read: midpoint gap after fees is all we have
+        return fl["avg"] if fl.get("avg") is not None else fl.get("exec") or 0
+    def top_ok(x):
+        fl = x.get("fill")
+        return not fl or (fl.get("usd") or 0) >= MIN_TOP_FILL
     al = [x for x in g if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
-          and x.get("net", 0) >= ALPHA_RESERVED_MIN and not (x.get("fill") and not x["fill"].get("usd"))]
+          and x.get("net", 0) >= ALPHA_RESERVED_MIN and top_ok(x)
+          and n.timestamp() - (last.get(x["urls"].get("alpha"), {}).get("last") or 0) <= 24 * 3600]
     if al:
-        top = max(al, key=lambda x: x["net"])
+        top = max(al, key=real_gap)
+        print("Gaps: top gap = Alpha Arcade gap %s / %s, %.1fc after fees, %.1fc at real prices" % (
+            top["title"][:40], top["outcome"][:20], top["net"], real_gap(top)))
+    else:
+        ok = [x for x in g if top_ok(x)]
+        top = max(ok, key=real_gap) if ok else (g[0] if g else None)
+        print("Gaps: no tradeable Alpha Arcade gap at %.0fc+ after fees; top gap = %s, %.1fc at real prices" % (
+            ALPHA_RESERVED_MIN, (top or {}).get("title", "-")[:40], real_gap(top) if top else 0))
+    if top:
         g.remove(top)
         g.insert(0, top)
-        print("Gaps: top gap = Alpha Arcade gap %s / %s, %.1fc after fees" % (top["title"][:40], top["outcome"][:20], top["net"]))
-    else:
-        print("Gaps: no Alpha Arcade gap at %.0fc+ after fees, top gap is the biggest overall" % ALPHA_RESERVED_MIN)
     try:                                             # price change per site since the last update (shown as ▲ / ▼)
         old = {(o["title"], o["outcome"]): o["prices"] for o in json.load(open("gaps.json")).get("gaps", [])}
     except Exception:
