@@ -100,7 +100,7 @@
       ' <span style="color:' + c + '">' + h.level + '</span></div><div class="wr-w">' + (h.level === 'EMERGING' ? 'New dot: two or more signals are pointing here.' : 'Score out of 100, from the signals below.') + '</div></div></div>' +
       ((h.trend || {}).spark && h.trend.spark.length ? '<p class="lb">LAST 7 DAYS (DAILY AVERAGE, THEN NOW)</p><div class="wr-trd">' + trLine(h, 300, 40) + '<span>' +
         (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
-      '<p class="lb">WHAT GOES INTO THE SCORE</p><p class="wr-w">Each bar rates one signal from 0 to 100 by how unusual it is for this area. They are ratings, not counts.</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
+      '<p class="lb">WHAT GOES INTO THE SCORE</p><p class="wr-w" style="text-align:center">Each bar rates one signal from 0 to 100 by how unusual it is for this area. They are ratings, not counts.</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
       '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h);
     d.hidden = false; d.scrollTop = 0;
   }
