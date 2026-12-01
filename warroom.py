@@ -760,6 +760,7 @@ for h in HOTSPOTS:
                 "raw_score": raw_score, "raw_level": raw, "strong": strong, "baseline_days": bdays,
                 "why": why, "calibrating": calib, "markets": mk[i], "flights": f, "news": news.get(i), "trends": trends.get(i) or [],
                 "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date},
+                "radar_n": len(radar[i]), "oil_w": h["oil"], "choke": h["choke"],   # Dec 1 (James): for the plain-English bar notes
                 "local": gd_local.get(i) or []})            # Nov 29 (James): local press reports from GDELT's files
 hot.sort(key=lambda x: -x["score"])
 

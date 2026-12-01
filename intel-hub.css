@@ -54,6 +54,7 @@
 .wr-bar i { height:1.012cqw; background:rgba(143,163,184,.15); border-radius:2px; overflow:hidden; } .wr-bar i b { display:block; height:100%; background:var(--amber); }
 .wr-bar em { font-style:normal; text-align:right; font-weight:700; } .wr-bar em small { font-weight:400; color:#7f93a8; font-size:.75em; }
 .wr-bar span small { display:block; font-size:.78em; color:#7f93a8; line-height:1.2; } .wr-c small { color:#7f93a8; }   /* Dec 1: real counts + /100 */
+.wr-bx { font-size:1.5cqw; color:#7f93a8; line-height:1.35; margin:0 0 0.9cqw; }   /* Dec 1: plain-English note under each bar */
 .wr-ev { margin:0; padding-left:2.25cqw; font-size:1.845cqw; color:#c3d2e2; } .wr-ev li { margin:0.337cqw 0; } .wr-ev a { color:#7fdde6; }
 .wr-mk { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.012cqw; align-items:center; padding:0.675cqw 0; border-bottom:1px solid rgba(143,163,184,.12); color:#e8eef5; text-decoration:none; font-size:1.845cqw; }
 .wr-mk:hover { text-decoration:none; background:rgba(63,219,230,.05); } .wr-mk b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -137,7 +138,7 @@
   #wr-gpu .lb { font-size:11px; margin:10px 0 4px; } .gp-g button { font-size:11px; padding:3px 8px; } .gp-k { font-size:12px; gap:4px 12px; } .gp-k span { white-space:nowrap; } .gp-k span.gp-h { white-space:normal; } .gp-t td small { white-space:normal; } .gp-k i { width:10px; height:10px; }
   .gp-t { font-size:13px; } .gp-t th { font-size:10px; } .gp-t td small { font-size:11px; } .gp-x { font-size:13px; }
   .wr-c { font-size:11px; } .wr-det { position:fixed; inset:8% 4% auto; max-height:80vh; padding:12px; } .wr-det .lb, #wr-fuel .lb { font-size:11px; margin:10px 0 4px; }
-  #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .wr-x { font-size:20px; padding:2px 9px; } .wr-dh > b { width:34px; height:34px; font-size:14px; } .wr-bar { grid-template-columns:110px 1fr 46px; font-size:12px; gap:6px; } .wr-bar i { height:6px; }
+  #wr-ship .lb { font-size:11px; margin:10px 0 4px; } .wr-x { font-size:20px; padding:2px 9px; } .wr-dh > b { width:34px; height:34px; font-size:14px; } .wr-bar { grid-template-columns:110px 1fr 46px; font-size:12px; gap:6px; } .wr-bar i { height:6px; } .wr-bx { font-size:11px; margin:0 0 6px; }
   .wr-ev { font-size:13px; padding-left:16px; } .wr-mk { font-size:13px; gap:6px; padding:6px 0; } .wr-mk .s { font-size:10px; padding:1px 4px; }
   .wr-fl { grid-template-columns:1fr; } .wr-big span { font-size:10px; } .wr-big b { font-size:22px; } .wr-big small { font-size:12px; } .wr-pp b { font-size:16px; }
 }

@@ -87,10 +87,24 @@
     var f = h.flights || {}, nw = h.news || {}, RAW = {
       flights: f.n != null ? f.n + ' plane' + (f.n === 1 ? '' : 's') + ' now' : '',
       news: nw.day != null ? Number(nw.day).toLocaleString('en-US') + ' events today' : '' };
+    /* Dec 1 (James): one plain-English line under every bar: what it measures, for THIS area */
+    var nr = nw.day != null && nw.normal ? (nw.day + 5) / (nw.normal + 5) : null, ow = h.oil_w, ch = (h.choke || []).map(function (x) { return 'the ' + x; }).join(' and ') || 'the nearby shipping lanes';
+    var EX = {
+      flights: 'Military planes broadcasting their position over this area (3 open flight-tracking feeds), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
+      news: 'Conflict events (fighting, attacks, protests, threats) that news outlets worldwide reported in this area in the last 24 hours, counted by the GDELT Project. One article can log several events, so this is not a count of stories.' +
+        (nr != null ? ' Today: ' + (nr >= 1.3 ? nr.toFixed(1) + '× a normal day here.' : nr > 0.77 ? 'about a normal day here.' : 'below a normal day here.') : ''),
+      trends: 'Google trending searches in the countries involved (plus the US and UK) that are about conflict in this area. People searching is often an early sign something is happening.',
+      radar: 'How many of our latest Conflict Radar headlines are about this area' + (h.radar_n != null ? ' (' + h.radar_n + ' now)' : '') + ', compared with how many it usually gets.',
+      markets: 'The biggest price move in the last 24 hours on a prediction market about this area. Traders often react before the news does.',
+      ships: 'How far ship traffic through ' + ch + ' is below its normal level (IMF PortWatch). Ships staying away is a sign of danger.',
+      oil: 'How much the oil price rose today. ' + (ow >= 1 ? 'Counts in full here: this area matters for oil supply.' : ow ? 'Counts ' + Math.round(ow * 100) + '% here: this area has some effect on oil supply.' : '') + ' A fall counts as calm.' };
+    var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };
     var bars = Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) {
-      return '<div class="wr-bar"><span>' + SIG[k] + (RAW[k] ? '<small>' + RAW[k] + '</small>' : '') + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '<small>/100</small></em></div>'; }).join('') +
-      (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#ff8a8a"></b></i><em>+' + L.fear + '</em></div>' : '') +
-      (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#d4b06a"></b></i><em>+' + L.date + '</em></div>' : '');
+      return '<div class="wr-bar"><span>' + SIG[k] + (RAW[k] ? '<small>' + RAW[k] + '</small>' : '') + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '<small>/100</small></em></div>' + ex(k); }).join('') +
+      (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#ff8a8a"></b></i><em>+' + L.fear + '</em></div>' +
+        '<div class="wr-bx">World-wide market nerves: the VIX stock-market fear index, gold and gasoline prices. It adds a few points only to areas already showing activity; it never creates heat on its own.</div>' : '') +
+      (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#d4b06a"></b></i><em>+' + L.date + '</em></div>' +
+        '<div class="wr-bx">An anniversary or scheduled event tied to this area within the next week. Like the fear gauge, it only adds to areas already showing activity.</div>' : '');
     var ev = (h.why || []).map(function (w) { return '<li>' + lk(w.u, E(w.t)) + '</li>'; }).join('');
     var m = h.markets || {}, rows = Array.isArray(m) ? m : (m.alpha || []).concat(m.other || []);
     var mk = rows.slice(0, 6).map(function (r) {
