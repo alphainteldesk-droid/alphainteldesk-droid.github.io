@@ -349,11 +349,13 @@ if SLOW:
         hits = []
         for g in h["geos"]:
             for t, nt in per.get(g, []):
-                if not matches(t, IGNORE) and not matches(t, h["exclude"]) and not peace_only(t) and (is_conflict(t) or (is_conflict(nt) and hit(nt, h))):
+                # Dec 1 (James): the search ITSELF must be about conflict or name the area (a football club or TV show
+                # whose linked articles happen to mention the war no longer counts)
+                if not matches(t, IGNORE) and not matches(t, h["exclude"]) and not peace_only(t) and (is_conflict(t) or (hit(t, h) and is_conflict(nt))):
                     hits.append({"geo": g, "q": t})
         for g in ("US", "GB"):                           # the world's biggest audiences searching about the region
             for t, nt in per.get(g, []):
-                if hit(t + " " + nt, h) and is_conflict(t + " " + nt) and not peace_only(t):
+                if hit(t, h) and is_conflict(t + " " + nt) and not peace_only(t):   # Dec 1: the search must name the area ("crime" alone no longer counts)
                     hits.append({"geo": g, "q": t})
         trends[h["id"]] = hits[:6]
     print("WR trends:", {k: len(v) for k, v in trends.items()})
