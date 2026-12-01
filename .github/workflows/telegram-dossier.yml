@@ -1,0 +1,21 @@
+name: "Telegram: post a Dossier"
+on:
+  workflow_dispatch:          # Dec 1 (James): started by hand from GitHub (Actions tab, or the GitHub app), never on a schedule
+    inputs:
+      slug:
+        description: "Dossier slug, e.g. anthropic-december-unlock"
+        required: true
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 post_dossier_telegram.py "$SLUG"
+        env:
+          SLUG: ${{ inputs.slug }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
