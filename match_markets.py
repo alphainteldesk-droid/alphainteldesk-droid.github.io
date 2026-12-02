@@ -1217,6 +1217,8 @@ def calendar_links(alpha, sites):
         if not finds or not (n.timestamp() - 2 * 86400 <= when <= n.timestamp() + 60 * 86400):
             continue
         days = CAL_SETTLE_POLITICS if c.get("cat") == "politics" else CAL_SETTLE_DAYS
+        if isinstance(c.get("settle_days"), int) and 0 < c["settle_days"] <= 90:
+            days = c["settle_days"]   # Dec 1 (James OK): per-event window for year-end markets that close weeks later
         stop = when + days * 86400
         if c.get("end"):                                    # multi-day events (summits): count from the last day
             try:
