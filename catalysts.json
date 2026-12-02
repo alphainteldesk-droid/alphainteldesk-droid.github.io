@@ -2,195 +2,6 @@
  "about": "Hand-kept list of dated events for the 2-week Catalyst Calendar. Times in UTC (8:30 AM ET = 13:30 UTC, 2:00 PM ET = 19:00 UTC in winter). allday = no set time. end = last day of a multi-day event. est = date expected, not yet confirmed. impact: 1 low, 2 medium, 3 high. cat: econ, fed, earnings, politics, world, markets, fyi. find = word-sets that pick each site's own market for the event (a title must hold every word of one set; the market settling closest to the event wins). not = words that rule a market out. keys = words that link an event to prediction markets (empty = no market link). Sources: BLS, BEA, Census, federalreserve.gov, company IR pages, UNFCCC, APEC, OPEC, state election offices. Add new events monthly.",
  "events": [
   {
-   "date": "2026-11-24T14:53:00Z",
-   "allday": true,
-   "cat": "fyi",
-   "name": "Full Beaver supermoon",
-   "note": "Last full moon before Thanksgiving. Trading folklore says full moons bring volatility; no proof, but people talk about it.",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-11-24T15:00:00Z",
-   "cat": "econ",
-   "name": "Consumer confidence (Nov)",
-   "note": "Conference Board survey, 10 AM ET. Came in at 103.3, up from 91.9.",
-   "impact": 2,
-   "keys": [
-    "consumer confidence"
-   ],
-   "find": [
-    [
-     "consumer confidence",
-     "conference board"
-    ],
-    [
-     "consumer confidence"
-    ]
-   ],
-   "not": [
-    "michigan",
-    "sentiment",
-    "china",
-    "canada",
-    "euro",
-    "uk ",
-    "japan"
-   ]
-  },
-  {
-   "date": "2026-11-25T13:30:00Z",
-   "cat": "econ",
-   "name": "GDP (Q3, 2nd estimate) + PCE inflation (Oct)",
-   "source": "BEA",
-   "note": "Growth plus the Fed's preferred inflation gauge, on one morning. Last big data before December's Fed meeting.",
-   "keys": [
-    "gdp",
-    "pce"
-   ],
-   "impact": 3,
-   "find": [
-    [
-     "core pce",
-     "oct"
-    ],
-    [
-     "pce",
-     "oct"
-    ],
-    [
-     "us gdp",
-     "q3"
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-25T13:30:00Z",
-   "cat": "econ",
-   "name": "Durable goods orders (Oct)",
-   "source": "Census",
-   "note": "Factory orders for long-lasting goods; a read on business investment.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "durable goods",
-     "oct"
-    ]
-   ],
-   "not": [
-    "china",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-11-25T13:30:00Z",
-   "cat": "econ",
-   "name": "Weekly jobless claims (week to Nov 21)",
-   "source": "Department of Labor",
-   "note": "Moved to Wednesday for Thanksgiving. Kalshi lists a market on the number.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "jobless claims",
-     "nov"
-    ],
-    [
-     "initial claims",
-     "nov"
-    ]
-   ],
-   "not": [
-    "continuing",
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-11-25T15:00:00Z",
-   "cat": "econ",
-   "name": "New home sales (Oct)",
-   "source": "Census",
-   "note": "Sales of newly built homes, 10 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "new home sales",
-     "oct"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk ",
-    "china"
-   ]
-  },
-  {
-   "date": "2026-11-25T19:00:00Z",
-   "cat": "fed",
-   "name": "Fed Beige Book",
-   "source": "Federal Reserve",
-   "note": "Fed's district-by-district survey of the economy.",
-   "keys": [
-    "fed ",
-    "rate cut",
-    "interest rate",
-    "recession"
-   ],
-   "impact": 2,
-   "find": [
-    [
-     "fed decision",
-     "dec"
-    ],
-    [
-     "fed",
-     "rate",
-     "hike"
-    ],
-    [
-     "fed",
-     "dec"
-    ],
-    [
-     "fomc"
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-26T14:00:00Z",
-   "allday": true,
-   "cat": "markets",
-   "name": "Thanksgiving: US markets closed",
-   "note": "Holiday week means thin trading. Prices can jump on small orders, on every site.",
-   "keys": [],
-   "impact": 2
-  },
-  {
-   "date": "2026-11-27T18:00:00Z",
-   "allday": true,
-   "cat": "markets",
-   "name": "Black Friday: stocks close at 1 PM ET",
-   "note": "Shortened session. Holiday-sales numbers start to come in over the weekend.",
-   "keys": [],
-   "impact": 2
-  },
-  {
-   "date": "2026-11-29T12:00:00Z",
-   "allday": true,
-   "cat": "world",
-   "name": "OPEC+ monthly meeting (8-country group)",
-   "note": "Saudi Arabia, Russia and five others decide January oil output. Moves oil and gas-price markets.",
-   "keys": [
-    "opec",
-    "crude",
-    "oil price"
-   ],
-   "impact": 2
-  },
-  {
    "date": "2026-12-01T12:00:00Z",
    "allday": true,
    "cat": "politics",
@@ -258,13 +69,32 @@
    "impact": 2,
    "find": [
     [
-     "jensen",
-     "huang"
+     "huang",
+     "fifth"
     ],
     [
-     "nvidia",
-     "ceo"
+     "huang",
+     "testif"
+    ],
+    [
+     "huang",
+     "hearing"
+    ],
+    [
+     "huang",
+     "congress"
+    ],
+    [
+     "huang",
+     "senate"
     ]
+   ],
+   "not": [
+    "post",
+    "affair",
+    "divorce",
+    "tweet",
+    "out as"
    ]
   },
   {
@@ -280,7 +110,7 @@
    "date": "2026-12-01T21:05:00Z",
    "cat": "earnings",
    "name": "CrowdStrike and Marvell earnings",
-   "note": "After the close. Marvell's date is expected, not yet confirmed; CrowdStrike's is confirmed.",
+   "note": "After the close. Both dates confirmed by the companies.",
    "keys": [],
    "impact": 1,
    "find": [
@@ -318,31 +148,26 @@
    "est": true,
    "cat": "fyi",
    "name": "Spotify Wrapped 2026",
-   "note": "Spotify's year-end lists drop, usually on a Wednesday in early December. Top-album and top-artist markets settle on them.",
+   "note": "Spotify's year-end lists, expected Wed Dec 2 (Spotify hasn't announced the date). Kalshi trades on when Wrapped comes out.",
    "keys": [
     "spotify"
    ],
    "impact": 1,
    "find": [
     [
-     "spotify",
-     "album"
-    ],
-    [
-     "spotify",
-     "artist"
-    ],
-    [
-     "spotify"
+     "spotify wrapped"
     ]
+   ],
+   "not": [
+    "this week",
+    "weekly"
    ]
   },
   {
    "date": "2026-12-02T21:05:00Z",
-   "est": true,
    "cat": "earnings",
    "name": "Salesforce earnings",
-   "note": "After the close. Date expected, not yet confirmed by the company.",
+   "note": "After the close (webcast 5 PM ET). Date confirmed by Salesforce.",
    "keys": [],
    "impact": 2,
    "find": [
@@ -386,7 +211,7 @@
    "est": true,
    "cat": "fyi",
    "name": "Google Year in Search 2026",
-   "note": "Google's list of the year's top trending searches, usually out in the first week of December. Settles the most-searched-person markets.",
+   "note": "Google's list of the year's top trending searches. Not announced yet; it came out Dec 4 last year and Dec 10 in 2024. Most-searched-person markets settle on it.",
    "keys": [],
    "impact": 1,
    "find": [
@@ -439,13 +264,32 @@
    "impact": 3,
    "find": [
     [
-     "jensen",
-     "huang"
+     "huang",
+     "fifth"
     ],
     [
-     "nvidia",
-     "ceo"
+     "huang",
+     "testif"
+    ],
+    [
+     "huang",
+     "hearing"
+    ],
+    [
+     "huang",
+     "congress"
+    ],
+    [
+     "huang",
+     "senate"
     ]
+   ],
+   "not": [
+    "post",
+    "affair",
+    "divorce",
+    "tweet",
+    "out as"
    ]
   },
   {
@@ -554,6 +398,24 @@
    ]
   },
   {
+   "date": "2026-12-08T21:05:00Z",
+   "cat": "earnings",
+   "name": "Lululemon earnings",
+   "note": "After the close (call 4:30 PM ET). A read on holiday-season apparel demand. Date confirmed by Lululemon.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "lululemon",
+     "earnings"
+    ],
+    [
+     "lululemon",
+     "revenue"
+    ]
+   ]
+  },
+  {
    "date": "2026-12-09T15:00:00Z",
    "cat": "econ",
    "name": "Existing home sales (Nov)",
@@ -607,10 +469,9 @@
   },
   {
    "date": "2026-12-09T21:05:00Z",
-   "est": true,
    "cat": "earnings",
    "name": "Adobe earnings",
-   "note": "After the close. Date expected, not yet confirmed by the company.",
+   "note": "After the close (call 5 PM ET). Date confirmed by Adobe.",
    "keys": [],
    "impact": 2,
    "find": [
@@ -625,12 +486,34 @@
    ]
   },
   {
+   "date": "2026-12-09T21:15:00Z",
+   "cat": "earnings",
+   "name": "Broadcom earnings",
+   "note": "After the close (call 5 PM ET). Big AI-chip name. Date confirmed by Broadcom.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "broadcom",
+     "earnings"
+    ],
+    [
+     "broadcom",
+     "revenue"
+    ],
+    [
+     "avgo",
+     "earnings"
+    ]
+   ]
+  },
+  {
    "date": "2026-12-10T12:00:00Z",
    "allday": true,
    "est": true,
    "cat": "fyi",
    "name": "TIME Person of the Year",
-   "note": "TIME names its Person of the Year, usually on a Thursday in the second week of December (Dec 11 last year). One of the busiest culture markets of the year.",
+   "note": "TIME's own editorial calendar lists Dec 10 for the reveal (subject to change). One of the busiest culture markets of the year.",
    "keys": [
     "person of the year"
    ],
@@ -709,7 +592,7 @@
    "allday": true,
    "cat": "politics",
    "name": "Lutnick testifies to Senate Banking (Megaspeed, AI chip exports)",
-   "note": "Commerce Secretary Howard Lutnick appears before the Senate Banking Committee over the Megaspeed / Nvidia chip-export scandal. Markets on whether he leaves office react to it. Our Dossier: alphainteldesk.com/dossier/howard-lutnick.html",
+   "note": "Was set for Dec 10, but on Dec 1 Sen. Kennedy said Commerce Secretary Howard Lutnick is no longer willing to testify and backed a subpoena; the hearing isn't on the committee's site. Likely off. Markets on whether he leaves office react to the news. Our Dossier: alphainteldesk.com/dossier/howard-lutnick.html",
    "keys": [
     "lutnick"
    ],
@@ -729,31 +612,8 @@
    "date": "2026-12-10T21:15:00Z",
    "est": true,
    "cat": "earnings",
-   "name": "Broadcom earnings",
-   "note": "After the close. Big AI-chip name. Date expected (sources say Dec 9 or 10), not yet confirmed.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "broadcom",
-     "earnings"
-    ],
-    [
-     "broadcom",
-     "revenue"
-    ],
-    [
-     "avgo",
-     "earnings"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-10T21:15:00Z",
-   "est": true,
-   "cat": "earnings",
    "name": "Costco earnings",
-   "note": "After the close. Date expected, not yet confirmed by the company.",
+   "note": "After the close. Earnings trackers list Dec 10 as confirmed; not yet seen on Costco's own site.",
    "keys": [],
    "impact": 2,
    "find": [
@@ -823,7 +683,7 @@
    "allday": true,
    "cat": "earnings",
    "name": "Oracle earnings",
-   "note": "After the close. AI cloud spending and data-centre plans in focus.",
+   "note": "After the close. AI cloud spending and data-centre plans in focus. Date expected; Oracle hasn't announced it yet (some trackers say Dec 10).",
    "keys": [],
    "impact": 2,
    "find": [
@@ -839,7 +699,8 @@
      "orcl",
      "earnings"
     ]
-   ]
+   ],
+   "est": true
   },
   {
    "date": "2026-12-15T13:30:00Z",
@@ -897,23 +758,25 @@
    ]
   },
   {
-   "date": "2026-12-16T21:05:00Z",
-   "allday": true,
-   "est": true,
-   "cat": "earnings",
-   "name": "Micron earnings",
-   "note": "After the close. Memory prices and AI demand. Date expected (sources say Dec 16 or later), not yet confirmed.",
+   "date": "2026-12-16T14:15:00Z",
+   "cat": "econ",
+   "name": "Industrial production (Nov)",
+   "source": "Federal Reserve",
+   "note": "Factory, mine and utility output, 9:15 AM ET.",
    "keys": [],
-   "impact": 2,
+   "impact": 1,
    "find": [
     [
-     "micron",
-     "earnings"
-    ],
-    [
-     "micron",
-     "revenue"
+     "industrial production",
+     "nov"
     ]
+   ],
+   "not": [
+    "china",
+    "uk ",
+    "japan",
+    "euro",
+    "germany"
    ]
   },
   {
@@ -1009,6 +872,61 @@
    ]
   },
   {
+   "date": "2026-12-17T15:00:00Z",
+   "cat": "econ",
+   "name": "Pending home sales (Nov)",
+   "source": "NAR",
+   "note": "Contracts signed on existing homes, 10 AM ET. Points to closings a month or two out.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "pending home sales",
+     "nov"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
+   ]
+  },
+  {
+   "date": "2026-12-17T21:05:00Z",
+   "cat": "earnings",
+   "name": "Micron earnings",
+   "note": "After the close (call 4:30 PM ET). Memory prices and AI demand. Date confirmed by Micron.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "micron",
+     "earnings"
+    ],
+    [
+     "micron",
+     "revenue"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-17T21:15:00Z",
+   "cat": "earnings",
+   "name": "Nike earnings",
+   "note": "After the close (results about 4:15 PM ET, call 5 PM ET). Date confirmed by Nike.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "nike",
+     "earnings"
+    ],
+    [
+     "nike",
+     "revenue"
+    ]
+   ]
+  },
+  {
    "date": "2026-12-18T03:00:00Z",
    "allday": true,
    "cat": "world",
@@ -1075,6 +993,15 @@
    ]
   },
   {
+   "date": "2026-12-18T15:00:00Z",
+   "cat": "econ",
+   "name": "Leading Economic Index (Nov)",
+   "source": "Conference Board",
+   "note": "Conference Board's recession-warning gauge, 10 AM ET.",
+   "keys": [],
+   "impact": 1
+  },
+  {
    "date": "2026-12-18T20:00:00Z",
    "allday": true,
    "cat": "markets",
@@ -1090,6 +1017,34 @@
    "note": "Shortest day of the year in the Northern Hemisphere.",
    "keys": [],
    "impact": 1
+  },
+  {
+   "date": "2026-12-22T15:00:00Z",
+   "cat": "econ",
+   "name": "Consumer confidence (Dec)",
+   "note": "Conference Board survey, 10 AM ET. Out a week early for the holidays. A read on how households feel about jobs and spending.",
+   "impact": 2,
+   "keys": [
+    "consumer confidence"
+   ],
+   "find": [
+    [
+     "consumer confidence",
+     "conference board"
+    ],
+    [
+     "consumer confidence"
+    ]
+   ],
+   "not": [
+    "michigan",
+    "sentiment",
+    "china",
+    "canada",
+    "euro",
+    "uk ",
+    "japan"
+   ]
   },
   {
    "date": "2026-12-23T13:30:00Z",
@@ -1167,7 +1122,7 @@
    "cat": "econ",
    "name": "Weekly jobless claims (week to Dec 19)",
    "source": "Department of Labor",
-   "note": "Expected on Thursday despite Christmas Eve; the Labor Department can move it in holiday weeks.",
+   "note": "Scheduled for Thursday as usual; the Labor Department lists no shift, but a Christmas Eve day off could move it.",
    "keys": [],
    "impact": 1,
    "find": [
@@ -1224,34 +1179,6 @@
    ]
   },
   {
-   "date": "2026-12-29T15:00:00Z",
-   "cat": "econ",
-   "name": "Consumer confidence (Dec)",
-   "note": "Conference Board survey, 10 AM ET. A read on how households feel about jobs and spending.",
-   "impact": 2,
-   "keys": [
-    "consumer confidence"
-   ],
-   "find": [
-    [
-     "consumer confidence",
-     "conference board"
-    ],
-    [
-     "consumer confidence"
-    ]
-   ],
-   "not": [
-    "michigan",
-    "sentiment",
-    "china",
-    "canada",
-    "euro",
-    "uk ",
-    "japan"
-   ]
-  },
-  {
    "date": "2026-12-30T19:00:00Z",
    "est": true,
    "cat": "fed",
@@ -1263,11 +1190,10 @@
   },
   {
    "date": "2026-12-31T13:30:00Z",
-   "est": true,
    "cat": "econ",
    "name": "Weekly jobless claims (week to Dec 26)",
    "source": "Department of Labor",
-   "note": "Expected Thursday, 8:30 AM ET; holiday weeks can shift it.",
+   "note": "First-time unemployment claims, 8:30 AM ET. The Labor Department lists no holiday shift.",
    "keys": [],
    "impact": 1,
    "find": [
@@ -1329,8 +1255,7 @@
    "allday": true,
    "cat": "politics",
    "name": "New Congress sworn in",
-   "est": true,
-   "note": "The 120th Congress, elected Nov 3, takes over. Jan 3 is a Sunday, so the first session could be set for another day.",
+   "note": "The 120th Congress, elected Nov 3, convenes at noon on Sunday Jan 3, as the Constitution sets; no law moving the date has passed.",
    "keys": [],
    "impact": 2
   },
@@ -1431,6 +1356,16 @@
    ]
   },
   {
+   "date": "2027-01-06T17:00:00Z",
+   "allday": true,
+   "cat": "fyi",
+   "name": "CES 2027 (Las Vegas, Jan 6-9)",
+   "source": "CTA",
+   "note": "The big consumer-tech show. AI-chip and gadget news can move tech names; no Nvidia keynote announced yet.",
+   "keys": [],
+   "impact": 1
+  },
+  {
    "date": "2027-01-07T13:30:00Z",
    "cat": "econ",
    "name": "Trade balance (Nov)",
@@ -1520,6 +1455,30 @@
    ]
   },
   {
+   "date": "2027-01-08T15:00:00Z",
+   "cat": "econ",
+   "name": "Consumer sentiment, preliminary (Jan)",
+   "source": "University of Michigan",
+   "note": "University of Michigan survey, 10 AM ET, same morning as the jobs report.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "consumer sentiment",
+     "jan"
+    ],
+    [
+     "michigan",
+     "jan"
+    ]
+   ],
+   "not": [
+    "conference board",
+    "china",
+    "canada"
+   ]
+  },
+  {
    "date": "2027-01-10T20:00:00Z",
    "allday": true,
    "cat": "fyi",
@@ -1537,6 +1496,25 @@
      "golden globes",
      "winner"
     ]
+   ]
+  },
+  {
+   "date": "2027-01-12T15:00:00Z",
+   "cat": "econ",
+   "name": "Existing home sales (Dec)",
+   "source": "NAR",
+   "note": "NAR's count of previously owned homes sold, 10 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "existing home sales",
+     "dec"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
    ]
   },
   {
@@ -1589,6 +1567,60 @@
    "impact": 2
   },
   {
+   "date": "2027-01-14T06:00:00Z",
+   "allday": true,
+   "est": true,
+   "cat": "earnings",
+   "name": "TSMC earnings (Q4)",
+   "note": "The world's biggest chipmaker; a read on AI demand. Date expected (TSMC usually confirms in December).",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "tsmc",
+     "earnings"
+    ],
+    [
+     "tsmc",
+     "revenue"
+    ],
+    [
+     "taiwan semiconductor",
+     "earnings"
+    ]
+   ]
+  },
+  {
+   "date": "2027-01-14T11:45:00Z",
+   "cat": "earnings",
+   "name": "Big-bank earnings: JPMorgan, Citi, Wells Fargo, Morgan Stanley",
+   "note": "Fourth-quarter earnings season opens before the bell. All four dates confirmed by the banks.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "jpmorgan",
+     "earnings"
+    ],
+    [
+     "jpm",
+     "earnings"
+    ],
+    [
+     "citi",
+     "earnings"
+    ],
+    [
+     "wells fargo",
+     "earnings"
+    ],
+    [
+     "morgan stanley",
+     "earnings"
+    ]
+   ]
+  },
+  {
    "date": "2027-01-14T13:30:00Z",
    "cat": "econ",
    "name": "Producer prices, PPI (Dec)",
@@ -1616,22 +1648,45 @@
    ]
   },
   {
-   "date": "2027-01-14T15:00:00Z",
+   "date": "2027-01-14T13:30:00Z",
    "cat": "econ",
-   "name": "Existing home sales (Dec)",
-   "source": "NAR",
-   "note": "NAR's count of previously owned homes sold, 10 AM ET.",
+   "name": "Weekly jobless claims (week to Jan 9)",
+   "source": "Department of Labor",
+   "note": "First-time unemployment claims, 8:30 AM ET.",
    "keys": [],
    "impact": 1,
    "find": [
     [
-     "existing home sales",
-     "dec"
+     "jobless claims",
+     "jan"
+    ],
+    [
+     "initial claims",
+     "jan"
     ]
    ],
    "not": [
+    "continuing",
     "canada",
     "uk "
+   ]
+  },
+  {
+   "date": "2027-01-15T11:45:00Z",
+   "cat": "earnings",
+   "name": "Bank of America earnings",
+   "note": "Before the bell (call 8:30 AM ET). Date confirmed by the bank.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "bank of america",
+     "earnings"
+    ],
+    [
+     "bac",
+     "earnings"
+    ]
    ]
   },
   {
@@ -1659,6 +1714,28 @@
    ]
   },
   {
+   "date": "2027-01-15T14:15:00Z",
+   "cat": "econ",
+   "name": "Industrial production (Dec)",
+   "source": "Federal Reserve",
+   "note": "Factory, mine and utility output, 9:15 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "industrial production",
+     "dec"
+    ]
+   ],
+   "not": [
+    "china",
+    "uk ",
+    "japan",
+    "euro",
+    "germany"
+   ]
+  },
+  {
    "date": "2027-01-15T21:00:00Z",
    "allday": true,
    "cat": "markets",
@@ -1676,6 +1753,39 @@
    "note": "Stock and bond markets shut.",
    "keys": [],
    "impact": 2
+  },
+  {
+   "date": "2027-01-19T12:30:00Z",
+   "cat": "earnings",
+   "name": "Goldman Sachs earnings",
+   "note": "Before the bell (call 9:30 AM ET), the day after MLK Day. Date confirmed by Goldman.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "goldman",
+     "earnings"
+    ]
+   ]
+  },
+  {
+   "date": "2027-01-19T15:00:00Z",
+   "cat": "econ",
+   "name": "Pending home sales (Dec)",
+   "source": "NAR",
+   "note": "Contracts signed on existing homes, 10 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "pending home sales",
+     "dec"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
+   ]
   },
   {
    "date": "2027-01-26T15:00:00Z",
@@ -1703,7 +1813,8 @@
     "euro",
     "uk ",
     "japan"
-   ]
+   ],
+   "est": true
   },
   {
    "date": "2027-01-27T19:00:00Z",
@@ -1759,7 +1870,8 @@
     "euro",
     "uk ",
     "japan"
-   ]
+   ],
+   "est": true
   }
  ]
 }
