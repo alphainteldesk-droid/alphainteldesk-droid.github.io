@@ -53,7 +53,13 @@ def main():
             continue
         try:
             start = datetime.strptime(x["date"], F).replace(tzinfo=timezone.utc)
-            end = datetime.strptime(x["end"], F).replace(tzinfo=timezone.utc) if x.get("end") else None
+            end = None
+            if x.get("end"):
+                e = x["end"]   # Dec 1: catalysts.json stores "end" as a plain date (2027-01-09); count it to the end of that day
+                end = (datetime.strptime(e, F) if "T" in e else datetime.strptime(e[:10], "%Y-%m-%d") + timedelta(hours=23, minutes=59))
+                end = end.replace(tzinfo=timezone.utc)
+                if end < start:
+                    end = None
         except ValueError:
             continue
         uid = hashlib.sha1((x.get("name", "") + "|" + x["date"][:10]).encode()).hexdigest()[:16] + "@alphainteldesk.com"
