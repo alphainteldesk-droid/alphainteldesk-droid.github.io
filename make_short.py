@@ -57,7 +57,12 @@ pool = []
 # Dec 3: only contracts the page actually shows (the top-50 "rows"); "all" isn't on the page, so a pick from it
 # left the recorder with an empty table and crashed the Dec 3 Short. Widen the window instead: 14 -> 21 -> 31 days.
 _ok31 = lambda r: 7 <= r["days"] <= 31 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5
-for cand in ([r for r in _ex["rows"] if _ok(r)], [r for r in _ex["rows"] if _ok21(r)], [r for r in _ex["rows"] if _ok31(r)]):
+# Dec 3 (James): never feature a shaky pick: no VERY THIN CUSHION, no SLIDING, and real buyers on the book to sell back to.
+_flip = lambda r: ((r.get("dz") or {}).get("flip") or {})
+_solid = lambda r: _flip(r).get("lvl") != "HIGH" and not _flip(r).get("falling") and ((r.get("ex") or {}).get("usd") or 0) >= 100
+_rs = [r for r in _ex["rows"] if _solid(r)]
+for cand in ([r for r in _rs if _ok(r)], [r for r in _rs if _ok21(r)], [r for r in _rs if _ok31(r)],
+             [r for r in _ex["rows"] if _ok(r)], [r for r in _ex["rows"] if _ok21(r)], [r for r in _ex["rows"] if _ok31(r)]):
     pool = [r for r in cand if dk(r) not in dseen]
     if pool:
         break
