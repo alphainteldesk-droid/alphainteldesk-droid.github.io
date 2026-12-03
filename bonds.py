@@ -126,15 +126,27 @@ def treasury():
     out = []
     y0 = datetime.now(timezone.utc).year
     for y in (y0 - 1, y0):
+        try:                                   # documented XML feed (home.treasury.gov/treasury-daily-interest-rate-xml-feed)
+            x = get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+                    "?data=daily_treasury_yield_curve&field_tdr_date_value=%d" % y, timeout=45)
+            for e in re.findall(r"<m:properties>(.*?)</m:properties>", x, re.S):
+                f = dict(re.findall(r"<d:(\w+)[^>]*>([^<]*)</d:\w+>", e))
+                try:
+                    out.append((f["NEW_DATE"][:10], float(f["BC_3MONTH"]), float(f["BC_2YEAR"]), float(f["BC_10YEAR"])))
+                except (KeyError, ValueError):
+                    continue
+            continue
+        except Exception as err:
+            print("  Bonds: Treasury XML %d failed: %s" % (y, err))
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all"
-               "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv" % (y, y))
+               "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&submit=time+series+1" % (y, y))
         for r in csv.DictReader(io.StringIO(get(url, timeout=45))):
             try:
                 mo, dd, yy = r["Date"].split("/")
                 out.append(("%s-%s-%s" % (yy, mo, dd), float(r["3 Mo"]), float(r["2 Yr"]), float(r["10 Yr"])))
             except (KeyError, ValueError):
                 continue
-    return sorted(out)
+    return sorted(set(out))
 
 
 def history(prev):
@@ -316,6 +328,7 @@ def build(prev=None):
             r["d10"] = yahoo_hist("^TNX", "6mo", "1d")
         except Exception as err:
             print("  Bonds:", err)
+    tr = []
     if not r.get("c2"):
         try:
             tr = treasury()
@@ -326,14 +339,29 @@ def build(prev=None):
         except Exception as err:
             print("  Bonds: Treasury.gov failed:", err)
     q10, qm = yahoo("^TNX"), yahoo("^MOVE")
+    if not r.get("d10") and r.get("c2"):            # Treasury's own 10-year series when Yahoo is busy
+        r["d10"] = [(d, y10) for d, _, _, y10 in tr]
+    if not q10:                                        # Dec 3: Yahoo rate-limits GitHub at times; the morning desk read ^TNX minutes ago
+        try:
+            t = (json.load(open("desk.json")).get("quotes") or {}).get("tnx") or json.load(open("desk.json")).get("tnx")
+            if t and t.get("price"):
+                q10 = {"v": round(float(t["price"]), 3), "t": 0}
+        except Exception:
+            pass
+    pn = prev.get("now") or {}
     d10 = r.get("d10") or []
-    now10 = q10["v"] if q10 else (d10[-1][1] if d10 else None)
+    now10 = q10["v"] if q10 else (d10[-1][1] if d10 else pn.get("y10"))
+    if not qm and pn.get("move") is not None:
+        qm = {"v": pn["move"], "t": 0}
     read = {"y10": now10, "y10_t": q10["t"] if q10 else None,
             "y2": r["d2"][-1][1] if r.get("d2") else None, "y2_d": r["d2"][-1][0] if r.get("d2") else None,
             "curve": r["c2"][-1][1] if r.get("c2") else None, "curve_d": r["c2"][-1][0] if r.get("c2") else None,
             "curve3m": r["c3m"][-1][1] if r.get("c3m") else None,
             "curve_min6": min(v for _, v in r["c2"][-130:]) if r.get("c2") else None,
             "move": qm["v"] if qm else None}
+    for k in ("y2", "y2_d", "curve", "curve_d", "curve3m", "curve_min6"):
+        if read.get(k) is None and pn.get(k) is not None:
+            read[k] = pn[k]
     if d10 and now10 is not None and len(d10) > 22:
         read["chg30"] = round(now10 - d10[-22][1], 2)             # ~21 trading days back
         read["spark"] = [round(v, 3) for _, v in d10[-66:]]       # ~3 months, daily
