@@ -872,12 +872,27 @@ for name, lat, lon, terms in PLACES:
 emerging.sort(key=lambda x: -x["score"])
 print("WR emerging:", [(x["name"], x["score"]) for x in emerging])
 
+try:                                                     # Dec 3 (James): Intel Hub BONDS tab (never fails the job)
+    import bonds
+    bonds_out = bonds.build(prev.get("bonds"))
+except Exception as err:
+    print("  Bonds failed:", err)
+    bonds_out = prev.get("bonds")
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
-       "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
+       "bonds": bonds_out, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
        "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])
+
+if SLOW:                                                 # Dec 3 (James): shipping workaround TEST, log only, shown nowhere on the site.
+    for _u in ("https://hormuz.data-tracking.net/api/crossings/daily?days=10", "https://hormuz.data-tracking.net/api/bab/daily?days=10",
+               "https://hormuz.now/api/daily.json", "https://hormuz.now/status.json"):
+        try:                                             # free, CC BY 4.0 trackers that fill PortWatch's ~4-day gap (Hormuz + Bab el-Mandeb)
+            _r = urllib.request.urlopen(urllib.request.Request(_u, headers={"User-Agent": "Mozilla/5.0 (alphainteldesk.com data desk)"}), timeout=20).read()
+            print("  SHIP TEST", _u, "->", len(_r), "bytes:", _r[:700].decode("utf-8", "replace").replace("\n", " "))
+        except Exception as err:
+            print("  SHIP TEST", _u, "failed:", err)

@@ -43,7 +43,7 @@
     [].forEach.call(box.querySelectorAll('.wr-pane'), function (x) { x.classList.toggle('on', x.getAttribute('data-w') === b.getAttribute('data-w')); });
   });
   var HASH = { 'gpu-prices': 'gpu', 'gpu': 'gpu', 'gas-prices': 'fuel', 'gas': 'fuel', 'shipping-traffic': 'ship', 'shipping': 'ship', 'war-room': 'map', 'situation-room': 'map', 'intel-hub': 'map',
-              'heat-map': 'map', 'conflict-radar': 'news', 'trending': 'trend', 'week-in-history': 'hist' };
+              'heat-map': 'map', 'conflict-radar': 'news', 'trending': 'trend', 'week-in-history': 'hist', 'bonds': 'bond', 'bond-market': 'bond' };
   function fromHash() {
     var w = HASH[(location.hash || '').slice(1).toLowerCase()]; if (!w) return;
     var b = box.querySelector('.wr-tabs button[data-w="' + w + '"]'); if (b) b.click();
@@ -388,5 +388,78 @@
     cw.addEventListener('mouseout', function (ev) { if (ev.target.closest('.gp-hit')) tp.hidden = true; });
     cw.addEventListener('click', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); else tp.hidden = true; });
   }
-  load(); setInterval(load, 5 * 60000);
+  /* Dec 3 (James): BONDS. What the bond market says, in plain English, and every time since 1925 the yield was where it is now
+     (bonds.py -> bonds.json; history from FRED, events read from the data, not typed in). */
+  var BD = null;
+  var ym = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+  var pc = function (v) { return v == null ? '&mdash;' : (+v).toFixed(2) + '%'; };
+  function bondDraw() {
+    var el = document.getElementById('wr-bond'); if (!el) return; var b = BD, n = (b && b.now) || {}, h = [], hr = (b && b.hist) || {};
+    if (hr.start && hr.v) { var cy = +hr.start.slice(0, 4), cm = +hr.start.slice(5); hr.v.forEach(function (x) { if (x != null) h.push([cy + '-' + (cm < 10 ? '0' : '') + cm, x]); cm++; if (cm > 12) { cm = 1; cy++; } }); }
+    if (!b || n.y10 == null) { el.innerHTML = '<div class="wr-li"><small>Bond readings arrive with the next update (within 20 minutes).</small></div>'; return; }
+    var ZC = { CALM: '#3ee88a', WATCH: '#ffb347', STRESS: '#ff6b6b' }, zc = ZC[b.zone] || '#3fdbe6', LC = ['#3ee88a', '#ffb347', '#ff6b6b'];
+    var head = '<div class="bd-z" style="border-color:' + zc + '"><small>BOND MARKET MOOD</small><b style="color:' + zc + '">' + b.zone + '</b>' +
+      '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' in 30 days' : '') + '</span></div>' +
+      '<div class="bd-w">' + (b.why || []).map(function (w) { return '<div><i style="background:' + LC[w.lv] + '"></i>' + E(w.t.charAt(0).toUpperCase() + w.t.slice(1)) + '</div>'; }).join('') + '</div>';
+    var rd = '<table class="gp-t"><tr><th>READING</th><th>NOW</th><th>WHAT IT MEANS</th></tr>' +
+      '<tr><td><b>10-year yield</b></td><td>' + pc(n.y10) + '</td><td>What the US government pays to borrow for 10 years. Mortgages and company loans follow it.</td></tr>' +
+      (n.y2 != null ? '<tr><td><b>2-year yield</b></td><td>' + pc(n.y2) + '</td><td>Follows where traders think the Fed is taking rates.</td></tr>' : '') +
+      (n.curve != null ? '<tr><td><b>Curve (10y minus 2y)</b></td><td>' + (n.curve >= 0 ? '+' : '&minus;') + Math.abs(n.curve).toFixed(2) + '</td><td>Below zero = upside down, the classic early recession warning.</td></tr>' : '') +
+      (n.move != null ? '<tr><td><b>Bond fear gauge (MOVE)</b></td><td>' + Math.round(n.move) + '</td><td>How jumpy bond prices are. Our scale: under 100 calm, 100&ndash;130 jumpy, 130+ stressed.</td></tr>' : '') + '</table>';
+    var chart = '';
+    if (h.length > 24) {
+      var ph = innerWidth <= 760, Wd = ph ? 380 : 700, Ht = ph ? 260 : 270, L = 34, R = 10, T = 14, B = 26;
+      var t0 = Date.UTC(+h[0][0].slice(0, 4), +h[0][0].slice(5) - 1), t1 = Date.UTC(+h[h.length - 1][0].slice(0, 4), +h[h.length - 1][0].slice(5) - 1);
+      var X = function (m) { return L + (Date.UTC(+m.slice(0, 4), +m.slice(5) - 1) - t0) / (t1 - t0) * (Wd - L - R); };
+      var hi = Math.ceil(Math.max.apply(null, h.map(function (x) { return x[1]; }))), Y = function (v) { return T + (hi - v) / hi * (Ht - T - B); };
+      var sv = '<svg class="gp-ch bd-ch" viewBox="0 0 ' + Wd + ' ' + Ht + '" role="img" aria-label="US long-term Treasury yield every month since 1925, with recessions shaded, past crashes and booms marked, and today\'s level">';
+      var sp = hr.rec || [];
+      sp.forEach(function (r) { sv += '<rect x="' + X(r[0]).toFixed(1) + '" y="' + T + '" width="' + Math.max(1.5, X(r[1]) - X(r[0])).toFixed(1) + '" height="' + (Ht - T - B) + '" fill="rgba(143,163,184,.13)"/>'; });
+      for (var v = 0; v <= hi; v += (hi > 10 ? 4 : 2)) sv += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '%</text>';
+      [1930, 1950, 1970, 1990, 2010].forEach(function (yr) { sv += '<text x="' + X(yr + '-01').toFixed(1) + '" y="' + (Ht - 8) + '" text-anchor="middle">' + yr + '</text>'; });
+      var bnd = (b.analogs && b.analogs.band) || 0.25;
+      sv += '<rect x="' + L + '" y="' + Y(n.y10 + bnd).toFixed(1) + '" width="' + (Wd - L - R) + '" height="' + (Y(n.y10 - bnd) - Y(n.y10 + bnd)).toFixed(1) + '" fill="rgba(63,219,230,.16)"/>';
+      sv += '<polyline fill="none" stroke="#3fdbe6" stroke-width="1.4" points="' + h.map(function (x) { return X(x[0]).toFixed(1) + ',' + Y(x[1]).toFixed(1); }).join(' ') + '"/>';
+      (b.events || []).forEach(function (e) { var c = e.kind === 'boom' ? '#3ee88a' : '#ff6b6b';
+        sv += '<circle cx="' + X(e.m).toFixed(1) + '" cy="' + Y(e.y).toFixed(1) + '" r="4" fill="' + c + '"/><circle class="gp-hit" cx="' + X(e.m).toFixed(1) + '" cy="' + Y(e.y).toFixed(1) + '" r="11" fill="transparent" data-c="' + c + '" data-t="' + E(e.label) + '|' + pc(e.y) + '|' + ym(e.m) + '"/>'; });
+      var lx = X(h[h.length - 1][0]);
+      sv += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(n.y10).toFixed(1) + '" r="5.5" fill="#fff" stroke="#3fdbe6" stroke-width="2"/><text x="' + (lx - 8).toFixed(1) + '" y="' + (Y(n.y10) - 9).toFixed(1) + '" text-anchor="end" fill="#fff" style="font-weight:700">TODAY ' + pc(n.y10) + '</text></svg>';
+      chart = '<p class="lb">100 YEARS OF US BOND YIELDS: WHERE WE ARE NOW</p><div class="gp-k"><span><i style="background:#3fdbe6"></i>Long-term Treasury yield</span><span><i style="background:rgba(63,219,230,.35)"></i>Today&rsquo;s range</span><span><i style="background:#ff6b6b"></i>Crash</span><span><i style="background:#3ee88a"></i>Boom</span><span><i style="background:rgba(143,163,184,.4)"></i>Recession</span><span class="gp-h">Hover or tap a dot</span></div>' +
+        '<div class="gp-cw">' + sv + '<div class="gp-tip" hidden></div></div>';
+    }
+    var a = b.analogs, an = '';
+    if (a && a.episodes && a.episodes.length) {
+      an = '<p class="lb">TIMES WE WERE HERE (WITHIN ' + a.band.toFixed(2) + ' OF TODAY&rsquo;S ' + pc(n.y10) + ')</p>' +
+        '<p class="gp-x">' + a.n_episodes + ' stretches since 1925. In the months the yield sat in this range, a recession was under way or started within a year <b>' + a.month_rate + '% of the time</b>, against ' + a.base_rate + '% for all months since 1925. ' +
+        (a.month_rate > a.base_rate + 5 ? 'That&rsquo;s more often than usual.' : a.month_rate < a.base_rate - 5 ? 'That&rsquo;s less often than usual: this level on its own hasn&rsquo;t been a danger sign.' : 'About the same as usual: the level on its own doesn&rsquo;t say much. Watch the speed and the curve.') + '</p>' +
+        '<table class="gp-t"><tr><th>WHEN</th><th>WHAT CAME NEXT (WITHIN A YEAR)</th></tr>' + a.episodes.slice().reverse().map(function (e) {
+          var nx = [].concat(e.events || []); if (e.rec) nx.push('recession from ' + ym(e.rec)); if (!nx.length) nx.push('no recession');
+          return '<tr><td><b>' + ym(e.from) + (e.to !== e.from ? ' &ndash; ' + ym(e.to) : '') + '</b></td><td>' + nx.map(E).join(' &middot; ') + '</td></tr>'; }).join('') + '</table>';
+    }
+    var GN = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' }, mk = (b.markets || []).map(function (m) {
+      return '<div class="wr-li"><span class="rg c">' + E(m.kind.toUpperCase()) + '</span>' + E(m.title) + '<small>' + ['alpha', 'kalshi', 'polymarket'].filter(function (s) { return m.sites[s]; }).map(function (s) {
+        var x = m.sites[s]; return lk(x.url, GN[s]) + ': ' + E(x.top) + ' <b>' + Math.round(x.p) + '&cent;</b>'; }).join(' &middot; ') + '</small></div>'; }).join('');
+    el.innerHTML = head + rd + chart + an +
+      '<p class="lb">HOW TO READ BONDS</p>' +
+      '<p class="gp-x"><b>Yields up = bond prices down.</b> Usually the economy is running hot or traders expect inflation, so lenders want more. It can also mean worry about government debt. Higher yields make mortgages and business loans dearer, which can slow the economy <i>later</i>. A fast jump often rattles stocks.</p>' +
+      '<p class="gp-x"><b>Yields down = bond prices up.</b> Money is running to safety, or traders expect a slowdown and rate cuts. Big drops have come with fear, like 2008 and the 2020 Covid crash.</p>' +
+      '<p class="gp-x"><b>Speed and the curve matter more than the level.</b> The same 4% has come with booms and with recessions. A fast move or an upside-down curve is the real warning.</p>' +
+      (mk ? '<p class="lb">MARKETS THAT MOVE WITH BONDS</p>' + mk : '') +
+      '<div class="wr-li"><small>' + E(b.sources || '') + (b.updated ? ' &middot; updated ' + new Date(b.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Before 1953 the line is long-term Treasury bonds; from 1953, the 10-year. Not financial advice.</small></div>';
+    var cw = el.querySelector('.gp-cw'), tp = cw && cw.querySelector('.gp-tip');
+    if (cw) {
+      var show = function (c) { var t = c.getAttribute('data-t').split('|'), bx = cw.getBoundingClientRect(), cb = c.getBoundingClientRect();
+        tp.innerHTML = '<small>' + t[0] + '</small><b style="color:' + c.getAttribute('data-c') + '">' + t[1] + '</b><small>' + t[2] + '</small>'; tp.hidden = false;
+        var x = cb.left + cb.width / 2 - bx.left, y = cb.top - bx.top; tp.style.left = Math.max(4, Math.min(bx.width - tp.offsetWidth - 4, x - tp.offsetWidth / 2)) + 'px';
+        tp.style.top = (y - tp.offsetHeight - 4 < 0 ? y + cb.height + 4 : y - tp.offsetHeight - 4) + 'px'; };
+      cw.addEventListener('mouseover', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); });
+      cw.addEventListener('mouseout', function (ev) { if (ev.target.closest('.gp-hit')) tp.hidden = true; });
+      cw.addEventListener('click', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); else tp.hidden = true; });
+    }
+  }
+  function loadBonds() {
+    if (!document.getElementById('wr-bond')) return;
+    fetch('warroom.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (x) { BD = x.bonds || null; bondDraw(); }).catch(function () { BD = null; bondDraw(); });
+  }
+  load(); loadBonds(); setInterval(function () { load(); loadBonds(); }, 5 * 60000);
 })();

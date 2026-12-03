@@ -165,7 +165,7 @@
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=2">
+<link rel="stylesheet" href="/intel-hub.css?v=3">
 <style>   /* Dec 1 (James): everything on the Intel Hub one step bigger (titles, cards, notes, pop-ups); the site menu stays the same */
   body.ih-page > main, body.ih-page > footer { zoom:1.08; }
 </style>
@@ -199,11 +199,11 @@
   <span class="tag live"><i></i>Live · updated every 20 minutes</span>
   <h1>Intel Hub</h1>
   <p class="lead">Free live data that moves prediction markets, each next to the Polymarket, Kalshi and Alpha Arcade markets it moves:
-    where conflict signals are adding up, what traders expect gas prices to do, ships through the world’s chokepoints and GPU rental prices.</p>
+    where conflict signals are adding up, what traders expect gas prices to do, ships through the world’s chokepoints, GPU rental prices and what the bond market is signalling.</p>
 
 <section class="wrp" id="warroom" aria-label="Intel Hub">
   <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span>
-    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="hist">WEEK IN HISTORY</button></span>
+    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button><button data-w="hist">WEEK IN HISTORY</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
     <div class="wr-pane on" data-w="map" id="heat-map"><h2 class="ih-h">HEAT MAP</h2><p class="ih-use">Where conflict signals are adding up right now. Each score mixes military flights, conflict news, searches, market moves, shipping and oil. Tap a dot or a card for the evidence and the markets on that area.</p><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
@@ -217,6 +217,7 @@
     <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="trend" id="trending"><h2 class="ih-h">TRENDING</h2><p class="ih-use">What the US and UK are searching for right now. Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div>
     <div class="wr-pane" data-w="hist" id="week-in-history"><h2 class="ih-h">WEEK IN HISTORY</h2><p class="ih-use">Anniversaries and past events around this week that can move today’s markets.</p><div class="wr-list" id="wr-hist"></div></div>
     <div class="wr-det" id="wr-det" hidden></div>
@@ -272,6 +273,6 @@
     <p>&copy; 2026 Alpha Intel Desk</p>
   </div>
 </footer>
-<script src="/intel-hub.js?v=2"></script>
+<script src="/intel-hub.js?v=3"></script>
 </body>
 </html>
