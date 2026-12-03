@@ -26,6 +26,14 @@ AAPI = "https://api.alphaarcade.com/api"
 AA = AAPI + "/leaderboard-new"
 
 
+# Dec 3 (James): no sports anywhere in the Top Traders box (biggest-trade cards and the list). The site doesn't cover sports.
+SPORTS = re.compile(r"\bvs\.?\b|\bv\.? |\b(nfl|nba|mlb|nhl|mls|ncaa|wnba|ufc|mma|f1|formula 1|nascar|pga|atp|wta|epl|premier league|la liga|serie a|bundesliga|"
+                    r"ligue 1|champions league|europa league|world cup|super bowl|stanley cup|world series|playoffs?|touchdowns?|quarterback|mvp|"
+                    r"heisman|grand slam|wimbledon|open championship|masters|tennis|golf|soccer|football|basketball|baseball|hockey|cricket|"
+                    r"combo|parlay|legs?|boxing|fight|match|game \d|esports|league of legends|counter-strike|dota|valorant)\b|win on 20\d\d-|\bspread\b|o/u|over/under", re.I)
+
+
+
 def get(url, timeout=20):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
@@ -52,7 +60,10 @@ def polymarket(n=TOP, category=None):
         try:
             tr = (get(q(PM + "/trades", user=wallet, limit=200, start=since, filter_type="CASH", filter_amount=1000))
                   or {}).get("data") or []
-            best = max(tr, key=lambda x: float(x.get("size") or 0) * float(x.get("price") or 0), default=None)
+            ns = [x for x in tr if not SPORTS.search("%s %s" % (x.get("title") or "", x.get("outcome") or ""))]
+            if tr and not ns:
+                t["sporty"] = True                       # every big trade this week was sports
+            best = max(ns, key=lambda x: float(x.get("size") or 0) * float(x.get("price") or 0), default=None)
             if best:
                 t["move"] = {"side": (best.get("side") or "").upper(), "outcome": best.get("outcome") or "",
                              "title": best.get("title") or "", "price": round(float(best.get("price") or 0) * 100, 1),
@@ -182,7 +193,10 @@ def alpha(exclude, n=TOP, moves=TOP):
                 micro = px > 1.5
                 return (amt / 1e6 if micro else amt), (px / 1e6 if micro else px)
             week = [x for x in trades if stamp(x) >= since]
-            best = max(week, key=lambda x: money(x)[0], default=None)
+            ns = [x for x in week if not SPORTS.search("%s %s" % (x.get("marketTitle") or "", x.get("position") or ""))]
+            if week and not ns and max(money(x)[0] for x in week) >= 50:
+                t["sporty"] = True
+            best = max(ns, key=lambda x: money(x)[0], default=None)
             if best and money(best)[0] >= 1:
                 usd, px = money(best)
                 t["move2"] = {"side": "SELL" if "sell" in str(best.get("type") or "").lower() else "BUY",
@@ -194,13 +208,6 @@ def alpha(exclude, n=TOP, moves=TOP):
             print("  Alpha Arcade trades for one trader failed:", str(err)[:60])
         time.sleep(0.3)
     return out
-
-
-# Dec 3 (James): "biggest trade of the month" cards at the top of the Top Traders box. No sports (the site doesn't cover them).
-SPORTS = re.compile(r"\bvs\.?\b|\bv\.? |\b(nfl|nba|mlb|nhl|mls|ncaa|wnba|ufc|mma|f1|formula 1|nascar|pga|atp|wta|epl|premier league|la liga|serie a|bundesliga|"
-                    r"ligue 1|champions league|europa league|world cup|super bowl|stanley cup|world series|playoffs?|touchdowns?|quarterback|mvp|"
-                    r"heisman|grand slam|wimbledon|open championship|masters|tennis|golf|soccer|football|basketball|baseball|hockey|cricket|"
-                    r"combo|parlay|legs?|boxing|fight|match|game \d|esports|league of legends|counter-strike|dota|valorant)\b|win on 20\d\d-|\bspread\b|o/u|over/under", re.I)
 
 
 def month_records(full, old):
@@ -258,7 +265,7 @@ def main():
             print("Top traders: %s failed: %s" % (key, str(err)[:120]))
             full[key] = oldf.get(key) or []
 
-    board("polymarket", lambda: polymarket(LONG))
+    board("polymarket", lambda: polymarket(2 * LONG))   # Dec 3: read 40, keep the best 20 non-sports traders
     cats = {}
     for cat in CATEGORIES:                           # Nov 14: boards by subject, so it isn't all sports
         try:
@@ -274,6 +281,18 @@ def main():
     board("kalshi_big", lambda: kalshi_big(10, 3))
     board("alpha", lambda: alpha(exclude, LONG, 10))   # owner's call: the public board is shown as is; TRADERS_EXCLUDE is optional
     json.dump(full, open(FULL, "w"), ensure_ascii=False, indent=1)
+    def clean(rows):                                 # Dec 3 (James): traders whose big trades are all sports leave the list
+        out = []
+        for t in rows or []:
+            mv = t.get("move") or t.get("move2")
+            if t.get("sporty") or (mv and SPORTS.search("%s %s" % (mv.get("title") or "", mv.get("outcome") or ""))):
+                continue                             # (also catches a reused older board with a sports move)
+            out.append(t)
+        return out
+    for k in ("polymarket", "alpha"):
+        full[k] = clean(full.get(k))[:LONG]
+    full["polymarket_by"] = {c: clean(rows) for c, rows in (full.get("polymarket_by") or {}).items()}
+    full["kalshi_big"] = [x for x in full.get("kalshi_big") or [] if not SPORTS.search("%s %s" % (x.get("title") or "", x.get("outcome") or ""))]
     try:
         mb, mh = month_records(full, old)
     except Exception as err:
