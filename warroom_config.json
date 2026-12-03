@@ -1,5 +1,5 @@
 {
- "_help": "Edit to teach the War Room. hotspots.<id>.add_terms: extra comma-separated words or phrases that tie a story, search or market to the region. exclude: words that stop a match there (e.g. a sports team). oil: 0-1, how much oil prices speak for the region. ignore: words that never count anywhere. add_conflict_words: extra words that make a headline or search 'conflict'. weights: signal weights (default 1). floor: what counts as 'a lot' for a signal. new_hotspots: whole new regions (same fields as warroom.py). dates: regional anniversaries (md = MM-DD, window = days either side). black_swans: past market or world shocks; with a hotspot they nudge that region's score, without one they only show in 'This week in history'.",
+ "_help": "Edit to teach the War Room. hotspots.<id>.add_terms: extra comma-separated words or phrases that tie a story, search or market to the region. exclude: words that stop a match there (e.g. a sports team). oil: 0-1, how much oil prices speak for the region. ignore: words that never count anywhere. sports_words: extra comma-separated words that mark a trending search (or its linked articles) as sport, so it never counts. add_conflict_words: extra words that make a headline or search 'conflict'. weights: signal weights (default 1). floor: what counts as 'a lot' for a signal. new_hotspots: whole new regions (same fields as warroom.py). dates: regional anniversaries (md = MM-DD, window = days either side). black_swans: past market or world shocks; with a hotspot they nudge that region's score, without one they only show in 'This week in history'.",
  "hotspots": {
   "gulf": {
    "add_terms": "charming kitten, apt33, apt35, cyberav3ngers",
@@ -35,6 +35,7 @@
   }
  },
  "ignore": "",
+ "sports_words": "",
  "add_conflict_words": [],
  "weights": {},
  "floor": {},

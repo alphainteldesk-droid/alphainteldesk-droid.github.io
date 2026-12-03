@@ -130,6 +130,15 @@ for h in HOTSPOTS:
     h["oil"] = x.get("oil", h.get("oil", OIL_LINK.get(h["id"], 0)))
     h.setdefault("choke", []); h.setdefault("geos", []); h.setdefault("boxes", [])
 CONFLICT_WORDS += CFG.get("add_conflict_words") or []
+# Dec 2 (James): sports filter. A Thailand v Cambodia football story ("War Elephants", "attack", "strike") lit the
+# Thailand & Cambodia dot. A trending search counts nowhere if the search or its linked articles read as sport.
+# warroom_config.json "sports_words" adds more.
+SPORTS_WORDS = ("football, soccer, fc, vs, striker, goalkeeper, midfielder, defender, kick-off, kickoff, fixture, fixtures, "
+                "lineup, lineups, match report, semi-final, semifinal, quarter-final, quarterfinal, world cup, asean championship, "
+                "aff championship, mitsubishi electric cup, sea games, war elephants, premier league, champions league, la liga, "
+                "serie a, bundesliga, uefa, fifa, nba, nfl, nhl, mlb, cricket, rugby, tennis, ufc, boxing, olympics, "
+                "penalty shootout, hat-trick, hat trick, scoreline")
+SPORTS_WORDS += "".join(", " + w for w in (CFG.get("sports_words") or "").split(",") if w.strip())
 # Nov 24 (James): dots appear wherever signals converge, not only on the 8 watched hotspots. Places outside them
 # (lat, lon, words); warroom_config.json "places" adds more. Iran, Israel, Ukraine etc. stay with their hotspots.
 PLACES = [
@@ -160,6 +169,10 @@ PLACES = [
     ("Colombia & Ecuador", 2, -76, "colombia, colombian, ecuador, ecuadorian, farc"),
 ] + [tuple(x) for x in CFG.get("places") or []]
 IGNORE = CFG.get("ignore", "")
+
+
+def is_sport(text):
+    return matches(text, SPORTS_WORDS)
 WEIGHTS = dict({"flights": 1, "news": 1, "trends": 1, "radar": 1, "markets": 1, "ships": 1, "oil": 1}, **(CFG.get("weights") or {}))
 
 
@@ -250,8 +263,9 @@ def unusual(cur, base, floor=1.0):
 
 # ---------------------------------------------------------------- 1. military flights (every run, ~1 s)
 ac, seen, per_feed = [], set(), {}
-# Dec 1 (James): airplanes.live added as a third free feed (more receivers, same open ADS-B data)
-for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil", "https://api.airplanes.live/v2/mil"):
+# Dec 1 (James): airplanes.live added as a third free feed. Dec 2: removed, it answers 403 Forbidden to GitHub's
+# servers on every run (never worked once) and cost ~6 s a run. adsb.lol + adsb.fi cover the same open ADS-B data.
+for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"):
     d = get(u, 25, tries=1)
     got = [a for a in (d or {}).get("ac") or [] if a.get("lat") is not None]
     per_feed[u.split("/")[2]] = len(got) if d else "fail"
@@ -349,13 +363,15 @@ if SLOW:
         hits = []
         for g in h["geos"]:
             for t, nt in per.get(g, []):
+                if is_sport(t + " " + nt):                   # Dec 2: sports searches never count
+                    continue
                 # Dec 1 (James): the search ITSELF must be about conflict or name the area (a football club or TV show
                 # whose linked articles happen to mention the war no longer counts)
                 if not matches(t, IGNORE) and not matches(t, h["exclude"]) and not peace_only(t) and (is_conflict(t) or (hit(t, h) and is_conflict(nt))):
                     hits.append({"geo": g, "q": t})
         for g in ("US", "GB"):                           # the world's biggest audiences searching about the region
             for t, nt in per.get(g, []):
-                if hit(t, h) and is_conflict(t + " " + nt) and not peace_only(t):   # Dec 1: the search must name the area ("crime" alone no longer counts)
+                if hit(t, h) and is_conflict(t + " " + nt) and not peace_only(t) and not is_sport(t + " " + nt):   # Dec 1: the search must name the area ("crime" alone no longer counts)
                     hits.append({"geo": g, "q": t})
         trends[h["id"]] = hits[:6]
     print("WR trends:", {k: len(v) for k, v in trends.items()})
@@ -460,7 +476,7 @@ if SLOW and KEY:
         async def listen(secs=70):
             seen = {k: {} for k in LIVE_BOXES}
             names = list(LIVE_BOXES)
-            async with websockets.connect("wss://stream.aisstream.io/v0/stream", open_timeout=20) as ws:
+            async with websockets.connect("wss://stream.aisstream.io/v0/stream", open_timeout=45) as ws:
                 await ws.send(json.dumps({"APIKey": KEY, "BoundingBoxes": [LIVE_BOXES[n] for n in names],
                                           "FilterMessageTypes": ["PositionReport"]}))
                 end = time.time() + secs
@@ -480,7 +496,12 @@ if SLOW and KEY:
                             seen[n][md.get("MMSI")] = pr.get("Sog") or 0
             return seen
 
-        seen = asyncio.run(listen())
+        try:
+            seen = asyncio.run(listen())
+        except Exception as e1:                          # Dec 2: handshake timed out on 15 of 17 hourly tries, retry once
+            print("  WR live ships: first try failed (%s), retrying" % str(e1)[:60])
+            time.sleep(5)
+            seen = asyncio.run(listen())
         for n, ships in seen.items():
             moving = sum(1 for v in ships.values() if (v or 0) >= 3)
             remember("ships:" + n, len(ships), keep_days=60)
@@ -710,7 +731,7 @@ for h in HOTSPOTS:
                     {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"}[b["site"]]), "u": b.get("url")})
     for n in h["choke"]:
         lv = live.get(n)
-        if lv and lv.get("normal") is not None:
+        if lv and lv.get("normal") is not None and NOW - (lv.get("at") or 0) <= 2 * 3600:   # Dec 2: "right now" only if fresh
             why.append({"k": "ships", "t": "Live: %d ships in the %s right now (normally ~%d)" % (lv["now"], n, lv["normal"])})
         if n in choke:
             ch = choke[n]
@@ -814,7 +835,10 @@ if SLOW and "per" in dir():
     em_trends = {}
     for p_ in PLACES:
         em_trends[p_[0]] = [{"geo": g, "q": t} for g in ("US", "GB") for t, nt in per.get(g, [])
-                            if matches(t + " " + nt, p_[3]) and is_conflict(t + " " + nt)][:3]
+                            # Dec 2 (James): same rule as the hotspots since Dec 1, the search ITSELF must name the place
+                            # (a "selena grande" search whose articles mentioned a Thailand v Cambodia football match counted)
+                            if matches(t, p_[3]) and not matches(t, IGNORE) and is_conflict(t + " " + nt)
+                            and not peace_only(t) and not is_sport(t + " " + nt)][:3]
 emerging = []
 for name, lat, lon, terms in PLACES:
     if matches(name, IGNORE):
