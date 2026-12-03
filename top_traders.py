@@ -196,6 +196,43 @@ def alpha(exclude, n=TOP, moves=TOP):
     return out
 
 
+# Dec 3 (James): "biggest trade of the month" cards at the top of the Top Traders box. No sports (the site doesn't cover them).
+SPORTS = re.compile(r"\bvs\.?\b|\bv\.? |\b(nfl|nba|mlb|nhl|mls|ncaa|wnba|ufc|mma|f1|formula 1|nascar|pga|atp|wta|epl|premier league|la liga|serie a|bundesliga|"
+                    r"ligue 1|champions league|europa league|world cup|super bowl|stanley cup|world series|playoffs?|touchdowns?|quarterback|mvp|"
+                    r"heisman|grand slam|wimbledon|open championship|masters|tennis|golf|soccer|football|basketball|baseball|hockey|cricket|"
+                    r"combo|parlay|legs?|boxing|fight|match|game \d|esports|league of legends|counter-strike|dota|valorant)\b|win on 20\d\d-|\bspread\b|o/u|over/under", re.I)
+
+
+def month_records(full, old):
+    """Biggest trade this calendar month per site, kept across runs (each run only sees the last 7 days).
+    Candidates: each listed trader's biggest move (Polymarket, Alpha Arcade; excluded accounts are already off the boards)
+    and Kalshi's biggest public trades. Previous months go to month_hist (for the Alpha Arcade growth story)."""
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    rec = dict(old.get("month_big") or {})
+    hist = dict(old.get("month_hist") or {})
+    if rec.get("month") != month:
+        if rec.get("month"):
+            hist[rec["month"]] = {k: {"usd": v["usd"], "title": v["title"]} for k, v in rec.items() if isinstance(v, dict)}
+        rec = {"month": month}
+    cands = {"polymarket": [], "kalshi": [], "alpha": []}
+    for t in (full.get("polymarket") or []) + [x for rows in (full.get("polymarket_by") or {}).values() for x in rows]:
+        if t.get("move"):
+            cands["polymarket"].append(dict(t["move"], who=t.get("name")))
+    for t in full.get("alpha") or []:
+        if t.get("move2"):
+            cands["alpha"].append(dict(t["move2"], who=t.get("name")))
+    for x in full.get("kalshi_big") or []:
+        cands["kalshi"].append(dict(x, who=""))
+    for site, xs in cands.items():
+        for x in xs:
+            if not x.get("usd") or (x.get("when") or "")[:7] != month or SPORTS.search((x.get("title") or "") + " " + (x.get("outcome") or "")):
+                continue
+            if x["usd"] > ((rec.get(site) or {}).get("usd") or 0):
+                rec[site] = {k: x.get(k) for k in ("usd", "side", "outcome", "price", "title", "when", "url", "who")}
+    print("  Biggest trade this month:", {k: (v.get("usd") if isinstance(v, dict) else v) for k, v in rec.items()})
+    return rec, hist
+
+
 def main():
     old = {}
     try:
@@ -237,8 +274,15 @@ def main():
     board("kalshi_big", lambda: kalshi_big(10, 3))
     board("alpha", lambda: alpha(exclude, LONG, 10))   # owner's call: the public board is shown as is; TRADERS_EXCLUDE is optional
     json.dump(full, open(FULL, "w"), ensure_ascii=False, indent=1)
+    try:
+        mb, mh = month_records(full, old)
+    except Exception as err:
+        print("Top traders: month records failed:", str(err)[:120])
+        mb, mh = old.get("month_big") or {}, old.get("month_hist") or {}
+    full["month_big"], full["month_hist"] = mb, mh
+    json.dump(full, open(FULL, "w"), ensure_ascii=False, indent=1)
     out = {"updated": now, "window": "7 days", "polymarket": full["polymarket"][:TOP], "kalshi": full["kalshi"][:TOP],
-           "kalshi_big": full["kalshi_big"][:5], "alpha": full["alpha"][:TOP]}
+           "kalshi_big": full["kalshi_big"][:5], "alpha": full["alpha"][:TOP], "month_big": mb, "month_hist": mh}
     json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
     print("Top traders: Polymarket %d, Kalshi %d, Alpha Arcade %d"
           % (len(out["polymarket"]), len(out["kalshi"]), len(out["alpha"])))

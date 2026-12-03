@@ -863,7 +863,13 @@
   .gb-p.moved { animation:gbflash 1.6s ease-out 2; border-radius:3px; }
   @keyframes gbflash { 0% { background:rgba(63,219,230,.35); } 100% { background:transparent; } }
   .gb-more:hover { background:rgba(63,219,230,.14); text-decoration:none; animation-play-state:paused; }
-  .gb-more { animation:gbblip 2.4s ease-in-out infinite; }   /* radar-blip pulse: whole link fades brighter/darker */
+  .gb-more { animation:gbblip 2.4s ease-in-out infinite; }
+  .gb-rh { font-size:.62cqw; letter-spacing:.07em; color:#3fdbe6; font-weight:800; margin:.1cqw 0 .25cqw; } .gb-rh span { color:#8fa3b8; font-weight:500; letter-spacing:0; }
+  .gb-rcs { display:grid; grid-template-columns:repeat(3,1fr); gap:.35cqw; margin-bottom:.35cqw; }
+  .gb-rc { display:flex; flex-direction:column; gap:.04cqw; padding:.3cqw .4cqw; border:1px solid rgba(63,219,230,.3); border-radius:4px; background:rgba(63,219,230,.05); color:inherit; text-decoration:none; min-width:0; }
+  .gb-rc:hover { background:rgba(63,219,230,.12); text-decoration:none; } .gb-rc.a { border-color:rgba(255,179,71,.45); background:rgba(255,179,71,.06); }
+  .gb-rc small { font-size:.55cqw; letter-spacing:.07em; color:#8fa3b8; font-weight:700; } .gb-rc b { font-size:1.15cqw; color:#fff; }
+  .gb-rc span { font-size:.62cqw; color:#c9d6e3; } .gb-rc i { font-style:normal; font-size:.6cqw; color:#e8eef5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .gb-rc em { font-style:normal; font-size:.55cqw; color:#8fa3b8; }   /* radar-blip pulse: whole link fades brighter/darker */
   @keyframes gbblip {
     0%, 100% { opacity:.55; border-color:rgba(63,219,230,.25); background:rgba(63,219,230,0); box-shadow:none; }
     50% { opacity:1; border-color:rgba(63,219,230,.9); background:rgba(63,219,230,.12);
@@ -885,6 +891,7 @@
   .gb-go:hover { background:#ffc670; text-decoration:none; }
   @media (max-width: 760px) {
     .gapbox { position:static; width:auto; height:auto; margin:10px; padding:12px; font-size:13px; }
+    .gb-rh { font-size:11px; } .gb-rcs { gap:5px; } .gb-rc { padding:5px 6px; } .gb-rc small, .gb-rc em { font-size:9px; } .gb-rc b { font-size:15px; } .gb-rc span, .gb-rc i { font-size:10px; }
     .gb-h { flex-wrap:wrap; gap:4px; } .gb-t { font-size:12px; white-space:nowrap; } .gb-s { font-size:12px; } .gb-cols, .gb-r { grid-template-columns:1fr 38px 38px 38px 44px 24px; gap:5px; }
     .gb-tab { font-size:13px; padding:5px 9px; letter-spacing:.08em; } .gb-sh { font-size:12px; padding:4px 0; }
     .gb-why, .gb-d { font-size:12px; padding:3px 0; } .gb-s { text-align:left; white-space:normal; font-size:12px; }
@@ -2004,7 +2011,12 @@
     }
     if (t === 'traders') {
       list = ['polymarket', 'kalshi', 'alpha'].filter(function (k) { return (d[k] || []).length; });
-      box.innerHTML = (list.length ? list.map(function (k) { return d[k].slice(0, 3).map(function (x) { return traderRow(k, x); }).join(''); }).join('') : '<div class="gb-empty">' + T.empty + '</div>') +
+      var mb = d.month_big || {}, mname = mb.month ? new Date(mb.month + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }).toUpperCase() : '';
+      var rec = ['polymarket', 'kalshi', 'alpha'].filter(function (k) { return mb[k]; }).map(function (k) {   /* Dec 3 (James): biggest trade of the month, per site */
+        var x = mb[k], day = x.when ? new Date(x.when).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+        return '<a class="gb-rc' + (k === 'alpha' ? ' a' : '') + '" href="' + esc(x.url) + '" target="_blank" rel="noopener"><small>' + NAME[k].toUpperCase() + '</small><b>' + money(x.usd) + '</b>' +
+          '<span>' + (x.side === 'SELL' ? 'Sold ' : 'Bought ') + esc(x.outcome) + ' at ' + (x.price >= 99 || x.price <= 1 ? (+x.price).toFixed(1) : Math.round(x.price)) + '&cent;</span><i>' + esc(x.title) + '</i><em>' + esc(day) + '</em></a>'; }).join('');
+      box.innerHTML = (rec ? '<div class="gb-rh">BIGGEST TRADE OF ' + mname + ' <span>(no sports &middot; biggest we&rsquo;ve tracked)</span></div><div class="gb-rcs">' + rec + '</div>' : '') + (list.length ? list.map(function (k) { return d[k].slice(0, 3).map(function (x) { return traderRow(k, x); }).join(''); }).join('') : '<div class="gb-empty">' + T.empty + '</div>') +
         '<a class="gb-more" href="/top-traders.html">Top 20 on each site, by subject <span>OPEN TOP TRADERS &rarr;</span></a>';
       return;
     }
