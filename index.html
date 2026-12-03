@@ -1487,6 +1487,7 @@
     var rows = L[cur], mo = M && M[cur], cnt = function (v) { return cur === 'kalshi' ? big(v) + ' contracts' : '$' + big(v); };
     var mn = M && M.month ? new Date(M.month + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }).toUpperCase() : '';
     var since = M && M.since && M.since.slice(8) !== '01' ? ' <small>(tracking since ' + new Date(M.since + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ')</small>' : '';
+    if (mo && (M.days < 3 || (rows[0] && rows[0].url === mo.url) || (rows[0] && rows[0].title === mo.title))) mo = null;   /* Dec 3 (James): only when it adds something */
     document.getElementById('alx-mo').innerHTML = mo ? '<div class="alx-mh">' + mn + ' SO FAR' + since + '</div><div class="alx-mc">' +   /* Dec 3 (James): this month, per site */
       (mo.title ? '<a href="' + E(mo.url) + '" target="_blank" rel="noopener"><small>MOST TRADED MARKET</small><b>' + cnt(mo.vol) + '</b><span>' + E(mo.title) + '</span></a>' : '') +
       '</div>' : '';
