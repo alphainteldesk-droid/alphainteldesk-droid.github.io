@@ -1289,7 +1289,7 @@
 </div>
 <section class="wrp" id="warroom" aria-label="Intel Hub: where conflict signals are adding up">   <!-- Nov 24 (James) -->
   <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span><a class="wr-open" href="/intel-hub.html" data-goatcounter-click="hub-open-full">FULL PAGE &rarr;</a>
-    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="hist">WEEK IN HISTORY</button></span>
+    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
     <div class="wr-pane on" data-w="map"><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
@@ -1301,7 +1301,7 @@
 </div>
     <div class="wr-pane" data-w="news"><div class="wr-list" id="wr-news"></div></div>
     <div class="wr-pane" data-w="trend"><div class="wr-list" id="wr-trend"></div></div>
-    <div class="wr-pane" data-w="hist"><div class="wr-list" id="wr-hist"></div></div>
+    <div class="wr-pane" data-w="bond"><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="ship"><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="fuel"><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="gpu"><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
@@ -1466,7 +1466,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=3"></script>
+<script src="/intel-hub.js?v=4"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };

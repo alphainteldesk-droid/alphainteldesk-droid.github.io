@@ -140,12 +140,19 @@ def treasury():
             print("  Bonds: Treasury XML %d failed: %s" % (y, err))
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all"
                "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&submit=time+series+1" % (y, y))
-        for r in csv.DictReader(io.StringIO(get(url, timeout=45))):
+        try:
+            rows = list(csv.DictReader(io.StringIO(get(url, timeout=45))))
+        except Exception as err:                # Dec 3: one missing year must not lose the other
+            print("  Bonds: Treasury CSV %d failed: %s" % (y, err))
+            continue
+        for r in rows:
             try:
                 mo, dd, yy = r["Date"].split("/")
                 out.append(("%s-%s-%s" % (yy, mo, dd), float(r["3 Mo"]), float(r["2 Yr"]), float(r["10 Yr"])))
             except (KeyError, ValueError):
                 continue
+    if not out:
+        raise IOError("no Treasury data")
     return sorted(set(out))
 
 
