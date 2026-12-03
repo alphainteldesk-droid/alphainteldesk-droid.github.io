@@ -168,6 +168,9 @@
     if (near.length) g.push('<div class="wr-g"><span>THIS WEEK IN HISTORY</span>' + near.slice(0, PAGE ? 2 : 3).map(function (x) { return E(x.what.replace(/^Anniversary: /, '')) + ', ' + when(x.days); }).join(' &middot; ') + '</div>');
     SHIP(); fuelDraw();
     var hist = near.map(function (x) { return '<div class="wr-li"><span class="rg h">' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</span>' + E(x.what) + '</div>'; });
+    var tq = document.getElementById('wr-twh');   /* Dec 3 (James): homepage heat map shows this week in history (BONDS took its tab) */
+    if (tq) tq.innerHTML = near.length ? '<b>THIS WEEK IN HISTORY</b>' + near.slice(0, 3).map(function (x) {
+      return '<span><i>' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</i>' + E(x.what.replace(/^Anniversary: /, '')) + '</span>'; }).join('') : '';
     var wh = document.getElementById('wr-hist');   /* Dec 3 (James): homepage has BONDS in this tab slot; week in history shows on the heat map */
     if (wh) wh.innerHTML = hist.length ? hist.join('') + '<div class="wr-li"><small>Anniversaries and past shocks near today. They add a little heat only to a region that is already active. Full list on the calendar under HISTORY.</small></div>'
       : '<div class="wr-li"><small>No anniversaries or past shocks this week.</small></div>';

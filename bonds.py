@@ -280,6 +280,8 @@ def zone(r):
     if mv is not None:
         lv = 2 if mv >= 130 else 1 if mv >= 100 else 0
         out.append({"k": "move", "lv": lv, "t": "bond fear gauge (MOVE) at %.0f (%s)" % (mv, ["calm", "jumpy", "stressed"][lv])})
+    if not any(x["k"] in ("speed", "curve") for x in out):     # Dec 3: no mood without the speed or the curve
+        return "CHECKING", out
     top = max([x["lv"] for x in out] or [0])
     return ["CALM", "WATCH", "STRESS"][top], out
 
