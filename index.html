@@ -1028,8 +1028,8 @@
   .alx-r { display:grid; grid-template-columns:minmax(0,1fr) auto 108px; gap:10px; padding:7px 0; border-bottom:1px solid rgba(143,163,184,.12); align-items:center; color:#e8eef5; text-decoration:none; }
   .alx-r:hover { text-decoration:none; background:rgba(63,219,230,.05); }
   .alx-mh { font:800 .68rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--amber); margin:6px 0 4px; } .alx-mh small { color:#8fa3b8; font-weight:500; letter-spacing:0; font-size:.68rem; }
-  .alx-mc { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
-  .alx-mc a { display:flex; flex-direction:column; gap:1px; padding:7px 9px; border:1px solid rgba(255,179,71,.4); border-radius:4px; background:rgba(255,179,71,.06); color:#e8eef5; text-decoration:none; min-width:0; }
+  .alx-mc { display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:6px; }
+  .alx-mc a { display:grid; grid-template-columns:auto auto minmax(0,1fr); align-items:baseline; gap:2px 14px; padding:8px 12px; border:1px solid rgba(255,179,71,.4); border-radius:4px; background:rgba(255,179,71,.06); color:#e8eef5; text-decoration:none; min-width:0; }
   .alx-mc a:hover { background:rgba(255,179,71,.12); text-decoration:none; }
   .alx-mc small { font-size:.62rem; letter-spacing:.07em; color:#8fa3b8; font-weight:700; } .alx-mc b { font-size:1.15rem; color:#fff; }
   .alx-mc span { font-size:.74rem; color:#c9d6e3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1489,8 +1489,7 @@
     var since = M && M.since && M.since.slice(8) !== '01' ? ' <small>(tracking since ' + new Date(M.since + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ')</small>' : '';
     document.getElementById('alx-mo').innerHTML = mo ? '<div class="alx-mh">' + mn + ' SO FAR' + since + '</div><div class="alx-mc">' +   /* Dec 3 (James): this month, per site */
       (mo.title ? '<a href="' + E(mo.url) + '" target="_blank" rel="noopener"><small>MOST TRADED MARKET</small><b>' + cnt(mo.vol) + '</b><span>' + E(mo.title) + '</span></a>' : '') +
-      (mo.big ? '<a href="' + E(mo.big.url) + '" target="_blank" rel="noopener"><small>BIGGEST SINGLE TRADE</small><b>$' + big(mo.big.usd) + '</b><span>' + (mo.big.side === 'SELL' ? 'Sold ' : 'Bought ') + E(mo.big.outcome) + ' at ' +
-        (mo.big.price >= 99 || mo.big.price <= 1 ? (+mo.big.price).toFixed(1) : Math.round(mo.big.price)) + '&cent; &middot; ' + E(mo.big.title) + '</span></a>' : '') + '</div>' : '';
+      '</div>' : '';
     document.getElementById('alx-rows').innerHTML = rows.length ? rows.map(function (r) {
       return '<a class="alx-r" href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + E(r.title) + '</b><span>' + (r.lead ? E(short(r.lead)) + ' ' : '') + Math.round(r.price) +
         '&cent;</span><em>' + (cur === 'kalshi' ? big(r.vol24) + ' contracts' : '$' + big(r.vol24)) + '</em></a>'; }).join('') : '<div class="alx-f">Loading&hellip;</div>';
