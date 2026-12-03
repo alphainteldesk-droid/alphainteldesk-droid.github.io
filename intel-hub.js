@@ -403,7 +403,7 @@
     if (!b || n.y10 == null) { el.innerHTML = '<div class="wr-li"><small>Bond readings arrive with the next update (within 20 minutes).</small></div>'; return; }
     var ZC = { CALM: '#3ee88a', WATCH: '#ffb347', STRESS: '#ff6b6b' }, zc = ZC[b.zone] || '#3fdbe6', LC = ['#3ee88a', '#ffb347', '#ff6b6b'];
     var head = '<div class="bd-z" style="border-color:' + zc + '"><small>BOND MARKET MOOD</small><b style="color:' + zc + '">' + b.zone + '</b>' +
-      '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' in 30 days' : '') + '</span></div>' +
+      '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' ' + E(n.chg30_note || 'in 30 days') : '') + '</span></div>' +
       '<div class="bd-w">' + (b.why || []).map(function (w) { return '<div><i style="background:' + LC[w.lv] + '"></i>' + E(w.t.charAt(0).toUpperCase() + w.t.slice(1)) + '</div>'; }).join('') + '</div>';
     var rd = '<table class="gp-t"><tr><th>READING</th><th>NOW</th><th>WHAT IT MEANS</th></tr>' +
       '<tr><td><b>10-year yield</b></td><td>' + pc(n.y10) + '</td><td>What the US government pays to borrow for 10 years. Mortgages and company loans follow it.</td></tr>' +

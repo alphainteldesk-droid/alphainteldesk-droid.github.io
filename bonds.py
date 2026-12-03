@@ -314,7 +314,7 @@ def zone(r):
     if ch is not None:
         a = abs(ch)
         lv = 2 if a >= 0.75 else 1 if a >= 0.40 else 0
-        out.append({"k": "speed", "lv": lv, "t": "10-year moved %+.2f points in 30 days (%s)" % (ch, ["normal pace", "fast move", "very fast move"][lv])})
+        out.append({"k": "speed", "lv": lv, "t": "10-year moved %+.2f points %s (%s)" % (ch, r.get("chg30_note") or "in 30 days", ["normal pace", "fast move", "very fast move"][lv])})
     c = r.get("curve")
     if c is not None:
         was_inv = r.get("curve_min6") is not None and r["curve_min6"] < 0
@@ -448,14 +448,27 @@ def build(prev=None):
         read["y2_d"] = read["curve_d"]
         if live.get("US3M"):
             read["curve3m"] = round(live["US10Y"] - live["US3M"], 2)
+    own = [tuple(x) for x in (prev.get("own10") or [])]          # Dec 3: our own daily 10-year log (one reading a day), 120 days
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if now10 is not None:
+        own = [x for x in own if x[0] != today] + [(today, now10)]
+    own = own[-120:]
+    if not d10 and len(own) > 22:
+        d10 = own
     if d10 and now10 is not None and len(d10) > 22:
         read["chg30"] = round(now10 - d10[-22][1], 2)             # ~21 trading days back
         read["spark"] = [round(v, 3) for _, v in d10[-66:]]       # ~3 months, daily
+    elif now10 is not None and h.get("v"):                       # until there is a month of daily readings: vs last month's average
+        yl = unpack(h)[0]
+        lm = _add(today[:7], -1)
+        base = next((v for m, v in reversed(yl) if m <= lm), None)
+        if base is not None:
+            read["chg30"], read["chg30_note"] = round(now10 - base, 2), "vs last month's average"
     z, why = zone(read)
-    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "zone": z, "why": why, "now": read,
+    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "zone": z, "why": why, "now": read, "own10": own,
            "hist": h, "events": [], "analogs": None, "markets": markets(),
            "sources": "History: " + (h.get("note") or "") + " Recessions: NBER. Curve: Federal Reserve (FRED) or US Treasury daily yield curve. "
-                      "Live 10-year and MOVE index: Yahoo Finance (delayed). Markets: Alpha Arcade, Polymarket, Kalshi."}
+                      "Live yields and MOVE index: CNBC / Yahoo Finance (delayed). Markets: Alpha Arcade, Polymarket, Kalshi."}
     yl, recm = unpack(h) if h.get("v") else ([], [])
     ym = dict(yl)
     out["events"] = [{"m": d, "label": lab, "kind": k, "y": ym.get(d)} for d, lab, k in EVENTS if ym.get(d) is not None]
