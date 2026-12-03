@@ -89,11 +89,11 @@ def build_index():
            ("Market: &ldquo;%s&rdquo; &rarr; %s" % (html.escape(x["market"]), x["side"])) if x.get("market") else "Scored against official statements",
            " · ".join("%s %s¢" % ({"polymarket": "Polymarket", "kalshi": "Kalshi", "alpha": "Alpha Arcade"}[k], v) for k, v in x["price_on_publish"].items()) or "No market",
            st[x["status"]][0], st[x["status"]][1] + ("" if x["status"] != "pending" else "<br><small>checks %s</small>" % when(x["check"])))
-        for x in items)
+        for x in items if x.get("call"))      # Dec 3: an open-ended Dossier (no call) isn't in Receipts
     won = sum(x["status"] == "won" for x in items); lost = sum(x["status"] == "lost" for x in items)
     body = ('<span class="tag">The Dossier · Opinion</span>\n<h1>The Dossier</h1>\n<p class="dos-dek">Opinion and analysis: our calls on the stories moving prediction markets.</p>\n'
             '<p>Each one gives the facts with sources, live prices from Polymarket, Kalshi and Alpha Arcade, '
-            'both sides of the argument, then our own view and one dated call. Every call goes on the record below, hit or miss.</p>\n'
+            'both sides of the argument, then our own view, usually with one dated call. Every call goes on the record below, hit or miss.</p>\n'
             '<div class="gl dos-list">' + cards + '</div>\n'
             '<h2 id="receipts">Receipts</h2>\n<p>Every call we have made, with the market price on the day we published. '
             'Calls are scored when the market settles. Misses stay up. Record so far: <b>%d called it · %d missed · %d pending</b>.</p>\n'
