@@ -445,7 +445,7 @@
       '<p class="gp-x"><b>Yields down = bond prices up.</b> Money is running to safety, or traders expect a slowdown and rate cuts. Big drops have come with fear, like 2008 and the 2020 Covid crash.</p>' +
       '<p class="gp-x"><b>Speed and the curve matter more than the level.</b> The same 4% has come with booms and with recessions. A fast move or an upside-down curve is the real warning.</p>' +
       (mk ? '<p class="lb">MARKETS THAT MOVE WITH BONDS</p>' + mk : '') +
-      '<div class="wr-li"><small>' + E(b.sources || '') + (b.updated ? ' &middot; updated ' + new Date(b.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Before 1953 the line is long-term Treasury bonds; from 1953, the 10-year. Not financial advice.</small></div>';
+      '<div class="wr-li"><small>' + E(b.sources || '') + (b.updated ? ' &middot; updated ' + new Date(b.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Not financial advice.</small></div>';
     var cw = el.querySelector('.gp-cw'), tp = cw && cw.querySelector('.gp-tip');
     if (cw) {
       var show = function (c) { var t = c.getAttribute('data-t').split('|'), bx = cw.getBoundingClientRect(), cb = c.getBoundingClientRect();

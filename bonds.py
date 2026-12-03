@@ -19,7 +19,7 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
-UA = {"User-Agent": "Mozilla/5.0 (alphainteldesk.com data desk)"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/csv,*/*"}
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 
 # Events marked on the chart. Only the date and label are written here; the yield shown is read from the data.
@@ -33,10 +33,25 @@ def get(url, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read().decode("utf-8", "replace")
 
 
+# Official NBER business-cycle dates (peak month, trough month): fallback for recession shading when FRED is unreachable.
+NBER = [("1926-10", "1927-11"), ("1929-08", "1933-03"), ("1937-05", "1938-06"), ("1945-02", "1945-10"), ("1948-11", "1949-10"),
+        ("1953-07", "1954-05"), ("1957-08", "1958-04"), ("1960-04", "1961-02"), ("1969-12", "1970-11"), ("1973-11", "1975-03"),
+        ("1980-01", "1980-07"), ("1981-07", "1982-11"), ("1990-07", "1991-03"), ("2001-03", "2001-11"), ("2007-12", "2009-06"),
+        ("2020-02", "2020-04")]
+FRED_OK = [True]          # Dec 3: FRED timed out from GitHub's servers; after one failure, skip it for the rest of the run
+
+
 def fred(series):
     """[(YYYY-MM-DD, float)] from FRED's no-key CSV; missing values ('.') skipped."""
+    if not FRED_OK[0]:
+        raise IOError("FRED skipped (timed out earlier this run)")
+    try:
+        txt = get(FRED + series, timeout=45)
+    except Exception:
+        FRED_OK[0] = False
+        raise
     out = []
-    for row in list(csv.reader(io.StringIO(get(FRED + series))))[1:]:
+    for row in list(csv.reader(io.StringIO(txt)))[1:]:
         try:
             out.append((row[0], float(row[1])))
         except (ValueError, IndexError):
@@ -59,22 +74,114 @@ def yahoo(sym):
     return None
 
 
+def shiller_csv():
+    """Robert Shiller's monthly long-term government bond yield (1871-), via datahub.io's CSV copy."""
+    rows = list(csv.DictReader(io.StringIO(get("https://datahub.io/core/s-and-p-500/r/data.csv", timeout=45))))
+    out = {}
+    for r in rows:
+        try:
+            v = float(r.get("Long Interest Rate") or "")
+        except ValueError:
+            continue
+        if v > 0:
+            out[r["Date"][:7]] = v
+    return out
+
+
+def shiller_xls():
+    """Same series from Shiller's own spreadsheet (needs xlrd, installed by the workflow for gas.py)."""
+    import xlrd
+    raw = urllib.request.urlopen(urllib.request.Request("http://www.econ.yale.edu/~shiller/data/ie_data.xls", headers=UA), timeout=45).read()
+    sh = xlrd.open_workbook(file_contents=raw).sheet_by_name("Data")
+    out = {}
+    for i in range(8, sh.nrows):
+        d, v = sh.cell_value(i, 0), sh.cell_value(i, 6)
+        try:
+            y, m = str("%.2f" % float(d)).split(".")
+            if float(v) > 0:
+                out["%s-%s" % (y, "10" if m == "1" else m.zfill(2))] = float(v)
+        except (ValueError, TypeError):
+            continue
+    return out
+
+
+def yahoo_hist(sym, rng, iv):
+    """[(YYYY-MM-DD, close)] from Yahoo's chart API."""
+    s = urllib.request.quote(sym)
+    for host in ("query1", "query2"):
+        try:
+            r = json.loads(get("https://%s.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s" % (host, s, rng, iv)))["chart"]["result"][0]
+            out = []
+            for ts, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+                if c is not None:
+                    out.append((datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d"), c / 10 if c > 20 else c))
+            return out
+        except Exception as err:
+            last = err
+    raise IOError("Yahoo %s history failed: %s" % (sym, last))
+
+
+def treasury():
+    """Official Treasury daily par yield curve (this year + last): [(date, 3m, 2y, 10y)]."""
+    out = []
+    y0 = datetime.now(timezone.utc).year
+    for y in (y0 - 1, y0):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all"
+               "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv" % (y, y))
+        for r in csv.DictReader(io.StringIO(get(url, timeout=45))):
+            try:
+                mo, dd, yy = r["Date"].split("/")
+                out.append(("%s-%s-%s" % (yy, mo, dd), float(r["3 Mo"]), float(r["2 Yr"]), float(r["10 Yr"])))
+            except (KeyError, ValueError):
+                continue
+    return sorted(out)
+
+
 def history(prev):
     """Monthly yields 1925-now + recession months. Cached; refetched when older than a day."""
     h = prev.get("hist") or {}
     if h.get("at") and time.time() - h["at"] < 86400 and h.get("v"):
         return h
-    old = {d[:7]: v for d, v in fred("LTGOVTBD") if d[:7] < "1953-04"}
-    new = {d[:7]: v for d, v in fred("GS10") if d[:7] >= "1953-04"}
-    allm = {**old, **new}
+    allm, note = {}, ""
+    try:
+        old = {d[:7]: v for d, v in fred("LTGOVTBD") if d[:7] < "1953-04"}
+        new = {d[:7]: v for d, v in fred("GS10") if d[:7] >= "1953-04"}
+        allm, note = {**old, **new}, "Before 1953 the line is long-term Treasury bonds (Federal Reserve); from 1953, the 10-year."
+    except Exception as err:
+        print("  Bonds: FRED history failed (%s), trying Shiller" % err)
+        for fn in (shiller_csv, shiller_xls):
+            try:
+                allm = {k: v for k, v in fn().items() if k >= "1925-01"}
+                if allm:
+                    note = "Long-term US government bond yield: Robert Shiller's data (Yale) to its latest month, then the 10-year from Yahoo Finance."
+                    break
+            except Exception as e2:
+                print("  Bonds:", fn.__name__, "failed:", e2)
+    try:                                              # fill recent months (Shiller lags) or everything since 1962 if nothing else worked
+        ym = {}
+        for d, v in yahoo_hist("^TNX", "max", "1mo"):
+            ym[d[:7]] = v
+        last = max(allm) if allm else "0000"
+        for k, v in ym.items():
+            if k > last:
+                allm[k] = v
+        if not note:
+            note = "The 10-year Treasury yield from Yahoo Finance (from 1962)."
+    except Exception as err:
+        print("  Bonds: Yahoo history failed:", err)
+    if not allm:
+        raise IOError("no history source worked")
     first, last = min(allm), max(allm)
     v, m = [], first
     while m <= last:
         v.append(allm.get(m))
         m = _next(m)
-    rec = spans([d[:7] for d, x in fred("USREC") if x >= 1 and d >= "1925"])
-    print("  Bonds: history %d months (%s to %s), %d recessions" % (len(v), first, last, len(rec)))
-    return {"at": int(time.time()), "start": first, "v": v, "rec": rec}
+    try:
+        rec = spans([d[:7] for d, x in fred("USREC") if x >= 1 and d >= "1925"])
+    except Exception:
+        rec = [[_add(a, 1), b] for a, b in NBER]     # NBER counts recession months from the month after the peak
+    print("  Bonds: history %d months (%s to %s), %d recessions | %s" % (len(v), first, last, len(rec), note))
+    return {"at": int(time.time()), "start": first, "v": v, "rec": rec, "note": note}
 
 
 def unpack(h):
@@ -204,6 +311,20 @@ def build(prev=None):
             r[key] = fred(ser)[-200:]
         except Exception as err:
             print("  Bonds: FRED", ser, "failed:", err)
+    if not r.get("d10"):
+        try:
+            r["d10"] = yahoo_hist("^TNX", "6mo", "1d")
+        except Exception as err:
+            print("  Bonds:", err)
+    if not r.get("c2"):
+        try:
+            tr = treasury()
+            r["d2"] = [(d, y2) for d, _, y2, _ in tr]
+            r["c2"] = [(d, round(y10 - y2, 2)) for d, _, y2, y10 in tr]
+            r["c3m"] = [(d, round(y10 - m3, 2)) for d, m3, _, y10 in tr]
+            print("  Bonds: curve from Treasury.gov (%d days, latest %s)" % (len(tr), tr[-1][0] if tr else None))
+        except Exception as err:
+            print("  Bonds: Treasury.gov failed:", err)
     q10, qm = yahoo("^TNX"), yahoo("^MOVE")
     d10 = r.get("d10") or []
     now10 = q10["v"] if q10 else (d10[-1][1] if d10 else None)
@@ -219,8 +340,8 @@ def build(prev=None):
     z, why = zone(read)
     out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "zone": z, "why": why, "now": read,
            "hist": h, "events": [], "analogs": None, "markets": markets(),
-           "sources": "Yields, curve and recessions: Federal Reserve via FRED (St. Louis Fed); 1925-1953 long-term Treasury bonds (LTGOVTBD), "
-                      "10-year from 1953 (GS10); recession months: NBER (USREC) · Live 10-year and MOVE index: Yahoo Finance (delayed) · Markets: Alpha Arcade, Polymarket, Kalshi"}
+           "sources": "History: " + (h.get("note") or "") + " Recessions: NBER. Curve: Federal Reserve (FRED) or US Treasury daily yield curve. "
+                      "Live 10-year and MOVE index: Yahoo Finance (delayed). Markets: Alpha Arcade, Polymarket, Kalshi."}
     yl, recm = unpack(h) if h.get("v") else ([], [])
     ym = dict(yl)
     out["events"] = [{"m": d, "label": lab, "kind": k, "y": ym.get(d)} for d, lab, k in EVENTS if ym.get(d) is not None]
