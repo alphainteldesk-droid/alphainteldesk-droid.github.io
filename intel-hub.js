@@ -213,11 +213,23 @@
         '<polyline fill="none" stroke="' + (st[1] === 'r' ? '#ff7a7a' : st[1] === 'a' ? '#ffb347' : '#3fdbe6') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' +
         pts.map(function (v, i) { return (i / (pts.length - 1) * 100).toFixed(1) + ',' + yy(v); }).join(' ') + '"/></svg>' +
         '<div class="sx-ax"><span>' + fd(ser[0][0]) + '</span><span>' + fd(ser[ser.length - 1][0]) + '</span></div>' : '';
-      var mk = k === 'Strait of Hormuz' && hm && hm.target ? '<a class="sx-q" href="' + E(hm.url) + '" target="_blank" rel="noopener">Markets ask: back to <b>' + hm.target + ' a day</b>? Alpha Arcade Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
+      var hz = k === 'Strait of Hormuz' && W.hormuz_now && W.hormuz_now.waiting ? W.hormuz_now : null, lv = '';
+      if (hz) {   /* Dec 3 (James): live Hormuz from hormuz.now fills PortWatch's missing days (estimate) + ships waiting */
+        var wh = hz.wait_hist || [], wy = wh.length > 1 ? wh[wh.length - 2] : null, wd = function (now, was) { if (was == null || now == null) return ''; var d = now - was; return d ? ' <small class="' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d + ' vs yesterday</small>' : ''; };
+        var l24 = hz.last24 || {};
+        lv = '<div class="sx-lv"><small>LIVE, SINCE PORTWATCH&rsquo;S LAST DAY</small>' +
+          (hz.ma7_est != null ? '<div>7-day average now: <b>~' + hz.ma7_est + '/day</b> <i>(PortWatch through ' + fd(hz.pw_latest) + ', then live counts scaled to PortWatch: an estimate)</i></div>' : '') +
+          ((hz.est || []).length ? '<div>Since then: ' + hz.est.map(function (x) { return fd(x[0]) + ' <b>~' + x[1] + '</b>'; }).join(' &middot; ') + '</div>' : '') +
+          '<div>Ships waiting to cross: <b>' + hz.waiting.gulf + '</b> in the Gulf' + (wy ? wd(hz.waiting.gulf, wy[1]) : '') + ' &middot; <b>' + hz.waiting.oman + '</b> in the Gulf of Oman' + (wy ? wd(hz.waiting.oman, wy[2]) : '') + '</div>' +
+          (l24.total != null ? '<div>Last 24 h: <b>' + l24.total + '</b> crossings (' + l24.in + ' in, ' + l24.out + ' out), ' + l24.tankers + ' tanker' + (l24.tankers === 1 ? '' : 's') + '</div>' : '') +
+          '<div class="src">Live data: <a href="https://hormuz.now/" target="_blank" rel="noopener">hormuz.now</a> (CC BY 4.0)</div></div>';
+      }
+      var mk = k === 'Strait of Hormuz' && hm && hm.target ? '<a class="sx-q" href="' + E(hm.url) + '" target="_blank" rel="noopener">Markets ask: back to <b>' + hm.target + ' a day</b>?' +
+        (hz && hz.ma7_est != null ? ' Now ~' + hz.ma7_est + '/day.' : '') + ' Alpha Arcade Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
       return '<div class="sx-card"><div class="sx-h"><b>' + E(k) + '<small>' + (WHY[k] || '') + '</small></b>' + (st[0] ? '<i class="sx-st ' + st[1] + '">' + st[0] + '</i>' : '') + '</div>' +
         '<div class="sx-n"><b>' + c.ma7 + '</b><span>ships a day<small>7-day average</small></span>' + (pct == null ? '' : '<em class="' + (pct <= -10 ? 'dn' : pct >= 15 ? 'up' : '') + '">' + (pct > 0 ? '+' : '') + pct + '%<small>vs usual</small></em>') + '</div>' +
         sp + '<div class="sx-l">' + (nm ? '<span>Usual <b>' + nm + '/day</b></span>' : '') + '<span>' + fd(c.latest) + ': <b>' + c.day + '</b> ship' + (c.day === 1 ? '' : 's') + '</span>' +
-        (c.tk7 != null ? '<span>Oil tankers <b>' + c.tk7 + '/day</b></span>' : '') + '</div>' + mk + '</div>';
+        (c.tk7 != null ? '<span>Oil tankers <b>' + c.tk7 + '/day</b></span>' : '') + '</div>' + lv + mk + '</div>';
     }).join('');
     var rows = (hm ? [{ title: hm.title, outcome: hm.target ? 'Back to ' + hm.target + ' ships a day' : 'Yes', prices: { alpha: (hm.options || {}).Yes }, urls: { alpha: hm.url } }] : [])
       .concat(sm.filter(function (r) { return r.label === 'SAME'; }));
@@ -245,7 +257,7 @@
     var tanker = tks ? '<p class="lb">OIL TANKERS: WHAT MOVES OIL AND GAS PRICES</p><div class="tk-h"><span>SEA LANE</span><span>LAST 7 DAYS</span><span>USUAL</span><span>VS USUAL</span><span>60 DAYS</span></div>' + tks +
       '<p class="gx-n">Tankers are a slice of all ships, but they carry the oil. A drop in tankers through Hormuz or Bab el-Mandeb tends to show up in oil futures, then at the pump 1&ndash;2 weeks later (see Gas Prices). Usual = the middle of the last 60 days. Counts only include ships broadcasting their position: tankers that switch their transponder off don’t show, so a drop can look bigger than it is.</p>' : '';
     SHIPHTML = intro + '<div class="sx-c">' + cards + '</div>' + tanker + mkts +
-      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes these counts several days late, so a sudden closure shows up here a few days after the news. Prices in cents = chance of Yes. Not financial advice.</small></div>';
+      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes these counts several days late, so a sudden closure shows up here a few days after the news. For Hormuz we fill the gap with live counts from hormuz.now, scaled to match PortWatch (an estimate until PortWatch publishes). Prices in cents = chance of Yes. Not financial advice.</small></div>';
   }
   function fuel(g) { G = g; fuelDraw(); }
   function fuelDraw() {

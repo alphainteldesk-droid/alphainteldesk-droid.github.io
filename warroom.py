@@ -510,6 +510,38 @@ if SLOW and KEY:
     except Exception as e:
         print("  WR live ships failed:", str(e)[:120])
 
+# Dec 3 (James): live Hormuz from hormuz.now (free, CC BY 4.0, credit + link). PortWatch (what the markets settle on) runs
+# ~4-7 days late; hormuz.now publishes its own live AIS count next to PortWatch's for each day, so the overlap tells us how
+# its counts compare. Days PortWatch hasn't published yet are filled with live counts x that ratio = an ESTIMATE.
+hzn = prev.get("hormuz_now") or {}
+if SLOW:
+    try:
+        dj, sj = get("https://hormuz.now/api/daily.json", 30), get("https://hormuz.now/status.json", 30)
+        days = [d for d in (dj or {}).get("days") or [] if d.get("date")]
+        if not days or not sj:
+            raise ValueError("no data")
+        today = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%d")
+        ov = [d for d in days if d.get("hasPortwatch") and (d.get("total") or 0) > 0][-30:]
+        lt, pw = sum(d["total"] for d in ov), sum(d.get("portwatch") or 0 for d in ov)
+        scale = min(2.0, max(0.2, pw / lt)) if lt >= 20 else None
+        pser = {x[0]: x[1] for x in ((choke.get("Strait of Hormuz") or {}).get("series") or [])}
+        pw_latest = max(pser) if pser else max((d["date"] for d in days if d.get("hasPortwatch")), default=None)
+        est = [[d["date"], round(d["total"] * scale, 1), d["total"], d.get("tankers") or 0] for d in days
+               if pw_latest and d["date"] > pw_latest and d["date"] < today and scale]          # whole days only
+        comb = [(dt, v) for dt, v in sorted(pser.items())] + [(e[0], e[1]) for e in est]
+        last7 = [v for _, v in comb[-7:]]
+        fl = sj.get("fleet") or {}
+        wh = [x for x in (hzn.get("wait_hist") or []) if x[0] != today][-60:] + [[today, fl.get("waitingGulf"), fl.get("waitingOman")]]
+        hzn = {"at": NOW, "pw_latest": pw_latest, "scale": round(scale, 2) if scale else None, "est": est,
+               "ma7_est": round(sum(last7) / len(last7), 1) if len(last7) == 7 and est else None,
+               "live_avg7": round(sj.get("avg7d"), 1) if sj.get("avg7d") is not None else None,
+               "last24": {k: (sj.get("last24h") or {}).get(k) for k in ("total", "in", "out", "tankers")},
+               "waiting": {"gulf": fl.get("waitingGulf"), "oman": fl.get("waitingOman")}, "wait_hist": wh,
+               "baseline": (sj.get("baseline") or {}).get("daily"), "health": (sj.get("feed") or {}).get("health")}
+        print("WR hormuz.now:", {k: hzn[k] for k in ("pw_latest", "scale", "ma7_est", "live_avg7", "last24", "waiting")}, "est days:", est)
+    except Exception as e:
+        print("  WR hormuz.now failed:", str(e)[:120])
+
 # Alpha's Hormuz market: settles on the PortWatch 7-day average reaching the target
 hormuz_mkts = []
 for m in alpha:
@@ -731,8 +763,12 @@ for h in HOTSPOTS:
                     {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"}[b["site"]]), "u": b.get("url")})
     for n in h["choke"]:
         lv = live.get(n)
-        if lv and lv.get("normal") is not None and NOW - (lv.get("at") or 0) <= 2 * 3600:   # Dec 2: "right now" only if fresh
+        if n == "Panama Canal" and lv and lv.get("normal") is not None and NOW - (lv.get("at") or 0) <= 2 * 3600:   # Dec 3: aisstream only covers Panama well
             why.append({"k": "ships", "t": "Live: %d ships in the %s right now (normally ~%d)" % (lv["now"], n, lv["normal"])})
+        if n == "Strait of Hormuz" and hzn.get("waiting") and NOW - (hzn.get("at") or 0) <= 3 * 3600:
+            l24 = hzn.get("last24") or {}
+            why.append({"k": "ships", "t": "Live (hormuz.now): %s crossings in the last 24 h; ships waiting: %s in the Gulf, %s in the Gulf of Oman"
+                        % (l24.get("total"), hzn["waiting"].get("gulf"), hzn["waiting"].get("oman")), "u": "https://hormuz.now/"})
         if n in choke:
             ch = choke[n]
             why.append({"k": "ships", "t": "%s: %s ships/day (7-day avg) vs %s normal, data through %s" % (
@@ -881,18 +917,10 @@ except Exception as err:
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
-       "bonds": bonds_out, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
+       "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
        "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
-                  "Shipping: IMF PortWatch · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
+                  "Shipping: IMF PortWatch; live Hormuz: hormuz.now (CC BY 4.0) · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])
 
-if SLOW:                                                 # Dec 3 (James): shipping workaround TEST, log only, shown nowhere on the site.
-    for _u in ("https://hormuz.data-tracking.net/api/crossings/daily?days=10", "https://hormuz.data-tracking.net/api/bab/daily?days=10",
-               "https://hormuz.now/api/daily.json", "https://hormuz.now/status.json"):
-        try:                                             # free, CC BY 4.0 trackers that fill PortWatch's ~4-day gap (Hormuz + Bab el-Mandeb)
-            _r = urllib.request.urlopen(urllib.request.Request(_u, headers={"User-Agent": "Mozilla/5.0 (alphainteldesk.com data desk)"}), timeout=20).read()
-            print("  SHIP TEST", _u, "->", len(_r), "bytes:", _r[:700].decode("utf-8", "replace").replace("\n", " "))
-        except Exception as err:
-            print("  SHIP TEST", _u, "failed:", err)
