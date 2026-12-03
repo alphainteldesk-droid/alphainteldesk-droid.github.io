@@ -117,6 +117,54 @@ rows.sort(key=lambda r: -r["vol24"])
 if rows:
     out["kalshi"] = rows[:10]
 
+# Dec 3 (James): "this month" card at the top of each site's tab: the most traded market of the month (sum of each day's
+# last 24 h reading, New York days) and the biggest single trade (from traders.json, Top Traders' tracker).
+try:
+    am = json.load(open("alpha_live.json")).get("markets") or []
+    al = [m for m in am if str(m.get("hidden")).lower() != "true" and not SPORTS.search(m.get("title") or "")
+          and not re.search(r"\bcombo\b|\blegs?\b", m.get("title") or "", re.I) and float(m.get("twentyFourHrVolume") or 0) >= 1]
+    al.sort(key=lambda m: -float(m.get("twentyFourHrVolume") or 0))
+    alpha_rows = [{"title": m.get("title"), "vol24": round(float(m.get("twentyFourHrVolume") or 0)),
+                   "url": "https://www.alphaarcade.com/market/" + urllib.parse.quote(str(m.get("slug") or ""))} for m in al[:10]]
+except Exception as e:
+    print("  MT Alpha list failed:", e)
+    alpha_rows = []
+try:
+    from zoneinfo import ZoneInfo
+    day = datetime.fromtimestamp(NOW, ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+except Exception:
+    day = datetime.fromtimestamp(NOW - 5 * 3600, timezone.utc).strftime("%Y-%m-%d")
+month = day[:7]
+days = {d: v for d, v in (prev.get("days") or {}).items() if d[:7] == month}     # one entry per day: that day's last reading
+days[day] = {site: {r["url"]: [r["title"], r["vol24"]] for r in rows_} for site, rows_ in
+             (("alpha", alpha_rows), ("polymarket", out["polymarket"]), ("kalshi", out["kalshi"])) if rows_}
+mo = {"month": month, "since": min(days), "days": len(days)}
+for site in ("alpha", "polymarket", "kalshi"):
+    tot = {}
+    for d in days.values():
+        for url, (title, v) in (d.get(site) or {}).items():
+            t = tot.setdefault(url, [title, 0])
+            t[1] += v
+    if tot:
+        url, (title, v) = max(tot.items(), key=lambda kv: kv[1][1])
+        mo[site] = {"title": title, "vol": round(v), "url": url}
+try:
+    mb = json.load(open("traders.json")).get("month_big") or {}
+    if mb.get("month") == month:
+        for site in ("alpha", "polymarket", "kalshi"):
+            if mb.get(site):
+                mo.setdefault(site, {})["big"] = {k: mb[site].get(k) for k in ("usd", "side", "outcome", "price", "title", "when", "url")}
+except Exception as e:
+    print("  MT month biggest trade failed:", e)
+if prev.get("month", {}).get("month") and prev["month"]["month"] != month:     # keep each finished month (Alpha growth story)
+    hist = dict(prev.get("month_hist") or {})
+    hist[prev["month"]["month"]] = {k: v for k, v in prev["month"].items() if k in ("alpha", "polymarket", "kalshi")}
+    out["month_hist"] = hist
+else:
+    out["month_hist"] = prev.get("month_hist") or {}
+out["days"], out["month"] = days, mo
+print("Most traded this month:", {k: (v.get("vol"), (v.get("big") or {}).get("usd")) for k, v in mo.items() if isinstance(v, dict)})
+
 out["updated"] = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 print("Most traded:", {k: len(out[k]) for k in ("polymarket", "kalshi")}, [r["title"][:40] for r in out["kalshi"][:3]])
 json.dump(out, open("most_traded.json", "w"), separators=(",", ":"))
