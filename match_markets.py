@@ -76,7 +76,8 @@ happen out again any does did do reach hit price yes no there between during unt
 his her their another""".split())        # Nov 28: filler ("announce his campaign", "another Fed hike")
 # place/scope words: "in the US" and worldwide are different markets
 SCOPE = set("""us usa uk america american global worldwide world international europe european eu
-canada china india japan russia mexico brazil france germany state states federal national""".split())
+canada china india japan russia mexico brazil france germany state states federal national
+conference byelection""".split())        # Dec 2: "AFC conference champion" is not the Super Bowl; a by-election is not a general election
 PROPS = set("""total totals spread over under handicap points goals corners cards half quarter set sets
 map maps rounds exact score btts both margin first anytime player props period periods inning innings
 place runner""".split())        # Nov 28: "4th place" / "runner-up" is not "who wins"
@@ -118,7 +119,11 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\bpresidential campaign\b"), " presidential run "),
            (re.compile(r"\b(?:trump|biden|he|she)\s+(?:pick|choose|nominate|name)s?\s+as\s+(?:the\s+)?next\b"), " next "),   # Nov 29: "who will Trump pick as the next X" = "who will be Trump's next X"
            (re.compile(r"\bnvidia\s+(?=(?:gb|[hab]|rtx\s?)\d)"), " "),              # "NVIDIA B200" = "B200"
-           (re.compile(r"\baverage hourly (?:rental )?price\b"), " average rental price ")]   # Kalshi vs Alpha/Polymarket GPU wording
+           (re.compile(r"\baverage hourly (?:rental )?price\b"), " average rental price "),   # Kalshi vs Alpha/Polymarket GPU wording
+           (re.compile(r"\bnfl\b"), " pro football "),                     # Dec 2: Polymarket/Kalshi now say "Pro Football"
+           (re.compile(r"\b(afc|nfc)\s+(champion|championship)\b"), r" \1 conference \2 "),   # Dec 2: AFC title != Super Bowl
+           (re.compile(r"\bprime minister of (\w+) after the (?:next|20\d\d) election\b"), r" next prime minister of \1 "),
+           (re.compile(r"\bby-elections?\b"), " byelection ")]             # Dec 2: kept apart from "election" via SCOPE
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
 
 
@@ -835,6 +840,8 @@ def score(a, e, alt_ok=False):
                                                                 # often drops it); "Xi visit US" vs "Xi visit Taiwan" stays apart
             if diff:
                 continue                                        # one says "US", the other doesn't
+            if {w for w in aw ^ ew if re.fullmatch(r"(?:gb|rtx|[abh])\d{2,4}", w)}:
+                continue                                        # Dec 2: chip models must match (B300 is not B200)
             j = len(both) / (len(aw) + len(ew) - len(both))
             if j >= 0.6 and len(both) >= min(2, len(aw)):
                 best_j = max(best_j, j)
