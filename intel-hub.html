@@ -144,8 +144,11 @@
     background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.4); border-radius:8px; padding:14px 16px; color:#e8eef5; font:500 13px/1.3 "Space Grotesk",system-ui,sans-serif; gap:0.9cqw; }
   .ih-page .wr-list { height:auto; overflow:visible; padding-right:0; }
   .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:1 1 0; min-height:0; overflow-y:auto; padding-right:6px; }   /* fill the card beside them, scroll inside */
-  .ih-page .wr-pane[data-w="gpu"] { grid-row:span 2; }   /* GPU on the left; Trending + Week in History stacked on the right */
-  .ih-page .wr-pane[data-w="hist"] { min-height:220px; }
+  .ih-page .wr-body { grid-auto-flow:row dense; }
+  .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { grid-column:1; }   /* Dec 3 (James): GPU, Trending, Week in History */
+  .ih-page .wr-pane[data-w="bond"] { grid-column:2; grid-row:span 3; }                                                       /* stacked on the left, BONDS beside them */
+  .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { min-height:0; }
+  .ih-page .wr-pane[data-w="trend"] #wr-trend, .ih-page .wr-pane[data-w="hist"] #wr-hist { flex:none; max-height:none; overflow:visible; }
   .ih-page .wr-map { flex:none; height:auto; aspect-ratio:1000 / 250; }
   .ih-page .wr-det { position:fixed; inset:90px 0 auto; margin:0 auto; width:min(760px, 94vw); max-height:80vh; container-type:inline-size; z-index:20; }
   .ih-h { margin:0; font:800 2.6cqw "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#ff8a8a; }
@@ -159,7 +162,7 @@
   .ih-how .note { margin:14px 0 0; max-width:none; }
   @media (max-width: 1100px) { .ih-g { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width: 640px) { .ih-g { grid-template-columns:1fr; } .ih-how { padding:16px; } }
-  @media (max-width: 900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-page .wr-pane[data-w="gpu"] { grid-row:auto; }
+  @media (max-width: 900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"], .ih-page .wr-pane[data-w="bond"] { grid-column:auto; grid-row:auto; }
     .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:none; max-height:420px; } }
   @media (max-width: 760px) { .ih-page .wr-hd { position:static; } .ih-page .wr-tabs { overflow-x:auto; flex-wrap:nowrap; } .ih-page .wr-tabs button { flex:none; font-size:11px; padding:5px 8px; }
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
@@ -218,7 +221,7 @@
     <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="trend" id="trending"><h2 class="ih-h">TRENDING</h2><p class="ih-use">What the US and UK are searching for right now. Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div>
+    <div class="wr-pane" data-w="trend" id="trending"><h2 class="ih-h">TRENDING ON GOOGLE</h2><p class="ih-use">What the US and UK are searching for right now (Google Trends). Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div>
     <div class="wr-pane" data-w="hist" id="week-in-history"><h2 class="ih-h">WEEK IN HISTORY</h2><p class="ih-use">Anniversaries and past events around this week that can move today’s markets.</p><div class="wr-list" id="wr-hist"></div></div>
     <div class="wr-det" id="wr-det" hidden></div>
   </div>
