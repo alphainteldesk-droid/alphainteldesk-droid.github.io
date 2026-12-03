@@ -156,6 +156,53 @@ def treasury():
     return sorted(set(out))
 
 
+def cnbc(symbols):
+    """Live-ish quotes from CNBC's public quote service: {symbol: float}. US10Y / US2Y / US3M are Treasury yields."""
+    url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=%s"
+           "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json" % urllib.request.quote("|".join(symbols)))
+    d = json.loads(get(url, timeout=30))
+    out = {}
+    for q in ((d.get("FormattedQuoteResult") or {}).get("FormattedQuote") or []):
+        try:
+            out[q["symbol"]] = float(str(q.get("last")).replace("%", "").replace(",", ""))
+        except (KeyError, ValueError):
+            pass
+    return out
+
+
+def treasury_months(n=3):
+    """Official Treasury daily par yield curve, month files (newest n months): [(date, 3m, 2y, 10y)]."""
+    out, d = [], datetime.now(timezone.utc)
+    for i in range(n):
+        y, m = d.year, d.month - i
+        while m < 1:
+            y, m = y - 1, m + 12
+        ym = "%d%02d" % (y, m)
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/%s"
+               "?type=daily_treasury_yield_curve&field_tdr_date_value_month=%s&page&_format=csv" % (ym, ym))
+        try:
+            for r in csv.DictReader(io.StringIO(get(url, timeout=30))):
+                try:
+                    mo, dd, yy = r["Date"].split("/")
+                    out.append(("%s-%s-%s" % (yy, mo, dd), float(r["3 Mo"]), float(r["2 Yr"]), float(r["10 Yr"])))
+                except (KeyError, ValueError):
+                    continue
+        except Exception as err:
+            print("  Bonds: Treasury month %s failed: %s" % (ym, err))
+    if not out:
+        raise IOError("no Treasury month data")
+    return sorted(set(out))
+
+
+def stooq(sym):
+    """Daily closes from Stooq (free CSV, no key), e.g. 10usy.b / 2usy.b / 3musy.b: [(date, close)]."""
+    rows = list(csv.DictReader(io.StringIO(get("https://stooq.com/q/d/l/?s=%s&i=d" % sym, timeout=30))))
+    out = [(r["Date"], float(r["Close"])) for r in rows if r.get("Close") not in (None, "", "N/D")]
+    if not out:
+        raise IOError("Stooq %s: empty" % sym)
+    return out[-200:]
+
+
 def history(prev):
     """Monthly yields 1925-now + recession months. Cached; refetched when older than a day."""
     h = prev.get("hist") or {}
@@ -339,17 +386,42 @@ def build(prev=None):
             print("  Bonds:", err)
     tr = []
     if not r.get("c2"):
+        for name, fn in (("Treasury month files", treasury_months), ("Treasury year files", treasury)):
+            try:
+                tr = fn()
+                print("  Bonds: curve from %s (%d days, latest %s)" % (name, len(tr), tr[-1][0]))
+                break
+            except Exception as err:
+                print("  Bonds: %s failed: %s" % (name, err))
+    if not r.get("c2") and not tr:
         try:
-            tr = treasury()
-            r["d2"] = [(d, y2) for d, _, y2, _ in tr]
-            r["c2"] = [(d, round(y10 - y2, 2)) for d, _, y2, y10 in tr]
-            r["c3m"] = [(d, round(y10 - m3, 2)) for d, m3, _, y10 in tr]
-            print("  Bonds: curve from Treasury.gov (%d days, latest %s)" % (len(tr), tr[-1][0] if tr else None))
+            s10, s2, s3 = stooq("10usy.b"), dict(stooq("2usy.b")), dict(stooq("3musy.b"))
+            tr = [(d, s3[d], s2[d], v) for d, v in s10 if d in s2 and d in s3]
+            print("  Bonds: curve from Stooq (%d days, latest %s)" % (len(tr), tr[-1][0] if tr else None))
         except Exception as err:
-            print("  Bonds: Treasury.gov failed:", err)
+            print("  Bonds: Stooq failed:", err)
+    if not r.get("c2") and tr:
+        r["d2"] = [(d, y2) for d, _, y2, _ in tr]
+        r["c2"] = [(d, round(y10 - y2, 2)) for d, _, y2, y10 in tr]
+        r["c3m"] = [(d, round(y10 - m3, 2)) for d, m3, _, y10 in tr]
+    live = {}
+    try:                                               # Dec 3: CNBC's quote service for today's yields (intraday)
+        live = cnbc(["US10Y", "US2Y", "US3M", ".MOVE", "MOVE"])
+        print("  Bonds: CNBC", live)
+    except Exception as err:
+        print("  Bonds: CNBC failed:", err)
     q10, qm = yahoo("^TNX"), yahoo("^MOVE")
-    if not r.get("d10") and r.get("c2"):            # Treasury's own 10-year series when Yahoo is busy
+    if live.get("US10Y"):
+        q10 = q10 or {"v": round(live["US10Y"], 3), "t": int(time.time())}
+    if not qm and (live.get(".MOVE") or live.get("MOVE")):
+        qm = {"v": live.get(".MOVE") or live.get("MOVE"), "t": int(time.time())}
+    if not r.get("d10") and tr:                       # Treasury's own 10-year series when Yahoo is busy
         r["d10"] = [(d, y10) for d, _, _, y10 in tr]
+    if not r.get("d10"):
+        try:
+            r["d10"] = stooq("10usy.b")
+        except Exception as err:
+            print("  Bonds: Stooq 10-year failed:", err)
     if not q10:                                        # Dec 3: Yahoo rate-limits GitHub at times; the morning desk read ^TNX minutes ago
         try:
             t = (json.load(open("desk.json")).get("quotes") or {}).get("tnx") or json.load(open("desk.json")).get("tnx")
@@ -371,6 +443,11 @@ def build(prev=None):
     for k in ("y2", "y2_d", "curve", "curve_d", "curve3m", "curve_min6"):
         if read.get(k) is None and pn.get(k) is not None:
             read[k] = pn[k]
+    if live.get("US10Y") and live.get("US2Y"):           # today's curve, not yesterday's close
+        read["y2"], read["curve"], read["curve_d"] = live["US2Y"], round(live["US10Y"] - live["US2Y"], 2), datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        read["y2_d"] = read["curve_d"]
+        if live.get("US3M"):
+            read["curve3m"] = round(live["US10Y"] - live["US3M"], 2)
     if d10 and now10 is not None and len(d10) > 22:
         read["chg30"] = round(now10 - d10[-22][1], 2)             # ~21 trading days back
         read["spark"] = [round(v, 3) for _, v in d10[-66:]]       # ~3 months, daily
