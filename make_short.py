@@ -54,12 +54,14 @@ dk = lambda r: "dz|%s|%s|%s" % (r["title"], r["outcome"], r["side"])
 dseen = {k for k, t in st["seen"].items() if k.startswith("dz|") and now - t < 7 * 86400}
 _ok21 = lambda r: 7 <= r["days"] <= 21 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5
 pool = []
-for cand in ([r for r in _ex["rows"] if _ok(r)], [r for r in _ex.get("all") or [] if _ok(r)],
-             [r for r in _ex["rows"] if _ok21(r)], [r for r in _ex.get("all") or [] if _ok21(r)]):
+# Dec 3: only contracts the page actually shows (the top-50 "rows"); "all" isn't on the page, so a pick from it
+# left the recorder with an empty table and crashed the Dec 3 Short. Widen the window instead: 14 -> 21 -> 31 days.
+_ok31 = lambda r: 7 <= r["days"] <= 31 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5
+for cand in ([r for r in _ex["rows"] if _ok(r)], [r for r in _ex["rows"] if _ok21(r)], [r for r in _ex["rows"] if _ok31(r)]):
     pool = [r for r in cand if dk(r) not in dseen]
     if pool:
         break
-pool = pool or rows
+pool = pool or rows or [r for r in _ex["rows"] if _ok31(r)] or _ex["rows"]
 score = lambda r: min(r["ret"], 20) * min(1, math.log10(max(r["volume"], 10)) / 5.3)   # good return AND a busy market
 d = max(pool, key=score)
 D_DAY = datetime.strptime(d["close"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ET)
@@ -189,13 +191,14 @@ async def main():
         # ---- 3. Danger Zone: scroll to the table, point at the return column (8.6 - 12.8 s)
         swooshes.append(n[0] / FPS)
         await go("expiry-returns.html")
-        await pg.evaluate("()=>{for(const [id,re] of [['#f-days',/14 DAYS/i],['#f-sort',/highest/i]]){"
-                          "const b=[...document.querySelectorAll(id+' .chip')].find(c=>re.test(c.textContent));b&&b.click()}}")
+        await pg.evaluate(("()=>{for(const [id,re] of [['#f-days',/%s/i],['#f-sort',/highest/i]]){"
+                          "const b=[...document.querySelectorAll(id+' .chip')].find(c=>re.test(c.textContent));b&&b.click()}}") % (
+                          "14 DAYS" if d["days"] <= 14 else "30 DAYS" if d["days"] <= 30 else "3 MONTHS"))   # Dec 3: the chip that holds the pick
         await pg.wait_for_timeout(400)
         await pg.evaluate("([t,o])=>{const rs=[...document.querySelectorAll('#x-rows tr')];"
-                          "const r=rs.find(e=>e.innerText.includes(t)&&e.innerText.includes(o))||rs.find(e=>e.innerText.includes(t))||rs[0];r.id='aid-row'}",
+                          "const r=rs.find(e=>e.innerText.includes(t)&&e.innerText.includes(o))||rs.find(e=>e.innerText.includes(t))||rs.find(e=>e.children.length>=4)||rs[0];r.id='aid-row'}",
                           [d["title"][:40], d["outcome"][:20]])
-        tw = await rect(pg, "#aid-row td:nth-child(4)")
+        tw = await rect(pg, "#aid-row td:nth-child(4)") or await rect(pg, "#x-rows") or [W / 2, 400, 400, 40]   # never crash on a missing row
         sy3 = max(0, tw[2] - 200)
         dz2 = await rect(pg, 'nav a[href="/expiry-returns.html"]')
         cap3 = "<b>Danger Zone</b> · closes %s<small>%s<br>%s at %.0f¢ · %+.1f%% if right</small>" % (
