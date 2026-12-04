@@ -677,7 +677,7 @@ SOURCES = [
     ("Netflix", "data", r"(?:reported by|resolution source:) netflix"), ("Knesset", "gov", r"knesset"),
     ("Democratic Party", "gov", r"official democratic party|resolution source: democratic party|democratic national committee"),
     ("Republican Party", "gov", r"official republican party|resolution source: republican party|republican national committee|official gop sources"),
-    ("OpenAI", "data", r"resolution source: openai|official (?:information|announcements?) from openai"),
+    ("OpenAI", "data", r"resolution source: openai|(?:official|public) (?:information|announcements?) from openai"),
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
     ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
@@ -692,7 +692,7 @@ SOURCES = [
     ("Tesla", "data", r"resolution source: tesla|official (?:information|announcements?) from tesla|statements and materials from tesla"),
     ("National Archives", "gov", r"national archives"), ("USGS", "gov", r"\busgs\b|geological survey"),
     ("AAA", "data", r"published by aaa|gasprices\.aaa"), ("NBER", "data", r"\bnber\b|national bureau of economic research"),
-    ("White House", "gov", r"resolution source: (?:the )?white house|resolution source: donald trump|public statements from donald trump|official information from the trump administration"), ("New York Times", "news", r"new york times|nytimes"),
+    ("White House", "gov", r"resolution source: (?:the )?white house|resolution source: donald trump|public statements from donald trump|official information from the trump administration|resolution source: (?:the )?executive branch"), ("New York Times", "news", r"new york times|nytimes"),
     ("Hits Daily Double", "data", r"hits ?daily ?double"), ("Miss Universe Org", "data", r"miss universe organization"),
     ("Governing league", "sports", r"resolution source: the governing league"),
     ("Exchange listing", "data", r"official company filings|exchange.s official listing page|resolution source:[^.]*\bnyse\b"),
@@ -718,11 +718,18 @@ SOURCES = [
     ("State election office", "election", r"resolution source:[^.]*\b(?:[a-z]+ )+secretary of state|board of state canvassers"),
     # Nov 30 grade check (unrecognised wording in fine_watch.json; Statistics Canada held back: Polymarket names Trading Economics):
     ("The Weather Company", "data", r"the weather company"), ("Critics Choice Awards", "data", r"critics choice"),
-    ("Humanity's Last Exam", "data", r"last exam leaderboard|agi\.safe\.ai|lastexam\.ai"), ("XTracker", "data", r"xtracker"),
+    ("Humanity's Last Exam", "data", r"last exam leaderboard|agi\.safe\.ai|lastexam\.ai|resolution source: humanity's last exam"), ("XTracker", "data", r"xtracker"),
     ("Roll Call", "news", r"resolution source(?: for this market)?(?: is|:) roll call|rollcall\.com"),
     ("RealClearPolling", "data", r"realclear ?polling|realclearpolitics"), ("Silver Bulletin", "data", r"silver bulletin"),
     ("VoteHub", "data", r"votehub"), ("Company earnings materials", "data", r"official company earnings materials"),
     ("arXiv / IACR", "data", r"\barxiv\b|\biacr\b|eprint archive"),
+    # Dec 3 grade check (unrecognised wording in fine_watch.json):
+    ("OpenRouter", "data", r"openrouter"), ("Financial Times", "news", r"financial times|\bft\.com"),
+    ("OMB / OPM", "gov", r"office of management and budget|office of personnel management"),
+    ("Nuclear Regulatory Commission", "gov", r"nuclear regulatory commission"),
+    ("S&P Global", "data", r"s&p global"), ("Satoshi Index", "crypto", r"satoshi index"),
+    ("Green Party (England & Wales)", "gov", r"green party of england"),
+    ("Stablecoin issuers", "crypto", r"resolution source:[^.]*\b(?:tether|usdc|circle)\b"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
@@ -798,6 +805,7 @@ def fine_print(ra, rb):
         src = "match"
     elif (set(a.values()) | set(b.values()) <= {"news"} or set(a.values()) | set(b.values()) <= {"sports"}   # Nov 16: two sports
           or set(a.values()) | set(b.values()) <= {"news", "election"}   # Nov 20: news call vs official election body
+          or set(a) | set(b) <= {"Congress", "White House", "Federal Register", "National Archives"}   # Dec 3: same US law, official records
           or "Credible reporting" in a or "Credible reporting" in b):                                   # sources = similar
         src = "similar"                                  # different news outlets calling the same result; "a consensus of
                                                          # credible reporting" (Polymarket's stock wording) never counts as a different source
