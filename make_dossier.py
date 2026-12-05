@@ -39,14 +39,31 @@ def shell():
     return head, fonts, style, head_tail, header, footer
 
 
-def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png"):
+def fit(s, n=155):
+    """Search snippet: whole sentences if they fit, else cut at a word and add an ellipsis (Bing: 25-160 chars)."""
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    end = cut.rfind(". ")
+    if end >= 60:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:") + "\u2026"
+
+
+def seo_title(t):
+    """Browser-tab / search title, 70 chars max (Bing). Brand added when it fits."""
+    full = t + " | Alpha Intel Desk"
+    return full if len(full) <= 70 else fit(t, 70)
+
+
+def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png", stitle=None, sdesc=None):
     head, fonts, style, head_tail, header, footer = shell()
-    meta = ('<title>%s | The Dossier | Alpha Intel Desk</title>\n<meta name="description" content="%s">\n'
+    meta = ('<title>%s</title>\n<meta name="description" content="%s">\n'
             '<link rel="canonical" href="%s">\n<link rel="icon" type="image/svg+xml" href="/logo.svg">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
             '<meta property="og:image" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:type" content="%s">\n'
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@alphainteldesk">\n'
-            % (html.escape(title), html.escape(desc), url, html.escape(title), html.escape(desc), img, url, og_type))
+            % (html.escape(seo_title(stitle or title)), html.escape(sdesc or fit(desc)), url, html.escape(title), html.escape(desc), img, url, og_type))
     tail = head_tail.replace('href="/site.css', 'href="/site.css')
     return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=1">\n</head>\n<body>\n\n'
             + header.replace('src="logo.svg"', 'src="/logo.svg"') + '\n\n<main class="wrap">\n' + body + '\n' + FOLLOW + COMMENTS + '</main>\n' + COMMENTS_JS + '\n' + footer)
@@ -60,7 +77,7 @@ def build_one(slug, body_path, charts_path):
     for k, v in ch.items():
         body = body.replace("{{%s}}" % k.upper(), v)
     url = "%s/dossier/%s.html" % (SITE, slug)
-    open("dossier/%s.html" % slug, "w").write(page(it["title"], it["dek"], url, body))
+    open("dossier/%s.html" % slug, "w").write(page(it["title"], it["dek"], url, body, stitle=it.get("seo_title"), sdesc=it.get("seo_desc")))
     print("Dossier: wrote dossier/%s.html" % slug)
 
 
@@ -104,7 +121,8 @@ def build_index():
     css = '<style>.gl .card{display:block;color:inherit;text-decoration:none}.gl .card h3{color:var(--text);margin:6px 0}.gl .kind{font-size:.74rem;letter-spacing:.06em;color:var(--amber)}.gl .go{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700;font-size:.9rem}</style>'
     out = page("The Dossier: our calls on the stories moving prediction markets",
                "Opinion reports from Alpha Intel Desk: the facts, live prices on Polymarket, Kalshi and Alpha Arcade, our view and a dated call, with every call tracked in Receipts.",
-               SITE + "/dossier/", body, og_type="website").replace("</head>", css + "\n</head>")
+               SITE + "/dossier/", body, og_type="website", stitle="The Dossier: Our Prediction Market Calls",
+               sdesc="Opinion reports: the facts, live prices on Polymarket, Kalshi and Alpha Arcade, our view and a dated call, with every call tracked in Receipts.").replace("</head>", css + "\n</head>")
     open("dossier/index.html", "w").write(out)
     sitemap([SITE + "/dossier/"] + ["%s/dossier/%s.html" % (SITE, x["slug"]) for x in items])
     print("Dossier: index with %d dossier(s)" % len(items))
