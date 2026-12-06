@@ -86,7 +86,7 @@ footer { border-top: 1px solid var(--line); }
 /* ---- Homepage sections: one professional frame (James Nov 22: "solid, fluid, consistent, professional") ----
    Same panel, border, corner radius, padding and header style for Calendar, Danger Zone and Market of the Week.
    No corner brackets, scan lines, grid patterns or blinking cursors. */
-.calsec { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
+.calsec { background: var(--panel) !important; border: 1px solid rgba(63,219,230,.45) !important;   /* Dec 6 (James): sections clearly separated, same strength as the Gap Scanner's amber box */ border-radius: var(--radius) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25) !important; padding: 22px 22px 16px !important; }
 .calsec::before, .calsec::after, .cal-br, .cal-h h2 .cur { display: none !important; }
 .cal-h { padding-bottom: 12px; margin-bottom: 14px !important; border-bottom: 1px solid var(--line); }
@@ -145,3 +145,4 @@ footer .wrap { max-width: 1120px !important; }
 main.wrap > .pg-head { text-align: center; margin-left: auto !important; margin-right: auto !important; }
 main.wrap > .pg-tags > .tag { margin-left: 4px; margin-right: 4px; }
 main.wrap > .pg-head.howpay { text-align: left; }
+.calsec { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
