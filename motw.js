@@ -83,11 +83,12 @@
       '</div><div class="panel"><ul class="ok">' +
       '<li><span>On ' + have.length + ' sites' + (ps.alpha != null ? ', Alpha included' : '') + '</span><span>' + have.map(function (s) { return LONG[s].split(' ')[0]; }).join(' · ') + '</span></li>' +
       '<li><span>A real debate (30–70¢) when picked</span><span>' + c((e.picked_prices || {})[first(e.picked_prices)]) + '</span></li>' +
-      '<li><span>Settles in 2–8 weeks</span><span>' + (e.days || left) + ' days</span></li>' +
+      '<li><span>Settles in 2–8 weeks</span><span>' + (e.days || left) + ' days' + (st.foot ? '*' : '') + '</span></li>' +
       '<li><span>Busy market</span><span>' + money(e.vol24 || 0) + ' / 24h</span></li>' +
       '<li><span>Clear rules</span><span>Grade ' + esc(e.grade) + '</span></li>' +
       '<li><span>Prices checked twice</span><span>within 3¢</span></li></ul>' +
       '<p class="cnote">Picked automatically by formula. No sports, no daily price markets, no repeats within 8 weeks.</p></div></div>' +
+      (st.foot ? '<p class="cnote">* ' + esc(st.foot) + '</p>' : '') +   /* Dec 6 (James): honest footnote, only when a story sets "foot" */
       '<div class="cta">' + have.map(function (s, i) { return '<a class="btn' + (i ? '' : ' solid') + '" href="' + esc(e.urls[s]) + '" rel="nofollow noopener" target="_blank">Open on ' + LONG[s] + '</a>'; }).join('') +
       '<a class="btn" href="#" data-share="' + esc(link(e)) + '" data-title="' + esc(e.title) + '">Share this pick</a><a class="btn" href="https://t.me/alphainteldesk">Get it on Telegram</a></div>';
     return out;
