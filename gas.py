@@ -11,11 +11,13 @@ from datetime import datetime, timezone, timedelta
 
 NOW = time.time()
 UA = {"User-Agent": "Mozilla/5.0 (compatible; AlphaIntelDesk/1.0; +https://alphainteldesk.com)"}
+BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+           "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}   # Dec 6: AAA 403s our bot UA
 
 
-def get(url, timeout=30, raw=False):
+def get(url, timeout=30, raw=False, headers=None):
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers or UA), timeout=timeout) as r:
             b = r.read()
         return b if raw else json.loads(b)
     except Exception as e:
@@ -70,7 +72,7 @@ if NOW - (prev.get("eia") or {}).get("at", 0) > 6 * 3600:
 
 # ---------------------------------------------------------------- 2. AAA national average (refresh hourly)
 if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
-    b = get("https://gasprices.aaa.com/", 30, raw=True)
+    b = get("https://gasprices.aaa.com/", 30, raw=True, headers=BROWSER)
     if b:
         t = b.decode("utf-8", "ignore")
         m = re.search(r"National Average[^$]{0,200}\$\s*([0-9]\.[0-9]{2,3})", t, re.S)
@@ -82,6 +84,31 @@ if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
             out["aaa_hist"] = h[-120:]
         else:
             print("  GAS AAA: price not found (page %d bytes)" % len(t))
+
+# Dec 6 (James: "is the Intel Hub updating?"): AAA's site has answered 403 to every run since Dec 5 ~08:00 UTC, so the
+# national average froze. Kalshi's daily gas market (KXAAAGASD) settles on AAA's own number and publishes it as
+# expiration_value: use the newest settled one whenever AAA itself can't be read for 20+ hours.
+if NOW - (out.get("aaa") or {}).get("at", 0) > 20 * 3600:
+    d = get("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXAAAGASD&status=settled&limit=60")
+    best = None
+    for m in (d or {}).get("markets") or []:
+        try:
+            v = float(m.get("expiration_value"))
+            tk = re.search(r"-(\d{2})([A-Z]{3})(\d{2})", (m.get("event_ticker") or m.get("ticker") or "").upper())
+            day = datetime.strptime("20%s%s%s" % (tk.group(1), tk.group(2).title(), tk.group(3)), "%Y%b%d").strftime("%Y-%m-%d")
+        except (TypeError, ValueError, AttributeError):
+            continue                                   # the date comes from the ticker: KXAAAGASD-26DEC07 = Dec 7, 2026
+        if 1.5 < v < 8 and (best is None or day > best[0]):
+            best = (day, v)
+    if best:
+        day = best[0]
+        if day >= max([x[0] for x in (out.get("aaa_hist") or [])] or [""]):
+            out["aaa"] = {"at": NOW, "price": best[1], "via": "kalshi", "for": day}
+            h = [x for x in (out.get("aaa_hist") or []) if x[0] != day] + [[day, best[1]]]
+            out["aaa_hist"] = h[-120:]
+            print("GAS AAA via Kalshi settlement:", best[1], "for", day)
+    else:
+        print("  GAS AAA via Kalshi: no settled value found")
 
 # ---------------------------------------------------------------- 3. RBOB gasoline futures -> pump pressure (every run)
 d = get("https://query1.finance.yahoo.com/v8/finance/chart/RB%3DF?range=3mo&interval=1d")

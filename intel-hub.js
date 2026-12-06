@@ -328,7 +328,9 @@
         '<p class="gx-n">Pump prices sit about $1 above futures (taxes, shipping, station margins) but follow the futures line up and down, usually 1&ndash;2 weeks later. That lag is what Pump Pressure reads.</p>';
     }
     document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
-      (g.aaa ? '<div class="wr-big"><span>AAA NATIONAL AVERAGE (WHAT KALSHI SETTLES ON)</span><b>$' + g.aaa.price.toFixed(3) + '</b></div>' : '') +
+      (g.aaa ? '<div class="wr-big"><span>AAA NATIONAL AVERAGE (WHAT KALSHI SETTLES ON) &middot; ' +   /* Dec 6: show the day it's for */
+        new Date(g.aaa.for ? g.aaa.for + 'T17:00:00Z' : g.aaa.at * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).toUpperCase() +
+        '</span><b>$' + g.aaa.price.toFixed(3) + '</b></div>' : '') +
       (now.us ? '<div class="wr-big"><span>EIA US AVERAGE, WEEK OF ' + new Date(e.week + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase() + '</span><b>$' + now.us.toFixed(3) + '</b>' + dl(now.us, wk.us) +
         (ya.us != null ? '<small class="gx-ya">' + (now.us >= ya.us ? '+' : '&minus;') + Math.abs(Math.round((now.us - ya.us) * 100)) + '&cent; vs a year ago ($' + ya.us.toFixed(2) + ')</small>' : '') + '</div>' : '') +
       pr + risk + '</div></div>' + fcast + chart + '<p class="lb">GAS PRICE MARKETS, CLOSING SOONEST</p>' + mk +
