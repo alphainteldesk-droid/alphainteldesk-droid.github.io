@@ -257,7 +257,36 @@
   @media (prefers-reduced-motion: reduce) {
     .calsec::after, .cal-rad::after, .cal-h h1 .cur, .cal-e.soon, .cal-d.in, .cal-now span, .cal-nl i { animation:none; }
   }
+  /* Dec 6 (James): trader-agenda calendar: one row per event, grouped by day */
+  #cal-g.ag, .c3-g.ag { display:block; }
+  .ag-day { display:flex; align-items:center; gap:10px; margin:16px 0 6px; padding:0 0 6px; border-bottom:1px solid rgba(63,219,230,.3);
+    font:800 .86rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#dbe6f0; }
+  .ag-day:first-child { margin-top:2px; }
+  .ag-day b { font-size:.7rem; letter-spacing:.08em; padding:2px 6px; border-radius:3px; background:var(--cyan); color:#06222a; }
+  .ag-day b.fed { background:var(--amber); color:#111; }
+  .ag-day small { margin-left:auto; font:600 .74rem "Space Grotesk",system-ui,sans-serif; color:var(--muted); letter-spacing:.04em; }
+  .ag-day.today { color:var(--cyan); }
+  .ag-day.wkend { color:#93a6ba; }
+  .ag-none { color:#3f566d; font-size:.82rem; margin:0 0 4px 2px; }
+  .cal-e.ag-r { display:grid; grid-template-columns:96px 34px 118px minmax(0,1fr) minmax(0,330px) 74px; gap:12px; align-items:center;
+    margin:0 0 4px; padding:9px 12px; border-radius:4px; font-size:.92rem; line-height:1.3; color:var(--text); }
+  .ag-r .ag-t { font:700 .8rem "Space Grotesk",system-ui,sans-serif; color:#c4d2e0; white-space:nowrap; }
+  .ag-r .ag-c { font:800 .68rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; color:var(--c); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ag-r .ag-n { min-width:0; font-weight:600; }
+  .ag-r.hi .ag-n { font-weight:800; }
+  .ag-r .ag-n em { font-style:normal; font-size:.76rem; color:var(--muted); font-weight:500; }
+  .ag-r .cal-odds { margin:0; min-width:0; }
+  .ag-r .cal-trade { margin:0; justify-self:end; }
+  .ag-r .cal-imp { height:11px; } .ag-r .cal-imp i { width:4px; }
+  .ag-r .cal-imp i:nth-child(1) { height:5px; } .ag-r .cal-imp i:nth-child(2) { height:8px; } .ag-r .cal-imp i:nth-child(3) { height:11px; }
+  .ag-g .cal-now { margin:8px 0 12px; }
+  @media (max-width: 900px) {
+    .cal-e.ag-r { grid-template-columns:auto auto minmax(0,1fr) auto; gap:4px 10px; }
+    .ag-r .ag-n { grid-column:1 / -1; } .ag-r .cal-odds { grid-column:1 / span 3; } .ag-r .cal-trade { grid-column:4; }
+    .ag-r .ag-c { justify-self:start; }
+  }
   /* Dec 6 (James): the calendar has its own page */
+  .cal-h h1 { color:#e8eef5; }   /* match the homepage heading (the site's h1 is amber by default) */
   .calpg { max-width:1400px; margin:0 auto; padding:0 0 28px; }
   .calpg .calsec { margin-top:24px; }
   .cal-about { max-width:1400px; margin:22px auto 0; padding:0 20px; color:var(--muted); font-size:.92rem; }
@@ -364,20 +393,21 @@
   }
   function bars(n) { var h = '<span class="cal-imp" title="Expected impact: ' + ['', 'low', 'medium', 'high'][n || 1] + '">';
     for (var i = 1; i <= 3; i++) h += '<i' + (i <= (n || 1) ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
-  function pill(i, now) {
-    var x = items[i], C = CATS[x.cat] || CATS.econ, t = new Date(x.date).getTime(), cls = 'cal-e';
+  function pill(i, now) {                                // Dec 6 (James): one agenda row per event
+    var x = items[i], C = CATS[x.cat] || CATS.econ, t = new Date(x.date).getTime(), cls = 'cal-e ag-r';
     var endT = x.end ? new Date(x.end + 'T23:59:59-05:00').getTime() : x.allday ? t + 10 * 3600e3 : t;
     if (endT < now) cls += ' past'; else if (!x.allday && t - now < 24 * 3600e3) cls += ' soon';
     if ((x.impact || 1) >= 3) cls += ' hi';
     if (i === sel) cls += ' sel';
-    var lab = x.kind === 'resolves' ? tm(x.date) : x.end ? 'THRU ' + shortD(x.end + 'T17:00:00Z').toUpperCase() : x.allday ? 'ALL DAY' : tm(x.date);
+    var lab = x.kind === 'resolves' ? 'Settles ' + tm(x.date).replace(' ET', '') : x.end ? 'Thru ' + shortD(x.end + 'T17:00:00Z') : x.allday ? 'All day' : tm(x.date).replace(' ET', '');
     var o = lead(x);
     return '<button class="' + cls + '" style="--c:' + C[1] + '" data-i="' + i + '">' +
-      '<small><span class="t">' + esc(C[0]) + ' · ' + esc(lab) + '</span>' + bars(x.impact) + '</small>' + esc(title(x)) +
+      '<span class="ag-t">' + esc(lab) + '</span>' + bars(x.impact) + '<span class="ag-c">' + esc(C[0]) + '</span>' +
+      '<span class="ag-n">' + esc(title(x)) + (x.est ? ' <em>(expected date)</em>' : '') + '</span>' +
       (o ? '<span class="cal-odds' + (o.url ? ' cal-go" role="link" title="Open this market on ' + o.site + '" data-href="' + esc(o.url) : '') + '"><b>' + Math.round(o.v) + '&cent;</b> ' + o.site + ' · ' + esc(o.label) + '</span>' +
-        (o.url ? '<span class="cal-trade" data-href="' + esc(o.url) + '" role="link">TRADE &#8599;</span>' : '') : '') + '</button>';
+        (o.url ? '<span class="cal-trade" data-href="' + esc(o.url) + '" role="link">TRADE &#8599;</span>' : '<span></span>') : '<span></span><span></span>') + '</button>';
   }
-  function render() {
+  function render() {                                    // Dec 6 (James): trader agenda, 14 days, grouped by day
     var now = Date.now(), today = key(new Date()), base = new Date(today + 'T12:00:00Z'), days = [], html = '';
     for (var i = 0; i < 14; i++) days.push(key(new Date(base.getTime() + i * 864e5)));
     var by = {}; days.forEach(function (d) { by[d] = []; });
@@ -387,25 +417,22 @@
       if (k < today && x.end && x.end >= today) k = today;
       if (by[k]) by[k].push(i);
     });
-    days.slice(0, 7).forEach(function (d) {
-      html += '<div class="cal-dh">' + new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase() + '</div>';
-    });
+    grid.className = 'cal-g ag ag-g';
     days.forEach(function (d, n) {
-      var dt = new Date(d + 'T12:00:00Z'), wd = dt.getUTCDay(), list = by[d], cls = 'cal-d';
-      if (d === today) cls += ' today'; if (wd === 0 || wd === 6) cls += ' wkend'; if (!list.length) cls += ' empty';
-      html += '<div class="' + cls + (first ? ' in' : '') + '" style="--n:' + n + '"><div class="cal-dn"><span>' +
-        dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</span>' +
-        (d === today ? '<b>TODAY</b>' : '') + '</div>';
-      var cut = open[d] ? list.length : 5, shown = list.slice(0, cut), nowDone = d !== today;
-      shown.forEach(function (i) {                         // the NOW line sits between past and upcoming timed events today
+      var dt = new Date(d + 'T12:00:00Z'), wd = dt.getUTCDay(), list = by[d];
+      var fed = list.some(function (i) { return items[i].cat === 'fed' && (items[i].impact || 1) >= 3; });
+      html += '<div class="ag-day' + (d === today ? ' today' : '') + (wd === 0 || wd === 6 ? ' wkend' : '') + '">' +
+        dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase() +
+        (d === today ? ' <b>TODAY</b>' : n === 1 ? ' <b>TOMORROW</b>' : '') + (fed ? ' <b class="fed">&#9733; FED DAY</b>' : '') +
+        (list.length ? '<small>' + list.length + (list.length === 1 ? ' event' : ' events') + '</small>' : '') + '</div>';
+      var nowDone = d !== today;
+      list.forEach(function (i) {                          // the NOW line sits between past and upcoming timed events today
         var x = items[i];
         if (!nowDone && !x.allday && new Date(x.date).getTime() > now) { html += nowLine(); nowDone = true; }
         html += pill(i, now);
       });
-      if (!nowDone) html += nowLine();
-      if (list.length > cut) html += '<button class="cal-more" data-d="' + d + '">+' + (list.length - cut) + ' more</button>';
-      if (!list.length && d !== today) html += '<span class="cal-none">&mdash;</span>';
-      html += '</div>';
+      if (!nowDone && list.length) html += nowLine();
+      if (!list.length) html += '<p class="ag-none">' + (d === today ? 'Nothing else scheduled today' : 'No scheduled events') + '</p>';
     });
     grid.innerHTML = html; first = false;
   }
@@ -470,7 +497,7 @@
     }
     det.innerHTML = h; det.hidden = false;
     var cell = grid.querySelector('.cal-e.sel'), mob = matchMedia('(max-width: 760px)').matches;
-    if (mob && cell) cell.closest('.cal-d').after(det); else grid.after(det);
+    if (cell) cell.after(det); else grid.after(det);   /* Dec 6: details open right under the row */
   }
   var calUpd = '';
   function loadCal(firstLoad) {                            // first load, then fresh odds every 5 minutes (skipped while a detail box is open)
