@@ -86,7 +86,7 @@ footer { border-top: 1px solid var(--line); }
 /* ---- Homepage sections: one professional frame (James Nov 22: "solid, fluid, consistent, professional") ----
    Same panel, border, corner radius, padding and header style for Calendar, Danger Zone and Market of the Week.
    No corner brackets, scan lines, grid patterns or blinking cursors. */
-.calsec { background: var(--panel) !important; border: 1px solid rgba(63,219,230,.45) !important;   /* Dec 6 (James): sections clearly separated, same strength as the Gap Scanner's amber box */ border-radius: var(--radius) !important;
+.calsec { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25) !important; padding: 22px 22px 16px !important; }
 .calsec::before, .calsec::after, .cal-br, .cal-h h2 .cur { display: none !important; }
 .cal-h { padding-bottom: 12px; margin-bottom: 14px !important; border-bottom: 1px solid var(--line); }
@@ -146,3 +146,15 @@ main.wrap > .pg-head { text-align: center; margin-left: auto !important; margin-
 main.wrap > .pg-tags > .tag { margin-left: 4px; margin-right: 4px; }
 main.wrap > .pg-head.howpay { text-align: left; }
 .calsec { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
+/* ---- Dec 6 (James): ONE border for every section box on the site: solid cyan, 2px (the width of the "THE DESK IS OPEN" sign).
+   Inner panels inside a section keep their light lines; accent stripes (amber/cyan left edges) are folded into the one border. ---- */
+.calsec, .gbw, .card, .gp, .trk, .gkey, .tw, .fee-tbl, .hp-box, .x-how, #x-how, .howpay, .hx-card,
+.q1, .bl, .short, .note-box, .follow, .cmt, .wrp, .wr-pane, .ih-how, .ih-c, #edge, .table-wrap, .panel, .dos-disc
+{ border: 2px solid var(--cyan) !important; }
+/* page-only boxes whose class names are reused elsewhere (.cta, .mv, .mk) get the same border in their own page's <style> */
+/* one border per section, never two: on the homepage the Intel Hub panel is the section (its tab panes are inside it);
+   on the Intel Hub page each pane is its own section (the wrapper around them gets no frame) */
+.deskwrap .wrp .wr-pane { border:0 !important; }
+.ih-page .wrp { border:0 !important; box-shadow:none !important; }
+.calsec, .gbw { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
+a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #9ff3f8 !important; }
