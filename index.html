@@ -1049,7 +1049,11 @@
   .dos-call { font:700 .82rem "Space Grotesk",system-ui,sans-serif; color:var(--amber); letter-spacing:.03em; margin:0; }
   .dos-prev a { display:block; padding:9px 0; border-bottom:1px solid rgba(143,163,184,.14); color:#e8eef5; font-weight:600; }
   .dos-prev a small { display:block; color:#8fa3b8; font-weight:500; font-size:.8rem; margin-top:2px; }
-  @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; } }
+  /* Dec 6 (James): list every past Dossier until the box is full (it matches Market of the Week's height), then ALL DOSSIERS */
+  .dos-prev { flex:1 1 0; min-height:0; overflow:hidden; margin-bottom:12px; }
+  .dos-prev .lb { font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan); margin:4px 0 2px; }
+  @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; }
+    .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
 <link rel="stylesheet" href="/intel-hub.css?v=5">
 <link rel="canonical" href="https://alphainteldesk.com/">
@@ -1526,8 +1530,16 @@
     var t = document.getElementById('dos-title'); t.textContent = x.title; t.href = u; document.getElementById('dos-go').href = u;
     document.getElementById('dos-dek').textContent = x.dek || '';
     document.getElementById('dos-call').innerHTML = x.call ? 'OUR CALL: ' + E(x.call) : '';
-    document.getElementById('dos-prev').innerHTML = it.slice(1, 4).map(function (y) {
-      return '<a href="/dossier/' + E(y.slug) + '.html">No. ' + y.n + ': ' + E(y.title) + '<small>' + E(y.call ? 'Our call: ' + y.call : y.dek || '') + '</small></a>'; }).join('');
+    var box = document.getElementById('dos-prev');
+    function fill() {   /* Dec 6 (James): every past Dossier, newest first, until the box is full */
+      box.innerHTML = it.length > 1 ? '<p class="lb">MORE DOSSIERS</p>' + it.slice(1).map(function (y) {
+        return '<a href="/dossier/' + E(y.slug) + '.html">No. ' + y.n + ': ' + E(y.title) + '<small>' + E(y.call ? 'Our call: ' + y.call : y.dek || '') + '</small></a>'; }).join('') : '';
+      if (box.clientHeight > 0) {
+        while (box.lastElementChild && box.lastElementChild.tagName === 'A' && box.scrollHeight > box.clientHeight + 1) box.removeChild(box.lastElementChild);
+      }
+    }
+    fill();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fill, 200); });
   }).catch(function () {});
 })();
 </script>
