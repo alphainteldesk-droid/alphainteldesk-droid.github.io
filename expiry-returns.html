@@ -348,10 +348,15 @@
   var PX = /bitcoin|ethereum|solana|dogecoin|\b(btc|eth|xrp|sol|doge|bnb)\b|\bprices?\b|\b(s&p|nasdaq|dow|nikkei|ftse|wti|brent|gold|silver|treasury|yield)\b|\bclose (above|below|at)\b/i;
   function daily(x) { return x.days < 3 && PX.test(x.title + ' ' + (x.cat || '')); }
   function yr(x) { return x.days >= 3 ? x.apr : -1; }   /* a per-year figure for a position held under 3 days is noise */
-  function howWorks() {   /* Nov 17 (James): explain the maths with today's busiest plain-English row */
+  function howWorks() {   /* Nov 17 (James): explain the maths with a real plain-English row */
     var ok = rows.filter(function (r) { return r.q && /^Will /.test(r.q) && /\?$/.test(r.q) && r.ask >= 80 && r.fee != null; })
       .sort(function (a, b) { return (b.volume || 0) - (a.volume || 0); });
-    var x = ok[0]; if (!x) return;
+    /* Dec 5 (James: "same market for a while"): the busiest row never changes, so rotate daily through the 7 busiest
+       (skipping rows tagged THIN CUSHION / SLIDING when we can), one new example each New York day */
+    var calm = ok.filter(function (r) { var f = r.dz && r.dz.flip; return !f || (f.lvl === 'LOW' && !f.falling); });   /* no THIN CUSHION / SLIDING tag */ if (calm.length >= 3) ok = calm;
+    ok = ok.slice(0, 7); if (!ok.length) return;
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var x = ok[Math.floor((Date.UTC(ny.getFullYear(), ny.getMonth(), ny.getDate())) / 864e5) % ok.length];
     var side = x.side.toUpperCase(), p = x.ask, f = x.fee, gap = 100 - p, net = gap - f, c = function (v) { return v.toFixed(1) + '¢'; };
     var nm = esc(x.title) + (x.outcome && x.outcome !== x.title && x.outcome !== 'Yes' ? ' · ' + esc(x.outcome) : '');
     document.getElementById('x-how').innerHTML = '<b>HOW IT WORKS, WITH A REAL ROW</b>' +   /* Nov 22 (James): shorter box */
