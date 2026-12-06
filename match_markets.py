@@ -177,6 +177,8 @@ def same_word(a, b):
         return True
     if len(a) >= 4 and len(b) >= 4 and (a.startswith(b) or b.startswith(a)):
         return True
+    if a != b and (a.endswith(b) or b.endswith(a)):
+        return False                                   # Dec 6: "jpmorgan" is not "morgan" (Morgan Stanley)
     return len(a) >= 5 and SequenceMatcher(None, a, b).ratio() >= 0.85
 
 
@@ -622,6 +624,8 @@ def first_name_clash(a, b):
     wb = [w for w in key_words(b) if w not in suf]
     if len(wa) < 2 or len(wb) < 2 or numbers(a) or numbers(b) or wa[-1] != wb[-1]:
         return False
+    if wa[0].startswith(wb[0]) or wb[0].startswith(wa[0]):
+        return False                                   # Dec 6: an abbreviation ("Man City" = "Manchester City")
     return not same_word(wa[0], wb[0])
 
 
@@ -643,6 +647,11 @@ def map_outcome(label, outs, ends=None, a_end=0):
             if numbers(k) == numbers(label) and not key_words(k) and direction(k) == direction(label):
                 return k
     lw = key_words(label)
+    cl = re.sub(r"[^a-z0-9]", "", "".join(words(label)))
+    if len(cl) >= 4 and not numbers(label):            # Dec 6: run-together names ("JPMorgan" = "J.P. Morgan Chase")
+        hits = [k for k in outs if re.sub(r"[^a-z0-9]", "", "".join(words(k))).startswith(cl)]
+        if len(hits) == 1:
+            return hits[0]
     for k in outs:                                     # Dec 5: the exact same name always wins
         if lw and key_words(k) == lw and numbers(k) == numbers(label) and negated(k) == negated(label):
             return k
@@ -887,6 +896,9 @@ def score(a, e, alt_ok=False):
             return 0, [], {}
         name = 50 * (c[0] + c[1]) / 2
     else:
+        if name_clash(a["title"], e["title"]):
+            return 0, [], {}                                    # Dec 6: checked on the main titles too (SSI vs Tesla got in
+                                                                # through Kalshi's per-market question text)
         aw, an, best_j = set(key_words(a["title"])), title_numbers(a["title"]), 0.0
         for t in [e["title"], e.get("alt") or ""] + list((e.get("qs") or {}).values())[:8]:
             ew, en = set(key_words(t)), title_numbers(t)
