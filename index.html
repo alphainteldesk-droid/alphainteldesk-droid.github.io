@@ -947,11 +947,16 @@
     background:repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
                linear-gradient(115deg, rgba(255,255,255,.08) 0%, transparent 38%); }
   .ssv-x { position:absolute; top:0; bottom:0; left:0; width:30%; animation:ssvx 7.3s linear infinite alternate; }
-  .ssv-x img { position:absolute; left:0; top:0; width:100%; animation:ssvy 4.9s linear infinite alternate, ssvglow 3.2s ease-in-out infinite; }
+  .ssv-l { position:absolute; left:0; top:0; width:100%; height:auto; display:block; overflow:visible;
+    animation:ssvy 4.9s linear infinite alternate, ssvc 29.2s steps(1) infinite; color:#3fdbe6;
+    filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor); }
+  .ssv-l .ssv-a { color:#ffb347; animation:ssvc2 29.2s steps(1) infinite; }
+  /* classic screensaver: new colour every time it hits a side wall (ssvx flips every 7.3 s) */
+  @keyframes ssvc { 0% { color:#3fdbe6; } 25% { color:#ffb347; } 50% { color:#3ee88a; } 75% { color:#b18cff; } }
+  @keyframes ssvc2 { 0% { color:#ffb347; } 25% { color:#3fdbe6; } 50% { color:#ffffff; } 75% { color:#ffb347; } }
   @keyframes ssvx { to { left:70%; } }
   @keyframes ssvy { to { top:58%; } }
-  @keyframes ssvglow { 0%, 100% { filter:drop-shadow(0 0 2px rgba(63,219,230,.6)); } 50% { filter:drop-shadow(0 0 6px rgba(63,219,230,.95)) brightness(1.15); } }
-  @media (prefers-reduced-motion: reduce) { .ssv-x, .ssv-x img { animation:none; } .ssv-x { left:35%; } .ssv-x img { top:29%; } }
+  @media (prefers-reduced-motion: reduce) { .ssv-x, .ssv-l, .ssv-l .ssv-a { animation:none; } .ssv-x { left:35%; } .ssv-l { top:29%; } }
 
   /* Live radar on the right-hand desk monitor */
   .radar { position:absolute; left:82.47%; top:54.9%; width:5.87%; aspect-ratio:1; pointer-events:none; }
@@ -1302,7 +1307,11 @@
 
 <div class="deskwrap">
 <div class="desk" id="desk" role="img" aria-label="Alpha Intel Desk: a trading desk at sunrise with live market screens on the windows">
-  <div class="ssv" aria-hidden="true"><span class="ssv-x"><img src="/logo.svg" alt=""></span></div>   <!-- Dec 6 (James): logo screensaver on the middle monitor -->
+  <div class="ssv" aria-hidden="true"><span class="ssv-x"><svg class="ssv-l" viewBox="50 50 300 300">
+    <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><circle cx="200" cy="200" r="112"/>
+      <path d="M200 62V102M200 298V338M62 200H102M298 200H338"/></g>
+    <path d="M250 155 C240 200 225 245 186 247 C152 249 140 218 142 200 C144 170 165 150 190 150 C222 150 236 200 262 252" fill="none"
+      stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" class="ssv-a"/></svg></span></div>   <!-- Dec 6 (James): logo screensaver on the middle monitor -->
   <div class="radar" aria-hidden="true"><svg viewBox="-100 -100 200 200">
     <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3fdbe6" stop-opacity="0"/><stop offset="1" stop-color="#3fdbe6" stop-opacity=".55"/></linearGradient></defs>
