@@ -10,13 +10,18 @@ SPORTS = re.compile(r"\b(nfl|nba|wnba|nhl|mlb|mls|ncaa\w*|ufc|epl|premier league
                     r"cricket|ipl|t20|boxing|esports|dota|cs2|valorant|league of legends|olympic|heisman|mvp|vs\.?|@)\b", re.I)
 
 
-def get(url, timeout=30):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-            return json.loads(r.read())
-    except Exception as e:
-        print("  MT feed failed:", url[:90], str(e)[:80])
-        return None
+def get(url, timeout=30, tries=3):
+    for t in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return json.loads(r.read())
+        except Exception as e:
+            # Dec 6: Kalshi answers 429 when the matcher has just paged it; wait and retry instead of stopping
+            if "429" in str(e) and t < tries - 1:
+                time.sleep(5 * (t + 1))
+                continue
+            print("  MT feed failed:", url[:90], str(e)[:80])
+            return None
 
 
 try:
@@ -75,13 +80,14 @@ if d:
         out["polymarket"] = rows
 
 # Kalshi: open events with their markets, grouped, non-sports categories, by 24 h volume
-evs, cur = [], None
+evs, cur, k_partial = [], None, False
 for _ in range(70):
     q = {"status": "open", "with_nested_markets": "true", "limit": 200}
     if cur:
         q["cursor"] = cur
     d = get("https://api.elections.kalshi.com/trade-api/v2/events?" + urllib.parse.urlencode(q))
     if not d:
+        k_partial = bool(cur) or not evs                   # Dec 6: stopped mid-list (429) = an incomplete read
         break
     evs += d.get("events") or []
     cur = d.get("cursor")
@@ -114,7 +120,12 @@ for ev in evs:
     rows.append({"title": ev.get("title"), "lead": (best.get("yes_sub_title") or "Yes") if len(ms) > 1 else "Yes", "price": round(px(best), 1),
                  "vol24": round(vol), "url": "https://kalshi.com/markets/" + (ev.get("series_ticker") or "").lower()})
 rows.sort(key=lambda r: -r["vol24"])
-if rows:
+if rows and k_partial and prev.get("kalshi"):
+    # Dec 6: a cut-off read (4,400 of ~18,600 events) put tiny markets on top and dropped the Fed decision. Keep the last
+    # full list and try again on the next run (~20 min) instead of waiting the usual 50.
+    print("  MT Kalshi read incomplete (%d events): kept the last full list" % len(evs))
+    out["at"] = NOW - 35 * 60
+elif rows:
     out["kalshi"] = rows[:10]
 
 # Dec 3 (James): "this month" card at the top of each site's tab: the most traded market of the month (sum of each day's
