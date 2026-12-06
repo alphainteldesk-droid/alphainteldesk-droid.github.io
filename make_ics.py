@@ -11,7 +11,7 @@ import json, hashlib
 from datetime import datetime, timedelta, timezone
 
 SITE = "https://alphainteldesk.com"
-CAL = SITE + "/?utm_source=calendar&utm_medium=ics#calendar"   # Nov 24: tagged so calendar clicks show in analytics
+CAL = SITE + "/calendar.html?utm_source=calendar&utm_medium=ics"   # Nov 24: tagged so calendar clicks show in analytics; Dec 6: own page
 OUT = "catalyst-calendar.ics"
 CATS = {"econ": "Economy", "fed": "Fed", "earnings": "Earnings", "politics": "Politics", "world": "World",
         "markets": "Market hours", "fyi": "Worth knowing", "history": "History"}

@@ -617,6 +617,18 @@
   a.cal-nlk { color:var(--cyan); }
   @media (max-width: 760px) { .cal-l { grid-template-columns:1fr auto auto; } .cal-l em { grid-column:1 / -1; white-space:normal; } }
   .cal-foot { color:var(--muted); font-size:.78rem; margin:10px 0 0; }
+  /* Dec 6 (James): homepage calendar = next 3 days (full 2 weeks on /calendar.html) */
+  .c3-g { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:9px; }
+  .cal3 .c3-d { min-height:0; display:flex; flex-direction:column; gap:6px; }
+  .c3-e { cursor:default; }
+  .c3-n { display:block; color:var(--text); font-weight:600; line-height:1.3; margin-top:2px; }
+  .c3-n:hover { color:var(--cyan); text-decoration:none; }
+  .c3-go { display:flex; flex-wrap:wrap; gap:10px; }
+  .c3-go a { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; padding:9px 14px; border-radius:4px; text-decoration:none; }
+  .c3-go a.go { background:var(--amber); color:#111; } .c3-go a.ghost { border:1px solid rgba(63,219,230,.55); color:var(--cyan); }
+  .c3-go a:hover { box-shadow:0 0 16px rgba(255,179,71,.35); }
+  .cal3 .cal-more { display:block; text-decoration:none; }
+  @media (max-width: 760px) { .c3-g { grid-template-columns:1fr; } .c3-go { flex:1 1 100%; } .c3-go a { flex:1; text-align:center; } }
   /* Nov 15: Calendar and Expiry Hub side by side; the calendar becomes a day-by-day list at half width */
   /* Nov 21 (James): Market of the Week as a full desk block, like the Calendar / Gap Scanner */
   .mw { margin-top:18px; }
@@ -1076,7 +1088,7 @@
       <a href="/expiry-returns.html">Danger Zone</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
-      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/intel-hub.html">Intel Hub<small>Conflict heat map, gas, shipping and GPU prices, live</small></a><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/#calendar">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
+      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/intel-hub.html">Intel Hub<small>Conflict heat map, gas, shipping and GPU prices, live</small></a><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/calendar.html">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
       <a href="/guides.html">Guides</a>
       <a class="nav-tg" href="https://t.me/alphainteldesk" rel="noopener">Telegram</a>
     </nav>
@@ -1372,34 +1384,12 @@
 </div>
 
 
-<section class="calsec" id="calendar" aria-label="Catalyst Calendar: the next two weeks">
+<section class="calsec cal3" id="calendar" aria-label="Catalyst Calendar: the next 3 days">   <!-- Dec 6 (James): full calendar moved to /calendar.html -->
   <i class="cal-br tl"></i><i class="cal-br tr"></i><i class="cal-br bl"></i><i class="cal-br brr"></i>
   <div class="cal-h"><div><h2><span class="cal-rad" aria-hidden="true"></span>CATALYST CALENDAR<span class="cur" aria-hidden="true"></span></h2>
-    <p>The next 2 weeks of dates that move markets: economic data, the Fed, earnings, politics, world events and more.
-      Times in US Eastern. Bars show expected impact; prices show the related market's odds. <span id="cal-upd"></span></p></div>
-    <div class="cal-f">
-      <button class="on" data-f="all">ALL</button>
-      <button data-f="econ" style="--c:#3fdbe6">ECONOMY</button><button data-f="fed" style="--c:#ffb347">FED</button>
-      <button data-f="earnings" style="--c:#b18cff">EARNINGS</button><button data-f="politics" style="--c:#ff7a7a">POLITICS</button>
-      <button data-f="world" style="--c:#3ee88a">WORLD</button><button data-f="markets" style="--c:#5aa9ff">MARKET HOURS</button>
-      <button data-f="fyi" style="--c:#ff9ad5">WORTH KNOWING</button><button data-f="resolves" style="--c:#e8eef5">SETTLING</button><button data-f="history" style="--c:#d4b06a">HISTORY</button>
-    </div>
-    <details class="cal-sub">   <!-- Nov 21 (James): subscribe to the calendar (catalyst-calendar.ics, built by make_ics.py) -->
-      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>ADD TO MY CALENDAR</summary>
-      <div class="cal-sub-m">
-        <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Falphainteldesk.com%2Fcatalyst-calendar.ics" target="_blank" rel="noopener" data-goatcounter-click="cal-sub-google">Google Calendar</a>
-        <a href="webcal://alphainteldesk.com/catalyst-calendar.ics" data-goatcounter-click="cal-sub-apple">Apple Calendar (iPhone, Mac)</a>
-        <a href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Falphainteldesk.com%2Fcatalyst-calendar.ics&amp;name=Alpha%20Intel%20Desk%20Catalyst%20Calendar" target="_blank" rel="noopener" data-goatcounter-click="cal-sub-outlook">Outlook</a>
-        <button type="button" id="cal-sub-copy" data-goatcounter-click="cal-sub-copy">Copy the calendar link</button>
-        <small>Free. Every date on this calendar, in your own calendar app. It updates by itself.</small>
-      </div>
-    </details></div>
-  <div class="cal-next" id="cal-next" hidden></div>
-  <div class="cal-g" id="cal-g"><p class="cal-none">Loading the calendar&hellip;</p></div>
-  <button class="phmore" type="button" data-t="cal-g" data-more="Show the full 2 weeks ▾" data-less="Show less ▴">Show the full 2 weeks ▾</button>
-  <div class="cal-x" id="cal-x" hidden></div>
-  <p class="cal-foot">Tap any event for details and related prices on Polymarket, Kalshi and Alpha Arcade. Dates come from official
-    schedules (BLS, BEA, Census, the Fed, company investor pages); an "expected date" is not yet confirmed. Not financial advice.</p>
+    <p>The next 3 days of market-moving dates, with live odds. Times in US Eastern. <span id="c3-upd"></span></p></div>
+    <div class="c3-go"><a class="go" href="/calendar.html">FULL 2-WEEK CALENDAR &rarr;</a><a class="ghost" href="/calendar.html#subscribe">ADD TO MY CALENDAR</a></div></div>
+  <div class="c3-g" id="c3-g"><p class="cal-none">Loading the calendar&hellip;</p></div>
 </section>
 
 <div class="split mwrow">
@@ -1933,7 +1923,7 @@
     movers: { file: 'movers.json', sub: '24H',
       cols: '<span>MARKET</span><span>SITE</span><span>NOW</span><span>24H CHANGE</span><span>WHY?</span><span></span>',
       note: 'No sports · moves of 5¢+ with real trading · "Why?" opens a news search',
-      go: ['#calendar', '2-WEEK CALENDAR &darr;'],
+      go: ['/calendar.html', '2-WEEK CALENDAR &rarr;'],
       empty: 'No big moves with real volume in the last 24 hours. Checked every 20 minutes.' },
     traders: { file: 'traders.json', sub: '7 DAYS',   /* Nov 15: Top Traders moved into the panel (James) */
       cols: '<span>TRADER · BIGGEST MOVE</span><span>SITE</span><span>PROFIT</span><span></span>',
@@ -2061,186 +2051,57 @@
 })();
 </script>
 <script>
-(function () {   // Catalyst Calendar: next 14 days, US Eastern; countdown, now-line, impact bars, odds
-  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
-  var c = function (p) { return p == null ? '&ndash;' : esc(Math.round(p)) + '&cent;'; };
-  var TZ = 'America/New_York';
+(function () {   // Dec 6 (James): homepage Catalyst Calendar = next 3 days; the full 2 weeks live on /calendar.html
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+  var TZ = 'America/New_York', N = 3;
   var key = function (d) { return new Date(d).toLocaleDateString('en-CA', { timeZone: TZ }); };
   var tm = function (d) { return new Date(d).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + ' ET'; };
   var lng = function (d) { return new Date(d).toLocaleDateString('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' }); };
-  var shortD = function (d) { return lng(d).replace(/^\w+, /, ''); };
   var CATS = { econ: ['ECONOMY', '#3fdbe6'], fed: ['FED', '#ffb347'], earnings: ['EARNINGS', '#b18cff'],
     politics: ['POLITICS', '#ff7a7a'], world: ['WORLD', '#3ee88a'], markets: ['MARKET HOURS', '#5aa9ff'],
     fyi: ['WORTH KNOWING', '#ff9ad5'], resolves: ['SETTLING', '#e8eef5'], history: ['HISTORY', '#d4b06a'] };
-  var items = [], filt = 'all', sel = -1, open = {}, nextI = -1, first = true;
-  var grid = document.getElementById('cal-g'), det = document.getElementById('cal-x'), nx = document.getElementById('cal-next');
-
-  function when(x) {
-    if (x.kind === 'resolves') return 'Settles ' + tm(x.date);
-    var t = x.allday ? 'All day' : tm(x.date);
-    if (x.end) t = shortD(x.date) + ' to ' + shortD(x.end + 'T17:00:00Z');
-    return t + (x.est ? ' · expected date' : '');
-  }
-  function title(x) { return x.kind === 'resolves' ? x.market.title : x.name; }
-  var SN = { alpha: 'Alpha', kalshi: 'Kalshi', polymarket: 'Poly' };
-  function lead(x) {                                       // one headline market for the pill / countdown
-    var L = x.links;
-    if (L) for (var s of ['alpha', 'kalshi', 'polymarket']) if (L[s]) return { site: SN[s], v: L[s].price, url: L[s].url, label: L[s].title.replace(/\?$/, '') + ' · ' + L[s].outcome };
-    var o = odds(x.market);
-    return o ? { site: o.site, v: o.v, url: ((x.market || {}).urls || {})[o.key], label: x.kind === 'resolves' ? x.market.outcome : x.market.title.replace(/\?$/, '') + ' · ' + x.market.outcome } : '';
-  }
-  (function () { var b = document.getElementById('cal-sub-copy'); if (!b) return;    /* Nov 21: copy the calendar feed link */
-    b.addEventListener('click', function () { var u = 'https://alphainteldesk.com/catalyst-calendar.ics';
-      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = 'Link copied ✓'; },
-        function () { window.prompt('Copy this link and add it to your calendar app:', u); }); }); })();
-  function odds(m) {                                       // one headline price: Alpha first (our edge), then Polymarket, then Kalshi
-    if (!m) return '';
-    var order = [['alpha', 'Alpha'], ['polymarket', 'Poly'], ['kalshi', 'Kalshi']];
-    var big = [m.prices.polymarket, m.prices.kalshi].filter(function (v) { return v != null; });   /* Nov 21: an Alpha price 10¢+ away from */
-    var avg = big.length ? big.reduce(function (a, b) { return a + b; }, 0) / big.length : null;    /* both big sites is likely stale: skip */
-    for (var i = 0; i < 3; i++) { var v = m.prices[order[i][0]]; if (v != null && !(i === 0 && avg != null && Math.abs(v - avg) > 10)) return { site: order[i][1], v: v, key: order[i][0] }; }
-    return '';
-  }
-  function bars(n) { var h = '<span class="cal-imp" title="Expected impact: ' + ['', 'low', 'medium', 'high'][n || 1] + '">';
-    for (var i = 1; i <= 3; i++) h += '<i' + (i <= (n || 1) ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
-  function pill(i, now) {
-    var x = items[i], C = CATS[x.cat] || CATS.econ, t = new Date(x.date).getTime(), cls = 'cal-e';
-    var endT = x.end ? new Date(x.end + 'T23:59:59-05:00').getTime() : x.allday ? t + 10 * 3600e3 : t;
-    if (endT < now) cls += ' past'; else if (!x.allday && t - now < 24 * 3600e3) cls += ' soon';
-    if ((x.impact || 1) >= 3) cls += ' hi';
-    if (i === sel) cls += ' sel';
-    var lab = x.kind === 'resolves' ? tm(x.date) : x.end ? 'THRU ' + shortD(x.end + 'T17:00:00Z').toUpperCase() : x.allday ? 'ALL DAY' : tm(x.date);
-    var o = lead(x);
-    return '<button class="' + cls + '" style="--c:' + C[1] + '" data-i="' + i + '">' +
-      '<small><span class="t">' + esc(C[0]) + ' · ' + esc(lab) + '</span>' + bars(x.impact) + '</small>' + esc(title(x)) +
-      (o ? '<span class="cal-odds' + (o.url ? ' cal-go" role="link" title="Open this market on ' + o.site + '" data-href="' + esc(o.url) : '') + '"><b>' + Math.round(o.v) + '&cent;</b> ' + o.site + ' · ' + esc(o.label) + '</span>' +
-        (o.url ? '<span class="cal-trade" data-href="' + esc(o.url) + '" role="link">TRADE &#8599;</span>' : '') : '') + '</button>';
-  }
-  function render() {
-    var now = Date.now(), today = key(new Date()), base = new Date(today + 'T12:00:00Z'), days = [], html = '';
-    for (var i = 0; i < 14; i++) days.push(key(new Date(base.getTime() + i * 864e5)));
-    var by = {}; days.forEach(function (d) { by[d] = []; });
-    items.forEach(function (x, i) {
-      if (filt !== 'all' && x.cat !== filt) return;
-      var k = key(x.date);
-      if (k < today && x.end && x.end >= today) k = today;
-      if (by[k]) by[k].push(i);
-    });
-    days.slice(0, 7).forEach(function (d) {
-      html += '<div class="cal-dh">' + new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase() + '</div>';
-    });
-    days.forEach(function (d, n) {
-      var dt = new Date(d + 'T12:00:00Z'), wd = dt.getUTCDay(), list = by[d], cls = 'cal-d';
-      if (d === today) cls += ' today'; if (wd === 0 || wd === 6) cls += ' wkend'; if (!list.length) cls += ' empty';
-      html += '<div class="' + cls + (first ? ' in' : '') + '" style="--n:' + n + '"><div class="cal-dn"><span>' +
-        dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</span>' +
-        (d === today ? '<b>TODAY</b>' : '') + '</div>';
-      var cut = open[d] ? list.length : 5, shown = list.slice(0, cut), nowDone = d !== today;
-      shown.forEach(function (i) {                         // the NOW line sits between past and upcoming timed events today
-        var x = items[i];
-        if (!nowDone && !x.allday && new Date(x.date).getTime() > now) { html += nowLine(); nowDone = true; }
-        html += pill(i, now);
-      });
-      if (!nowDone) html += nowLine();
-      if (list.length > cut) html += '<button class="cal-more" data-d="' + d + '">+' + (list.length - cut) + ' more</button>';
-      if (!list.length && d !== today) html += '<span class="cal-none">&mdash;</span>';
-      html += '</div>';
-    });
-    grid.innerHTML = html; first = false;
-  }
-  function nowLine() { return '<div class="cal-now"><span>NOW ' + new Date().toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + '</span></div>'; }
-  function pickNext() {                                    // next timed, medium/high-impact event
-    var now = Date.now(), best = -1;
-    items.forEach(function (x, i) {
-      var t = new Date(x.date).getTime();
-      if (x.allday || x.kind === 'resolves' || (x.impact || 1) < 2 || t <= now) return;
-      if (best < 0 || t < new Date(items[best].date).getTime()) best = i;
-    });
-    return best;
-  }
-  function tick() {
-    if (nextI < 0 || new Date(items[nextI].date).getTime() <= Date.now()) { nextI = pickNext(); if (items.length) render(); drawNext(); }
-    if (nextI < 0) return;
-    var s = Math.max(0, Math.floor((new Date(items[nextI].date).getTime() - Date.now()) / 1000));
-    var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
-    var b = nx.querySelectorAll('.cal-cd b');
-    for (var i = 0; i < 4; i++) if (b[i]) b[i].textContent = (i ? ('0' + v[i]).slice(-2) : v[i]);
-  }
-  function drawNext() {
-    if (nextI < 0) { nx.hidden = true; return; }
-    var x = items[nextI], C = CATS[x.cat] || CATS.econ, o = lead(x), then = [], now = Date.now();
-    items.forEach(function (y, i) { if (i !== nextI && !y.allday && y.kind !== 'resolves' && (y.impact || 1) >= 2 &&
-      new Date(y.date).getTime() > new Date(x.date).getTime() && then.length < 3) then.push(y); });
-    nx.innerHTML = '<div class="cal-nl"><i></i>NEXT UP</div>' +
-      '<div class="cal-nn" style="--c:' + C[1] + '"><b>' + esc(x.name) + '</b><span>' + esc(C[0]) + ' · ' + esc(lng(x.date)) + ' · ' + esc(tm(x.date)) +
-      (o ? ' · ' + (o.url ? '<a class="cal-nlk" href="' + esc(o.url) + '" target="_blank" rel="noopener">' : '') + esc(o.label) + ' ' + Math.round(o.v) + '¢ on ' + o.site + (o.url ? ' &#8599;</a>' : '') : '') + '</span></div>' +
-      '<div class="cal-cd"><div><b>0</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>' +
-      (then.length ? '<div class="cal-then">THEN: ' + then.map(function (y) { return '<em>' + esc(shortD(y.date)) + '</em> ' + esc(y.name); }).join(' &nbsp;·&nbsp; ') + '</div>' : '');
-    nx.hidden = false;
-  }
-  function detail(i) {
-    var x = items[i], C = CATS[x.cat] || CATS.econ, m = x.market, h;
-    h = '<div class="cal-xt" style="--c:' + C[1] + '">' + esc(C[0]) + ' · ' + esc(lng(x.date)) + ' · ' + esc(when(x)) + ' · IMPACT ' +
-      ['', 'LOW', 'MEDIUM', 'HIGH'][x.impact || 1] + '</div><h3>' + esc(title(x)) + '</h3>';
-    if (x.note) h += '<p>' + esc(x.note) + '</p>';
-    if (x.kind === 'resolves') h += '<p>This market settles soon. Outcome shown: ' + esc(m.outcome) + '.</p>';
-    if (x.source) h += '<p class="cal-src">Source: ' + esc(x.source) + '</p>';
-    if (x.links) {
-      h += '<div class="cal-mk"><div class="cal-ml">MARKETS ON THIS EVENT</div><div class="cal-ls">';
-      [['alpha', 'ALPHA ARCADE'], ['kalshi', 'KALSHI'], ['polymarket', 'POLYMARKET']].forEach(function (s) {
-        var L = x.links[s[0]];
-        h += L ? '<a class="cal-l" href="' + esc(L.url) + '" target="_blank" rel="noopener"><span>' + s[1] +
-          '</span><em>' + esc(L.title) + '</em><i>' + esc(L.outcome) + '</i><b>' + c(L.price) + '</b><u>TRADE &#8599;</u></a>'
-          : '<span class="cal-l na"><span>' + s[1] + '</span><em>No market found for this event</em></span>';
-      });
-      h += '</div><div class="cal-src">Tap a market to open it on that site. Each site\'s own market for this event, found automatically. Questions can differ between sites. Always check each site\'s rules before you trade.</div></div>';
+  var SITE = { polymarket: 'Poly', kalshi: 'Kalshi', alpha: 'Alpha' };
+  var g = document.getElementById('c3-g');
+  function ev(x) {
+    var c = CATS[x.cat] || ['EVENT', '#e8eef5'], m = x.market, odds = '', trade = '';
+    var pick = function (s, p, title, u) {
+      odds = '<span class="cal-odds"><b>' + Math.round(p) + '&cent;</b> ' + SITE[s] + ' &middot; ' + esc(title) + '</span>';
+      if (u) trade = '<a class="cal-trade" href="' + esc(u) + '" target="_blank" rel="noopener">TRADE &#8599;</a>';
+    };
+    var order = ['alpha', 'polymarket', 'kalshi'];
+    if (m && m.prices) {                                  // a matched market (same question on several sites)
+      var s = order.filter(function (k) { return m.prices[k] != null; })[0];
+      if (s) pick(s, m.prices[s], m.title, (m.urls || {})[s]);
+    } else if (x.links) {                                 // or a related market per site
+      var s2 = order.filter(function (k) { return x.links[k] && x.links[k].price != null; })[0];
+      if (s2) { var l = x.links[s2]; pick(s2, l.price, l.title + (l.outcome ? ': ' + l.outcome : ''), l.url); }
     }
-    if (m) {
-      var u = m.urls || {}, chip = function (s, n) {
-        var inner = '<span>' + n + (u[s] ? ' &#8599;' : '') + '</span><b>' + c(m.prices[s]) + '</b>';
-        return u[s] ? '<a class="cal-p" href="' + esc(u[s]) + '" target="_blank" rel="noopener">' + inner + '</a>'
-                    : '<span class="cal-p na">' + inner + '</span>';
-      };
-      h += '<div class="cal-mk"><div class="cal-ml">' + (x.kind === 'resolves' ? 'PRICES NOW' : 'RELATED MARKET') +
-        (m.label ? ' · ' + esc(m.label) : '') + '</div>' +
-        (x.kind === 'resolves' ? '' : '<div class="cal-mt">' + esc(m.title) + ' · ' + esc(m.outcome) + '</div>') +
-        '<div class="cal-ps">' + chip('polymarket', 'POLYMARKET') + chip('kalshi', 'KALSHI') + chip('alpha', 'ALPHA ARCADE') + '</div>' +
-        '<div class="cal-src">Matched automatically. Always check each site\'s rules before you trade.</div></div>';
-    }
-    det.innerHTML = h; det.hidden = false;
-    var cell = grid.querySelector('.cal-e.sel'), mob = matchMedia('(max-width: 760px)').matches;
-    if (mob && cell) cell.closest('.cal-d').after(det); else grid.after(det);
+    var t = x.kind === 'resolves' ? 'SETTLES ' + tm(x.date) : x.allday ? 'ALL DAY' : tm(x.date);
+    var past = !x.allday && new Date(x.date) < new Date() ? ' past' : '';
+    return '<div class="cal-e c3-e' + past + '" style="--c:' + c[1] + '"><small><span class="t">' + c[0] + ' &middot; ' + t + '</span></small>' +
+      '<a class="c3-n" href="/calendar.html">' + esc(x.name) + '</a>' + odds + trade + '</div>';
   }
-  var calUpd = '';
-  function loadCal(firstLoad) {                            // first load, then fresh odds every 5 minutes (skipped while a detail box is open)
-    if (!firstLoad && sel >= 0) return;
+  function draw(items) {
+    var now = new Date(), days = [];
+    for (var i = 0; i < N; i++) days.push(key(new Date(now.getTime() + i * 864e5)));
+    g.innerHTML = days.map(function (k, i) {
+      var list = items.filter(function (x) { return key(x.date) === k; })
+        .sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || new Date(a.date) - new Date(b.date); });
+      var show = list.slice(0, 3).sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+      var label = i === 0 ? 'TODAY' : i === 1 ? 'TOMORROW' : '';
+      return '<div class="cal-d c3-d' + (i === 0 ? ' today' : '') + '"><div class="cal-dn"><span>' + lng(k + 'T17:00:00Z') + '</span>' +
+        (label ? '<b>' + label + '</b>' : '') + '</div>' +
+        (show.length ? show.map(ev).join('') : '<p class="cal-none">Nothing scheduled</p>') +
+        (list.length > 3 ? '<a class="cal-more" href="/calendar.html">+' + (list.length - 3) + ' more &rarr;</a>' : '') + '</div>';
+    }).join('');
+  }
+  function load() {
     fetch('calendar.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      if (!firstLoad && d.updated === calUpd) return;
-      calUpd = d.updated; items = d.items || [];
-      document.getElementById('cal-upd').textContent = 'Updated ' + new Date(d.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      nextI = pickNext(); render(); drawNext(); tick();
-      if (firstLoad) {
-        setInterval(tick, 1000);
-        setInterval(function () { if (sel < 0) render(); }, 60000);   // keep the NOW line and glows current
-        if (location.hash === '#calendar') document.getElementById('calendar').scrollIntoView();
-      }
-    }).catch(function () { if (firstLoad) grid.innerHTML = '<p class="cal-none">Calendar unavailable right now. Try again shortly.</p>'; });
+      document.getElementById('c3-upd').textContent = 'Updated ' + new Date(d.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      draw(d.items || []);
+    }).catch(function () { g.innerHTML = '<p class="cal-none">Calendar unavailable right now. <a href="/calendar.html">Open the full calendar</a>.</p>'; });
   }
-  loadCal(true); setInterval(function () { loadCal(false); }, 5 * 60000);
-  document.getElementById('calendar').addEventListener('click', function (e) {
-    var go = e.target.closest('[data-href]');
-    if (go) { e.preventDefault(); window.open(go.getAttribute('data-href'), '_blank', 'noopener'); return; }
-    if (e.target.closest('a[href]')) return;
-    var ev = e.target.closest('.cal-e'), mo = e.target.closest('.cal-more'), f = e.target.closest('.cal-f button');
-    if (e.target.closest('.cal-next') && nextI >= 0) { filt = 'all'; sel = nextI; render(); detail(sel); det.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
-    if (ev) { sel = +ev.getAttribute('data-i'); render(); detail(sel); }
-    if (mo) { open[mo.getAttribute('data-d')] = true; render(); }
-    if (f) {
-      filt = f.getAttribute('data-f'); sel = -1; det.hidden = true; grid.after(det);
-      [].forEach.call(document.querySelectorAll('.cal-f button'), function (b) { b.classList.toggle('on', b === f); });
-      render();
-    }
-  });
+  load(); setInterval(load, 5 * 60000);
 })();
 </script>
 <script>
@@ -2435,7 +2296,7 @@ fetch('health.json?v=' + Date.now()).then(function (r) { return r.json(); }).the
                                                   u: '/momentum-scanner.html', c: 'OPEN MOMENTUM SCANNER →' }); }
     if (cal.length) { var c = cal[0], d = new Date(c.date);
       lines.push({ t: 'Next on the calendar · ' + d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ': ' + c.name,
-                   u: '#calendar', c: 'OPEN CALENDAR ↓' }); }
+                   u: '/calendar.html', c: 'OPEN CALENDAR →' }); }
     if (!lines.length) lines.push({ t: 'The desk is open: real-time intelligence for prediction markets', u: '/gap-scanner.html', c: 'OPEN GAP SCANNER →' });
     var E = function (t) { return String(t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
     window.wirePulse = lines.map(function (x) {          // Nov 24 (James): the pulse facts ride in the Desk Wire
