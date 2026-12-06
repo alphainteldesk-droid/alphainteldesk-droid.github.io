@@ -939,6 +939,20 @@
   }
   .glass a.cover { position:absolute; inset:0; z-index:1; }
 
+  /* Dec 6 (James): middle desk monitor = Alpha Intel Desk logo screensaver (the desk is open 24 hours, so it always runs) */
+  .ssv { position:absolute; left:72.36%; top:53.9%; width:8.21%; height:17.8%; overflow:hidden; pointer-events:none; border-radius:1px;
+    background:radial-gradient(ellipse at 50% 45%, #0d2333 0%, #06111c 70%, #03080f 100%);
+    box-shadow:inset 0 0 5px rgba(0,0,0,.85), 0 0 10px rgba(63,219,230,.18); }
+  .ssv::after { content:""; position:absolute; inset:0; pointer-events:none;     /* faint scanlines + glass glare */
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+               linear-gradient(115deg, rgba(255,255,255,.08) 0%, transparent 38%); }
+  .ssv-x { position:absolute; top:0; bottom:0; left:0; width:30%; animation:ssvx 7.3s linear infinite alternate; }
+  .ssv-x img { position:absolute; left:0; top:0; width:100%; animation:ssvy 4.9s linear infinite alternate, ssvglow 3.2s ease-in-out infinite; }
+  @keyframes ssvx { to { left:70%; } }
+  @keyframes ssvy { to { top:58%; } }
+  @keyframes ssvglow { 0%, 100% { filter:drop-shadow(0 0 2px rgba(63,219,230,.6)); } 50% { filter:drop-shadow(0 0 6px rgba(63,219,230,.95)) brightness(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .ssv-x, .ssv-x img { animation:none; } .ssv-x { left:35%; } .ssv-x img { top:29%; } }
+
   /* Live radar on the right-hand desk monitor */
   .radar { position:absolute; left:82.47%; top:54.9%; width:5.87%; aspect-ratio:1; pointer-events:none; }
   .radar svg { width:100%; height:100%; display:block; overflow:visible; }
@@ -1045,6 +1059,7 @@
     .desk { aspect-ratio:1.72/1; background-position:right center; }
     .desk .mns { left:5.2%; font-size:max(5px,1.4cqw); }
     .desk .radar { left:69.5%; width:10.2%; }
+    .desk .ssv { left:51.93%; width:14.27%; }   /* same monitor with the phone crop (x' = 1.7376x - 73.8) */
   }
   /* Conflict Radar + Trending: flat, equal boxes in the dark panel left of the office */
   .glass[data-screen="gap"], .glass[data-screen="trend"] { border-radius:5px; padding:8px 10px; }
@@ -1287,6 +1302,7 @@
 
 <div class="deskwrap">
 <div class="desk" id="desk" role="img" aria-label="Alpha Intel Desk: a trading desk at sunrise with live market screens on the windows">
+  <div class="ssv" aria-hidden="true"><span class="ssv-x"><img src="/logo.svg" alt=""></span></div>   <!-- Dec 6 (James): logo screensaver on the middle monitor -->
   <div class="radar" aria-hidden="true"><svg viewBox="-100 -100 200 200">
     <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3fdbe6" stop-opacity="0"/><stop offset="1" stop-color="#3fdbe6" stop-opacity=".55"/></linearGradient></defs>
