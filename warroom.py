@@ -385,6 +385,24 @@ movers = (load("movers.json", {}) or {}).get("movers") or []
 alpha = (load("alpha_live.json", {}) or {}).get("markets") or []
 matches_ = (load("matches.json", {}) or {}).get("matches") or []
 ahist = load("alpha_hist.json", [])
+# Dec 5 (James, heat-map review): an Alpha price that changed with no trades is a quote, not a move. 11 days of data:
+# Levant's market signal was mostly "Next Israeli government formed by...?" at $0 volume. Traded = all-time volume up
+# $5+ over 24 h, from most_traded.py's true-volume tracker (alpha_tot); without it, Alpha's own 24 h figure.
+_atot = (load("most_traded.json", {}) or {}).get("alpha_tot") or {}
+
+
+def alpha_traded(m):
+    pts = _atot.get(str(m.get("slug") or ""))
+    if pts:
+        old = [p for p in pts if p[0] <= NOW - 86400]
+        return pts[-1][1] - (old[-1][1] if old else pts[0][1]) >= 5
+    return float(m.get("twentyFourHrVolume") or 0) >= 5
+
+
+# Dec 5: election / government-formation markets track politics, not escalation; they stay out of the heat-map signal
+# (still listed on the page). Levant's ELEVATED readings leaned on "Next Israeli government formed by...?".
+NOT_CONFLICT = re.compile(r"(?i)\b(elections?|elected|government formed|form(?:s|ing)? (?:a|the|next) government|coalition|"
+                          r"nominee|primary|knesset|polls?|vote share|seats)\b")
 
 
 def alpha_prices(m):
@@ -417,6 +435,8 @@ for h in HOTSPOTS:
         if m.get("hidden") or not hit(m.get("title"), h):
             continue
         mv, lab = alpha_move(m.get("id"))
+        if not alpha_traded(m):
+            mv = 0                                             # Dec 5: no trades, no move
         pr = alpha_prices(m)
         rows.append({"site": "alpha", "title": m["title"], "vol": round(m.get("volume") or 0),
                      "url": "https://www.alphaarcade.com/market/" + (m.get("slug") or ""),
@@ -428,7 +448,7 @@ for h in HOTSPOTS:
             other.append({"site": x["site"], "title": x["title"] + ("" if x.get("outcome") in (None, "Yes") else " · " + x["outcome"]),
                           "price": x.get("price"), "move": round(x.get("change") or 0, 1), "url": x.get("url"), "vol": x.get("vol24") or 0})
     other.sort(key=lambda r: -abs(r["move"]))
-    allm = rows + other
+    allm = [r for r in rows + other if not NOT_CONFLICT.search(r.get("title") or "")]   # Dec 5: politics markets listed, not scored
     big = max(allm, key=lambda r: abs(r.get("move") or 0), default=None)
     mk[h["id"]] = {"alpha": rows[:4], "other": other[:3], "big": big if big and abs(big.get("move") or 0) >= 3 else None}
 
@@ -717,7 +737,10 @@ for h in HOTSPOTS:
         elif k == "flights":
             u = unusual(c[k], normal_tod(i + ":flights"))
         else:
-            u = unusual(c[k], normal(i + ":" + k))
+            u = unusual(c[k], normal(i + ":" + k), floor=float(CFG.get("count_floor", 2)))
+            # Dec 5 (James, heat-map review): searches and headlines are small counts that are usually 0, so with floor 1 a
+            # single item read as "clearly above normal" (26 of the ELEVATED readings sampled). Floor 2: 1 item still adds
+            # (~0.37), 2+ items count as clearly up.
             if u is None:
                 calib.append(k); u = level * 0.5                       # until we know "normal", lean on the level
         parts[k] = round(100 * ((1 - MIX) * level + MIX * u))
