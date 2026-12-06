@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:00:14Z",
+ "updated": "2026-12-06T20:20:58Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "gaps": [
@@ -31,12 +31,12 @@
    },
    "volumes": {
     "alpha": 1908,
-    "polymarket": 3502203,
+    "polymarket": 3502257,
     "kalshi": 26602
    },
    "volumes24": {
     "alpha": 494,
-    "polymarket": 119164,
+    "polymarket": 95415,
     "kalshi": 0
    },
    "raw": 7.6,
@@ -62,7 +62,7 @@
     "usd": 188,
     "shares": 200,
     "exec": 5.6,
-    "t": 1796587222,
+    "t": 1796588466,
     "buy": {
      "site": "polymarket",
      "yes": 70.0,
@@ -89,21 +89,21 @@
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 46.0,
-    "kalshi": 53.5,
+    "polymarket": 45.5,
+    "kalshi": 52.5,
     "alpha": 53.1
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 46.0,
+    "price": 45.5,
     "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt"
    },
    "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 53.5,
-    "url": "https://kalshi.com/markets/kxjensenout"
+    "site": "alpha",
+    "name": "Alpha Arcade",
+    "price": 53.1,
+    "url": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by"
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by",
@@ -112,70 +112,65 @@
    },
    "volumes": {
     "alpha": 2172,
-    "polymarket": 4201405,
-    "kalshi": 2111049
+    "polymarket": 4202683,
+    "kalshi": 2111321
    },
    "volumes24": {
     "alpha": 1275,
-    "polymarket": 227982,
-    "kalshi": 133932
+    "polymarket": 228573,
+    "kalshi": 132441
    },
-   "raw": 7.5,
+   "raw": 7.6,
    "fees": 3.0,
-   "net": 4.5,
+   "net": 4.6,
    "all3": true,
    "fee_low": 1.24,
    "fee_high": 1.74,
-   "fair": 47.6,
-   "grade": "B",
+   "fair": 47.0,
+   "grade": "A",
    "fine": {
-    "src": "unknown",
+    "src": "match",
     "srcs": [
-     "Bloomberg",
      "Credible reporting"
     ],
-    "void": "none"
+    "void": "none",
+    "twin": true
    },
    "rate_low": 0.05,
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 1777,
-    "shares": 1874,
-    "exec": 3.0,
-    "t": 1796587221,
+    "usd": 300,
+    "shares": 320,
+    "exec": 3.2,
+    "t": 1796588464,
     "buy": {
      "site": "polymarket",
      "yes": 46.0,
      "fee": 1.24
     },
     "sell": {
-     "site": "kalshi",
-     "no": 48.0,
+     "site": "alpha",
+     "no": 47.8,
      "fee": 1.75
     },
-    "avg": 2.2,
-    "profit": 40,
+    "avg": 3.1,
+    "profit": 10,
     "ladder": [
      [
       100,
-      3.0
+      3.2
      ],
      [
       250,
-      3.0
-     ],
-     [
-      500,
-      3.0
-     ],
-     [
-      1000,
-      2.7
+      3.1
      ]
     ]
    },
-   "chg": {}
+   "chg": {
+    "polymarket": -0.5,
+    "kalshi": -1.0
+   }
   },
   {
    "title": "US-Iran Nuclear Deal by\u2026?",
@@ -232,10 +227,10 @@
    "rate_high": 0.0,
    "category": "Iran",
    "fill": {
-    "usd": 1088,
+    "usd": 1086,
     "shares": 1217,
     "exec": 12.9,
-    "t": 1796587221,
+    "t": 1796588464,
     "buy": {
      "site": "kalshi",
      "yes": 20.0,
@@ -246,8 +241,8 @@
      "no": 66.0,
      "fee": 0.0
     },
-    "avg": 9.4,
-    "profit": 114,
+    "avg": 9.5,
+    "profit": 116,
     "ladder": [
      [
       100,
@@ -263,7 +258,7 @@
      ],
      [
       1000,
-      10.0
+      10.1
      ]
     ]
    },
@@ -321,10 +316,10 @@
    "rate_high": 0.05,
    "category": "AI",
    "fill": {
-    "usd": 1885,
+    "usd": 1883,
     "shares": 2137,
     "exec": 12.0,
-    "t": 1796587221,
+    "t": 1796588465,
     "buy": {
      "site": "kalshi",
      "yes": 11.0,
@@ -335,24 +330,24 @@
      "no": 75.4,
      "fee": 0.93
     },
-    "avg": 10.2,
-    "profit": 218,
+    "avg": 10.3,
+    "profit": 220,
     "ladder": [
      [
       100,
-      11.5
+      11.6
      ],
      [
       250,
-      11.4
+      11.5
      ],
      [
       500,
-      11.3
+      11.5
      ],
      [
       1000,
-      11.2
+      11.3
      ]
     ]
    },
@@ -384,12 +379,12 @@
     "kalshi": "https://kalshi.com/markets/kxlutnickout"
    },
    "volumes": {
-    "polymarket": 1045362,
-    "kalshi": 849254
+    "polymarket": 1045454,
+    "kalshi": 849403
    },
    "volumes24": {
-    "polymarket": 17849,
-    "kalshi": 21072
+    "polymarket": 17962,
+    "kalshi": 20867
    },
    "raw": 13.5,
    "fees": 2.0,
@@ -413,10 +408,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 4347,
-    "shares": 4666,
+    "usd": 6307,
+    "shares": 6754,
     "exec": 10.0,
-    "t": 1796587222,
+    "t": 1796588465,
     "buy": {
      "site": "polymarket",
      "yes": 43.0,
@@ -427,34 +422,36 @@
      "no": 45.0,
      "fee": 1.73
     },
-    "avg": 4.8,
-    "profit": 226,
+    "avg": 4.6,
+    "profit": 312,
     "ladder": [
      [
       100,
-      9.0
+      9.4
      ],
      [
       250,
-      8.7
+      9.0
      ],
      [
       500,
-      8.4
+      8.5
      ],
      [
       1000,
-      7.8
+      7.9
      ],
      [
       2500,
-      6.1
+      6.4
+     ],
+     [
+      5000,
+      5.2
      ]
     ]
    },
-   "chg": {
-    "kalshi": 1.0
-   }
+   "chg": {}
   },
   {
    "title": "Cloudflare CEO's encryption warning: what was found?",
@@ -483,11 +480,11 @@
    },
    "volumes": {
     "alpha": 1104,
-    "polymarket": 180907
+    "polymarket": 181386
    },
    "volumes24": {
-    "alpha": 996,
-    "polymarket": 20301
+    "alpha": 696,
+    "polymarket": 20418
    },
    "raw": 12.8,
    "fees": 1.9,
@@ -512,7 +509,7 @@
     "usd": 88,
     "shares": 100,
     "exec": 10.1,
-    "t": 1796587222,
+    "t": 1796588465,
     "buy": {
      "site": "polymarket",
      "yes": 14.0,
@@ -535,13 +532,13 @@
    "close": "2027-02-01T04:59:00Z",
    "prices": {
     "polymarket": 73.5,
-    "kalshi": 65.0,
+    "kalshi": 64.0,
     "alpha": null
    },
    "low": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 65.0,
+    "price": 64.0,
     "url": "https://kalshi.com/markets/kxb200ms"
    },
    "high": {
@@ -559,14 +556,14 @@
     "kalshi": 23308
    },
    "volumes24": {
-    "polymarket": 103528,
+    "polymarket": 67104,
     "kalshi": 140
    },
-   "raw": 8.5,
+   "raw": 9.5,
    "fees": 1.6,
-   "net": 6.9,
+   "net": 7.9,
    "all3": false,
-   "fee_low": 1.59,
+   "fee_low": 1.61,
    "fee_high": 0.0,
    "fair": 73.4,
    "grade": "B",
@@ -581,30 +578,32 @@
    "rate_high": 0.0,
    "category": "AI",
    "fill": {
-    "usd": 194,
+    "usd": 193,
     "shares": 200,
-    "exec": 1.5,
-    "t": 1796587222,
+    "exec": 2.5,
+    "t": 1796588466,
     "buy": {
      "site": "kalshi",
-     "yes": 70.0,
-     "fee": 1.47
+     "yes": 69.0,
+     "fee": 1.5
     },
     "sell": {
      "site": "polymarket",
      "no": 27.0,
      "fee": 0.0
     },
-    "avg": 1.5,
-    "profit": 3,
+    "avg": 2.1,
+    "profit": 4,
     "ladder": [
      [
       100,
-      1.5
+      2.5
      ]
     ]
    },
-   "chg": {}
+   "chg": {
+    "kalshi": -1.0
+   }
   },
   {
    "title": "Argentina Presidential Election First Round Winner",
@@ -661,7 +660,7 @@
     "usd": 29,
     "shares": 30,
     "exec": 1.4,
-    "t": 1796587223,
+    "t": 1796588467,
     "buy": {
      "site": "polymarket",
      "yes": 7.6,
@@ -734,7 +733,7 @@
     "usd": 193,
     "shares": 200,
     "exec": 2.5,
-    "t": 1796587224,
+    "t": 1796588468,
     "buy": {
      "site": "polymarket",
      "yes": 89.2,
@@ -784,13 +783,13 @@
    },
    "volumes": {
     "alpha": 551,
-    "polymarket": 4347515,
-    "kalshi": 14067760
+    "polymarket": 4347542,
+    "kalshi": 14071949
    },
    "volumes24": {
     "alpha": 71,
-    "polymarket": 168864,
-    "kalshi": 744671
+    "polymarket": 167996,
+    "kalshi": 746129
    },
    "raw": 2.8,
    "fees": 0.8,
@@ -815,7 +814,7 @@
     "usd": 98,
     "shares": 100,
     "exec": 1.2,
-    "t": 1796587224,
+    "t": 1796588468,
     "buy": {
      "site": "alpha",
      "yes": 11.9,
@@ -838,7 +837,7 @@
    "close": "2026-12-31T23:59:00Z",
    "prices": {
     "polymarket": 13.4,
-    "kalshi": 20.5,
+    "kalshi": 20.0,
     "alpha": null
    },
    "low": {
@@ -850,7 +849,7 @@
    "high": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 20.5,
+    "price": 20.0,
     "url": "https://kalshi.com/markets/kxranklistgooglesearchtop5"
    },
    "urls": {
@@ -858,20 +857,20 @@
     "kalshi": "https://kalshi.com/markets/kxranklistgooglesearchtop5"
    },
    "volumes": {
-    "polymarket": 572079,
-    "kalshi": 910282
+    "polymarket": 572384,
+    "kalshi": 910486
    },
    "volumes24": {
-    "polymarket": 29761,
-    "kalshi": 46615
+    "polymarket": 25200,
+    "kalshi": 38698
    },
-   "raw": 7.1,
-   "fees": 1.3,
-   "net": 5.8,
+   "raw": 6.6,
+   "fees": 1.2,
+   "net": 5.4,
    "all3": false,
    "fee_low": 0.12,
-   "fee_high": 1.14,
-   "fair": 15.1,
+   "fee_high": 1.12,
+   "fair": 15.0,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -887,7 +886,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.9,
-    "t": 1796587223,
+    "t": 1796588466,
     "buy": {
      "site": "polymarket",
      "yes": 16.8,
@@ -899,14 +898,16 @@
      "fee": 0.99
     }
    },
-   "chg": {}
+   "chg": {
+    "kalshi": -0.5
+   }
   },
   {
    "title": "Critics Choice Awards 2027: Best Actor Winner",
    "outcome": "John Malkovich",
    "close": "2027-01-04T04:59:00Z",
    "prices": {
-    "polymarket": 69.0,
+    "polymarket": 69.5,
     "kalshi": 62.5,
     "alpha": null
    },
@@ -919,7 +920,7 @@
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 69.0,
+    "price": 69.5,
     "url": "https://polymarket.com/event/critics-choice-awards-2027-best-actor-winner"
    },
    "urls": {
@@ -934,13 +935,13 @@
     "polymarket": 58,
     "kalshi": 348
    },
-   "raw": 6.5,
+   "raw": 7.0,
    "fees": 1.9,
-   "net": 4.6,
+   "net": 5.1,
    "all3": false,
    "fee_low": 1.64,
    "fee_high": 0.21,
-   "fair": 65.0,
+   "fair": 65.2,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -956,7 +957,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.8,
-    "t": 1796587223,
+    "t": 1796588467,
     "buy": {
      "site": "kalshi",
      "yes": 65.0,
@@ -969,7 +970,7 @@
     }
    },
    "chg": {
-    "polymarket": -1.0
+    "polymarket": 0.5
    }
   },
   {
@@ -1030,7 +1031,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.9,
-    "t": 1796587224,
+    "t": 1796588468,
     "buy": {
      "site": "polymarket",
      "yes": 5.9,
@@ -1083,15 +1084,15 @@
    "outcome": "June 30, 2027",
    "close": "2027-07-01T03:59:00Z",
    "prices": {
-    "polymarket": 96.7,
+    "polymarket": 96.3,
     "kalshi": null,
-    "alpha": 97.2
+    "alpha": 96.6
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/next-israeli-government-formed-by",
     "polymarket": "https://polymarket.com/event/next-israeli-government-formed-by"
    },
-   "diff": 0.5,
+   "diff": 0.3,
    "vol24": 1543
   },
   {
@@ -1109,22 +1110,6 @@
    },
    "diff": 0.2,
    "vol24": 879
-  },
-  {
-   "title": "US recession by end of 2026?",
-   "outcome": "Yes",
-   "close": "2027-01-01T08:00:00Z",
-   "prices": {
-    "polymarket": 2.5,
-    "kalshi": null,
-    "alpha": 2.3
-   },
-   "urls": {
-    "alpha": "https://www.alphaarcade.com/market/us-recession-by-end-of-2026",
-    "polymarket": "https://polymarket.com/event/us-recession-by-end-of-2026"
-   },
-   "diff": 0.2,
-   "vol24": 674
   },
   {
    "title": "Trump declares election interference national emergency by December 31?",
@@ -1147,7 +1132,7 @@
    "outcome": "Yes",
    "close": "2026-12-31T00:00:00Z",
    "prices": {
-    "polymarket": 4.2,
+    "polymarket": 5.3,
     "kalshi": null,
     "alpha": 5.2
    },
@@ -1155,7 +1140,7 @@
     "alpha": "https://www.alphaarcade.com/market/will-the-us-invade-iran-before-2027",
     "polymarket": "https://polymarket.com/event/will-the-us-invade-iran-before-2027"
    },
-   "diff": 1.0,
+   "diff": 0.1,
    "vol24": 427
   },
   {
@@ -1163,7 +1148,7 @@
    "outcome": "NVIDIA",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 77.0,
+    "polymarket": 79.0,
     "kalshi": null,
     "alpha": 91.2
    },
@@ -1171,7 +1156,7 @@
     "alpha": "https://www.alphaarcade.com/market/which-ai-companies-get-a-credit-downgrade-before-2028",
     "polymarket": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028"
    },
-   "diff": 14.2,
+   "diff": 12.2,
    "vol24": 209
   },
   {
@@ -1206,6 +1191,22 @@
    },
    "diff": 2.8,
    "vol24": 44
+  },
+  {
+   "title": "U.S. enacts AI safety bill before 2027?",
+   "outcome": "Yes",
+   "close": "2027-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 5.5,
+    "kalshi": null,
+    "alpha": 13.9
+   },
+   "urls": {
+    "alpha": "https://www.alphaarcade.com/market/us-enacts-ai-safety-bill-before-2027",
+    "polymarket": "https://polymarket.com/event/us-enacts-ai-safety-bill-before-2027"
+   },
+   "diff": 8.4,
+   "vol24": 41
   }
  ]
 }
