@@ -614,6 +614,17 @@ def direction(label):
     return "up" if _UP.search(t) else "down" if _DOWN.search(t) else ""
 
 
+def first_name_clash(a, b):
+    """Dec 5: same surname, different first name, both given ("Karina Milei" vs "Javier Milei"). Suffixes (Jr., Sr., II)
+    are ignored; a lone surname ("Milei") or a nickname with no surname match never clashes."""
+    suf = {"jr", "sr", "ii", "iii", "iv"}
+    wa = [w for w in key_words(a) if w not in suf]
+    wb = [w for w in key_words(b) if w not in suf]
+    if len(wa) < 2 or len(wb) < 2 or numbers(a) or numbers(b) or wa[-1] != wb[-1]:
+        return False
+    return not same_word(wa[0], wb[0])
+
+
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
     if label.lower() in ("draw", "tie"):
@@ -631,16 +642,25 @@ def map_outcome(label, outs, ends=None, a_end=0):
         for k in outs:                                 # compare, so it never lined up: same number + same direction = same
             if numbers(k) == numbers(label) and not key_words(k) and direction(k) == direction(label):
                 return k
-    best, bs = None, (0.0, 0)
+    lw = key_words(label)
+    for k in outs:                                     # Dec 5: the exact same name always wins
+        if lw and key_words(k) == lw and numbers(k) == numbers(label) and negated(k) == negated(label):
+            return k
+    best, bs = None, (0.0, 0.0, 0)
     for k in outs:
         kw = words(k)
         if k.lower() in ("yes", "no") or "draw" in kw or "tie" in kw:
             continue
+        if first_name_clash(label, k):
+            continue                                   # Dec 5: Karina Milei is not Javier Milei
         if numbers(label) and numbers(k) != numbers(label):
             continue                                   # Above 4% is not Above $150
         if negated(k) != negated(label):
             continue                                   # Nov 19: "No one" is not "Someone"
-        s = (covers(label, key_words(k)), -len(kw))          # best match, then shortest label
+        if direction(k) and direction(label) and direction(k) != direction(label):
+            continue                                   # Dec 5: "<925T" is not "Above 925T" (OpenRouter was inverted)
+        s = (covers(label, key_words(k)), covers(k, lw), -len(kw))   # best match, then (Dec 5) the other way round
+                                                       # (JPMorgan -> J.P. Morgan, not Morgan Stanley), then shortest label
         if s > bs:
             best, bs = k, s
     return best if bs[0] >= 0.5 else None
@@ -820,6 +840,37 @@ def fine_print(ra, rb):
     return out
 
 
+_LEAD = {"will", "does", "do", "is", "are", "has", "have", "can", "did", "would", "could"}
+_NOSUBJ = {"the", "a", "an", "who", "which", "what", "when", "how", "next", "any", "us", "u.s.", "fed", "nfl", "nba", "nhl",
+           "mlb", "ufc", "epl", "cfb", "cbb"}
+
+
+def subject(title):
+    """Dec 5: the name a question is about, when it opens with one: "AOC announces ..." -> {"aoc"},
+    "Will J.B. Pritzker announce ..." -> {"pritzker"}, "SSI public model ..." -> {"ssi"}. Lower-case or generic openers
+    ("the", "who", "2028 ...") give an empty set."""
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9.'\u2019&-]*", title or "")
+    while toks and toks[0].lower() in _LEAD:
+        toks = toks[1:]
+    out = []
+    for t in toks[:3]:
+        if not t[0].isupper() or t.lower() in _NOSUBJ:
+            break
+        out.append(t)
+    return {w for t in out for w in key_words(t) if len(w) >= 3}
+
+
+def name_clash(t1, t2):
+    """Dec 5: both questions open with a name and neither name appears anywhere in the other title (AOC vs Pritzker)."""
+    s1, s2 = subject(t1), subject(t2)
+    if not s1 or not s2:
+        return False
+    w1, w2 = words(t1), words(t2)
+    miss1 = not any(same_word(w, x) for w in s1 for x in w2)
+    miss2 = not any(same_word(w, x) for w in s2 for x in w1)
+    return miss1 and miss2
+
+
 def score(a, e, alt_ok=False):
     """(score 0-100, flags, outcome map) for Alpha market a vs other-site event e.
     alt_ok (Alpha rows only): when the leading level isn't listed there, score on a level both list."""
@@ -850,6 +901,8 @@ def score(a, e, alt_ok=False):
                 continue                                        # one says "US", the other doesn't
             if {w for w in aw ^ ew if re.fullmatch(r"(?:gb|rtx|[abh])\d{2,4}", w)}:
                 continue                                        # Dec 2: chip models must match (B300 is not B200)
+            if name_clash(a["title"], t):
+                continue                                        # Dec 5: AOC is not J.B. Pritzker; SSI is not Tesla
             j = len(both) / (len(aw) + len(ew) - len(both))
             if j >= 0.6 and len(both) >= min(2, len(aw)):
                 best_j = max(best_j, j)
