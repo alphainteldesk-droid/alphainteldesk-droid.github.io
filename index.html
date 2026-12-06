@@ -1499,14 +1499,19 @@
   fetch('alpha_live.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
     var ms = (d.markets || []).filter(function (m) { return String(m.hidden) !== 'true' && m.hidden !== true && !SP.test(m.title) && +m.twentyFourHrVolume >= 1; });
     ms.sort(function (a, b) { return b.twentyFourHrVolume - a.twentyFourHrVolume; });
+    if (L.mt) return;   /* Dec 6: most_traded.json already gave the true 24 h Alpha list */
     L.alpha = ms.slice(0, 10).map(function (m) {
       var o = (m.options || []).filter(function (x) { return isFinite(x.yesProb); }).sort(function (a, b) { return b.yesProb - a.yesProb; })[0];
       return { title: m.title, lead: o ? (m.options.length > 1 ? o.label : 'Yes') : '', price: o ? o.yesProb / 1e4 : 0, vol24: m.twentyFourHrVolume,
                url: 'https://www.alphaarcade.com/market/' + encodeURIComponent(m.slug) + '?utm_source=alphainteldesk&utm_medium=homepage' };
     });
-    if (L.alpha.length) { box.hidden = false; draw(); }
+    if (L.alpha.length && !L.mt) { box.hidden = false; draw(); }
   }).catch(function () {});
   fetch('most_traded.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.alpha && d.alpha.length) {   /* Dec 6 (James): Alpha's own 24 h figure goes stale; most_traded.py measures the real one */
+      L.mt = true;
+      L.alpha = d.alpha.map(function (r) { return Object.assign({}, r, { url: r.url + '?utm_source=alphainteldesk&utm_medium=homepage' }); });
+    }
     L.polymarket = d.polymarket || []; L.kalshi = (d.kalshi || []).map(function (r) { return Object.assign({}, r); });
     M = d.month || null;
     box.hidden = false; draw();

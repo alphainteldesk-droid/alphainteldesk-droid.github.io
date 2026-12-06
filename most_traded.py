@@ -1,5 +1,5 @@
 """Most traded today (Nov 24, 2026, James): the 10 busiest non-sports markets on Polymarket and Kalshi by 24 h volume.
-Alpha Arcade's list is built on the page from alpha_live.json. Writes most_traded.json; refreshes at most every 50 min."""
+Alpha Arcade's list (Dec 6) is built here too, with a true 24 h volume (see alpha_tot below). Writes most_traded.json; refreshes at most every 50 min."""
 import json, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -119,16 +119,59 @@ if rows:
 
 # Dec 3 (James): "this month" card at the top of each site's tab: the most traded market of the month (sum of each day's
 # last 24 h reading, New York days) and the biggest single trade (from traders.json, Top Traders' tracker).
+# Dec 6 (James: "same numbers for a few days"): Alpha's own twentyFourHrVolume is only recalculated now and then, so a
+# market with no trades can show the same "24 h" figure for days (US recession: $3,068 for 2 days, all-time total unchanged).
+# We now measure it ourselves: all-time volume now minus all-time volume 24 h ago, from a small tracker kept in this file
+# ("alpha_tot": slug -> [[time, total], ...], a point only when the total changes, pruned to the last 24 h + 1 point).
+def alpha_total(m):
+    return max(float(m.get("volume") or 0), sum(float(o.get("volume") or 0) for o in m.get("options") or []))
 try:
     am = json.load(open("alpha_live.json")).get("markets") or []
+    tot, cut = prev.get("alpha_tot") or {}, NOW - 24 * 3600
+    for m in am:
+        k, v = str(m.get("slug") or ""), round(alpha_total(m), 2)
+        if not k:
+            continue
+        pts = tot.setdefault(k, [])
+        if not pts or v > pts[-1][1] + 0.5 or v < pts[-1][1] - 0.5:
+            pts.append([round(NOW), v])
+        old = [p for p in pts if p[0] <= cut]
+        tot[k] = old[-1:] + [p for p in pts if p[0] > cut]
+    live = {str(m.get("slug") or "") for m in am}
+    out["alpha_tot"] = {k: p for k, p in tot.items() if k in live}
+
+    def vol24(m):
+        pts = out["alpha_tot"].get(str(m.get("slug") or "")) or []
+        if not pts:
+            return 0.0
+        base = [p for p in pts if p[0] <= cut]
+        if base:
+            start = base[-1][1]
+        elif float(m.get("createdAt") or 0) / 1000 > cut:
+            start = 0.0                      # market opened in the last 24 h: everything traded counts
+        else:
+            start = pts[0][1]                # first seen inside the window (only right after this change)
+        return max(0.0, pts[-1][1] - start)
+
     al = [m for m in am if str(m.get("hidden")).lower() != "true" and not SPORTS.search(m.get("title") or "")
-          and not re.search(r"\bcombo\b|\blegs?\b", m.get("title") or "", re.I) and float(m.get("twentyFourHrVolume") or 0) >= 1]
-    al.sort(key=lambda m: -float(m.get("twentyFourHrVolume") or 0))
-    alpha_rows = [{"title": m.get("title"), "vol24": round(float(m.get("twentyFourHrVolume") or 0)),
-                   "url": "https://www.alphaarcade.com/market/" + urllib.parse.quote(str(m.get("slug") or ""))} for m in al[:10]]
+          and not re.search(r"\bcombo\b|\blegs?\b|\bbeat the\b|\bO/U\b|^(CFB|CBB)\b", m.get("title") or "", re.I)]
+    al = sorted(((vol24(m), m) for m in al), key=lambda x: -x[0])
+    alpha_rows = []
+    for v, m in al:
+        if v < 1 or len(alpha_rows) >= 10:
+            continue
+        opts = [o for o in m.get("options") or [] if isinstance(o.get("yesProb"), (int, float))]
+        o = max(opts, key=lambda x: x["yesProb"]) if opts else None
+        alpha_rows.append({"title": m.get("title"), "vol24": round(v),
+                           "lead": (o.get("label") if len(m.get("options") or []) > 1 else "Yes") if o else "",
+                           "price": round(o["yesProb"] / 1e4, 1) if o else 0,
+                           "url": "https://www.alphaarcade.com/market/" + urllib.parse.quote(str(m.get("slug") or ""))})
+    out["alpha"] = alpha_rows
 except Exception as e:
     print("  MT Alpha list failed:", e)
     alpha_rows = []
+    out["alpha_tot"] = prev.get("alpha_tot") or {}     # never lose the volume tracker on a bad read
+    out["alpha"] = prev.get("alpha") or []
 try:
     from zoneinfo import ZoneInfo
     day = datetime.fromtimestamp(NOW, ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
@@ -166,5 +209,5 @@ out["days"], out["month"] = days, mo
 print("Most traded this month:", {k: (v.get("vol"), (v.get("big") or {}).get("usd")) for k, v in mo.items() if isinstance(v, dict)})
 
 out["updated"] = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-print("Most traded:", {k: len(out[k]) for k in ("polymarket", "kalshi")}, [r["title"][:40] for r in out["kalshi"][:3]])
+print("Most traded:", {k: len(out.get(k) or []) for k in ("alpha", "polymarket", "kalshi")}, [r["title"][:40] for r in out["kalshi"][:3]])
 json.dump(out, open("most_traded.json", "w"), separators=(",", ":"))
