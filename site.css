@@ -146,15 +146,17 @@ main.wrap > .pg-head { text-align: center; margin-left: auto !important; margin-
 main.wrap > .pg-tags > .tag { margin-left: 4px; margin-right: 4px; }
 main.wrap > .pg-head.howpay { text-align: left; }
 .calsec { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
-/* ---- Dec 6 (James): ONE border for every section box on the site: solid cyan, 2px (the width of the "THE DESK IS OPEN" sign).
+/* ---- Dec 6 (James): ONE border for every section box on the site: solid amber, 2px (James: the yellow-orange, not cyan) (the width of the "THE DESK IS OPEN" sign).
    Inner panels inside a section keep their light lines; accent stripes (amber/cyan left edges) are folded into the one border. ---- */
 .calsec, .gbw, .card, .gp, .trk, .gkey, .tw, .fee-tbl, .hp-box, .x-how, #x-how, .howpay, .hx-card,
 .q1, .bl, .short, .note-box, .follow, .cmt, .wrp, .wr-pane, .ih-how, .ih-c, #edge, .table-wrap, .panel, .dos-disc
-{ border: 2px solid var(--cyan) !important; }
+{ border: 2px solid var(--amber) !important; }
 /* page-only boxes whose class names are reused elsewhere (.cta, .mv, .mk) get the same border in their own page's <style> */
 /* one border per section, never two: on the homepage the Intel Hub panel is the section (its tab panes are inside it);
    on the Intel Hub page each pane is its own section (the wrapper around them gets no frame) */
 .deskwrap .wrp .wr-pane { border:0 !important; }
 .ih-page .wrp { border:0 !important; box-shadow:none !important; }
-.calsec, .gbw { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
-a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #9ff3f8 !important; }
+.calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(255,179,71,.10), inset 0 0 22px rgba(255,179,71,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
+a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #ffd28a !important; }
+/* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
+.brk.hubw { border:0 !important; box-shadow:none !important; }
