@@ -45,6 +45,22 @@ def ts(s):
         return None
 
 
+def real_close(close, outcome):
+    """Dec 6 (James): some feeds stamp a "by...?" market with its EARLIEST date (e.g. Jan 1 for a Dec 31 option),
+    even when the picked outcome is a later full date like "March 31, 2027". Then the outcome's own date,
+    11:59 PM ET, is the real close. Only used when that date is later than the feed's close."""
+    try:
+        from zoneinfo import ZoneInfo
+        d = datetime.strptime(str(outcome).strip(), "%B %d, %Y")
+        d = d.replace(hour=23, minute=59, tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
+    except Exception:
+        return close
+    c = ts(close)
+    if c is not None and d.timestamp() <= c:
+        return close
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def price(site, x, outcome):
     o = x.get("outcomes") or {}
     if outcome in o:
@@ -85,7 +101,8 @@ def candidates(matches, archive):
         title = (row.get("title") or "").lower()
         if any(w in cats for w in SPORTY) or any(w in title for w in DAILY):
             continue
-        c = ts(row.get("close"))
+        close = real_close(row.get("close"), row.get("outcome"))
+        c = ts(close)
         if not c:
             continue
         days = (c - NOW) / 86400
@@ -110,7 +127,7 @@ def candidates(matches, archive):
             continue
         score = math.log10(vol + 10) * (1.5 if "alpha" in ps else 1) * (1.3 if len(ps) == 3 else 1) \
             * (1 - abs(mid - 50) / 100) * (1.05 if grade == "A" else 1)
-        out.append({"key": key, "title": row["title"], "outcome": row.get("outcome") or "Yes", "close": row["close"],
+        out.append({"key": key, "title": row["title"], "outcome": row.get("outcome") or "Yes", "close": close,
                     "days": round(days), "prices": ps, "mid": round(mid, 1), "vol24": round(vol), "grade": grade,
                     "urls": {s: row["sites"][s]["url"] for s in row["sites"]}, "score": round(score, 3)})
     out.sort(key=lambda r: -r["score"])
@@ -245,6 +262,11 @@ def main():
     #    An approved pick goes live Monday 4 AM ET (live_at), or at once if approved after that. Until then last
     #    week's pick stays live. The live pick must be 6+ days old by go-live time (pick #1, a Thursday, runs to Nov 30).
     nxt = st.get("next")
+    for e in (nxt, cur):                                             # Dec 6: fix a feed close stamped too early
+        if e and real_close(e.get("close"), e.get("outcome")) != e.get("close"):
+            e["close"] = real_close(e["close"], e["outcome"])
+            if e is nxt:
+                e["days"] = round((ts(e["close"]) - nxt.get("live_at", NOW)) / 86400)
     due = nxt is None and (cur is None or (pick_time() and live_time() - cur["picked"] >= 6 * 86400))
     if due:
         cands = candidates(matches, arch + ([cur] if cur else []))
