@@ -1,8 +1,86 @@
 {
- "updated": "2026-12-07T02:20:45Z",
+ "updated": "2026-12-07T02:40:54Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "gaps": [
+  {
+   "title": "Will Anthropic (ANT) Q4 revenue be above __?",
+   "outcome": "$20.5B",
+   "close": "2027-05-01T03:59:00Z",
+   "prices": {
+    "polymarket": 88.3,
+    "kalshi": null,
+    "alpha": 92.8
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 88.3,
+    "url": "https://polymarket.com/event/will-anthropic-ant-q4-revenue-be-above"
+   },
+   "high": {
+    "site": "alpha",
+    "name": "Alpha Arcade",
+    "price": 92.8,
+    "url": "https://www.alphaarcade.com/market/will-anthropic-ant-q4-revenue-be-above"
+   },
+   "urls": {
+    "alpha": "https://www.alphaarcade.com/market/will-anthropic-ant-q4-revenue-be-above",
+    "polymarket": "https://polymarket.com/event/will-anthropic-ant-q4-revenue-be-above"
+   },
+   "volumes": {
+    "alpha": 1124,
+    "polymarket": 264957
+   },
+   "volumes24": {
+    "alpha": 61,
+    "polymarket": 208
+   },
+   "raw": 4.5,
+   "fees": 1.0,
+   "net": 3.5,
+   "all3": false,
+   "fee_low": 0.52,
+   "fee_high": 0.47,
+   "fair": 88.3,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "Company earnings materials"
+    ],
+    "void": "none",
+    "twin": true
+   },
+   "rate_low": 0.05,
+   "rate_high": 0.07,
+   "category": "Technology",
+   "fill": {
+    "usd": 193,
+    "shares": 200,
+    "exec": 2.5,
+    "t": 1796611266,
+    "buy": {
+     "site": "polymarket",
+     "yes": 89.2,
+     "fee": 0.48
+    },
+    "sell": {
+     "site": "alpha",
+     "no": 7.3,
+     "fee": 0.47
+    },
+    "avg": 2.5,
+    "profit": 5,
+    "ladder": [
+     [
+      100,
+      2.5
+     ]
+    ]
+   },
+   "chg": {}
+  },
   {
    "title": "Jensen Huang out as NVIDIA CEO again by...?",
    "outcome": "December 31, 2027",
@@ -10,7 +88,7 @@
    "prices": {
     "polymarket": 43.5,
     "kalshi": 52.5,
-    "alpha": 54.0
+    "alpha": 45.0
    },
    "low": {
     "site": "polymarket",
@@ -19,10 +97,10 @@
     "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt"
    },
    "high": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
-    "price": 54.0,
-    "url": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by"
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 52.5,
+    "url": "https://kalshi.com/markets/kxjensenout"
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by",
@@ -30,63 +108,73 @@
     "kalshi": "https://kalshi.com/markets/kxjensenout"
    },
    "volumes": {
-    "alpha": 2208,
-    "polymarket": 4261818,
-    "kalshi": 2159879
+    "alpha": 2407,
+    "polymarket": 4262185,
+    "kalshi": 2160101
    },
    "volumes24": {
-    "alpha": 1311,
-    "polymarket": 260855,
-    "kalshi": 124346
+    "alpha": 1574,
+    "polymarket": 257743,
+    "kalshi": 126010
    },
-   "raw": 10.5,
+   "raw": 9.0,
    "fees": 3.0,
-   "net": 7.5,
+   "net": 6.0,
    "all3": true,
    "fee_low": 1.23,
-   "fee_high": 1.74,
+   "fee_high": 1.75,
    "fair": 45.4,
-   "grade": "A",
+   "grade": "B",
    "fine": {
-    "src": "match",
+    "src": "unknown",
     "srcs": [
+     "Bloomberg",
      "Credible reporting"
     ],
-    "void": "none",
-    "twin": true
+    "void": "none"
    },
    "rate_low": 0.05,
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 291,
-    "shares": 320,
-    "exec": 6.2,
-    "t": 1796610053,
+    "usd": 1086,
+    "shares": 1153,
+    "exec": 4.0,
+    "t": 1796611262,
     "buy": {
      "site": "polymarket",
-     "yes": 44.0,
-     "fee": 1.23
+     "yes": 45.0,
+     "fee": 1.24
     },
     "sell": {
-     "site": "alpha",
-     "no": 46.9,
-     "fee": 1.74
+     "site": "kalshi",
+     "no": 48.0,
+     "fee": 1.75
     },
-    "avg": 6.1,
-    "profit": 19,
+    "avg": 2.8,
+    "profit": 33,
     "ladder": [
      [
       100,
-      6.2
+      3.4
      ],
      [
       250,
-      6.1
+      3.2
+     ],
+     [
+      500,
+      3.1
+     ],
+     [
+      1000,
+      2.9
      ]
     ]
    },
-   "chg": {}
+   "chg": {
+    "alpha": -9.0
+   }
   },
   {
    "title": "US-Iran Nuclear Deal by\u2026?",
@@ -119,7 +207,7 @@
    },
    "volumes24": {
     "polymarket": 4867,
-    "kalshi": 2744
+    "kalshi": 2563
    },
    "raw": 15.0,
    "fees": 1.1,
@@ -146,7 +234,7 @@
     "usd": 1096,
     "shares": 1217,
     "exec": 11.9,
-    "t": 1796610053,
+    "t": 1796611262,
     "buy": {
      "site": "kalshi",
      "yes": 20.0,
@@ -232,10 +320,10 @@
    "rate_high": 0.05,
    "category": "AI",
    "fill": {
-    "usd": 1835,
-    "shares": 2083,
+    "usd": 1955,
+    "shares": 2217,
     "exec": 12.0,
-    "t": 1796610054,
+    "t": 1796611263,
     "buy": {
      "site": "kalshi",
      "yes": 11.0,
@@ -246,24 +334,24 @@
      "no": 75.4,
      "fee": 0.93
     },
-    "avg": 10.3,
-    "profit": 214,
+    "avg": 10.1,
+    "profit": 225,
     "ladder": [
      [
       100,
-      11.7
+      11.9
      ],
      [
       250,
-      11.7
+      11.9
      ],
      [
       500,
-      11.6
+      11.9
      ],
      [
       1000,
-      11.4
+      11.8
      ]
     ]
    },
@@ -295,12 +383,12 @@
     "kalshi": "https://kalshi.com/markets/kxlutnickout"
    },
    "volumes": {
-    "polymarket": 1048562,
-    "kalshi": 856864
+    "polymarket": 1050435,
+    "kalshi": 857457
    },
    "volumes24": {
-    "polymarket": 15271,
-    "kalshi": 22654
+    "polymarket": 17119,
+    "kalshi": 23149
    },
    "raw": 10.0,
    "fees": 2.0,
@@ -324,10 +412,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 2910,
-    "shares": 3064,
+    "usd": 5594,
+    "shares": 5865,
     "exec": 7.0,
-    "t": 1796610054,
+    "t": 1796611263,
     "buy": {
      "site": "polymarket",
      "yes": 45.0,
@@ -338,8 +426,8 @@
      "no": 46.0,
      "fee": 1.74
     },
-    "avg": 3.0,
-    "profit": 92,
+    "avg": 2.6,
+    "profit": 154,
     "ladder": [
      [
       100,
@@ -351,15 +439,19 @@
      ],
      [
       500,
-      5.6
+      5.7
      ],
      [
       1000,
-      4.7
+      4.9
      ],
      [
       2500,
-      3.3
+      3.7
+     ],
+     [
+      5000,
+      2.8
      ]
     ]
    },
@@ -370,14 +462,14 @@
    "outcome": "Elliptic-curve weakness",
    "close": "2027-04-01T03:59:00Z",
    "prices": {
-    "polymarket": 56.5,
+    "polymarket": 56.0,
     "kalshi": null,
     "alpha": 65.7
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 56.5,
+    "price": 56.0,
     "url": "https://polymarket.com/event/cloudflare-ceos-encryption-warning-what-was-found"
    },
    "high": {
@@ -396,15 +488,15 @@
    },
    "volumes24": {
     "alpha": 485,
-    "polymarket": 48554
+    "polymarket": 48530
    },
-   "raw": 9.2,
+   "raw": 9.7,
    "fees": 2.8,
-   "net": 6.4,
+   "net": 6.9,
    "all3": false,
    "fee_low": 1.23,
    "fee_high": 1.58,
-   "fair": 56.5,
+   "fair": 56.0,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -418,26 +510,26 @@
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 93,
+    "usd": 92,
     "shares": 100,
-    "exec": 4.2,
-    "t": 1796610054,
+    "exec": 5.2,
+    "t": 1796611263,
     "buy": {
      "site": "polymarket",
-     "yes": 58.0,
-     "fee": 1.22
+     "yes": 57.0,
+     "fee": 1.23
     },
     "sell": {
      "site": "alpha",
      "no": 35.0,
      "fee": 1.59
     },
-    "avg": 4.2,
-    "profit": 4,
+    "avg": 5.2,
+    "profit": 5,
     "ladder": []
    },
    "chg": {
-    "polymarket": 0.5
+    "polymarket": -0.5
    }
   },
   {
@@ -466,12 +558,12 @@
     "kalshi": "https://kalshi.com/markets/kxossoffrun"
    },
    "volumes": {
-    "polymarket": 24522,
+    "polymarket": 26407,
     "kalshi": 47493
    },
    "volumes24": {
-    "polymarket": 11,
-    "kalshi": 11
+    "polymarket": 1895,
+    "kalshi": 28
    },
    "raw": 8.0,
    "fees": 2.0,
@@ -479,7 +571,7 @@
    "all3": false,
    "fee_low": 0.25,
    "fee_high": 1.72,
-   "fair": 52.7,
+   "fair": 52.5,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -495,10 +587,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 156,
-    "shares": 164,
+    "usd": 83,
+    "shares": 87,
     "exec": 4.0,
-    "t": 1796610055,
+    "t": 1796611264,
     "buy": {
      "site": "polymarket",
      "yes": 50.0,
@@ -509,14 +601,9 @@
      "no": 44.0,
      "fee": 1.72
     },
-    "avg": 2.8,
-    "profit": 5,
-    "ladder": [
-     [
-      100,
-      3.7
-     ]
-    ]
+    "avg": 2.7,
+    "profit": 2,
+    "ladder": []
    },
    "chg": {}
   },
@@ -575,7 +662,7 @@
     "usd": 29,
     "shares": 30,
     "exec": 1.6,
-    "t": 1796610056,
+    "t": 1796611265,
     "buy": {
      "site": "polymarket",
      "yes": 7.4,
@@ -589,84 +676,6 @@
     "avg": 1.6,
     "profit": 0,
     "ladder": []
-   },
-   "chg": {}
-  },
-  {
-   "title": "Will Anthropic (ANT) Q4 revenue be above __?",
-   "outcome": "$20.5B",
-   "close": "2027-05-01T03:59:00Z",
-   "prices": {
-    "polymarket": 88.3,
-    "kalshi": null,
-    "alpha": 92.8
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 88.3,
-    "url": "https://polymarket.com/event/will-anthropic-ant-q4-revenue-be-above"
-   },
-   "high": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
-    "price": 92.8,
-    "url": "https://www.alphaarcade.com/market/will-anthropic-ant-q4-revenue-be-above"
-   },
-   "urls": {
-    "alpha": "https://www.alphaarcade.com/market/will-anthropic-ant-q4-revenue-be-above",
-    "polymarket": "https://polymarket.com/event/will-anthropic-ant-q4-revenue-be-above"
-   },
-   "volumes": {
-    "alpha": 1124,
-    "polymarket": 264957
-   },
-   "volumes24": {
-    "alpha": 61,
-    "polymarket": 208
-   },
-   "raw": 4.5,
-   "fees": 1.0,
-   "net": 3.5,
-   "all3": false,
-   "fee_low": 0.52,
-   "fee_high": 0.47,
-   "fair": 88.3,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Company earnings materials"
-    ],
-    "void": "none",
-    "twin": true
-   },
-   "rate_low": 0.05,
-   "rate_high": 0.07,
-   "category": "Technology",
-   "fill": {
-    "usd": 193,
-    "shares": 200,
-    "exec": 2.5,
-    "t": 1796610057,
-    "buy": {
-     "site": "polymarket",
-     "yes": 89.2,
-     "fee": 0.48
-    },
-    "sell": {
-     "site": "alpha",
-     "no": 7.3,
-     "fee": 0.47
-    },
-    "avg": 2.5,
-    "profit": 5,
-    "ladder": [
-     [
-      100,
-      2.5
-     ]
-    ]
    },
    "chg": {}
   },
@@ -698,13 +707,13 @@
    },
    "volumes": {
     "alpha": 578,
-    "polymarket": 4459486,
-    "kalshi": 14356486
+    "polymarket": 4460205,
+    "kalshi": 14380600
    },
    "volumes24": {
     "alpha": 98,
-    "polymarket": 227330,
-    "kalshi": 596594
+    "polymarket": 226005,
+    "kalshi": 608889
    },
    "raw": 5.0,
    "fees": 1.5,
@@ -729,7 +738,7 @@
     "usd": 95,
     "shares": 100,
     "exec": 3.1,
-    "t": 1796610057,
+    "t": 1796611266,
     "buy": {
      "site": "alpha",
      "yes": 23.8,
@@ -772,12 +781,12 @@
     "kalshi": "https://kalshi.com/markets/kxranklistgooglesearchtop5"
    },
    "volumes": {
-    "polymarket": 578659,
-    "kalshi": 921852
+    "polymarket": 579078,
+    "kalshi": 1022625
    },
    "volumes24": {
-    "polymarket": 22546,
-    "kalshi": 39487
+    "polymarket": 23569,
+    "kalshi": 138495
    },
    "raw": 7.7,
    "fees": 1.3,
@@ -785,7 +794,7 @@
    "all3": false,
    "fee_low": 0.12,
    "fee_high": 1.18,
-   "fair": 15.8,
+   "fair": 15.9,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -801,7 +810,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.0,
-    "t": 1796610055,
+    "t": 1796611264,
     "buy": {
      "site": "polymarket",
      "yes": 16.8,
@@ -813,9 +822,7 @@
      "fee": 1.03
     }
    },
-   "chg": {
-    "kalshi": 1.5
-   }
+   "chg": {}
   },
   {
    "title": "Critics Choice Awards 2027: Best Actor Winner",
@@ -872,7 +879,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.0,
-    "t": 1796610055,
+    "t": 1796611264,
     "buy": {
      "site": "kalshi",
      "yes": 57.0,
@@ -887,87 +894,18 @@
    "chg": {}
   },
   {
-   "title": "B200 average rental price in January 2027?",
-   "outcome": "Above $9.50",
-   "close": "2027-02-01T04:59:00Z",
-   "prices": {
-    "polymarket": 22.5,
-    "kalshi": 30.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 22.5,
-    "url": "https://polymarket.com/event/b200-average-rental-price-in-january-2027"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 30.0,
-    "url": "https://kalshi.com/markets/kxb200ms"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/b200-average-rental-price-in-january-2027",
-    "kalshi": "https://kalshi.com/markets/kxb200ms"
-   },
-   "volumes": {
-    "polymarket": 1257534,
-    "kalshi": 23318
-   },
-   "volumes24": {
-    "polymarket": 137687,
-    "kalshi": 10
-   },
-   "raw": 7.5,
-   "fees": 1.5,
-   "net": 6.0,
-   "all3": false,
-   "fee_low": 0.0,
-   "fee_high": 1.47,
-   "fair": 22.5,
-   "grade": "B",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Ornn"
-    ],
-    "void": "check"
-   },
-   "rate_low": 0.0,
-   "rate_high": 0.07,
-   "category": "AI",
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": 0.7,
-    "t": 1796610055,
-    "buy": {
-     "site": "polymarket",
-     "yes": 23.0,
-     "fee": 0.0
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 75.0,
-     "fee": 1.31
-    }
-   },
-   "chg": {}
-  },
-  {
    "title": "2027 Minnesota Senate Democratic Nominee",
    "outcome": "Jacob Frey",
    "close": "2027-08-11T03:59:00Z",
    "prices": {
-    "polymarket": 3.2,
+    "polymarket": 3.4,
     "kalshi": 8.3,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 3.2,
+    "price": 3.4,
     "url": "https://polymarket.com/event/2027-minnesota-senate-democratic-nominee"
    },
    "high": {
@@ -988,13 +926,13 @@
     "polymarket": 62,
     "kalshi": 0
    },
-   "raw": 5.1,
+   "raw": 4.9,
    "fees": 0.7,
-   "net": 4.4,
+   "net": 4.2,
    "all3": false,
-   "fee_low": 0.15,
+   "fee_low": 0.16,
    "fee_high": 0.53,
-   "fair": 3.9,
+   "fair": 4.1,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -1013,7 +951,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.9,
-    "t": 1796610057,
+    "t": 1796611265,
     "buy": {
      "site": "polymarket",
      "yes": 5.9,
@@ -1023,6 +961,75 @@
      "site": "kalshi",
      "no": 94.3,
      "fee": 0.38
+    }
+   },
+   "chg": {}
+  },
+  {
+   "title": "B200 average rental price in January 2027?",
+   "outcome": "Above $11.00",
+   "close": "2027-02-01T04:59:00Z",
+   "prices": {
+    "polymarket": 9.5,
+    "kalshi": 5.0,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 5.0,
+    "url": "https://kalshi.com/markets/kxb200ms"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 9.5,
+    "url": "https://polymarket.com/event/b200-average-rental-price-in-january-2027"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/b200-average-rental-price-in-january-2027",
+    "kalshi": "https://kalshi.com/markets/kxb200ms"
+   },
+   "volumes": {
+    "polymarket": 1257540,
+    "kalshi": 23318
+   },
+   "volumes24": {
+    "polymarket": 168389,
+    "kalshi": 10
+   },
+   "raw": 4.5,
+   "fees": 0.3,
+   "net": 4.2,
+   "all3": false,
+   "fee_low": 0.33,
+   "fee_high": 0.0,
+   "fair": 9.5,
+   "grade": "B",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "Ornn"
+    ],
+    "void": "check"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.0,
+   "category": "AI",
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": -0.6,
+    "t": 1796611266,
+    "buy": {
+     "site": "kalshi",
+     "yes": 9.0,
+     "fee": 0.57
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 91.0,
+     "fee": 0.0
     }
    },
    "chg": {}
@@ -1043,7 +1050,7 @@
     "polymarket": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
    },
    "diff": 2.2,
-   "vol24": 5748
+   "vol24": 5970
   },
   {
    "title": "Bitcoin quantum-resistant upgrade implemented by...?",
@@ -1124,7 +1131,7 @@
     "kalshi": "https://kalshi.com/markets/kxb200ms"
    },
    "diff": 1.6,
-   "vol24": 518
+   "vol24": 548
   },
   {
    "title": "Will the U.S. invade Iran before 2027?",
