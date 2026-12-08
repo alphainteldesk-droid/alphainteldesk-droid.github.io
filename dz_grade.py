@@ -208,8 +208,50 @@ def exit_watch(r, listed):
     return out
 
 
+TWIN_GAP = 5.0          # Dec 8 (James): flag when another site has the same contract 5c+ cheaper
+
+
+def twin_index():
+    """(site, url, outcome) -> [(other site, Yes price)] from matches.json, SAME-labelled pairs only (the first site
+    in a match is the anchor and has no label)."""
+    import json
+    idx = {}
+    try:
+        ms = json.load(open("matches.json")).get("matches") or []
+    except Exception:
+        return idx
+    for m in ms:
+        ss = m.get("sites") or {}
+        ok = {k: v for k, v in ss.items() if v.get("label") in (None, "SAME") and v.get("url")}
+        if len(ok) < 2:
+            continue
+        for k, v in ok.items():
+            for o, p in (v.get("outcomes") or {}).items():
+                for k2, v2 in ok.items():
+                    if k2 == k:
+                        continue
+                    if v.get("label") is not None and v2.get("label") is not None:
+                        continue                   # two non-anchor sites were each matched to the anchor, not to each other
+                    p2 = (v2.get("outcomes") or {}).get(o)
+                    if isinstance(p2, (int, float)) and (v2.get("volume24h") or 0) > 0:   # a price someone traded at today
+                        idx.setdefault((k, v["url"], o), []).append((k2, float(p2)))
+    return idx
+
+
+def cheaper_elsewhere(r, idx):
+    """{"site", "px", "diff"} if another site prices this exact side 5c+ below our listed ask, else None."""
+    best = None
+    for site, yes in idx.get((r.get("site"), r.get("url"), r.get("outcome")), []):
+        px = yes if r.get("side") == "Yes" else 100 - yes
+        diff = r["ask"] - px
+        if diff >= TWIN_GAP and (best is None or diff > best["diff"]):
+            best = {"site": site, "px": round(px, 1), "diff": round(diff, 1)}
+    return best
+
+
 def apply(rows):
     n = 0
+    tw, ntw = twin_index(), 0
     try:
         import json
         listed = (json.load(open("track.json")).get("open") or {})
@@ -224,6 +266,10 @@ def apply(rows):
         if d:
             r["dz"] = d
             n += 1
+            c = cheaper_elsewhere(r, tw)                # Dec 8 (James): another market rates it less certain
+            if c:
+                d["twin"] = c
+                ntw += 1
             try:
                 w = exit_watch(r, listed.get("%s|%s|%s" % (r.get("site"), r.get("id"), r.get("side"))))
                 if w:
@@ -231,6 +277,7 @@ def apply(rows):
             except Exception as err:
                 print("Exit watch: %s skipped (%s)" % ((r.get("title") or "")[:30], err))
     from collections import Counter
+    print("DZ cheaper elsewhere (5c+): %d rows" % ntw)
     print("DZ grade v3: %d of %d rows graded %s | types %s | flip %s" % (
         n, len(rows), dict(Counter(r["dz"]["g"] for r in rows if r.get("dz"))),
         dict(Counter(r["dz"]["type"] for r in rows if r.get("dz"))),

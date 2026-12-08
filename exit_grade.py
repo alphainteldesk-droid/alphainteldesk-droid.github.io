@@ -62,6 +62,18 @@ def grade(usd):
 MIN_DAYS = 7             # Nov 21 (James): nothing settling within a week (weekly coin flips swamped the track record)
 TOP = 50                 # James, Nov 15: a short list, not 600 rows
 ALPHA_SPOTS = 10         # the 10 busiest Alpha Arcade contracts always make the list (Alpha is the site's niche)
+CAT_CAP = 10             # Dec 8 (James): at most 10 of the 50 from one category group, so one bad number can't take out a third of the list
+CAT_GROUP = {"economics": "economy", "economy": "economy", "fed": "economy", "inflation": "economy", "jobs": "economy",
+             "financials": "markets", "finance": "markets", "commodities": "markets", "oil": "markets", "companies": "markets",
+             "business": "markets", "elections": "politics", "politics": "politics", "trump": "politics",
+             "geopolitics": "world", "world": "world", "iran": "world", "middle east": "world", "israel": "world", "cuba": "world",
+             "nato": "world", "europe": "world", "ai": "tech", "tech": "tech", "technology": "tech", "science and technology": "tech",
+             "entertainment": "culture", "culture": "culture", "awards": "culture", "music": "culture"}
+
+
+def cat_group(r):
+    c = (r.get("cat") or "").strip().lower()
+    return CAT_GROUP.get(c, c or "other")
 PX = re.compile(r"bitcoin|ethereum|solana|dogecoin|\b(btc|eth|xrp|sol|doge|bnb)\b|\bprices?\b|\b(s&p|nasdaq|dow|nikkei|ftse|wti|brent|gold|silver|treasury|yield)\b|\bclose (above|below|at)\b", re.I)
 EXIT_W = {"A": 1.0, "B": 0.85, "C": 0.65}
 
@@ -86,9 +98,11 @@ def score(r):
 def curate(rows):
     """The top 50: no daily price markets, no D (hard to sell) grades, the best contract per market,
     10 spots kept for Alpha Arcade (busiest first, even with a thin book: the page says so), the rest by score."""
-    from short_crypto import short_crypto            # Nov 21 (James): no weekly/daily crypto price contracts
+    from short_crypto import short_crypto, is_crypto  # Nov 21 (James): no weekly/daily crypto price contracts
+    nc = sum(1 for r in rows if is_crypto(r["title"], r.get("cat")))   # Dec 8 (James): no crypto at all
+    print("Danger Zone: %d crypto contracts left out" % nc)
     ok = [r for r in rows if not (r["days"] < 3 and PX.search(r["title"] + " " + (r.get("cat") or "")))
-          and not short_crypto(r["title"]) and r["days"] >= MIN_DAYS
+          and not short_crypto(r["title"]) and not is_crypto(r["title"], r.get("cat")) and r["days"] >= MIN_DAYS
           and (r["site"] == "alpha" or (r.get("ex") or {}).get("g") != "D")]   # Nov 17 (James): Alpha keeps its 10 spots even when its book is thin
     try:                                               # Nov 27 (James): counting, price-target and live-vote markets are not
         from dz_grade import market_type               # listed at all (11 of our first 12 misses were these or one story)
@@ -117,7 +131,7 @@ def curate(rows):
     same = (lambda a, b: same_story(a, b, tok[idx[id(a)]], tok[idx[id(b)]])) if same_story else (lambda a, b: False)
     alpha_pool = sorted([r for r in ok if r["site"] == "alpha"], key=lambda r: -(r.get("volume") or 0))
     rest_pool = sorted([r for r in ok if r["site"] != "alpha"], key=lambda r: -score(r))
-    keep, na, skipped = [], 0, 0
+    keep, na, skipped, ncat, capped = [], 0, 0, {}, 0
     for pool, cap in ((alpha_pool, ALPHA_SPOTS), (rest_pool, TOP)):
         for r in pool:
             if len(keep) >= TOP or (pool is alpha_pool and na >= cap):
@@ -125,8 +139,14 @@ def curate(rows):
             if any(same(r, k) for k in keep):
                 skipped += 1
                 continue
+            cg = cat_group(r)
+            if ncat.get(cg, 0) >= CAT_CAP:                # Dec 8 (James): category cap
+                capped += 1
+                continue
+            ncat[cg] = ncat.get(cg, 0) + 1
             keep.append(r)
             na += pool is alpha_pool
+    print("Danger Zone: category cap %d (%d skipped) %s" % (CAT_CAP, capped, dict(sorted(ncat.items(), key=lambda kv: -kv[1]))))
     for r in keep:
         grp = [x for x in ok if x is not r and same(r, x)]
         if grp:

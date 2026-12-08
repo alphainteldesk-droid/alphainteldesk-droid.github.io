@@ -46,7 +46,9 @@ G_TITLE = label(g["title"], g["outcome"])
 GAP = ("Priced on all 3 sites · %.1f¢ gap after fees" if g["all3"] else "%.1f¢ gap after fees") % g["net"]
 
 _ex = json.load(open(os.path.join(SITE, "expiry.json")))
-_ok = lambda r: 7 <= r["days"] <= 14 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5   # James: 5%+ only
+from short_crypto import is_crypto                # Dec 8 (James): no crypto on the Danger Zone, so none in the Short either
+_ok = lambda r: 7 <= r["days"] <= 14 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5 \
+    and not is_crypto(r["title"], r.get("cat"))   # James: 5%+ only
 rows = [r for r in _ex["rows"] if _ok(r)] or [r for r in _ex.get("all") or [] if _ok(r)]   # Nov 15: the top-50 list first, else the full list
 dk = lambda r: "dz|%s|%s|%s" % (r["title"], r["outcome"], r["side"])
 # Nov 24 (James): never feature the same Danger Zone contract twice in a row. Most days only one top-50 contract

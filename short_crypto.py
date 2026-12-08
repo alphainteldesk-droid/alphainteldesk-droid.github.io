@@ -15,6 +15,17 @@ SHORT = re.compile(r"\b%s\s+\d{1,2}\b|\b\d{1,2}/\d{1,2}\b|\btoday\b|\btomorrow\b
 BY = re.compile(r"\bby\s+(?:the\s+)?(?:end\s+of\s+)?%s" % _MON, re.I)
 
 
+# Dec 8, 2026 (James): no crypto on the Danger Zone at all. 28 crypto results paid out 79% (everything else ~90%)
+# and the Dec 4-5 Bitcoin drop took out 6 at once. Coins, stablecoins, or a crypto category from the site.
+CRYPTO_CAT = re.compile(r"^(crypto|bitcoin|ethereum|solana|xrp|dogecoin|stablecoin|defi|nft|token|hyperliquid)", re.I)
+STABLE = re.compile(r"\b(usdc|usdt|tether|stablecoins?|memecoins?|altcoins?)\b", re.I)
+
+
+def is_crypto(title, cat=None):
+    t = title or ""
+    return bool(COIN.search(t) or STABLE.search(t) or CRYPTO_CAT.search((cat or "").strip()))
+
+
 def short_crypto(title):
     t = title or ""
     return bool(COIN.search(t) and SHORT.search(t) and not BY.search(t))

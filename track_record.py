@@ -102,7 +102,7 @@ def grades(x):
 
 
 RESULT_COLS = ["site", "title", "outcome", "side", "price", "days", "close", "g", "liq", "rules", "g2", "type_g", "flip_g",
-               "type", "story", "chop_max", "won", "settled_at", "g3", "story_g"]
+               "type", "story", "chop_max", "won", "settled_at", "g3", "story_g", "low", "tier"]
 
 
 def grades2(x):
@@ -118,6 +118,16 @@ def grades2(x):
     else:
         out["g2"] = z["g"]
     return out
+
+
+def a_tier(v):
+    """Dec 8 (James): the hidden A-tier test from the Dec 8 review (85c+, not crypto, clear rules, never slipped 5c+ below
+    the listed price). "A" / "other"; None for contracts listed before we tracked the lowest price."""
+    if "mn" not in v:
+        return None
+    from short_crypto import is_crypto
+    ok = v["a"] >= 85 and v.get("rg") == "A" and v["a"] - v["mn"] < 5 and not is_crypto(v["t"])
+    return "A" if ok else "other"
 
 
 def bucket(days):
@@ -150,6 +160,10 @@ def main():
         sw = (x.get("ch") or {}).get("sw")              # Nov 22 (James): Chop = 48h swing; keep the biggest seen while listed
         if k in st["open"]:
             st["open"][k]["ls"] = now
+            if "mn" in st["open"][k]:                        # Dec 8 (James): lowest price seen while listed (A-tier "slipping" check)
+                st["open"][k]["mn"] = min(st["open"][k]["mn"], x["ask"])
+            else:
+                st["open"][k]["mn"] = x["ask"]
             eu = (x.get("ex") or {}).get("usd")              # Nov 27 (James): most buy-side depth seen while listed (Exit watch)
             if eu is not None:
                 st["open"][k]["exm"] = max(eu, st["open"][k].get("exm", 0))
@@ -165,7 +179,7 @@ def main():
             continue
         st["open"][k] = {"t": x["title"], "o": x["outcome"], "s": x["side"], "a": x["ask"], "f": x["fee"],
                          "r": x["ret"], "c": x["close"], "d": x["days"], "u": x["url"], "fs": now, "ls": now,
-                         "px": bool(x["days"] < 3 and PX.search(x["title"] + " " + (x.get("cat") or "")))}
+                         "px": bool(x["days"] < 3 and PX.search(x["title"] + " " + (x.get("cat") or ""))), "mn": x["ask"]}
         st["open"][k].update(grades(x))
         st["open"][k].update(grades2(x))
         if sw is not None:
@@ -230,6 +244,13 @@ def main():
             cg["won"] += won
             cg["pl"] += v["r"] / 100 if won else -1.0
         cost = v["a"] + (v.get("f") or 0)                # Nov 27: what you paid per contract, for the break-even line
+        tier = a_tier(v)                                 # Dec 8 (James): hidden A-tier test, scored beside grade v3 (not shown)
+        if not v["px"] and tier:
+            a = st.setdefault("by_tier", {}).setdefault(tier, {"n": 0, "won": 0, "pl": 0.0, "cost": 0.0})
+            a["n"] += 1
+            a["won"] += won
+            a["pl"] += v["r"] / 100 if won else -1.0
+            a["cost"] += cost
         if not v["px"] and (v.get("g2") or v.get("g3")):   # Nov 27: results by DZ Grade v2, by market type and by flip risk
             for name, key in (("by_grade2", v.get("g2")), ("by_type", v.get("ty") or "?"), ("by_flip", v.get("fg") or "-"),
                               ("by_grade3", v.get("g3")), ("by_story", v.get("sg")), ("by_liq3", v.get("lq"))):
@@ -243,7 +264,7 @@ def main():
         if not v["px"]:                           # Nov 27 (James): keep every settled contract with its details, so we can
             st.setdefault("results", []).insert(0, [   # test which signals really predict a miss (only totals were kept)
                 k.split("|")[0], v["t"][:60], v["o"][:30], v["s"], v["a"], round(v["d"], 1), v["c"][:10], v.get("g"), v.get("lg"),
-                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now), v.get("g3"), v.get("sg")])
+                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now), v.get("g3"), v.get("sg"), v.get("mn"), tier])
         settled += 1
         paid += won
         if not won:
@@ -277,6 +298,21 @@ def main():
     summ["waiting_by_grade2"] = dict(__import__("collections").Counter(v.get("g2", "?") for v in st["open"].values() if not v["px"] and "g2" in v))
     summ["waiting_by_grade3"] = dict(__import__("collections").Counter(v["g3"] for v in st["open"].values() if not v["px"] and v.get("g3")))
     summ["waiting_by_grade"] = dict(__import__("collections").Counter(v.get("g", "?") for v in st["open"].values() if not v["px"]))
+    summ["by_tier"] = {k: rnd(g) for k, g in sorted((st.get("by_tier") or {}).items()) if g["n"]}   # hidden for now
+    bands = {}                                    # Dec 8 (James): paid out by the price we listed at (every settled contract since Nov 27)
+    for r in st.get("results") or []:
+        p = r[4]
+        b = "80-84" if p < 85 else "85-89" if p < 90 else "90-94" if p < 95 else "95+"
+        x = bands.setdefault(b, {"n": 0, "won": 0, "px": 0.0})
+        x["n"] += 1
+        x["won"] += r[16]
+        x["px"] += p
+    summ["by_price"] = {b: {"n": x["n"], "won": x["won"], "pct": round(100 * x["won"] / x["n"], 1), "need": round(x["px"] / x["n"], 1)}
+                        for b, x in sorted(bands.items())}
+    g3a = (st.get("by_grade3") or {}).get("A")    # Dec 8 (James): model portfolio, $100 in every A-graded contract at our listed price
+    if g3a and g3a["n"]:
+        summ["portfolio"] = {"grade": "A", "n": g3a["n"], "won": g3a["won"], "in": 100 * g3a["n"], "profit": round(100 * g3a["pl"], 2),
+                             "pct": round(100 * g3a["pl"] / g3a["n"], 2), "holding": summ["waiting_by_grade3"].get("A", 0)}
     if st.get("removed"):
         summ["removed"] = st["removed"]               # Nov 21: results taken out (shown on the page, so it's open about it)
     st["summary"] = summ
