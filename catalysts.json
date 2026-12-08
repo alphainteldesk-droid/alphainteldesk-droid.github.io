@@ -2,374 +2,6 @@
  "about": "Hand-kept list of dated events for the 2-week Catalyst Calendar. Times in UTC (8:30 AM ET = 13:30 UTC, 2:00 PM ET = 19:00 UTC in winter). allday = no set time. end = last day of a multi-day event. est = date expected, not yet confirmed. impact: 1 low, 2 medium, 3 high. cat: econ, fed, earnings, politics, world, markets, fyi. find = word-sets that pick each site's own market for the event (a title must hold every word of one set; the market settling closest to the event wins). not = words that rule a market out. settle_days = optional longer window (days) for markets that close well after the event, e.g. year-end culture markets. keys = words that link an event to prediction markets (empty = no market link). Sources: BLS, BEA, Census, federalreserve.gov, company IR pages, UNFCCC, APEC, OPEC, state election offices. Add new events monthly.",
  "events": [
   {
-   "date": "2026-12-01T12:00:00Z",
-   "allday": true,
-   "cat": "politics",
-   "name": "Georgia runoffs (state House District 151, local)",
-   "note": "Small runoffs only: Georgia House District 151 and a Savannah-Chatham school board seat. No statewide or congressional race.",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-12-01T15:00:00Z",
-   "cat": "econ",
-   "name": "ISM Manufacturing PMI (Nov)",
-   "source": "ISM",
-   "note": "Factory survey, 10 AM ET. Above 50 means growth.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "ism manufacturing",
-     "nov"
-    ],
-    [
-     "manufacturing pmi",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "euro",
-    "uk ",
-    "caixin",
-    "japan"
-   ]
-  },
-  {
-   "date": "2026-12-01T15:00:00Z",
-   "cat": "econ",
-   "name": "Job openings, JOLTS (Oct)",
-   "source": "BLS",
-   "note": "Job openings and quits, 10 AM ET. Watched for cooling in the labour market.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "job openings",
-     "oct"
-    ],
-    [
-     "jolts",
-     "oct"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-01T15:00:00Z",
-   "allday": true,
-   "cat": "politics",
-   "name": "Jensen Huang's closed-door House interviews (Dec 1-2)",
-   "note": "Nvidia's reinstated CEO answers House committees behind closed doors on chips reaching China; general counsel Tim Teter follows on Dec 2. Not public. The public Senate hearing is Thursday. See Dossier No. 3.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "huang",
-     "fifth"
-    ],
-    [
-     "huang",
-     "testif"
-    ],
-    [
-     "huang",
-     "hearing"
-    ],
-    [
-     "huang",
-     "congress"
-    ],
-    [
-     "huang",
-     "senate"
-    ]
-   ],
-   "not": [
-    "post",
-    "affair",
-    "divorce",
-    "tweet",
-    "out as",
-    "director"
-   ]
-  },
-  {
-   "date": "2026-12-01T15:00:00Z",
-   "cat": "fed",
-   "name": "Fed's Bowman + bank regulators testify (House Financial Services)",
-   "source": "House Financial Services Committee",
-   "note": "10 AM ET. Fed Vice Chair for Supervision Michelle Bowman, plus the heads of the FDIC, OCC and NCUA, on bank oversight and capital rules.",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-12-01T21:05:00Z",
-   "cat": "earnings",
-   "name": "CrowdStrike and Marvell earnings",
-   "note": "After the close. Both dates confirmed by the companies.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "crowdstrike",
-     "earnings"
-    ],
-    [
-     "marvell",
-     "earnings"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-02T13:15:00Z",
-   "cat": "econ",
-   "name": "ADP private payrolls (Nov)",
-   "source": "ADP",
-   "note": "ADP's private-sector jobs count, 8:15 AM ET, two days before the official jobs report.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "adp",
-     "nov"
-    ]
-   ],
-   "not": [
-    "canada"
-   ]
-  },
-  {
-   "date": "2026-12-02T14:00:00Z",
-   "allday": true,
-   "est": true,
-   "cat": "fyi",
-   "name": "Spotify Wrapped 2026",
-   "note": "Spotify's year-end lists, expected Wed Dec 2 (Spotify hasn't announced the date). Kalshi trades on when Wrapped comes out.",
-   "keys": [
-    "spotify"
-   ],
-   "impact": 1,
-   "find": [
-    [
-     "spotify wrapped"
-    ],
-    [
-     "top",
-     "spotify",
-     "artist"
-    ]
-   ],
-   "not": [
-    "this week",
-    "weekly"
-   ],
-   "settle_days": 35
-  },
-  {
-   "date": "2026-12-02T21:05:00Z",
-   "cat": "earnings",
-   "name": "Salesforce earnings",
-   "note": "After the close (webcast 5 PM ET). Date confirmed by Salesforce.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "salesforce",
-     "earnings"
-    ],
-    [
-     "salesforce",
-     "revenue"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-03T13:30:00Z",
-   "cat": "econ",
-   "name": "Weekly jobless claims (week to Nov 28)",
-   "source": "Department of Labor",
-   "note": "First-time unemployment claims, 8:30 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "jobless claims",
-     "nov"
-    ],
-    [
-     "initial claims",
-     "nov"
-    ]
-   ],
-   "not": [
-    "continuing",
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-03T14:00:00Z",
-   "allday": true,
-   "est": true,
-   "cat": "fyi",
-   "name": "Google Year in Search 2026",
-   "note": "Google's list of the year's top trending searches. Not announced yet; it came out Dec 4 last year and Dec 10 in 2024. Most-searched-person markets settle on it.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "searched",
-     "google"
-    ],
-    [
-     "searched",
-     "person"
-    ]
-   ],
-   "settle_days": 35
-  },
-  {
-   "date": "2026-12-03T15:00:00Z",
-   "cat": "econ",
-   "name": "ISM Services PMI (Nov)",
-   "source": "ISM",
-   "note": "Survey of the service sector, most of the US economy. 10 AM ET.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "ism services",
-     "nov"
-    ],
-    [
-     "services pmi",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "euro",
-    "uk ",
-    "caixin",
-    "japan"
-   ]
-  },
-  {
-   "date": "2026-12-03T15:00:00Z",
-   "cat": "politics",
-   "name": "Jensen Huang testifies in public to Senate Banking",
-   "source": "Senate Banking Committee",
-   "note": "10 AM ET, live on banking.senate.gov. Huang is the only witness at \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\". First public grilling on Nvidia chips reaching China. See Dossier No. 3.",
-   "keys": [
-    "nvidia",
-    "huang"
-   ],
-   "impact": 3,
-   "find": [
-    [
-     "huang",
-     "fifth"
-    ],
-    [
-     "huang",
-     "testif"
-    ],
-    [
-     "huang",
-     "hearing"
-    ],
-    [
-     "huang",
-     "congress"
-    ],
-    [
-     "huang",
-     "senate"
-    ]
-   ],
-   "not": [
-    "post",
-    "affair",
-    "divorce",
-    "tweet",
-    "out as",
-    "director"
-   ]
-  },
-  {
-   "date": "2026-12-04T13:30:00Z",
-   "cat": "econ",
-   "name": "Jobs report (Nov)",
-   "source": "BLS",
-   "note": "Payrolls and unemployment rate. The biggest monthly data release.",
-   "keys": [
-    "unemployment",
-    "jobs",
-    "payroll"
-   ],
-   "impact": 3,
-   "find": [
-    [
-     "jobs numbers",
-     "nov"
-    ],
-    [
-     "jobs added",
-     "nov"
-    ],
-    [
-     "payroll",
-     "nov"
-    ],
-    [
-     "unemployment",
-     "nov"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk ",
-    "jobless",
-    "claims",
-    "lost to ai",
-    "china",
-    "euro",
-    "korea",
-    "germany",
-    "japan",
-    "australia"
-   ]
-  },
-  {
-   "date": "2026-12-04T15:00:00Z",
-   "cat": "econ",
-   "name": "Consumer sentiment, preliminary (Dec)",
-   "source": "University of Michigan",
-   "note": "University of Michigan survey, 10 AM ET. Includes inflation expectations.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "consumer sentiment",
-     "dec"
-    ],
-    [
-     "michigan",
-     "dec"
-    ]
-   ],
-   "not": [
-    "conference board",
-    "china",
-    "canada"
-   ]
-  },
-  {
    "date": "2026-12-07T13:00:00Z",
    "cat": "fyi",
    "name": "Golden Globe nominations",
@@ -452,7 +84,7 @@
    "cat": "fed",
    "name": "Fed rate decision",
    "source": "Federal Reserve",
-   "note": "Rate decision plus new projections and a press conference.",
+   "note": "Rate decision at 2 PM ET plus new projections; Chair Warsh's press conference follows at 2:30 PM ET.",
    "keys": [
     "fed ",
     "fed?",
@@ -606,27 +238,6 @@
    ]
   },
   {
-   "date": "2026-12-10T15:00:00Z",
-   "allday": true,
-   "cat": "politics",
-   "name": "Lutnick testifies to Senate Banking (Megaspeed, AI chip exports)",
-   "note": "Was set for Dec 10, but on Dec 1 Sen. Kennedy said Commerce Secretary Howard Lutnick is no longer willing to testify and backed a subpoena; the hearing isn't on the committee's site. Likely off. Markets on whether he leaves office react to the news. Our Dossier: alphainteldesk.com/dossier/howard-lutnick.html",
-   "keys": [
-    "lutnick"
-   ],
-   "impact": 2,
-   "find": [
-    [
-     "lutnick",
-     "commerce"
-    ],
-    [
-     "lutnick"
-    ]
-   ],
-   "est": true
-  },
-  {
    "date": "2026-12-10T21:15:00Z",
    "est": true,
    "cat": "earnings",
@@ -646,11 +257,11 @@
    ]
   },
   {
-   "date": "2026-12-11T23:00:00Z",
+   "date": "2026-12-12T05:00:00Z",
    "allday": true,
    "cat": "politics",
    "name": "Government funding deadline",
-   "note": "Current funding runs out. Without a new bill, a shutdown starts Dec 12.",
+   "note": "Stopgap funding runs out at midnight ET Friday night (Dec 11); a lapse starts 12:01 AM Saturday if no new bill passes. Shutdown markets settle on this.",
    "keys": [
     "shutdown",
     "government funding"
@@ -799,6 +410,15 @@
    ]
   },
   {
+   "date": "2026-12-16T15:00:00Z",
+   "cat": "econ",
+   "name": "Business inventories (Oct)",
+   "source": "Census",
+   "note": "Census inventories and sales, 10 AM ET; feeds GDP estimates.",
+   "impact": 1,
+   "keys": []
+  },
+  {
    "date": "2026-12-17T09:00:00Z",
    "allday": true,
    "cat": "world",
@@ -869,6 +489,26 @@
   {
    "date": "2026-12-17T13:30:00Z",
    "cat": "econ",
+   "name": "Import and export prices (Nov)",
+   "source": "BLS",
+   "note": "BLS import/export price indexes, 8:30 AM ET; an early read on imported inflation.",
+   "impact": 1,
+   "find": [
+    [
+     "import price",
+     "nov"
+    ]
+   ],
+   "not": [
+    "china",
+    "uk ",
+    "japan"
+   ],
+   "keys": []
+  },
+  {
+   "date": "2026-12-17T13:30:00Z",
+   "cat": "econ",
    "name": "Weekly jobless claims (week to Dec 12)",
    "source": "Department of Labor",
    "note": "First-time unemployment claims, 8:30 AM ET.",
@@ -888,6 +528,36 @@
     "continuing",
     "canada",
     "uk "
+   ]
+  },
+  {
+   "date": "2026-12-17T15:00:00Z",
+   "allday": true,
+   "cat": "politics",
+   "name": "Lutnick testifies under oath to Senate Banking (Nvidia, AI chip exports)",
+   "note": "Commerce Secretary Howard Lutnick agreed to appear publicly under oath on Dec 17 after pulling out of the Dec 10 hearing; time not yet posted. Markets on his testimony and on whether he leaves office react. Our Dossier: alphainteldesk.com/dossier/howard-lutnick.html",
+   "keys": [
+    "lutnick"
+   ],
+   "impact": 2,
+   "find": [
+    [
+     "lutnick",
+     "testif"
+    ],
+    [
+     "lutnick",
+     "congress"
+    ],
+    [
+     "lutnick",
+     "senate"
+    ]
+   ],
+   "not": [
+    "out as",
+    "resign",
+    "leave"
    ]
   },
   {
@@ -1068,6 +738,25 @@
   {
    "date": "2026-12-23T13:30:00Z",
    "cat": "econ",
+   "name": "Durable goods orders (Nov)",
+   "source": "Census",
+   "note": "Factory orders for long-lasting goods, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "durable goods",
+     "nov"
+    ]
+   ],
+   "not": [
+    "china",
+    "uk "
+   ]
+  },
+  {
+   "date": "2026-12-23T13:30:00Z",
+   "cat": "econ",
    "name": "PCE inflation (Nov) + GDP (Q3, final)",
    "source": "BEA",
    "note": "Fed's preferred inflation gauge, right before Christmas.",
@@ -1085,25 +774,6 @@
      "pce",
      "nov"
     ]
-   ]
-  },
-  {
-   "date": "2026-12-23T13:30:00Z",
-   "cat": "econ",
-   "name": "Durable goods orders (Nov)",
-   "source": "Census",
-   "note": "Factory orders for long-lasting goods, 8:30 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "durable goods",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "uk "
    ]
   },
   {
@@ -1127,11 +797,10 @@
    ]
   },
   {
-   "date": "2026-12-24T12:00:00Z",
-   "allday": true,
+   "date": "2026-12-24T01:28:00Z",
    "cat": "fyi",
    "name": "Full Cold Moon",
-   "note": "Last full moon of 2026 (late Dec 23 in the Americas).",
+   "note": "Last full moon of 2026, a supermoon (8:28 PM ET on Dec 23).",
    "keys": [],
    "impact": 1
   },
@@ -1178,7 +847,22 @@
    "source": "NYSE",
    "note": "Stock and bond markets shut.",
    "keys": [],
-   "impact": 2
+   "impact": 2,
+   "find": [
+    [
+     "snow",
+     "christmas"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-28T13:30:00Z",
+   "cat": "econ",
+   "name": "Advance economic indicators (Nov): goods trade, inventories",
+   "source": "Census",
+   "note": "Census advance goods trade balance and inventories, 8:30 AM ET; feeds Q4 GDP tracking.",
+   "impact": 1,
+   "keys": []
   },
   {
    "date": "2026-12-29T14:00:00Z",
@@ -1238,7 +922,13 @@
    "name": "New Year's Eve",
    "note": "Last trading day of 2026; year-end price and 'by end of 2026' markets settle.",
    "keys": [],
-   "impact": 1
+   "impact": 1,
+   "find": [
+    [
+     "snow",
+     "new year"
+    ]
+   ]
   },
   {
    "date": "2027-01-01T12:00:00Z",
@@ -1503,7 +1193,8 @@
     "conference board",
     "china",
     "canada"
-   ]
+   ],
+   "est": true
   },
   {
    "date": "2027-01-10T20:00:00Z",
@@ -1511,7 +1202,7 @@
    "cat": "fyi",
    "name": "Golden Globe Awards",
    "source": "Golden Globes",
-   "note": "84th Golden Globes ceremony. Winner markets settle that night.",
+   "note": "84th Golden Globes, 7:30 PM ET on CBS. Winner markets settle that night.",
    "keys": [],
    "impact": 2,
    "find": [
@@ -1714,7 +1405,8 @@
      "bac",
      "earnings"
     ]
-   ]
+   ],
+   "est": true
   },
   {
    "date": "2027-01-15T13:30:00Z",
@@ -1815,6 +1507,132 @@
    ]
   },
   {
+   "date": "2027-01-20T13:30:00Z",
+   "cat": "econ",
+   "name": "Housing starts (Dec)",
+   "source": "Census",
+   "note": "Census new residential construction, 8:30 AM ET.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "housing starts",
+     "dec"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk ",
+    "china"
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-21T13:30:00Z",
+   "cat": "fyi",
+   "name": "Oscar nominations",
+   "source": "Academy of Motion Picture Arts and Sciences",
+   "note": "99th Academy Awards nominations (date confirmed by the Academy; usually read out around 8:30 AM ET). Nomination markets settle that morning.",
+   "impact": 2,
+   "find": [
+    [
+     "oscars 2027",
+     "nominations"
+    ],
+    [
+     "oscar",
+     "nominations"
+    ]
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-21T13:30:00Z",
+   "cat": "econ",
+   "name": "Weekly jobless claims (week to Jan 16)",
+   "source": "Department of Labor",
+   "note": "Weekly snapshot of layoffs; Kalshi lists a market on each week's number.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "jobless claims",
+     "jan"
+    ],
+    [
+     "initial claims",
+     "jan"
+    ]
+   ],
+   "not": [
+    "continuing",
+    "canada",
+    "uk "
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-22T12:17:00Z",
+   "cat": "fyi",
+   "name": "Full Wolf Moon",
+   "note": "First full moon of 2027 (7:17 AM ET on Jan 22).",
+   "impact": 1,
+   "keys": []
+  },
+  {
+   "date": "2027-01-22T15:00:00Z",
+   "cat": "econ",
+   "name": "Consumer sentiment, final (Jan)",
+   "source": "University of Michigan",
+   "note": "University of Michigan final January reading, 10 AM ET.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "consumer sentiment",
+     "jan"
+    ],
+    [
+     "michigan",
+     "jan"
+    ]
+   ],
+   "not": [
+    "conference board",
+    "china",
+    "canada"
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-22T15:00:00Z",
+   "cat": "econ",
+   "name": "Leading Economic Index (Dec)",
+   "source": "Conference Board",
+   "note": "Conference Board's recession-warning index, 10 AM ET.",
+   "impact": 1,
+   "est": true,
+   "keys": []
+  },
+  {
+   "date": "2027-01-26T14:00:00Z",
+   "cat": "econ",
+   "name": "Case-Shiller home prices (Nov)",
+   "source": "S&P Dow Jones Indices",
+   "note": "Home-price index, 9 AM ET (last Tuesday of the month).",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "case-shiller"
+    ],
+    [
+     "case shiller"
+    ]
+   ],
+   "keys": []
+  },
+  {
    "date": "2027-01-26T15:00:00Z",
    "cat": "econ",
    "name": "Consumer confidence (Jan)",
@@ -1844,6 +1662,47 @@
    "est": true
   },
   {
+   "date": "2027-01-27T13:30:00Z",
+   "cat": "econ",
+   "name": "Durable goods orders (Dec)",
+   "source": "Census",
+   "note": "Census advance durable goods, 8:30 AM ET; a read on business spending, the morning of the Fed decision.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "durable goods",
+     "dec"
+    ]
+   ],
+   "not": [
+    "china",
+    "uk "
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-27T15:00:00Z",
+   "cat": "econ",
+   "name": "New home sales (Dec)",
+   "source": "Census",
+   "note": "Census new home sales, 10 AM ET.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "new home sales",
+     "dec"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk ",
+    "china"
+   ],
+   "keys": []
+  },
+  {
    "date": "2027-01-27T19:00:00Z",
    "cat": "fed",
    "name": "Fed rate decision",
@@ -1870,6 +1729,80 @@
      "fomc"
     ]
    ]
+  },
+  {
+   "date": "2027-01-28T13:30:00Z",
+   "cat": "econ",
+   "name": "GDP (Q4, advance) + PCE inflation (Dec)",
+   "source": "BEA",
+   "note": "First look at Q4 growth plus the Fed's preferred inflation gauge, both 8:30 AM ET (BEA schedule).",
+   "impact": 3,
+   "find": [
+    [
+     "gdp",
+     "q4"
+    ],
+    [
+     "core pce",
+     "dec"
+    ],
+    [
+     "pce",
+     "dec"
+    ]
+   ],
+   "not": [
+    "china",
+    "uk ",
+    "canada",
+    "euro",
+    "japan",
+    "germany"
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-28T13:30:00Z",
+   "cat": "econ",
+   "name": "Weekly jobless claims (week to Jan 23)",
+   "source": "Department of Labor",
+   "note": "Weekly snapshot of layoffs; Kalshi lists a market on each week's number.",
+   "impact": 1,
+   "est": true,
+   "find": [
+    [
+     "jobless claims",
+     "jan"
+    ],
+    [
+     "initial claims",
+     "jan"
+    ]
+   ],
+   "not": [
+    "continuing",
+    "canada",
+    "uk "
+   ],
+   "keys": []
+  },
+  {
+   "date": "2027-01-29T13:30:00Z",
+   "cat": "econ",
+   "name": "Employment Cost Index (Q4)",
+   "source": "BLS",
+   "note": "Quarterly wage-cost gauge the Fed watches closely, 8:30 AM ET (BLS schedule).",
+   "impact": 2,
+   "find": [
+    [
+     "employment cost index"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
+   ],
+   "keys": []
   },
   {
    "date": "2027-02-23T15:00:00Z",
