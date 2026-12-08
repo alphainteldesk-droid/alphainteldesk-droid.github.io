@@ -401,6 +401,25 @@ def alpha_traded(m):
 
 # Dec 5: election / government-formation markets track politics, not escalation; they stay out of the heat-map signal
 # (still listed on the page). Levant's ELEVATED readings leaned on "Next Israeli government formed by...?".
+# Dec 8 (James, heat-map review with 14 days of data): a market move only heats a region when it points toward conflict.
+# Before, any big move counted: "Russia military action against EU country" falling 30c, or a ceasefire market rising,
+# made Ukraine and the Gulf look hotter (about half of their market readings Dec 5-8 were calming moves).
+PEACE = re.compile(r"(?i)\b(cease-?fire|truce|peace|deal|agreement|accord|talks|summit|normali[sz]\w*|return\w* to normal|re-?open\w*|"
+                   r"end(?:s|ed)? (?:of|to) (?:the )?(?:\w+ )?(?:war|blockade|conflict|fighting|hostilities|siege|occupation|invasion)|"
+                   r"(?:war|conflict|fighting|hostilities)\b[^?]{0,25}\bends?|lift\w*|withdraw\w*|release\w*|recogni[sz]\w*|continues?|"
+                   r"agree\w*|disarm\w*)\b")
+NO_DIRECTION = re.compile(r"(?i)\bvisit\w*\b")          # a leader's trip: no escalation direction
+
+
+def escalation(r):
+    """Cents a market moved TOWARD conflict (0 if it moved toward calm or has no direction)."""
+    t = (r.get("title") or "").split(" · ")[0]
+    if NO_DIRECTION.search(t):
+        return 0.0
+    mv = r.get("move") or 0
+    return max(0.0, -mv if PEACE.search(t) else mv)
+
+
 NOT_CONFLICT = re.compile(r"(?i)\b(elections?|elected|government formed|form(?:s|ing)? (?:a|the|next) government|coalition|"
                           r"nominee|primary|knesset|polls?|vote share|seats)\b")
 
@@ -449,8 +468,11 @@ for h in HOTSPOTS:
                           "price": x.get("price"), "move": round(x.get("change") or 0, 1), "url": x.get("url"), "vol": x.get("vol24") or 0})
     other.sort(key=lambda r: -abs(r["move"]))
     allm = [r for r in rows + other if not NOT_CONFLICT.search(r.get("title") or "")]   # Dec 5: politics markets listed, not scored
-    big = max(allm, key=lambda r: abs(r.get("move") or 0), default=None)
-    mk[h["id"]] = {"alpha": rows[:4], "other": other[:3], "big": big if big and abs(big.get("move") or 0) >= 3 else None}
+    big = max(allm, key=escalation, default=None)                  # Dec 8: the biggest move TOWARD conflict
+    calm = max([r for r in allm if not NO_DIRECTION.search(r.get("title") or "")],
+               key=lambda r: abs(r.get("move") or 0) - escalation(r), default=None)
+    calm = calm if calm and abs(calm.get("move") or 0) >= 3 and escalation(calm) == 0 else None
+    mk[h["id"]] = {"alpha": rows[:4], "other": other[:3], "big": big if big and escalation(big) >= 3 else None, "calm": calm}
 
 # ---------------------------------------------------------------- 6. chokepoints (IMF PortWatch, hourly)
 choke = prev.get("chokepoints") or {}
@@ -690,7 +712,7 @@ if oilchg is not None:
 for h in HOTSPOTS:
     i = h["id"]
     c = {"flights": round(recent_avg(i + ":flights", flights[i]["w"]), 1), "radar": len(radar[i]), "trends": len(trends.get(i) or []),
-         "markets": abs((mk[i]["big"] or {}).get("move") or 0)}
+         "markets": escalation(mk[i]["big"]) if mk[i]["big"] else 0}
     fh = [v for t, v in hist["obs"].get(i + ":flights", [])]
     if len(fh) >= 100 and not any(fh) and not flights[i]["w"]:
         del c["flights"]                                     # Dec 1 (James): no plane ever seen here (Red Sea): the bar can't speak, leave it out
@@ -735,7 +757,9 @@ for h in HOTSPOTS:
             if oil_norm is not None and c[k] > 0:                      # Nov 27: and vs a usual day's oil move
                 u = min(u, unusual(c[k], oil_norm, floor=0.75)) if c[k] < 5 else u
         elif k == "flights":
-            u = unusual(c[k], normal_tod(i + ":flights"))
+            # Dec 8 (James, 14-day review): floor 2 like searches/headlines. With floor 1, a region that usually has 0
+            # planes read "clearly up" at 2 planes: 20-38% of the time; floor 2 = 4-13% (Ukraine 22%).
+            u = unusual(c[k], normal_tod(i + ":flights"), floor=2.0)
         else:
             u = unusual(c[k], normal(i + ":" + k), floor=float(CFG.get("count_floor", 2)))
             # Dec 5 (James, heat-map review): searches and headlines are small counts that are usually 0, so with floor 1 a
@@ -782,7 +806,11 @@ for h in HOTSPOTS:
         why.append({"k": "radar", "t": "%d of our latest Conflict Radar headlines: “%s”" % (len(radar[i]), radar[i][0]["title"]), "u": radar[i][0].get("url")})
     if mk[i]["big"]:
         b = mk[i]["big"]
-        why.append({"k": "markets", "t": "Market move: “%s” %+.0f¢ in 24 h (%s)" % (b["title"], b["move"],
+        why.append({"k": "markets", "t": "Market move toward conflict: “%s” %+.0f¢ in 24 h (%s)" % (b["title"], b["move"],
+                    {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"}[b["site"]]), "u": b.get("url")})
+    if mk[i].get("calm"):                                    # Dec 8: shown, not scored
+        b = mk[i]["calm"]
+        why.append({"k": "calm", "t": "Calming move (not counted): “%s” %+.0f¢ in 24 h (%s)" % (b["title"], b["move"],
                     {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"}[b["site"]]), "u": b.get("url")})
     for n in h["choke"]:
         lv = live.get(n)
@@ -908,7 +936,7 @@ for name, lat, lon, terms in PLACES:
             for m in alpha if not m.get("hidden") and matches(m.get("title"), terms)]
     mks = [x for x in mks if abs(x.get("change") or 0) >= 5] + [x for x in mks if abs(x.get("change") or 0) < 5 and x.get("site") == "alpha"]
     tr = em_trends.get(name) or []
-    parts = {"radar": min(1, len(rad) / 3), "markets": min(1, max([abs(x.get("change") or 0) for x in mks] + [0]) / 15),
+    parts = {"radar": min(1, len(rad) / 3), "markets": min(1, max([escalation({"title": x.get("title"), "move": x.get("change")}) for x in mks] + [0]) / 15),
              "trends": min(1, len(tr) / 2), "flights": air.get(name, 0)}
     kinds = [k for k, v in parts.items() if v > 0]
     score = round(100 * sum(parts.values()) / 2.5)

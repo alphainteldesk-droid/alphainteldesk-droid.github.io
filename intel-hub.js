@@ -95,7 +95,7 @@
         (nr != null ? ' Today: ' + (nr >= 1.3 ? nr.toFixed(1) + '× a normal day here.' : nr > 0.77 ? 'about a normal day here.' : 'below a normal day here.') : ''),
       trends: 'Google trending searches in the countries involved (plus the US and UK) that are about conflict in this area. People searching is often an early sign something is happening.',
       radar: 'How many of our latest Conflict Radar headlines are about this area' + (h.radar_n != null ? ' (' + h.radar_n + ' now)' : '') + ', compared with how many it usually gets.',
-      markets: 'The biggest price move in the last 24 hours on a prediction market about this area. Traders often react before the news does.',
+      markets: 'The biggest price move toward conflict in the last 24 hours on a prediction market about this area (a war market rising, or a ceasefire market falling). Moves toward calm are shown but add no heat. Traders often react before the news does.',
       ships: 'How far ship traffic through ' + ch + ' is below its normal level (IMF PortWatch). Ships staying away is a sign of danger.',
       oil: 'How much the oil price rose today. ' + (ow >= 1 ? 'Counts in full here: this area matters for oil supply.' : ow ? 'Counts ' + Math.round(ow * 100) + '% here: this area has some effect on oil supply.' : '') + ' A fall counts as calm.' };
     var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };
