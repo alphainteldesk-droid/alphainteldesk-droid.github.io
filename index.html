@@ -1577,12 +1577,21 @@
     function fill() {   /* Dec 6 (James): every past Dossier, newest first, until the box is full */
       box.innerHTML = it.length > 1 ? '<p class="lb">MORE DOSSIERS</p>' + it.slice(1).map(function (y) {
         return '<a href="/dossier/' + E(y.slug) + '.html">No. ' + y.n + ': ' + E(y.title) + '<small>' + E(y.call ? 'Our call: ' + y.call : y.dek || '') + '</small></a>'; }).join('') : '';
+      box.style.flex = ''; box.style.overflow = '';
+      var keep = Math.min(3, it.length - 1);   /* Dec 8 (James): never blank: at least 3 past Dossiers, the box grows if it must */
       if (box.clientHeight > 0) {
-        while (box.lastElementChild && box.lastElementChild.tagName === 'A' && box.scrollHeight > box.clientHeight + 1) box.removeChild(box.lastElementChild);
+        while (box.querySelectorAll('a').length > keep && box.scrollHeight > box.clientHeight + 1) box.removeChild(box.lastElementChild);
+        if (box.scrollHeight > box.clientHeight + 1) { box.style.flex = 'none'; box.style.overflow = 'visible'; }
       }
     }
     fill();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fill, 200); });
+    var rt, again = function () { clearTimeout(rt); rt = setTimeout(fill, 150); };
+    window.addEventListener('resize', again);
+    /* Dec 8 (James): the box was measured once, often before Market of the Week beside it had loaded (short row),
+       so every past Dossier was removed. Re-measure whenever the row's height changes. */
+    if (window.ResizeObserver) { var row = document.getElementById('dossier').parentNode, lastH = 0;
+      new ResizeObserver(function () { var h = row.offsetHeight; if (h !== lastH) { lastH = h; again(); } }).observe(row); }
+    setTimeout(fill, 1500); setTimeout(fill, 4000);
   }).catch(function () {});
 })();
 </script>
