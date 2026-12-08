@@ -194,6 +194,7 @@
   .gkl dt { margin:0; } .gkl dd { margin:0; font-size:.82rem; color:var(--muted); line-height:1.4; } .gkl dt b { font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--text); }
   .gkl dt span { cursor:default; }
   .gkl-l { margin:10px 0 0; font-size:.8rem; } .gkl-l a { margin:0 !important; }
+  .gkl-h { margin:10px 0 6px; font-size:.8rem; color:var(--muted); } .gkl dt .xg { margin:0; min-width:26px; text-align:center; }
   @media (max-width:640px) { .gkl { grid-template-columns:1fr; gap:2px 0; } .gkl dd { margin-bottom:8px; } }
   /* Nov 27 (James): grade v2 extras: flip risk tag (replaces CHOPPY), same-story chip, break-even line */
   .chp.hi { color:#ff6b6b; } .chp .fl { font-weight:800; letter-spacing:.04em; }
@@ -225,7 +226,8 @@
     border-radius:6px; padding:2px 7px; white-space:nowrap; line-height:1.3; }
   .chp .fl { font-weight:700; } .chp small { font:500 .72rem "Space Grotesk",system-ui,sans-serif; }
   /* Dec 8 (James): red = a warning sign (slipping, cheaper elsewhere, very thin cushion); amber = good to know */
-  .chp.hi, .slp, .twn { color:#ff6b6b !important; background:rgba(255,107,107,.08) !important; border-color:rgba(255,107,107,.6) !important; }
+  .twn.lag { color:var(--amber) !important; background:rgba(255,179,71,.08) !important; border-color:rgba(255,179,71,.55) !important; }
+  .chp.hi, .slp, .twn:not(.lag) { color:#ff6b6b !important; background:rgba(255,107,107,.08) !important; border-color:rgba(255,107,107,.6) !important; }
   .gkl-c { margin:0 0 8px; font-size:.8rem; color:var(--muted); } .gkl-c .r { color:#ff6b6b; font-weight:700; } .gkl-c .a { color:var(--amber); font-weight:700; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/expiry-returns.html">
@@ -273,13 +275,20 @@
     <span class="lbl">SORT</span><div class="chips" id="f-sort"></div>
   </div>
   <p class="x-shared" id="x-shared" hidden>The contract in your link isn't in today's top 50 any more: prices and the list change through the day. Here's the current list.</p>
-  <div class="gkey"><b>DZ GRADE</b>
-    <span><span class="xg a">A</span>clean</span>
-    <span><span class="xg b">B</span>solid</span>
-    <span><span class="xg c">C</span>watch out</span>
-    <span><span class="xg d">D</span>risky</span>
-    <span class="gk-why">= <b>Rules</b> (how the result is decided) + <b>Cushion</b> (how much room the price has before this bet is in trouble) + <b>Story</b> (does one news headline decide it?). How easily you can sell back is the <b>EXIT</b> bar, shown separately. Tap any grade for details.</span>
-    <a href="#exit-qa">How it works</a></div>
+  <div class="gkey gk-list"><b>DZ GRADE</b>   <!-- Dec 8 (James): a list, matching the row key -->
+    <dl class="gkl">
+      <dt><span class="xg a">A</span></dt><dd>Clean</dd>
+      <dt><span class="xg b">B</span></dt><dd>Solid</dd>
+      <dt><span class="xg c">C</span></dt><dd>Watch out</dd>
+      <dt><span class="xg d">D</span></dt><dd>Risky</dd>
+    </dl>
+    <p class="gkl-h">The grade combines three checks:</p>
+    <dl class="gkl">
+      <dt><span class="tg">RULES</span></dt><dd>How the result is decided.</dd>
+      <dt><span class="tg">CUSHION</span></dt><dd>How much room the price has before this bet is in trouble.</dd>
+      <dt><span class="tg">STORY</span></dt><dd>Does one news headline decide it?</dd>
+    </dl>
+    <p class="gkl-l">How easily you can sell back is the EXIT bar, shown separately. Tap any grade for details. <a href="#exit-qa">How it works</a></p></div>
   <div class="gkey gk-list"><b>ON EACH ROW</b>   <!-- Dec 8 (James): one line per tag, not a paragraph -->
     <p class="gkl-c"><span class="r">Red</span> = a warning sign. <span class="a">Amber</span> = good to know.</p>
     <dl class="gkl">
@@ -290,7 +299,7 @@
       <dt><span class="wch">⚑ EXIT WATCH</span></dt><dd>Something changed since we listed it (price, cushion or buyers): a reason to take another look.</dd>
       <dt><span class="sty">SAME STORY +2</span></dt><dd>Other contracts ride on the same news. We list only the best one.</dd>
       <dt><span class="slp">▼ SLIPPING</span></dt><dd>Down 5¢ or more since we listed it: the market is moving against this side.</dd>
-      <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper: traders there think it's less likely. An early warning this price may drop.</dd>
+      <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper. This could be a sign of a lagging market or a leading market.</dd>
     </dl>
     <p class="gkl-l"><a href="#warn-qa">What the warnings mean</a> · <a href="#chop-qa">More on EXIT, cushion and stories</a></p></div>
   <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>MARKET</th><th>SIDE</th><th>PRICE NOW</th><th title="After fees, if it resolves this way">RETURN IF RIGHT <span class="th-sub">after fees</span></th><th title="Rules + Cushion + Story, combined. Tap a grade for details.">DZ GRADE <span class="th-sub">tap for details</span></th><th>CLOSES</th></tr></thead>
@@ -340,10 +349,9 @@
   <div class="qa" id="warn-qa"><b>What do ▼ SLIPPING and CHEAPER ON … mean?</b><span>Two warning signs, in plain terms. Neither is advice, and neither means a contract will lose. They mean "look twice".<br><br>
     <b>▼ SLIPPING</b>The price has dropped 5¢ or more since we first listed it. Example: we listed YES at 90¢ and it's now 85¢. Traders now think YES is less likely than they did, so the market is moving <i>against</i> that side.
     In our track record, contracts that slipped 5¢ or more went on to pay out less often than the rest. A slipped contract can look like a bargain; often it's the start of a slide. Check the news before buying, and if you hold it, check the EXIT bar to see how much you could sell back.<br><br>
-    <b>CHEAPER ON POLYMARKET / KALSHI / ALPHA ARCADE</b>Another site sells the exact same side of the exact same question 5¢ or more cheaper, and it traded there in the last day. Example: NO costs 89¢ here but 75¢ on Polymarket. That means Polymarket's traders put the chance at about 75%, while this price says 89%. Two things follow:
-    (1) <i>an early warning</i>: prices on the same question tend to come back together, usually with the quieter market moving toward the busier one, so this price may fall toward the other site's, and a contract flagged today can turn into a SLIPPING contract a few days later;
-    (2) <i>a possible better deal</i>: if you still want that side, it's cheaper over there (check that both sites' rules match first).<br><br>
-    We record both flags in the track record and will publish how flagged contracts did once enough have settled.</span></div>
+    <b>CHEAPER ON POLYMARKET / KALSHI / ALPHA ARCADE</b>Another site sells the exact same side of the exact same question 5¢ or more cheaper, and it traded there in the last day. Example: NO costs 89¢ here but 75¢ on Polymarket.
+    This could be a sign of a lagging market or a leading market: the cheaper site may be behind the news, or ahead of it. A gap only tells you the two sites disagree, not which one is right.<br><br>
+    We record every flag in the track record and will publish how flagged contracts did once enough have settled.</span></div>
   <div class="qa" id="notlisted-qa"><b>What isn't listed?</b><span>Since Nov 28, 2026 we leave out three kinds of markets, because they made up most of our early misses: counting markets (how many times someone tweets or posts: one more or less and you lose), price-target markets (how high or low Bitcoin, a stock or oil goes: one bad day can end it), and live TV votes (who gets eliminated on a show: decided in one night). We also list only one contract per news story, because one headline can settle them all. Since Dec 8, 2026: no crypto contracts at all (crypto paid out about 79% in our record, against about 90% for everything else, and one Bitcoin drop took out six at once), and no more than 10 of the 50 from one area (economy, politics, tech, culture...), so one bad number can't sink a big part of the list. Results from before each change stay in the track record.</span></div>
   <div class="qa" id="chop-qa"><b>What are EXIT, THIN CUSHION and SAME STORY?</b><span><b>EXIT</b>: the dollars of buy orders on the order book for your side, i.e. how much you could sell back right now. The bright part counts orders within 2¢ of the best bid, the faint part within 5¢ (log scale up to $50K). <b>⚠ THIN CUSHION</b>: the price doesn't have much room before this bet is in trouble, for how much it usually moves (VERY THIN is worse); <b>↓ SLIDING</b>: the price is falling. The mini-chart is the last 2 days: Polymarket and Kalshi from their own hourly history, Alpha Arcade from the last-trade prices our desk records every hour (thin Alpha markets can jump on one small trade). <b>SAME STORY</b>: other contracts that ride on the same news (the same country, person, company or coin). One headline can settle them all, so we list only the best one and show how many it stands for. Hover or tap to see the others.</span></div>
   <div class="qa"><b>How often are the rules checked?</b><span>Polymarket and Kalshi rules are read fresh on every update, roughly every hour. Alpha Arcade rules are read once, when a market first appears on the site. All checks are automatic and can miss things. Rule clarifications and changes are rare, but they do happen, so always read the final rules on the market's own page before you trade.</span></div>
@@ -453,8 +461,10 @@
     var m = p && /Down (\d+)/.exec(p.t); return p ? { n: m ? +m[1] : 5, t: p.t } : null; }
   function slipTag(x) { var p = slipDrop(x); if (!p) return '';   /* Dec 8 (James): contracts that slipped 5c+ after listing paid out 73% (11 results) */
     return '<span class="slp" title="' + esc('Slipping: ' + p.t + '. Traders now think this side is less likely than when we listed it: the market is moving against it. In our track record, contracts that slipped 5¢ or more went on to pay out less often than the rest. A warning sign, not a sure thing.') + '">▼ SLIPPING −' + p.n + '¢</span>'; }
+  function twinWhy(t) {   /* Dec 8 (James): one plain meaning: a lagging or a leading market, nobody knows which */
+    return SITE_N[t.site] + ' sells this same side ' + t.diff.toFixed(0) + '¢ cheaper (about ' + t.px.toFixed(0) + '¢). This could be a sign of a lagging market or a leading market.'; }
   function twinTag(x) { var t = x.dz && x.dz.twin; if (!t) return '';
-    return '<span class="twn" title="' + esc('Cheaper elsewhere: ' + SITE_N[t.site] + ' sells this exact side at about ' + t.px.toFixed(0) + '¢, ' + t.diff.toFixed(0) + '¢ less than here. Traders there think it is less likely to happen. Prices on the same question tend to come back together, so this price may fall toward theirs: an early warning that can come before slipping. It can also mean you could buy it cheaper there (check both sites\' rules first).') + '">' + t.diff.toFixed(0) + '¢ CHEAPER ON ' + SITE_N[t.site].toUpperCase() + '</span>'; }
+    return '<span class="twn" title=""' + esc(twinWhy(t)) + '">' + t.diff.toFixed(0) + '¢ CHEAPER ON ' + SITE_N[t.site].toUpperCase() + '</span>'; }
   function watchTag(x) { var w = x.dz && x.dz.watch; if (!w || !w.length) return '';   /* Nov 27 (James): facts, never "sell" */
     return '<span class="wch" title="' + esc('Exit watch (a reason to take another look, not advice): ' + w.map(function (v) { return v.t; }).join('; ')) + '">⚑ EXIT WATCH</span>'; }
   var TRK = null;
@@ -498,7 +508,7 @@
       (x.story && x.story.n > 1 ? '<p><b>Same story</b> · ' + (x.story.n - 1) + ' more contract' + (x.story.n > 2 ? 's' : '') + (/ \/ |^[A-Z][\w .-]{0,24}$/.test(x.story.name) ? ' on <i>' + esc(x.story.name) + '</i>' : ' asking nearly the same question') + ' (we list only the best one): ' +
         (x.story.also || []).map(function (a) { return esc(a.t) + (a.o && a.o !== 'Yes' ? ' — ' + esc(a.o) : ''); }).join('; ') + '. One headline can settle them all, so holding several is one bet, not many.</p>' : '') +
       (slipDrop(x) ? '<p><span class="slp">▼ SLIPPING</span> <b>' + esc(slipDrop(x).t) + '.</b> What it means: traders now think this side is less likely than when we listed it, so the market is moving against it. What it could mean next: in our track record, contracts that slipped 5¢ or more paid out less often than the rest. It isn\'t a sure thing (one big seller can do it, and prices can bounce back), but it\'s the moment to check the news before buying or holding.</p>' : '') +
-      (z.twin ? '<p><span class="twn">CHEAPER ELSEWHERE</span> <b>' + SITE_N[z.twin.site] + ' sells this exact side at about ' + z.twin.px.toFixed(0) + '¢, ' + z.twin.diff.toFixed(0) + '¢ less than here.</b> What it means: traders on ' + SITE_N[z.twin.site] + ' think it\'s less likely to happen than the price here says. What it could mean next: prices on the same question tend to come back together, often with the quieter market moving toward the busier one, so this price may drop toward theirs. That makes it an early warning that can show up before slipping. It can also be a better deal: the same side, cheaper, over there (check both sites\' rules match first).</p>' : '') +
+      (z.twin ? '<p><span class="twn">CHEAPER ELSEWHERE</span> ' + esc(twinWhy(z.twin)) + '</p>' : '') +
       (z.watch && z.watch.length ? '<div class="wtc"><p><b>⚑ Exit watch</b> · a reason to take another look, not advice:</p><ul>' + z.watch.map(function (v) { return '<li>' + esc(v.t) + '</li>'; }).join('') +
         '</ul><p class="xh">If you hold it, the EXIT bar shows how much you could sell back right now. Whether to hold or sell is your call.</p></div>' : '') +
       beLine(x) +

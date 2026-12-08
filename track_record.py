@@ -167,6 +167,7 @@ def main():
             if "tw" not in st["open"][k]:                    # Dec 8: contracts already listed get the flag as first seen today
                 tw = (x.get("dz") or {}).get("twin")
                 st["open"][k]["tw"] = tw["diff"] if tw else 0
+                st["open"][k]["tl"] = 1 if tw and tw.get("lead") else 0
             eu = (x.get("ex") or {}).get("usd")              # Nov 27 (James): most buy-side depth seen while listed (Exit watch)
             if eu is not None:
                 st["open"][k]["exm"] = max(eu, st["open"][k].get("exm", 0))
@@ -185,6 +186,7 @@ def main():
                          "px": bool(x["days"] < 3 and PX.search(x["title"] + " " + (x.get("cat") or ""))), "mn": x["ask"]}
         tw = (x.get("dz") or {}).get("twin")               # Dec 8 (James): was it cheaper on another site when we listed it?
         st["open"][k]["tw"] = tw["diff"] if tw else 0
+        st["open"][k]["tl"] = 1 if tw and tw.get("lead") else 0     # ...and was that site the busier one?
         st["open"][k].update(grades(x))
         st["open"][k].update(grades2(x))
         if sw is not None:
@@ -250,7 +252,7 @@ def main():
             cg["pl"] += v["r"] / 100 if won else -1.0
         cost = v["a"] + (v.get("f") or 0)                # Nov 27: what you paid per contract, for the break-even line
         if not v["px"] and "tw" in v:                    # Dec 8 (James): does "cheaper elsewhere" predict slipping and misses?
-            a = st.setdefault("by_twin", {}).setdefault("flagged" if v["tw"] else "not", {"n": 0, "won": 0, "pl": 0.0, "cost": 0.0, "slip": 0})
+            a = st.setdefault("by_twin", {}).setdefault(("busier site lower" if v.get("tl") else "quieter site lower") if v["tw"] else "not", {"n": 0, "won": 0, "pl": 0.0, "cost": 0.0, "slip": 0})
             a["n"] += 1
             a["won"] += won
             a["pl"] += v["r"] / 100 if won else -1.0

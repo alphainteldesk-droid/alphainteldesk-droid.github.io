@@ -65,6 +65,24 @@ NOISE_SLUG = re.compile(r"(?:^|[-_/])(elephants?|tourists?|picture-books?|festiv
                         r"basketball|baseball|volleyball|marathon|beauty-pageant|lottery|grass-fire|horoscope)(?:[-_/.]|$)", re.I)
 
 
+# Dec 8 (James): the Taiwan box (5-28N, 105-125E) also covers the Philippines and Vietnam, so their local crime news
+# (drug war, arrests) filled Taiwan's local press list. Outlets outside Taiwan now need a story ABOUT the Strait / sea.
+TOPIC = {"taiwan": (("tw", "taipeitimes.com", "focustaiwan.tw", "chinamil.com.cn"),
+                    re.compile(r"taiwan|strait|south-china-sea|southchinasea|west-philippine-sea|wps|scarborough|shoal|spratly|"
+                               r"paracel|reef|coast-?guard|water-?cannon|pla\b|pla-|navy|naval|warship|military|missile|drill|"
+                               r"maritime|territorial|sovereignty|incursion", re.I))}
+
+
+def topic_ok(hid, dom, u):
+    t = TOPIC.get(hid)
+    if not t:
+        return True
+    home, rx = t
+    if any(dom == e or dom.endswith("." + e) for e in home):
+        return True
+    return bool(rx.search(re.sub(r"^https?://[^/]+", "", u or "")))
+
+
 def noise_url(u):
     path = re.sub(r"^https?://[^/]+", "", u or "")
     return bool(NOISE_SECTION.search(path) or NOISE_SLUG.search(path))
@@ -113,7 +131,7 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
                 if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
                     out[h["id"]] += 1          # but they still show, labelled, in the local press list
                 if keep_local is not None:
-                    if dom and is_local(h["id"], dom, translated) and not noise_url(f[5]):
+                    if dom and is_local(h["id"], dom, translated) and not noise_url(f[5]) and topic_ok(h["id"], dom, f[5]):
                         try:
                             arts = int(f[1] or 0)
                         except ValueError:
@@ -195,7 +213,7 @@ def run(state, hotspots, now, get):
         for x in sorted(st["local"][hid], key=lambda x: (-x["t"], -x["n"])):
             if per.get(x["d"], 0) >= 2:                 # Nov 29: at most 2 reports per outlet, so the list stays varied
                 continue
-            if x["u"] in seen or now - x["t"] > 36 * 3600 or not is_local(hid, x["d"], x.get("tr")) or noise_url(x["u"]):   # Nov 29: re-check saved ones; Dec 8: noise
+            if x["u"] in seen or now - x["t"] > 36 * 3600 or not is_local(hid, x["d"], x.get("tr")) or noise_url(x["u"]) or not topic_ok(hid, x["d"], x["u"]):   # Nov 29: re-check saved ones; Dec 8: noise
                 continue
             seen.add(x["u"])
             per[x["d"]] = per.get(x["d"], 0) + 1

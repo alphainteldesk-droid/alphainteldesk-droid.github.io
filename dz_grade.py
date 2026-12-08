@@ -234,18 +234,22 @@ def twin_index():
                         continue                   # two non-anchor sites were each matched to the anchor, not to each other
                     p2 = (v2.get("outcomes") or {}).get(o)
                     if isinstance(p2, (int, float)) and (v2.get("volume24h") or 0) > 0:   # a price someone traded at today
-                        idx.setdefault((k, v["url"], o), []).append((k2, float(p2)))
+                        idx.setdefault((k, v["url"], o), []).append((k2, float(p2), float(v2.get("volume24h") or 0), float(v.get("volume24h") or 0)))
     return idx
 
 
 def cheaper_elsewhere(r, idx):
-    """{"site", "px", "diff"} if another site prices this exact side 5c+ below our listed ask, else None."""
+    """{"site", "px", "diff", "lead", "v_other", "v_here"} if another site prices this exact side 5c+ below our listed ask.
+    Dec 8 (James): a gap only says the sites disagree, not which one is right. lead = the cheaper site traded more in
+    the last 24 h (a busy market usually moves first, so this price may follow); otherwise the cheaper site may simply be
+    behind the news. The track record logs both cases to test it."""
     best = None
-    for site, yes in idx.get((r.get("site"), r.get("url"), r.get("outcome")), []):
+    for site, yes, v_other, v_here in idx.get((r.get("site"), r.get("url"), r.get("outcome")), []):
         px = yes if r.get("side") == "Yes" else 100 - yes
         diff = r["ask"] - px
         if diff >= TWIN_GAP and (best is None or diff > best["diff"]):
-            best = {"site": site, "px": round(px, 1), "diff": round(diff, 1)}
+            best = {"site": site, "px": round(px, 1), "diff": round(diff, 1), "lead": v_other > v_here,
+                    "v_other": round(v_other), "v_here": round(v_here)}
     return best
 
 
