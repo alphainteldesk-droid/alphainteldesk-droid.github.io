@@ -219,7 +219,7 @@ def history(prev):
             try:
                 allm = {k: v for k, v in fn().items() if k >= "1925-01"}
                 if allm:
-                    note = "Long-term US government bond yield: Robert Shiller's data (Yale) to its latest month, then the 10-year from Yahoo Finance."
+                    note = "Long-term US government bond yield: Robert Shiller's data (Yale) to its latest month."
                     break
             except Exception as e2:
                 print("  Bonds:", fn.__name__, "failed:", e2)
@@ -231,6 +231,8 @@ def history(prev):
         for k, v in ym.items():
             if k > last:
                 allm[k] = v
+        if note.startswith("Long-term US government bond yield: Robert Shiller") and any(k > last for k in ym):
+            note = note[:-1] + ", then the 10-year from Yahoo Finance."     # Dec 8: credit Yahoo only when it filled months
         if not note:
             note = "The 10-year Treasury yield from Yahoo Finance (from 1962)."
     except Exception as err:
