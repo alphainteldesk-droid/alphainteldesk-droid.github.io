@@ -1,8 +1,93 @@
 {
- "updated": "2026-12-08T02:26:18Z",
+ "updated": "2026-12-08T02:46:06Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "gaps": [
+  {
+   "title": "Anthropic announces a Millennium Prize solution by...?",
+   "outcome": "December 31, 2026",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 25.2,
+    "kalshi": 10.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 10.5,
+    "url": "https://kalshi.com/markets/kxanthropicmillennium"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 25.2,
+    "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
+    "kalshi": "https://kalshi.com/markets/kxanthropicmillennium"
+   },
+   "volumes": {
+    "polymarket": 263541,
+    "kalshi": 259729
+   },
+   "volumes24": {
+    "polymarket": 9898,
+    "kalshi": 27702
+   },
+   "raw": 14.7,
+   "fees": 1.6,
+   "net": 13.1,
+   "all3": false,
+   "fee_low": 0.66,
+   "fee_high": 0.94,
+   "fair": 23.8,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "Anthropic"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.05,
+   "category": "AI",
+   "fill": {
+    "usd": 871,
+    "shares": 998,
+    "exec": 12.3,
+    "t": 1796697970,
+    "buy": {
+     "site": "kalshi",
+     "yes": 11.0,
+     "fee": 0.69
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 75.1,
+     "fee": 0.93
+    },
+    "avg": 11.1,
+    "profit": 111,
+    "ladder": [
+     [
+      100,
+      12.0
+     ],
+     [
+      250,
+      11.8
+     ],
+     [
+      500,
+      11.6
+     ]
+    ]
+   },
+   "chg": {}
+  },
   {
    "title": "Jensen Huang out as NVIDIA CEO again by...?",
    "outcome": "December 31, 2027",
@@ -10,13 +95,13 @@
    "prices": {
     "polymarket": 48.0,
     "kalshi": 55.5,
-    "alpha": 47.4
+    "alpha": 51.0
    },
    "low": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
-    "price": 47.4,
-    "url": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by"
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 48.0,
+    "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt"
    },
    "high": {
     "site": "kalshi",
@@ -30,58 +115,73 @@
     "kalshi": "https://kalshi.com/markets/kxjensenout"
    },
    "volumes": {
-    "alpha": 2849,
-    "polymarket": 4601272,
-    "kalshi": 2301339
+    "alpha": 2949,
+    "polymarket": 4604672,
+    "kalshi": 2302703
    },
    "volumes24": {
-    "alpha": 1328,
-    "polymarket": 342764,
-    "kalshi": 141449
+    "alpha": 1427,
+    "polymarket": 342641,
+    "kalshi": 142602
    },
-   "raw": 8.1,
-   "fees": 3.5,
-   "net": 4.6,
+   "raw": 7.5,
+   "fees": 3.0,
+   "net": 4.5,
    "all3": true,
-   "fee_low": 1.75,
+   "fee_low": 1.25,
    "fee_high": 1.73,
    "fair": 49.6,
    "grade": "B",
    "fine": {
     "src": "unknown",
     "srcs": [
-     "Bloomberg"
+     "Bloomberg",
+     "Credible reporting"
     ],
     "void": "none"
    },
-   "rate_low": 0.07,
+   "rate_low": 0.05,
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 112,
-    "shares": 120,
-    "exec": 3.2,
-    "t": 1796696784,
+    "usd": 1474,
+    "shares": 1568,
+    "exec": 4.0,
+    "t": 1796697970,
     "buy": {
-     "site": "alpha",
-     "yes": 48.4,
-     "fee": 1.75
+     "site": "polymarket",
+     "yes": 48.0,
+     "fee": 1.25
     },
     "sell": {
      "site": "kalshi",
      "no": 45.0,
      "fee": 1.73
     },
-    "avg": 3.2,
-    "profit": 4,
+    "avg": 3.0,
+    "profit": 47,
     "ladder": [
      [
       100,
+      4.0
+     ],
+     [
+      250,
+      3.5
+     ],
+     [
+      500,
       3.2
+     ],
+     [
+      1000,
+      3.1
      ]
     ]
    },
-   "chg": {}
+   "chg": {
+    "alpha": 3.6
+   }
   },
   {
    "title": "US-Iran Nuclear Deal by\u2026?",
@@ -109,11 +209,11 @@
     "kalshi": "https://kalshi.com/markets/kxusairanagreement"
    },
    "volumes": {
-    "polymarket": 15256,
+    "polymarket": 18348,
     "kalshi": 2822482
    },
    "volumes24": {
-    "polymarket": 3774,
+    "polymarket": 6866,
     "kalshi": 10542
    },
    "raw": 20.0,
@@ -122,7 +222,7 @@
    "all3": false,
    "fee_low": 1.01,
    "fee_high": 0.0,
-   "fair": 18.1,
+   "fair": 18.2,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -138,10 +238,10 @@
    "rate_high": 0.0,
    "category": "Iran",
    "fill": {
-    "usd": 953,
-    "shares": 1079,
+    "usd": 906,
+    "shares": 1027,
     "exec": 15.9,
-    "t": 1796696784,
+    "t": 1796697970,
     "buy": {
      "site": "kalshi",
      "yes": 19.0,
@@ -152,8 +252,8 @@
      "no": 64.0,
      "fee": 0.0
     },
-    "avg": 10.4,
-    "profit": 112,
+    "avg": 10.5,
+    "profit": 108,
     "ladder": [
      [
       100,
@@ -169,29 +269,27 @@
      ]
     ]
    },
-   "chg": {
-    "kalshi": -0.5
-   }
+   "chg": {}
   },
   {
    "title": "Cloudflare CEO's encryption warning: what was found?",
-   "outcome": "RSA weakness",
+   "outcome": "Elliptic-curve weakness",
    "close": "2027-04-01T03:59:00Z",
    "prices": {
-    "polymarket": 11.5,
+    "polymarket": 57.5,
     "kalshi": null,
-    "alpha": 26.7
+    "alpha": 74.7
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 11.5,
+    "price": 57.5,
     "url": "https://polymarket.com/event/cloudflare-ceos-encryption-warning-what-was-found"
    },
    "high": {
     "site": "alpha",
     "name": "Alpha Arcade",
-    "price": 26.7,
+    "price": 74.7,
     "url": "https://www.alphaarcade.com/market/cloudflare-ceos-encryption-warning-what-was-found"
    },
    "urls": {
@@ -200,19 +298,19 @@
    },
    "volumes": {
     "alpha": 1131,
-    "polymarket": 258954
+    "polymarket": 259858
    },
    "volumes24": {
     "alpha": 53,
-    "polymarket": 39520
+    "polymarket": 40425
    },
-   "raw": 15.2,
-   "fees": 1.9,
-   "net": 13.3,
+   "raw": 17.2,
+   "fees": 2.5,
+   "net": 14.7,
    "all3": false,
-   "fee_low": 0.51,
-   "fee_high": 1.37,
-   "fair": 11.6,
+   "fee_low": 1.22,
+   "fee_high": 1.32,
+   "fair": 57.6,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -226,111 +324,101 @@
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 86,
+    "usd": 85,
     "shares": 100,
-    "exec": 12.1,
-    "t": 1796696785,
+    "exec": 12.4,
+    "t": 1796697970,
     "buy": {
      "site": "polymarket",
-     "yes": 12.0,
-     "fee": 0.53
+     "yes": 59.0,
+     "fee": 1.21
     },
     "sell": {
      "site": "alpha",
-     "no": 74.0,
+     "no": 26.0,
      "fee": 1.35
     },
-    "avg": 12.1,
+    "avg": 12.2,
     "profit": 12,
     "ladder": []
    },
    "chg": {}
   },
   {
-   "title": "Anthropic announces a Millennium Prize solution by...?",
-   "outcome": "December 31, 2026",
-   "close": "2028-01-01T04:59:00Z",
+   "title": "OpenAI IPO by...?",
+   "outcome": "June 30, 2027",
+   "close": "2027-07-01T03:59:00Z",
    "prices": {
-    "polymarket": 24.8,
-    "kalshi": 10.5,
+    "polymarket": 29.0,
+    "kalshi": 38.0,
     "alpha": null
    },
    "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 10.5,
-    "url": "https://kalshi.com/markets/kxanthropicmillennium"
-   },
-   "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 24.8,
-    "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt"
+    "price": 29.0,
+    "url": "https://polymarket.com/event/openai-ipo-by"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 38.0,
+    "url": "https://kalshi.com/markets/kxipoopenai"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
-    "kalshi": "https://kalshi.com/markets/kxanthropicmillennium"
+    "polymarket": "https://polymarket.com/event/openai-ipo-by",
+    "kalshi": "https://kalshi.com/markets/kxipoopenai"
    },
    "volumes": {
-    "polymarket": 263533,
-    "kalshi": 259729
+    "polymarket": 3219735,
+    "kalshi": 375045
    },
    "volumes24": {
-    "polymarket": 9722,
-    "kalshi": 27702
+    "polymarket": 5432,
+    "kalshi": 4032
    },
-   "raw": 14.3,
-   "fees": 1.6,
-   "net": 12.7,
+   "raw": 9.0,
+   "fees": 2.7,
+   "net": 6.3,
    "all3": false,
-   "fee_low": 0.66,
-   "fee_high": 0.93,
-   "fair": 23.5,
-   "grade": "A",
+   "fee_low": 1.03,
+   "fee_high": 1.65,
+   "fair": 29.4,
+   "grade": "B",
    "fine": {
-    "src": "match",
+    "src": "similar",
     "srcs": [
-     "Anthropic"
+     "BBC",
+     "Bloomberg",
+     "Credible reporting",
+     "Financial Times"
     ],
     "void": "none"
    },
-   "rate_low": 0.07,
-   "rate_high": 0.05,
-   "category": "AI",
+   "rate_low": 0.05,
+   "rate_high": 0.07,
+   "category": "OpenAI IPO",
    "fill": {
-    "usd": 872,
-    "shares": 998,
-    "exec": 11.6,
-    "t": 1796696785,
+    "usd": 11,
+    "shares": 12,
+    "exec": 2.4,
+    "t": 1796697970,
     "buy": {
-     "site": "kalshi",
-     "yes": 11.0,
-     "fee": 0.69
+     "site": "polymarket",
+     "yes": 30.0,
+     "fee": 1.05
     },
     "sell": {
-     "site": "polymarket",
-     "no": 75.8,
-     "fee": 0.92
+     "site": "kalshi",
+     "no": 65.0,
+     "fee": 1.59
     },
-    "avg": 11.0,
-    "profit": 110,
-    "ladder": [
-     [
-      100,
-      11.6
-     ],
-     [
-      250,
-      11.6
-     ],
-     [
-      500,
-      11.5
-     ]
-    ]
+    "avg": 1.8,
+    "profit": 0,
+    "ladder": []
    },
    "chg": {
-    "polymarket": 0.5
+    "polymarket": -1.5
    }
   },
   {
@@ -359,12 +447,12 @@
     "kalshi": "https://kalshi.com/markets/kxlutnickout"
    },
    "volumes": {
-    "polymarket": 1075395,
-    "kalshi": 902083
+    "polymarket": 1077012,
+    "kalshi": 902245
    },
    "volumes24": {
-    "polymarket": 27758,
-    "kalshi": 44834
+    "polymarket": 26369,
+    "kalshi": 44789
    },
    "raw": 7.5,
    "fees": 2.0,
@@ -388,10 +476,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 108,
-    "shares": 112,
+    "usd": 126,
+    "shares": 131,
     "exec": 3.0,
-    "t": 1796696785,
+    "t": 1796697971,
     "buy": {
      "site": "polymarket",
      "yes": 51.0,
@@ -402,7 +490,7 @@
      "no": 44.0,
      "fee": 1.72
     },
-    "avg": 1.5,
+    "avg": 1.4,
     "profit": 2,
     "ladder": [
      [
@@ -411,9 +499,7 @@
      ]
     ]
    },
-   "chg": {
-    "polymarket": -1.0
-   }
+   "chg": {}
   },
   {
    "title": "Two SpaceX Starships dock together by\u2026?",
@@ -473,7 +559,7 @@
     "usd": 132,
     "shares": 138,
     "exec": 1.5,
-    "t": 1796696785,
+    "t": 1796697971,
     "buy": {
      "site": "polymarket",
      "yes": 68.0,
@@ -492,81 +578,6 @@
       1.5
      ]
     ]
-   },
-   "chg": {}
-  },
-  {
-   "title": "OpenAI IPO by...?",
-   "outcome": "June 30, 2027",
-   "close": "2027-07-01T03:59:00Z",
-   "prices": {
-    "polymarket": 30.5,
-    "kalshi": 38.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 30.5,
-    "url": "https://polymarket.com/event/openai-ipo-by"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 38.0,
-    "url": "https://kalshi.com/markets/kxipoopenai"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/openai-ipo-by",
-    "kalshi": "https://kalshi.com/markets/kxipoopenai"
-   },
-   "volumes": {
-    "polymarket": 3218058,
-    "kalshi": 375045
-   },
-   "volumes24": {
-    "polymarket": 3755,
-    "kalshi": 4032
-   },
-   "raw": 7.5,
-   "fees": 2.7,
-   "net": 4.8,
-   "all3": false,
-   "fee_low": 1.06,
-   "fee_high": 1.65,
-   "fair": 30.8,
-   "grade": "B",
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "BBC",
-     "Bloomberg",
-     "Credible reporting",
-     "Financial Times"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.05,
-   "rate_high": 0.07,
-   "category": "OpenAI IPO",
-   "fill": {
-    "usd": 11,
-    "shares": 12,
-    "exec": 2.4,
-    "t": 1796696786,
-    "buy": {
-     "site": "polymarket",
-     "yes": 30.0,
-     "fee": 1.05
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 65.0,
-     "fee": 1.59
-    },
-    "avg": 1.8,
-    "profit": 0,
-    "ladder": []
    },
    "chg": {}
   },
@@ -625,7 +636,7 @@
     "usd": 29,
     "shares": 30,
     "exec": 2.6,
-    "t": 1796696786,
+    "t": 1796697971,
     "buy": {
      "site": "polymarket",
      "yes": 6.5,
@@ -672,8 +683,8 @@
     "kalshi": 339497
    },
    "volumes24": {
-    "polymarket": 11910,
-    "kalshi": 693
+    "polymarket": 9976,
+    "kalshi": 647
    },
    "raw": 5.5,
    "fees": 1.4,
@@ -700,7 +711,7 @@
     "usd": 50,
     "shares": 52,
     "exec": 1.6,
-    "t": 1796696787,
+    "t": 1796697971,
     "buy": {
      "site": "polymarket",
      "yes": 20.0,
@@ -744,11 +755,11 @@
    },
    "volumes": {
     "alpha": 1989,
-    "polymarket": 352116
+    "polymarket": 352869
    },
    "volumes24": {
     "alpha": 2066,
-    "polymarket": 20649
+    "polymarket": 21271
    },
    "raw": 4.3,
    "fees": 1.9,
@@ -772,7 +783,7 @@
     "usd": 97,
     "shares": 100,
     "exec": 1.1,
-    "t": 1796696788,
+    "t": 1796697972,
     "buy": {
      "site": "polymarket",
      "yes": 37.0,
@@ -847,7 +858,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -2.1,
-    "t": 1796696787,
+    "t": 1796697971,
     "buy": {
      "site": "polymarket",
      "yes": 7.0,
@@ -917,7 +928,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.8,
-    "t": 1796696788,
+    "t": 1796697972,
     "buy": {
      "site": "polymarket",
      "yes": 10.0,
@@ -959,13 +970,13 @@
    },
    "volumes": {
     "alpha": 578,
-    "polymarket": 4812887,
-    "kalshi": 15401101
+    "polymarket": 4815876,
+    "kalshi": 15410528
    },
    "volumes24": {
     "alpha": 72,
-    "polymarket": 354640,
-    "kalshi": 1044548
+    "polymarket": 354731,
+    "kalshi": 1028437
    },
    "raw": 3.3,
    "fees": 1.1,
@@ -990,7 +1001,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.5,
-    "t": 1796696788,
+    "t": 1796697972,
     "buy": {
      "site": "alpha",
      "yes": 15.4,
@@ -1045,13 +1056,13 @@
    "prices": {
     "polymarket": 95.8,
     "kalshi": null,
-    "alpha": 96.3
+    "alpha": 96.4
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/next-israeli-government-formed-by",
     "polymarket": "https://polymarket.com/event/next-israeli-government-formed-by"
    },
-   "diff": 0.5,
+   "diff": 0.6,
    "vol24": 1070
   },
   {
@@ -1069,6 +1080,22 @@
    },
    "diff": 0.3,
    "vol24": 205
+  },
+  {
+   "title": "Which AI companies get a credit downgrade before 2028?",
+   "outcome": "NVIDIA",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 76.5,
+    "kalshi": null,
+    "alpha": 91.2
+   },
+   "urls": {
+    "alpha": "https://www.alphaarcade.com/market/which-ai-companies-get-a-credit-downgrade-before-2028",
+    "polymarket": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028"
+   },
+   "diff": 14.7,
+   "vol24": 128
   },
   {
    "title": "Will GameStop acquire eBay?",
