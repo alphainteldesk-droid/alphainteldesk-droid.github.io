@@ -369,6 +369,9 @@ def build(prev=None):
     """Returns the BONDS block (warroom.py stores it in warroom.json under "bonds"; warroom.json is already published)."""
     prev = prev or {}
     r, src = {}, []
+    # Dec 8: FRED times out from GitHub on every run (45 s wasted each time). After a timeout, skip it for 12 hours.
+    if time.time() - (prev.get("fred_fail_at") or 0) < 12 * 3600:
+        FRED_OK[0] = False
     try:
         h = history(prev)
     except Exception as err:
@@ -379,11 +382,6 @@ def build(prev=None):
             r[key] = fred(ser)[-200:]
         except Exception as err:
             print("  Bonds: FRED", ser, "failed:", err)
-    if not r.get("d10"):
-        try:
-            r["d10"] = yahoo_hist("^TNX", "6mo", "1d")
-        except Exception as err:
-            print("  Bonds:", err)
     tr = []
     if not r.get("c2"):
         for name, fn in (("Treasury month files", treasury_months), ("Treasury year files", treasury)):
@@ -410,13 +408,20 @@ def build(prev=None):
         print("  Bonds: CNBC", live)
     except Exception as err:
         print("  Bonds: CNBC failed:", err)
-    q10, qm = yahoo("^TNX"), yahoo("^MOVE")
+    # Dec 8: Yahoo answers 429 to GitHub on every run; only ask it when CNBC didn't give us the number
+    q10 = None if live.get("US10Y") else yahoo("^TNX")
+    qm = None if (live.get(".MOVE") or live.get("MOVE")) else yahoo("^MOVE")
     if live.get("US10Y"):
         q10 = q10 or {"v": round(live["US10Y"], 3), "t": int(time.time())}
     if not qm and (live.get(".MOVE") or live.get("MOVE")):
         qm = {"v": live.get(".MOVE") or live.get("MOVE"), "t": int(time.time())}
     if not r.get("d10") and tr:                       # Treasury's own 10-year series when Yahoo is busy
         r["d10"] = [(d, y10) for d, _, _, y10 in tr]
+    if not r.get("d10"):                               # Dec 8: Yahoo only after Treasury's own files (Yahoo 429s GitHub)
+        try:
+            r["d10"] = yahoo_hist("^TNX", "6mo", "1d")
+        except Exception as err:
+            print("  Bonds:", err)
     if not r.get("d10"):
         try:
             r["d10"] = stooq("10usy.b")
@@ -466,7 +471,9 @@ def build(prev=None):
             read["chg30"], read["chg30_note"] = round(now10 - base, 2), "vs last month's average"
     z, why = zone(read)
     out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "zone": z, "why": why, "now": read, "own10": own,
-           "hist": h, "events": [], "analogs": None, "markets": markets(),
+           "hist": h, "events": [],
+           "fred_fail_at": (prev.get("fred_fail_at") if not FRED_OK[0] and prev.get("fred_fail_at") and time.time() - prev["fred_fail_at"] < 12 * 3600
+                            else (time.time() if not FRED_OK[0] else None)), "analogs": None, "markets": markets(),
            "sources": "History: " + (h.get("note") or "") + " Recessions: NBER. Curve: Federal Reserve (FRED) or US Treasury daily yield curve. "
                       "Live yields and MOVE index: CNBC / Yahoo Finance (delayed). Markets: Alpha Arcade, Polymarket, Kalshi."}
     yl, recm = unpack(h) if h.get("v") else ([], [])

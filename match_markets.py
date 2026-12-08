@@ -759,6 +759,9 @@ SOURCES = [
     ("S&P Global", "data", r"s&p global"), ("Satoshi Index", "crypto", r"satoshi index"),
     ("Green Party (England & Wales)", "gov", r"green party of england"),
     ("Stablecoin issuers", "crypto", r"resolution source:[^.]*\b(?:tether|usdc|circle)\b"),
+    # Dec 8 (grade check Dec 7, James approved): Epoch AI benchmarks; EU named as the resolution source
+    ("Epoch AI", "data", r"epoch ai\b|epoch\.ai|epochai\.org"),
+    ("European Union", "gov", r"resolution source:[^.]*\b(?:eu|european union|european commission)\b"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}

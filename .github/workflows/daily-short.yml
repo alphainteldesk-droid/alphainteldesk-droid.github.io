@@ -53,4 +53,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add short_state.json
-          git diff --cached --quiet || (git commit -m "Daily Short: featured markets" && git pull --rebase -X theirs -q && git push)
+          git diff --cached --quiet || (git commit -m "Daily Short: featured markets" && for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push && break; sleep $((i*7)); done)   # Dec 8: retry; the Dec 7 save lost a push race

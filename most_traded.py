@@ -1,6 +1,6 @@
 """Most traded today (Nov 24, 2026, James): the 10 busiest non-sports markets on Polymarket and Kalshi by 24 h volume.
 Alpha Arcade's list (Dec 6) is built here too, with a true 24 h volume (see alpha_tot below). Writes most_traded.json; refreshes at most every 50 min."""
-import json, re, time, urllib.parse, urllib.request
+import gzip, json, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 NOW = time.time()
@@ -13,8 +13,13 @@ SPORTS = re.compile(r"\b(nfl|nba|wnba|nhl|mlb|mls|ncaa\w*|ufc|epl|premier league
 def get(url, timeout=30, tries=3):
     for t in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return json.loads(r.read())
+            # Dec 8: Polymarket refuses /events lists over 50 unless we accept gzip (HTTP 406); same headers as polyapi.py
+            h = dict(UA, **{"Accept": "application/json", "Accept-Encoding": "gzip"}) if "polymarket.com" in url else UA
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+                body = r.read()
+                if body[:2] == b"\x1f\x8b":
+                    body = gzip.decompress(body)
+                return json.loads(body)
         except Exception as e:
             # Dec 6: Kalshi answers 429 when the matcher has just paged it; wait and retry instead of stopping
             if "429" in str(e) and t < tries - 1:
