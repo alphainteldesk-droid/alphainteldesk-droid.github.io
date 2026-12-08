@@ -219,6 +219,11 @@
   }
   .xt thead th { vertical-align:top; }   /* Nov 15 (James): header labels level; "after fees" sits underneath */
   .th-sub { display:block; font-size:.85em; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.9; }   /* Nov 15 (James) */
+  /* Dec 8 (James): every row tag looks the same: one font, one size, one outline, one colour (the site's amber) */
+  .chp, .chp.hi, .wch, .sty, .slp, .twn, .gkl dt .tg { display:inline-flex; align-items:center; gap:5px; font:700 .72rem "Space Grotesk",system-ui,sans-serif !important;
+    letter-spacing:.04em; color:var(--amber) !important; background:rgba(255,179,71,.08) !important; border:1px solid rgba(255,179,71,.55) !important;
+    border-radius:6px; padding:2px 7px; white-space:nowrap; line-height:1.3; }
+  .chp .fl { font-weight:700; } .chp small { font:500 .72rem "Space Grotesk",system-ui,sans-serif; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/expiry-returns.html">
 <meta property="og:type" content="website">
@@ -274,7 +279,7 @@
     <a href="#exit-qa">How it works</a></div>
   <div class="gkey gk-list"><b>ON EACH ROW</b>   <!-- Dec 8 (James): one line per tag, not a paragraph -->
     <dl class="gkl">
-      <dt><b>EXIT bar</b></dt><dd>How much you could sell back right now: giving up 2¢ or less (bright part), 5¢ or less (faint part).</dd>
+      <dt><span class="tg">EXIT BAR</span></dt><dd>How much you could sell back right now: giving up 2¢ or less (bright part), 5¢ or less (faint part).</dd>
       <dt><span class="chp">⚠ THIN CUSHION</span></dt><dd>Not much room before this bet is in trouble.</dd>
       <dt><span class="chp">↓ SLIDING</span></dt><dd>The price is falling (the mini-chart shows the last 2 days).</dd>
       <dt><span class="wch">⚑ EXIT WATCH</span></dt><dd>Something changed since we listed it (price, cushion or buyers): a reason to take another look.</dd>
