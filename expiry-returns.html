@@ -188,6 +188,13 @@
          border:1px solid rgba(255,179,71,.45); background:rgba(255,179,71,.08); border-radius:4px; padding:1px 7px 1px 5px; }
   .chp svg { display:block; } .chp small { color:var(--muted); font-weight:500; } .chp, .eg { white-space:nowrap; } .xm .dz-sh { margin:0; }
   .gkey .chp { cursor:default; margin-right:4px; }
+  /* Dec 8 (James): the row key as a list, one tag per line */
+  .gk-list { display:block; } .gk-list > b { display:block; margin-bottom:8px; }
+  .gkl { display:grid; grid-template-columns:max-content 1fr; gap:7px 14px; margin:0; align-items:center; }
+  .gkl dt { margin:0; } .gkl dd { margin:0; font-size:.82rem; color:var(--muted); line-height:1.4; } .gkl dt b { font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--text); }
+  .gkl dt span { cursor:default; }
+  .gkl-l { margin:10px 0 0; font-size:.8rem; } .gkl-l a { margin:0 !important; }
+  @media (max-width:640px) { .gkl { grid-template-columns:1fr; gap:2px 0; } .gkl dd { margin-bottom:8px; } }
   /* Nov 27 (James): grade v2 extras: flip risk tag (replaces CHOPPY), same-story chip, break-even line */
   .chp.hi { color:#ff6b6b; } .chp .fl { font-weight:800; letter-spacing:.04em; }
   /* Dec 8 (James): two warnings that must stand out: price slipping since we listed it, and another market pricing it lower */
@@ -265,8 +272,17 @@
     <span><span class="xg d">D</span>risky</span>
     <span class="gk-why">= <b>Rules</b> (how the result is decided) + <b>Cushion</b> (how much room the price has before this bet is in trouble) + <b>Story</b> (does one news headline decide it?). How easily you can sell back is the <b>EXIT</b> bar, shown separately. Tap any grade for details.</span>
     <a href="#exit-qa">How it works</a></div>
-  <div class="gkey"><b>ON EACH ROW</b>
-    <span class="gk-why"><b>EXIT bar</b> = how much you could sell back right now, giving up 2¢ or less (bright) and 5¢ or less (faint). <span class="chp">⚠ THIN CUSHION</span> = not much room before this bet is in trouble; <b>↓ SLIDING</b> = it's falling (mini-chart = last 2 days). <span class="wch">⚑ EXIT WATCH</span> = something changed since we listed it (price, cushion or buyers): a reason to take another look. <span class="sty">SAME STORY +2</span> = other contracts ride on the same news; we list only the best one. <span class="slp">▼ SLIPPING</span> = down 5¢+ since we listed it: the market is moving against this side. <span class="twn">CHEAPER ON …</span> = another site sells the same side 5¢+ cheaper: traders there think it's less likely, an early warning this price may drop. <a href="#warn-qa" style="margin:0">What these mean</a> <a href="#chop-qa" style="margin:0">More</a></span></div>
+  <div class="gkey gk-list"><b>ON EACH ROW</b>   <!-- Dec 8 (James): one line per tag, not a paragraph -->
+    <dl class="gkl">
+      <dt><b>EXIT bar</b></dt><dd>How much you could sell back right now: giving up 2¢ or less (bright part), 5¢ or less (faint part).</dd>
+      <dt><span class="chp">⚠ THIN CUSHION</span></dt><dd>Not much room before this bet is in trouble.</dd>
+      <dt><span class="chp">↓ SLIDING</span></dt><dd>The price is falling (the mini-chart shows the last 2 days).</dd>
+      <dt><span class="wch">⚑ EXIT WATCH</span></dt><dd>Something changed since we listed it (price, cushion or buyers): a reason to take another look.</dd>
+      <dt><span class="sty">SAME STORY +2</span></dt><dd>Other contracts ride on the same news. We list only the best one.</dd>
+      <dt><span class="slp">▼ SLIPPING</span></dt><dd>Down 5¢ or more since we listed it: the market is moving against this side.</dd>
+      <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper: traders there think it's less likely. An early warning this price may drop.</dd>
+    </dl>
+    <p class="gkl-l"><a href="#warn-qa">What the warnings mean</a> · <a href="#chop-qa">More on EXIT, cushion and stories</a></p></div>
   <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>MARKET</th><th>SIDE</th><th>PRICE NOW</th><th title="After fees, if it resolves this way">RETURN IF RIGHT <span class="th-sub">after fees</span></th><th title="Rules + Cushion + Story, combined. Tap a grade for details.">DZ GRADE <span class="th-sub">tap for details</span></th><th>CLOSES</th></tr></thead>
     <tbody id="x-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
   <div class="x-more" id="x-more" hidden><button type="button" aria-expanded="false"></button></div>
