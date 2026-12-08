@@ -155,11 +155,11 @@ def story_part(r):
     A = a measured number or a scheduled official release, C = rides on a named news story. -> (letter, name, text)."""
     names = sorted(story_tokens(r))
     if market_type(r)[1] in ("Scheduled official number", "Measured average") or SCORE.search(r.get("title") or ""):
-        return "A", "", "settled on a measured number or a scheduled official release, not on a headline"
+        return "A", "", "settled on a measured number or an official release, so no single headline can flip it"
     if not names:
-        return "A", "", "settled on a measured number, with no single person, company or country in the news deciding it"
+        return "A", "", "no single person, company or country in the news decides it, so one headline is unlikely to flip it"
     nm = " / ".join(names[:2])
-    return "C", nm, "rides on a news story (%s): one headline can flip it, so it needs more cushion than its price suggests" % nm
+    return "C", nm, "tied to a story in the news (%s): one headline can flip it overnight, so it needs more cushion than its price suggests" % nm
 
 
 # ---------------------------------------------------------------- the grade
