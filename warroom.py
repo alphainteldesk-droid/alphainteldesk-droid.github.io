@@ -168,7 +168,20 @@ PLACES = [
     ("Mexico", 23, -102, "mexico, mexican, cartel, cartels, sinaloa, cjng"),
     ("Colombia & Ecuador", 2, -76, "colombia, colombian, ecuador, ecuadorian, farc"),
 ] + [tuple(x) for x in CFG.get("places") or []]
-IGNORE = CFG.get("ignore", "")
+# Dec 8 (James, heat-map text audit): searches that contain a war word but aren't conflict. Found Dec 4-8: "звёздные войны"
+# (Star Wars, Russia), "bono de guerra" (Venezuela's government cash payment), "太平洋戦争" (the Pacific War, trending for
+# the Pearl Harbor anniversary), "مسيرة الاتحاد" (UAE National Day "Union March"; مسيرة also means drone), "بيرلا حرب"
+# (a person: Harb = war), "lebanon debate". Films/TV/games, history and anniversaries, parades and national days,
+# government payments. Never counts anywhere (searches, headlines, emerging dots, markets). Config "ignore" adds more.
+NOISE_WORDS = ("star wars, звёздные войны, звездные войны, зоряні війни, guerra de las galaxias, war thunder, warzone, call of duty, "
+               "battlefield 6, world of tanks, warhammer, game of thrones, war machine movie, movie, film, trailer, netflix, box office, "
+               "película, pelicula, serie, telenovela, season, episode, album, song, concert, фильм, сериал, премьера, مسلسل, فيلم, "
+               "סרט, סדרה, 映画, ドラマ, アニメ, 영화, 드라마, 電影, 电影, "
+               "anniversary, aniversario, годовщина, річниця, ذكرى, 周年, pearl harbor, 真珠湾, 太平洋戦争, world war ii, world war 2, "
+               "wwii, ww2, second world war, вторая мировая, друга світова, 1941, d-day, remembrance, veterans day, "
+               "national day, union march, مسيرة الاتحاد, اليوم الوطني, عيد الاتحاد, parade, desfile, парад, "
+               "bono de guerra, bono, perla harb, بيرلا حرب, debate")
+IGNORE = NOISE_WORDS + "".join(", " + w for w in (CFG.get("ignore") or "").split(",") if w.strip())
 
 
 def is_sport(text):
@@ -378,7 +391,8 @@ if SLOW:
 
 # ---------------------------------------------------------------- 4. Conflict Radar headlines (every run)
 radar_items = (load("desk.json", {}) or {}).get("conflict") or []
-radar = {h["id"]: [c for c in radar_items if hit(c.get("title"), h) and not peace_only(c.get("title"))] for h in HOTSPOTS}   # Nov 27: talks/deals don't count
+radar = {h["id"]: [c for c in radar_items if hit(c.get("title"), h) and not peace_only(c.get("title"))
+                   and not is_sport(c.get("title"))] for h in HOTSPOTS}   # Nov 27: talks/deals don't count; Dec 8: nor sport
 
 # ---------------------------------------------------------------- 5. markets (every run)
 movers = (load("movers.json", {}) or {}).get("movers") or []

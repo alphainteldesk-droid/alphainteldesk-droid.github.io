@@ -56,6 +56,20 @@ def is_local(hid, dom, translated):
     return any(dom == e or dom.endswith("." + e) or dom.endswith(e) and "." in e for e in ends)
 
 
+# Dec 8 (James, heat-map text audit): GDELT tags some ordinary local stories as conflict events (a bus hitting an elephant,
+# a grass fire, a tourist fare row, a children's books feature). The local-press list skips paper sections and story
+# slugs that are plainly not conflict. Display only: the event COUNT is untouched (it's read against each area's own normal).
+NOISE_SECTION = re.compile(r"/(culture|culture-desk|sports?|entertainment|lifestyle|life-style|travel|tourism|arts?|showbiz|"
+                           r"celebrit(?:y|ies)|fashion|food|recipes?|sci-tech|science|health|weather|horoscopes?|kpop|k-pop)(?:/|$)", re.I)
+NOISE_SLUG = re.compile(r"(?:^|[-_/])(elephants?|tourists?|picture-books?|festival|concert|film|movie|wedding|recipe|football|soccer|"
+                        r"basketball|baseball|volleyball|marathon|beauty-pageant|lottery|grass-fire|horoscope)(?:[-_/.]|$)", re.I)
+
+
+def noise_url(u):
+    path = re.sub(r"^https?://[^/]+", "", u or "")
+    return bool(NOISE_SECTION.search(path) or NOISE_SLUG.search(path))
+
+
 def is_state(dom):
     return any(s in dom for s in STATE)
 
@@ -99,7 +113,7 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
                 if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
                     out[h["id"]] += 1          # but they still show, labelled, in the local press list
                 if keep_local is not None:
-                    if dom and is_local(h["id"], dom, translated):
+                    if dom and is_local(h["id"], dom, translated) and not noise_url(f[5]):
                         try:
                             arts = int(f[1] or 0)
                         except ValueError:
@@ -181,7 +195,7 @@ def run(state, hotspots, now, get):
         for x in sorted(st["local"][hid], key=lambda x: (-x["t"], -x["n"])):
             if per.get(x["d"], 0) >= 2:                 # Nov 29: at most 2 reports per outlet, so the list stays varied
                 continue
-            if x["u"] in seen or now - x["t"] > 36 * 3600 or not is_local(hid, x["d"], x.get("tr")):   # Nov 29: re-check saved ones
+            if x["u"] in seen or now - x["t"] > 36 * 3600 or not is_local(hid, x["d"], x.get("tr")) or noise_url(x["u"]):   # Nov 29: re-check saved ones; Dec 8: noise
                 continue
             seen.add(x["u"])
             per[x["d"]] = per.get(x["d"], 0) + 1
