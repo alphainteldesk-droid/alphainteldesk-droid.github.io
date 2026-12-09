@@ -1,8 +1,89 @@
 {
- "updated": "2026-12-09T04:31:45Z",
+ "updated": "2026-12-09T04:51:48Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "gaps": [
+  {
+   "title": "TIME Person of the Year 2026",
+   "outcome": "Scott Colom",
+   "close": "2027-07-01T03:59:00Z",
+   "prices": {
+    "polymarket": 18.5,
+    "kalshi": null,
+    "alpha": 15.3
+   },
+   "low": {
+    "site": "alpha",
+    "name": "Alpha Arcade",
+    "price": 15.3,
+    "url": "https://www.alphaarcade.com/market/time-person-of-the-year-2026"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 18.5,
+    "url": "https://polymarket.com/event/time-person-of-the-year-2026"
+   },
+   "urls": {
+    "alpha": "https://www.alphaarcade.com/market/time-person-of-the-year-2026",
+    "polymarket": "https://polymarket.com/event/time-person-of-the-year-2026",
+    "kalshi": "https://kalshi.com/markets/kxtime"
+   },
+   "volumes": {
+    "alpha": 652,
+    "polymarket": 5396024,
+    "kalshi": 17350821
+   },
+   "volumes24": {
+    "alpha": 175,
+    "polymarket": 565725,
+    "kalshi": 1784334
+   },
+   "raw": 3.2,
+   "fees": 1.1,
+   "net": 2.1,
+   "all3": false,
+   "fee_low": 0.91,
+   "fee_high": 0.15,
+   "fair": 18.5,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "TIME"
+    ],
+    "void": "none",
+    "twin": true
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.01,
+   "category": "Culture",
+   "fill": {
+    "usd": 195,
+    "shares": 200,
+    "exec": 1.5,
+    "t": 1796791918,
+    "buy": {
+     "site": "alpha",
+     "yes": 15.4,
+     "fee": 0.91
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 82.0,
+     "fee": 0.15
+    },
+    "avg": 1.4,
+    "profit": 3,
+    "ladder": [
+     [
+      100,
+      1.5
+     ]
+    ]
+   },
+   "chg": {}
+  },
   {
    "title": "Jensen Huang out as NVIDIA CEO again by...?",
    "outcome": "December 31, 2027",
@@ -10,13 +91,13 @@
    "prices": {
     "polymarket": 51.0,
     "kalshi": 59.5,
-    "alpha": 51.0
+    "alpha": 51.8
    },
    "low": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
+    "site": "polymarket",
+    "name": "Polymarket",
     "price": 51.0,
-    "url": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by"
+    "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt"
    },
    "high": {
     "site": "kalshi",
@@ -31,49 +112,50 @@
    },
    "volumes": {
     "alpha": 3189,
-    "polymarket": 4925492,
-    "kalshi": 2571479
+    "polymarket": 4925576,
+    "kalshi": 2571589
    },
    "volumes24": {
     "alpha": 1262,
-    "polymarket": 289890,
-    "kalshi": 257977
+    "polymarket": 290122,
+    "kalshi": 243709
    },
    "raw": 8.5,
-   "fees": 3.4,
-   "net": 5.1,
+   "fees": 2.9,
+   "net": 5.6,
    "all3": true,
-   "fee_low": 1.75,
+   "fee_low": 1.25,
    "fee_high": 1.69,
    "fair": 53.0,
    "grade": "B",
    "fine": {
     "src": "unknown",
     "srcs": [
-     "Bloomberg"
+     "Bloomberg",
+     "Credible reporting"
     ],
     "void": "none"
    },
-   "rate_low": 0.07,
+   "rate_low": 0.05,
    "rate_high": 0.07,
    "category": "Tech",
    "fill": {
-    "usd": 306,
-    "shares": 330,
+    "usd": 1508,
+    "shares": 1595,
     "exec": 4.1,
-    "t": 1796790710,
+    "t": 1796791913,
     "buy": {
-     "site": "alpha",
-     "yes": 51.5,
-     "fee": 1.75
+     "site": "polymarket",
+     "yes": 52.0,
+     "fee": 1.25
     },
     "sell": {
      "site": "kalshi",
      "no": 41.0,
      "fee": 1.69
     },
-    "avg": 4.0,
-    "profit": 13,
+    "avg": 2.5,
+    "profit": 40,
     "ladder": [
      [
       100,
@@ -82,10 +164,20 @@
      [
       250,
       4.1
+     ],
+     [
+      500,
+      4.0
+     ],
+     [
+      1000,
+      3.2
      ]
     ]
    },
-   "chg": {}
+   "chg": {
+    "alpha": 0.8
+   }
   },
   {
    "title": "US-Iran Nuclear Deal by\u2026?",
@@ -118,7 +210,7 @@
    },
    "volumes24": {
     "polymarket": 13126,
-    "kalshi": 6236
+    "kalshi": 6254
    },
    "raw": 17.5,
    "fees": 1.2,
@@ -142,10 +234,10 @@
    "rate_high": 0.0,
    "category": "Iran",
    "fill": {
-    "usd": 700,
-    "shares": 791,
+    "usd": 704,
+    "shares": 796,
     "exec": 12.8,
-    "t": 1796790711,
+    "t": 1796791913,
     "buy": {
      "site": "kalshi",
      "yes": 23.0,
@@ -157,7 +249,7 @@
      "fee": 0.0
     },
     "avg": 10.2,
-    "profit": 81,
+    "profit": 82,
     "ladder": [
      [
       100,
@@ -230,7 +322,7 @@
     "usd": 57,
     "shares": 61,
     "exec": 4.8,
-    "t": 1796790712,
+    "t": 1796791914,
     "buy": {
      "site": "polymarket",
      "yes": 13.0,
@@ -249,23 +341,23 @@
   },
   {
    "title": "Who will leave Trump Administration before 2028?",
-   "outcome": "Howard Lutnick",
+   "outcome": "Kash Patel",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 68.0,
-    "kalshi": 78.5,
+    "polymarket": 40.0,
+    "kalshi": 51.0,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 68.0,
+    "price": 40.0,
     "url": "https://polymarket.com/event/who-will-leave-trump-administration-before-2028"
    },
    "high": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 78.5,
+    "price": 51.0,
     "url": "https://kalshi.com/markets/kxtrumpadminleave"
    },
    "urls": {
@@ -274,19 +366,19 @@
    },
    "volumes": {
     "polymarket": 65956,
-    "kalshi": 41263
+    "kalshi": 41486
    },
    "volumes24": {
     "polymarket": 748,
-    "kalshi": 1393
+    "kalshi": 1616
    },
-   "raw": 10.5,
-   "fees": 1.4,
-   "net": 9.1,
+   "raw": 11.0,
+   "fees": 2.0,
+   "net": 9.0,
    "all3": false,
-   "fee_low": 0.22,
-   "fee_high": 1.18,
-   "fair": 71.5,
+   "fee_low": 0.24,
+   "fee_high": 1.75,
+   "fair": 42.7,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -299,26 +391,26 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 174,
-    "shares": 180,
-    "exec": 3.4,
-    "t": 1796790712,
+    "usd": 145,
+    "shares": 150,
+    "exec": 3.0,
+    "t": 1796791914,
     "buy": {
      "site": "polymarket",
-     "yes": 69.0,
-     "fee": 0.21
+     "yes": 41.0,
+     "fee": 0.24
     },
     "sell": {
      "site": "kalshi",
-     "no": 26.0,
-     "fee": 1.35
+     "no": 54.0,
+     "fee": 1.74
     },
-    "avg": 1.5,
-    "profit": 3,
+    "avg": 1.2,
+    "profit": 2,
     "ladder": [
      [
       100,
-      1.6
+      1.2
      ]
     ]
    },
@@ -351,11 +443,11 @@
    },
    "volumes": {
     "polymarket": 1121181,
-    "kalshi": 974194
+    "kalshi": 974229
    },
    "volumes24": {
     "polymarket": 42420,
-    "kalshi": 63851
+    "kalshi": 63755
    },
    "raw": 9.5,
    "fees": 2.0,
@@ -379,10 +471,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 2652,
-    "shares": 2797,
+    "usd": 2700,
+    "shares": 2849,
     "exec": 6.0,
-    "t": 1796790712,
+    "t": 1796791915,
     "buy": {
      "site": "polymarket",
      "yes": 48.0,
@@ -394,7 +486,7 @@
      "fee": 1.72
     },
     "avg": 3.2,
-    "profit": 90,
+    "profit": 92,
     "ladder": [
      [
       100,
@@ -414,7 +506,7 @@
      ],
      [
       2500,
-      3.3
+      3.4
      ]
     ]
    },
@@ -447,11 +539,11 @@
    },
    "volumes": {
     "polymarket": 1108869,
-    "kalshi": 343720
+    "kalshi": 343722
    },
    "volumes24": {
     "polymarket": 4008,
-    "kalshi": 3748
+    "kalshi": 3752
    },
    "raw": 7.5,
    "fees": 1.5,
@@ -475,10 +567,10 @@
    "rate_high": 0.07,
    "category": "Trump",
    "fill": {
-    "usd": 689,
-    "shares": 718,
+    "usd": 749,
+    "shares": 782,
     "exec": 4.6,
-    "t": 1796790712,
+    "t": 1796791915,
     "buy": {
      "site": "polymarket",
      "yes": 18.0,
@@ -489,26 +581,24 @@
      "no": 76.0,
      "fee": 1.28
     },
-    "avg": 2.7,
-    "profit": 19,
+    "avg": 2.8,
+    "profit": 22,
     "ladder": [
      [
       100,
-      3.6
+      4.6
      ],
      [
       250,
-      3.0
+      4.6
      ],
      [
       500,
-      2.8
+      3.4
      ]
     ]
    },
-   "chg": {
-    "kalshi": 0.5
-   }
+   "chg": {}
   },
   {
    "title": "Anthropic announces a Millennium Prize solution by...?",
@@ -536,12 +626,12 @@
     "kalshi": "https://kalshi.com/markets/kxanthropicmillennium"
    },
    "volumes": {
-    "polymarket": 271950,
+    "polymarket": 271960,
     "kalshi": 263374
    },
    "volumes24": {
     "polymarket": 8243,
-    "kalshi": 3645
+    "kalshi": 3389
    },
    "raw": 7.3,
    "fees": 1.6,
@@ -562,10 +652,10 @@
    "rate_high": 0.05,
    "category": "AI",
    "fill": {
-    "usd": 1238,
-    "shares": 1293,
+    "usd": 1013,
+    "shares": 1058,
     "exec": 4.5,
-    "t": 1796790713,
+    "t": 1796791915,
     "buy": {
      "site": "kalshi",
      "yes": 14.0,
@@ -577,11 +667,11 @@
      "fee": 0.8
     },
     "avg": 2.5,
-    "profit": 33,
+    "profit": 27,
     "ladder": [
      [
       100,
-      3.4
+      3.5
      ],
      [
       250,
@@ -589,173 +679,82 @@
      ],
      [
       500,
-      3.3
+      3.0
      ],
      [
       1000,
-      2.8
-     ]
-    ]
-   },
-   "chg": {
-    "kalshi": -0.5
-   }
-  },
-  {
-   "title": "\"Avengers: Doomsday\" Rotten Tomatoes Score?",
-   "outcome": "80+",
-   "close": "2026-12-21T23:59:00Z",
-   "prices": {
-    "polymarket": 51.5,
-    "kalshi": 44.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 44.5,
-    "url": "https://kalshi.com/markets/kxrt"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 51.5,
-    "url": "https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221",
-    "kalshi": "https://kalshi.com/markets/kxrt"
-   },
-   "volumes": {
-    "polymarket": 96075,
-    "kalshi": 3214597
-   },
-   "volumes24": {
-    "polymarket": 3748,
-    "kalshi": 125983
-   },
-   "raw": 7.0,
-   "fees": 2.0,
-   "net": 5.0,
-   "all3": false,
-   "fee_low": 1.73,
-   "fee_high": 0.25,
-   "fair": 44.9,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Rotten Tomatoes"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "Movies",
-   "fill": {
-    "usd": 141,
-    "shares": 146,
-    "exec": 2.0,
-    "t": 1796790713,
-    "buy": {
-     "site": "kalshi",
-     "yes": 45.0,
-     "fee": 1.73
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 51.0,
-     "fee": 0.25
-    },
-    "avg": 1.6,
-    "profit": 2,
-    "ladder": [
-     [
-      100,
-      1.8
+      2.5
      ]
     ]
    },
    "chg": {}
   },
   {
-   "title": "TIME Person of the Year 2026",
-   "outcome": "Scott Colom",
-   "close": "2027-07-01T03:59:00Z",
+   "title": "Argentina Presidential Election First Round Winner",
+   "outcome": "Axel Kicillof",
+   "close": "2027-10-25T03:59:00Z",
    "prices": {
-    "polymarket": 18.5,
-    "kalshi": null,
-    "alpha": 15.3
+    "polymarket": 26.5,
+    "kalshi": 19.0,
+    "alpha": null
    },
    "low": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
-    "price": 15.3,
-    "url": "https://www.alphaarcade.com/market/time-person-of-the-year-2026"
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 19.0,
+    "url": "https://kalshi.com/markets/kxargentinapres1r"
    },
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 18.5,
-    "url": "https://polymarket.com/event/time-person-of-the-year-2026"
+    "price": 26.5,
+    "url": "https://polymarket.com/event/argentina-presidential-election-first-round-winner"
    },
    "urls": {
-    "alpha": "https://www.alphaarcade.com/market/time-person-of-the-year-2026",
-    "polymarket": "https://polymarket.com/event/time-person-of-the-year-2026",
-    "kalshi": "https://kalshi.com/markets/kxtime"
+    "polymarket": "https://polymarket.com/event/argentina-presidential-election-first-round-winner",
+    "kalshi": "https://kalshi.com/markets/kxargentinapres1r"
    },
    "volumes": {
-    "alpha": 652,
-    "polymarket": 5360812,
-    "kalshi": 17349318
+    "polymarket": 24684,
+    "kalshi": 24778
    },
    "volumes24": {
-    "alpha": 175,
-    "polymarket": 531560,
-    "kalshi": 1792024
+    "polymarket": 250,
+    "kalshi": 30
    },
-   "raw": 3.2,
-   "fees": 1.1,
-   "net": 2.1,
+   "raw": 7.5,
+   "fees": 2.1,
+   "net": 5.4,
    "all3": false,
-   "fee_low": 0.91,
-   "fee_high": 0.15,
-   "fair": 18.5,
+   "fee_low": 1.08,
+   "fee_high": 0.97,
+   "fair": 25.3,
    "grade": "A",
    "fine": {
     "src": "match",
     "srcs": [
-     "TIME"
+     "Election authority"
     ],
-    "void": "none",
-    "twin": true
+    "void": "none"
    },
    "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "Culture",
+   "rate_high": 0.05,
+   "category": "Politics",
    "fill": {
-    "usd": 195,
-    "shares": 200,
-    "exec": 1.5,
-    "t": 1796790715,
+    "usd": 0,
+    "shares": 0,
+    "exec": -2.1,
+    "t": 1796791916,
     "buy": {
-     "site": "alpha",
-     "yes": 15.4,
-     "fee": 0.91
+     "site": "kalshi",
+     "yes": 22.0,
+     "fee": 1.2
     },
     "sell": {
      "site": "polymarket",
-     "no": 82.0,
-     "fee": 0.15
-    },
-    "avg": 1.4,
-    "profit": 3,
-    "ladder": [
-     [
-      100,
-      1.5
-     ]
-    ]
+     "no": 78.0,
+     "fee": 0.86
+    }
    },
    "chg": {}
   },
@@ -785,11 +784,11 @@
     "kalshi": "https://kalshi.com/markets/kxipoopenai"
    },
    "volumes": {
-    "polymarket": 3220401,
+    "polymarket": 3220418,
     "kalshi": 376103
    },
    "volumes24": {
-    "polymarket": 682,
+    "polymarket": 581,
     "kalshi": 718
    },
    "raw": 7.0,
@@ -817,7 +816,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.4,
-    "t": 1796790713,
+    "t": 1796791916,
     "buy": {
      "site": "polymarket",
      "yes": 29.0,
@@ -836,14 +835,14 @@
    "outcome": "Jacob Frey",
    "close": "2027-08-11T03:59:00Z",
    "prices": {
-    "polymarket": 3.4,
+    "polymarket": 3.2,
     "kalshi": 8.3,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 3.4,
+    "price": 3.2,
     "url": "https://polymarket.com/event/2027-minnesota-senate-democratic-nominee"
    },
    "high": {
@@ -861,16 +860,16 @@
     "kalshi": 11548
    },
    "volumes24": {
-    "polymarket": 88,
+    "polymarket": 48,
     "kalshi": 0
    },
-   "raw": 4.9,
+   "raw": 5.1,
    "fees": 0.7,
-   "net": 4.2,
+   "net": 4.4,
    "all3": false,
-   "fee_low": 0.16,
+   "fee_low": 0.15,
    "fee_high": 0.53,
-   "fair": 4.1,
+   "fair": 3.9,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -889,7 +888,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.9,
-    "t": 1796790714,
+    "t": 1796791917,
     "buy": {
      "site": "polymarket",
      "yes": 5.9,
@@ -899,78 +898,6 @@
      "site": "kalshi",
      "no": 94.3,
      "fee": 0.38
-    }
-   },
-   "chg": {}
-  },
-  {
-   "title": "Will Gavin Newsom announce Presidential run by...?",
-   "outcome": "December 31, 2026",
-   "close": "2027-07-01T03:59:00Z",
-   "prices": {
-    "polymarket": 7.1,
-    "kalshi": 3.4,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 3.4,
-    "url": "https://kalshi.com/markets/kxnewsomrun"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 7.1,
-    "url": "https://polymarket.com/event/will-gavin-newsom-announce-presidential-run-by"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/will-gavin-newsom-announce-presidential-run-by",
-    "kalshi": "https://kalshi.com/markets/kxnewsomrun"
-   },
-   "volumes": {
-    "polymarket": 127161,
-    "kalshi": 26844
-   },
-   "volumes24": {
-    "polymarket": 3289,
-    "kalshi": 60
-   },
-   "raw": 3.7,
-   "fees": 0.3,
-   "net": 3.4,
-   "all3": false,
-   "fee_low": 0.23,
-   "fee_high": 0.07,
-   "fair": 7.1,
-   "grade": "B",
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "AP",
-     "Bloomberg",
-     "CBS",
-     "CNN"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "US Election",
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": 0.7,
-    "t": 1796790714,
-    "buy": {
-     "site": "kalshi",
-     "yes": 4.7,
-     "fee": 0.31
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 94.2,
-     "fee": 0.05
     }
    },
    "chg": {}
@@ -1005,7 +932,7 @@
     "kalshi": 37240
    },
    "volumes24": {
-    "polymarket": 270,
+    "polymarket": 271,
     "kalshi": 3622
    },
    "raw": 4.5,
@@ -1031,7 +958,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.3,
-    "t": 1796790715,
+    "t": 1796791918,
     "buy": {
      "site": "polymarket",
      "yes": 12.0,
@@ -1041,6 +968,78 @@
      "site": "kalshi",
      "no": 88.0,
      "fee": 0.74
+    }
+   },
+   "chg": {}
+  },
+  {
+   "title": "Will a polynomial-time classical factoring algorithm be found by...?",
+   "outcome": "December 31, 2027",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 20.5,
+    "kalshi": 26.0,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 20.5,
+    "url": "https://polymarket.com/event/will-a-polynomial-time-classical-factoring-algorithm-be-found-byptptpt"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 26.0,
+    "url": "https://kalshi.com/markets/kxfactorp"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/will-a-polynomial-time-classical-factoring-algorithm-be-found-byptptpt",
+    "kalshi": "https://kalshi.com/markets/kxfactorp"
+   },
+   "volumes": {
+    "polymarket": 90964,
+    "kalshi": 55972
+   },
+   "volumes24": {
+    "polymarket": 9846,
+    "kalshi": 125
+   },
+   "raw": 5.5,
+   "fees": 2.2,
+   "net": 3.3,
+   "all3": false,
+   "fee_low": 0.81,
+   "fee_high": 1.35,
+   "fair": 21.3,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "AP",
+     "Bloomberg",
+     "New York Times",
+     "Reuters"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.05,
+   "rate_high": 0.07,
+   "category": "AI",
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": 0.9,
+    "t": 1796791918,
+    "buy": {
+     "site": "polymarket",
+     "yes": 21.0,
+     "fee": 0.83
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 76.0,
+     "fee": 1.28
     }
    },
    "chg": {}
@@ -1068,15 +1067,15 @@
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 32.5,
+    "polymarket": 28.5,
     "kalshi": null,
-    "alpha": 35.3
+    "alpha": 32.5
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/bitcoin-quantum-resistant-upgrade-2027",
     "polymarket": "https://polymarket.com/event/bitcoin-quantum-resistant-upgrade-implemented-in-2026"
    },
-   "diff": 2.8,
+   "diff": 4.0,
    "vol24": 2291
   },
   {
