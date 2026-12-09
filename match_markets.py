@@ -77,7 +77,8 @@ his her their another""".split())        # Nov 28: filler ("announce his campaig
 # place/scope words: "in the US" and worldwide are different markets
 SCOPE = set("""us usa uk america american global worldwide world international europe european eu
 canada china india japan russia mexico brazil france germany state states federal national
-conference byelection""".split())        # Dec 2: "AFC conference champion" is not the Super Bowl; a by-election is not a general election
+conference byelection emergency""".split())        # Dec 2: "AFC conference champion" is not the Super Bowl; a by-election is not a general election
+                                          # Dec 9: "Fed emergency rate cut" is not "Fed rate cut" (any cut)
 PROPS = set("""total totals spread over under handicap points goals corners cards half quarter set sets
 map maps rounds exact score btts both margin first anytime player props period periods inning innings
 place runner""".split())        # Nov 28: "4th place" / "runner-up" is not "who wins"
@@ -123,7 +124,8 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\bnfl\b"), " pro football "),                     # Dec 2: Polymarket/Kalshi now say "Pro Football"
            (re.compile(r"\b(afc|nfc)\s+(champion|championship)\b"), r" \1 conference \2 "),   # Dec 2: AFC title != Super Bowl
            (re.compile(r"\bprime minister of (\w+) after the (?:next|20\d\d) election\b"), r" next prime minister of \1 "),
-           (re.compile(r"\bby-elections?\b"), " byelection ")]             # Dec 2: kept apart from "election" via SCOPE
+           (re.compile(r"\bby-elections?\b"), " byelection "),             # Dec 2: kept apart from "election" via SCOPE
+           (re.compile(r"\bhow many fed rate cuts\b"), " number of rate cuts ")]   # Dec 9: = Kalshi "Number of rate cuts in 2026?"
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
 
 
@@ -854,7 +856,7 @@ def fine_print(ra, rb):
 
 _LEAD = {"will", "does", "do", "is", "are", "has", "have", "can", "did", "would", "could"}
 _NOSUBJ = {"the", "a", "an", "who", "which", "what", "when", "how", "next", "any", "us", "u.s.", "fed", "nfl", "nba", "nhl",
-           "mlb", "ufc", "epl", "cfb", "cbb"}
+           "mlb", "ufc", "epl", "cfb", "cbb", "ipo"}      # Dec 9: "Anthropic IPO ..." is about Anthropic, not "IPO"
 
 
 def subject(title):
