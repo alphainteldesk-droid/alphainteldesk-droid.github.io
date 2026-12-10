@@ -39,6 +39,14 @@
 
   /* Top bar */
   .tvtape { background:#05080d; border-bottom:1px solid var(--line); min-height:46px; overflow:hidden; }
+  /* Dec 10 (James): World Bar = one panel: clocks on top, thin divider, live tape underneath (same amber frame as every section) */
+  .worldbar { max-width:1400px; margin:14px auto 12px; border:2px solid var(--amber); border-radius:12px; overflow:hidden;
+    background:rgba(8,14,24,.6); box-shadow:0 0 22px rgba(255,179,71,.10), inset 0 0 22px rgba(255,179,71,.04), 0 8px 24px rgba(0,0,0,.25); }
+  .worldbar .livestrip { max-width:none; background:transparent; border-bottom:1px solid rgba(63,219,230,.18); }
+  .worldbar .tvtape { background:transparent; border-bottom:0; min-height:44px; }
+  @media (max-width:1440px) { .worldbar { margin-left:16px; margin-right:16px; } }
+  @media (max-width:640px) { .worldbar { margin:10px 8px; border-radius:10px; } }
+  @media (max-width:1179px) { .worldbar .livestrip .glb-c { justify-content:safe center; } }
   header { border-bottom: 1px solid var(--line); position: sticky; top: 0;
     background: rgba(11,20,32,.92); backdrop-filter: blur(8px); z-index: 10; }
   .bar { display: flex; align-items: center; justify-content: space-between;
@@ -1205,6 +1213,8 @@
 </script>
 <!-- Nov 22: globe strip (LA, St. Pete FL, NY, London, Rome, Dubai, Mumbai, Hong Kong, Tokyo, Sydney), clocks west to east on a curved horizon, DESK PULSE underneath -->
 <!-- Nov 14: live strip moved here from the hero: clocks, then DESK PULSE, then the ticker, so all three are in view together -->
+<!-- Dec 10 (James): "World Bar": clocks and the live tape in one amber-framed panel instead of two mismatched strips -->
+<div class="worldbar">
 <section class="livestrip glb" aria-label="World clocks and desk pulse">
   <svg class="glb-arc" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="g1" d="M0,82 Q500,-12 1000,82"/>
@@ -1266,6 +1276,8 @@
  {"proName":"NYSE:LOW","title":"LOWE'S"}],
  "showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"en"}
 </script></div></div>
+</div>
+</div>
 <!-- LATEST news line (Nov 10): BBC, CNBC, The Hill, NPR merged, market-relevant only, one headline at a time.
      Red BREAKING tag only for stories under 30 minutes old, LATEST otherwise. -->
 <div class="brkrow">
@@ -2283,14 +2295,22 @@ fetch('health.json?v=' + Date.now()).then(function (r) { return r.json(); }).the
     var icons = ['\uD83C\uDF11', '\uD83C\uDF12', '\uD83C\uDF13', '\uD83C\uDF14', '\uD83C\uDF15', '\uD83C\uDF16', '\uD83C\uDF17', '\uD83C\uDF18'];
     var names = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
     var k = Math.round(ph * 8) % 8, lit = Math.round((1 - Math.cos(2 * Math.PI * ph)) / 2 * 100);
-    moon.textContent = icons[k];
-    var w = box.clientWidth;
+    /* Dec 10 (James): drawn moon instead of the emoji: the new-moon emoji was a dark disc, invisible on the dark strip.
+       Outline always shows; lit part follows the real phase (waxing lit on the right, as seen from the north) */
+    var c = Math.cos(2 * Math.PI * ph), rx = (9 * Math.abs(c)).toFixed(2), wax = ph < 0.5, inner = (c > 0) === wax ? 0 : 1;
+    var lp = lit < 1 ? '' : lit > 99 ? '<circle cx="11" cy="11" r="9" fill="#eef2f7"/>' :
+      '<path fill="#eef2f7" d="M11,2 A9,9 0 0 ' + (wax ? 1 : 0) + ' 11,20 A' + rx + ',9 0 0 ' + (wax ? inner : 1 - inner) + ' 11,2Z"/>';
+    moon.innerHTML = '<svg viewBox="0 0 22 22" width="22" height="22"><circle cx="11" cy="11" r="9" fill="#1c2a3a" stroke="rgba(225,235,248,.75)" stroke-width="1.2"/>' + lp + '</svg>';
+    var w = box.clientWidth, pos = {};
     [[sun, sunLon], [moon, moonLon]].forEach(function (s) {
       var x = lonX(s[1]), y = 82 - 188 * x * (1 - x), flat = getComputedStyle(document.querySelector('.glb-arc')).display === 'none';
+      pos[s[0].id] = x * w;
       s[0].style.left = (x * w) + 'px'; s[0].style.top = (flat ? -23 : y - 58) + 'px';   /* Nov 28: flat horizon */
     });
+    var gap = pos['sky-moon'] - pos['sky-sun'], near = Math.abs(gap) < 28 || Math.abs(gap) > w - 28;
+    if (near) moon.style.left = (pos['sky-sun'] + (ph < 0.5 ? -28 : 28)) + 'px';   /* near new moon: sit beside the sun, not under it */
     sun.title = 'Sun: noon right under here now';
-    moon.title = 'Moon: ' + names[k] + ', ' + lit + '% lit';
+    moon.title = 'Moon: ' + names[k] + ', ' + lit + '% lit' + (near ? ' (rises and sets with the sun around now)' : '');
   }
   sky(); setInterval(sky, 60000); window.addEventListener('resize', sky);
   /* Nov 22: green dot = that city's main stock exchange is open now (regular hours; NYSE holidays listed, others not) */
