@@ -110,6 +110,23 @@ if NOW - (out.get("aaa") or {}).get("at", 0) > 20 * 3600:
     else:
         print("  GAS AAA via Kalshi: no settled value found")
 
+# Dec 10 (James): AAA still blocks GitHub, so the Chromebook (home connection) reads AAA's page once a day and pushes
+# aaa_home.json {"price", "for" (AAA's own "Price as of" date), "at"}. It is AAA's same-day number, so it beats
+# Kalshi's settlement (which is yesterday's). Used when it is newer than (or the same day as) what we already have.
+try:
+    hm = json.load(open("aaa_home.json"))
+    hday, hp = str(hm.get("for") or ""), float(hm.get("price") or 0)
+    have = max([x[0] for x in (out.get("aaa_hist") or [])] or [""])
+    if 1.5 < hp < 8 and re.match(r"\d{4}-\d{2}-\d{2}$", hday) and hday >= have and NOW - float(hm.get("at") or 0) < 36 * 3600:
+        out["aaa"] = {"at": NOW, "price": hp, "via": "aaa", "for": hday}
+        h = [x for x in (out.get("aaa_hist") or []) if x[0] != hday] + [[hday, hp]]
+        out["aaa_hist"] = h[-120:]
+        print("GAS AAA from the Chromebook (AAA's own page):", hp, "for", hday)
+except FileNotFoundError:
+    pass
+except Exception as e:
+    print("  GAS AAA home file unreadable:", str(e)[:80])
+
 # ---------------------------------------------------------------- 3. RBOB gasoline futures -> pump pressure (every run)
 d = get("https://query1.finance.yahoo.com/v8/finance/chart/RB%3DF?range=3mo&interval=1d")
 try:

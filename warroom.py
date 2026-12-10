@@ -515,6 +515,23 @@ if SLOW:
         choke[nm] = {"latest": rows[-1]["d"], "day": rows[-1]["n"], "ma7": ma7[-1], "normal30": n30[len(n30) // 2],
                      "normal90": n90[len(n90) // 2], "tk7": round(sum(tk) / len(tk), 1) if tk else None,
                      "series": [[r["d"], r["n"], m, r.get("tk")] for r, m in zip(rows[-60:], ma7[-60:])]}
+    # Dec 10 (James): backup for Hormuz. straits.live republishes PortWatch's daily Hormuz transits (free, no key; cite IMF).
+    # If it has a newer day than we got from PortWatch (PortWatch slow or down), add that day and redo the 7-day average.
+    try:
+        sl = get("https://straits.live/status", 30) or {}
+        dt = sl.get("dailyTransits") or {}
+        hz = choke.get("Strait of Hormuz")
+        sd, sn = str(dt.get("date") or ""), dt.get("nTotal")
+        if hz and re.match(r"\d{4}-\d{2}-\d{2}$", sd) and isinstance(sn, (int, float)) and sd > hz["latest"]:
+            ser = [x for x in hz["series"] if x[0] != sd] + [[sd, sn, None, dt.get("nTanker")]]
+            last = [x[1] for x in ser[-7:]]
+            ser[-1][2] = round(sum(last) / len(last), 1)
+            hz.update({"latest": sd, "day": sn, "ma7": ser[-1][2], "series": ser[-60:], "via": "straits.live"})
+            print("WR Hormuz backup (straits.live): added", sd, sn, "-> 7-day", ser[-1][2])
+        else:
+            print("WR Hormuz backup (straits.live): latest %s, ours %s - nothing to add" % (sd or "?", (hz or {}).get("latest")))
+    except Exception as e:
+        print("  WR straits.live failed:", str(e)[:120])
     print("WR chokepoints:", {k: (v["latest"], v["ma7"]) for k, v in choke.items()})
 
 # ---------------------------------------------------------------- 6b. live ships (aisstream.io, hourly, needs AISSTREAM_KEY)
@@ -984,7 +1001,7 @@ out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
        "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
        "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
-                  "Shipping: IMF PortWatch; live Hormuz: hormuz.now (CC BY 4.0) · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
+                  "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])

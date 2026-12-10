@@ -442,14 +442,15 @@ def kalshi_fees():
         return {}
 
 
-def load_kalshi():
-    """All open Kalshi events; each market in an event is one outcome."""
-    fees = kalshi_fees()
+def load_kalshi(extra="", fees=None):
+    """All open Kalshi events; each market in an event is one outcome. Dec 10: extra (e.g. "&series_ticker=KXH100MS")
+    narrows the list to one series; fees={} skips the fee call."""
+    fees = kalshi_fees() if fees is None else fees
     evs, cur = [], ""
     for _ in range(MAX_PAGES_KALSHI):
         try:
             d = get("https://api.elections.kalshi.com/trade-api/v2/events?status=open&with_nested_markets=true"
-                    f"&limit=200&cursor={cur}")
+                    f"&limit=200&cursor={cur}{extra}")
         except Exception as err:
             print("Matcher: Kalshi stopped after", len(evs), "events -", err)
             break
@@ -1507,7 +1508,24 @@ def main():
           % (len(alpha), len(sites["polymarket"]), len(sites["kalshi"])))
     try:                                           # Nov 28 (James): Intel Hub GPU PRICES tab (market-implied, not Ornn data)
         import gpu
-        gpu.build(alpha, sites)
+        gsites = sites
+        kg = [e for e in sites.get("kalshi") or [] if gpu.gpu_of(e.get("title") or "") and gpu._AVG.search(e.get("title") or "")]
+        if len(kg) < 3:                            # Dec 10: Kalshi's monthly GPU events vanished from the open list on Dec 7;
+            seen, add, notes = {(e.get("url"), e.get("title")) for e in sites.get("kalshi") or []}, [], []
+            for sr in ("KXH100MS", "KXH200MS", "KXB200MS", "KXA100MS", "KXRTX5090MS"):   # ask for each series by name
+                try:
+                    got = load_kalshi("&series_ticker=" + sr, fees={})
+                except Exception as err:
+                    got = []
+                    notes.append("%s error %s" % (sr, str(err)[:40]))
+                    continue
+                new = [e for e in got if (e.get("url"), e.get("title")) not in seen]
+                add += new
+                notes.append("%s %d open%s" % (sr, len(got), (": " + " | ".join(e["title"][:40] for e in got[:2])) if got else ""))
+            print("GPU Kalshi lookup (%d monthly GPU events in the main list): %s" % (len(kg), "; ".join(notes)))
+            if add:
+                gsites = dict(sites, kalshi=(sites.get("kalshi") or []) + add)
+        gpu.build(alpha, gsites)
     except Exception as err:
         print("GPU prices failed:", err)
     try:
