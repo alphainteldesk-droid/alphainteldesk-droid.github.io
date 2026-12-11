@@ -713,7 +713,7 @@ SOURCES = [
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
     ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
-    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board"),
+    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es"),
     ("BBC", "news", r"\bbbc\b"), ("Prime Minister's Office", "gov", r"prime minister's office|resolution source: prime minister of"),
     ("Office of the Presidency", "election", r"office of the presidency"),
     ("SEC EDGAR", "gov", r"\bedgar\b|securities and exchange commission"),
@@ -765,6 +765,11 @@ SOURCES = [
     # Dec 8 (grade check Dec 7, James approved): Epoch AI benchmarks; EU named as the resolution source
     ("Epoch AI", "data", r"epoch ai\b|epoch\.ai|epochai\.org"),
     ("European Union", "gov", r"resolution source:[^.]*\b(?:eu|european union|european commission)\b"),
+    # Dec 10 grade check (James approved): home-value indexes, Swiss votes, UK councils, Moonshot AI
+    ("Parcl Labs", "data", r"parcl labs"), ("Zillow", "data", r"\bzillow\b"),
+    ("Swiss Federal Chancellery", "election", r"swiss federal chancellery|swiss federal statistical office"),
+    ("Local council", "election", r"resolution source:[^.]*\b(?:city|borough|county|district) council\b|city of [a-z]+ council"),
+    ("Moonshot AI", "data", r"moonshot ai\b"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
