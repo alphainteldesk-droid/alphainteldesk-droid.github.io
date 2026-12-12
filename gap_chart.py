@@ -2,13 +2,13 @@
 [0] = today's biggest, shown on the homepage first screen and the top of the Gap Scanner page).
 
 Writes gap_chart.json for the animated chart on the Gap Scanner page:
-  - Polymarket: CLOB prices-history for the gap's outcome token (hourly, last 7 days)
+  - Polymarket: Data API /v2/prices-history for the gap's outcome token (hourly, last 7 days)
   - Kalshi: hourly candlesticks for the gap's market (midpoint of yes bid/ask, else last trade)
   - Alpha Arcade: no public history, so our own snapshots: alpha_hist.json (last ~26 h, feed prices)
     plus gap_chart_hist.json (the Gap Scanner's own Alpha price every run, kept 8 days)
 Never raises: if a site's history can't be read, its line is just the points we have.
 """
-import json, time, urllib.request
+import gzip, json, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 DAYS = 7
@@ -18,9 +18,13 @@ KEEP = 8 * 86400
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "alphainteldesk/1.0", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "alphainteldesk/1.0", "Accept": "application/json",
+                                               "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)
+        body = r.read()
+        if r.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
+            body = gzip.decompress(body)
+        return json.loads(body)
 
 
 def load(path, default):
@@ -30,10 +34,34 @@ def load(path, default):
         return default
 
 
+POLY_HIST = "https://data-api.polymarket.com/v2/prices-history"
+
+
+def _poly_page(token, extra):
+    """Dec 12: Polymarket retired the CLOB /prices-history on Dec 11 (HTTP 410 Gone).
+    New home: Data API /v2/prices-history -> {"data":[{"timestamp","price" 0-1}], "pagination":{"next_cursor"}}."""
+    out, cursor = [], None
+    for _ in range(5):
+        url = "%s?token_id=%s&start=%d&end=%d%s" % (POLY_HIST, token, int(START), int(NOW), extra)
+        if cursor:
+            url += "&cursor=" + urllib.parse.quote(cursor)
+        d = get(url)
+        out += [[int(x["timestamp"]), round(float(x["price"]) * 100, 2)]
+                for x in (d.get("data") or []) if x.get("price") is not None]
+        cursor = (d.get("pagination") or {}).get("next_cursor")
+        if not cursor:
+            break
+    return out
+
+
 def poly_hist(token):
-    d = get("https://clob.polymarket.com/prices-history?market=%s&startTs=%d&endTs=%d&fidelity=60"
-            % (token, START, NOW))
-    return [[int(x["t"]), round(float(x["p"]) * 100, 2)] for x in d.get("history") or []]
+    pts = _poly_page(token, "&bucket_seconds=3600")      # hourly, like the old fidelity=60
+    if not pts:                                           # grain not served: let the server pick, keep 1 per hour
+        hourly = {}
+        for t, p in _poly_page(token, ""):
+            hourly[t // 3600] = [t, p]
+        pts = [hourly[k] for k in sorted(hourly)]
+    return pts
 
 
 def _norm(x):
