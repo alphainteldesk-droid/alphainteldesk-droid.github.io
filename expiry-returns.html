@@ -317,7 +317,7 @@
       <p class="sub">Do better grades pay out more often? We save each contract's DZ Grade on the day we list it, then record what happened. These cards count the current grade (Rules + Cushion + Story, since Nov 29, 2026). Contracts already listed on Nov 29 got the new grade that day.</p>
       <div class="trk-gc" id="trk-gc"></div></div>
     <div class="trk-pr" id="trk-pr" hidden><p class="tt-sub">PAID OUT BY PRICE</p>
-      <p class="sub">The price we listed at is what you need to be right to break even. Does it hold up? Every contract that has settled since Nov 27, 2026, grouped by its listed price.</p>
+      <p class="sub">The price we listed at, plus the fee, is how often you need to be right to break even. Does it hold up? Every contract that has settled since Nov 27, 2026, grouped by its listed price.</p>
       <div class="trk-gc" id="trk-prc"></div></div>
     <div id="trk-pf" hidden><p class="tt-sub">MODEL PORTFOLIO: $100 IN EVERY A</p>
       <p class="sub">$100 in every contract we graded A, bought at the price we listed it (fees included), held until it settled. Losses count in full.</p>
@@ -625,8 +625,8 @@
     var bp = m.by_price || {}, bk = ['80-84', '85-89', '90-94', '95+'].filter(function (k) { return bp[k] && bp[k].n; });   /* Dec 8 (James) */
     if (bk.length) { document.getElementById('trk-pr').hidden = false;
       document.getElementById('trk-prc').innerHTML = bk.map(function (k) { var x = bp[k], ok = x.n >= 5;
-        return '<div><i style="margin:0">Listed at ' + k + '¢</i><b class="' + (ok && x.pct < x.need ? 'lo' : '') + '">' + (ok ? x.pct.toFixed(0) + '%' : '—') + '</b><span>paid out (' + x.won + ' of ' + x.n + ')<br>needed ' + x.need.toFixed(0) + '% to break even' +
-          (ok ? '<br>' + (x.pct >= x.need ? 'beat' : 'missed') + ' it by ' + Math.abs(x.pct - x.need).toFixed(0) + ' pts' : '') + '</span></div>'; }).join(''); }
+        return '<div><i style="margin:0">Listed at ' + k + '¢</i><b class="' + (ok && x.pct < x.need ? 'lo' : '') + '">' + (ok ? x.pct.toFixed(1) + '%' : '—') + '</b><span>paid out (' + x.won + ' of ' + x.n + ')<br>needed ' + x.need.toFixed(1) + '% to break even, fees included' +
+          (ok ? '<br>' + (Math.abs(x.pct - x.need) < 1 ? 'about break-even: ' : '') + (x.pct >= x.need ? 'beat' : 'missed') + ' it by ' + Math.abs(x.pct - x.need).toFixed(1) + (Math.abs(x.pct - x.need).toFixed(1) === '1.0' ? ' pt' : ' pts') : '') + '</span></div>'; }).join(''); }   /* Dec 11 (James): one decimal, fees in the break-even */
     var pf = m.portfolio;
     if (pf && pf.n) { document.getElementById('trk-pf').hidden = false;
       var mo = function (v) { return (v < 0 ? '−$' : '+$') + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 0 }); };

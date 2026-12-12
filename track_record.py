@@ -28,6 +28,20 @@ PX = re.compile(r"bitcoin|ethereum|solana|dogecoin|\b(btc|eth|xrp|sol|doge|bnb)\
                 r"ftse|wti|brent|gold|silver|treasury|yield)\b|\bclose (above|below|at)\b", re.I)   # same test as the page
 
 
+
+CRYPTO = re.compile(r"bitcoin|ethereum|solana|\bxrp\b|dogecoin|crypto|\bbtc\b|\beth\b", re.I)
+
+
+def row_fee(r):
+    """Dec 11 (James): fee per contract (cents) for a settled result row. Rows saved since Dec 11 carry the real fee;
+    older rows get an estimate that never understates it: Kalshi and Alpha 7% x p(1-p) (their standard rate),
+    Polymarket 5% (its highest non-crypto rate; 7% for crypto titles)."""
+    if len(r) > 22 and r[22] is not None:
+        return r[22]
+    p = r[4] / 100
+    rate = 0.07 if r[0] != "polymarket" or CRYPTO.search(r[1] or "") else 0.05
+    return 100 * rate * p * (1 - p)
+
 def ts(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
 
@@ -102,7 +116,7 @@ def grades(x):
 
 
 RESULT_COLS = ["site", "title", "outcome", "side", "price", "days", "close", "g", "liq", "rules", "g2", "type_g", "flip_g",
-               "type", "story", "chop_max", "won", "settled_at", "g3", "story_g", "low", "tier"]
+               "type", "story", "chop_max", "won", "settled_at", "g3", "story_g", "low", "tier", "fee"]
 
 
 def grades2(x):
@@ -278,7 +292,7 @@ def main():
         if not v["px"]:                           # Nov 27 (James): keep every settled contract with its details, so we can
             st.setdefault("results", []).insert(0, [   # test which signals really predict a miss (only totals were kept)
                 k.split("|")[0], v["t"][:60], v["o"][:30], v["s"], v["a"], round(v["d"], 1), v["c"][:10], v.get("g"), v.get("lg"),
-                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now), v.get("g3"), v.get("sg"), v.get("mn"), tier])
+                v.get("rg"), v.get("g2"), v.get("tg"), v.get("fg"), v.get("ty"), v.get("sto"), v.get("cm"), int(won), int(now), v.get("g3"), v.get("sg"), v.get("mn"), tier, v.get("f")])
         settled += 1
         paid += won
         if not won:
@@ -321,7 +335,7 @@ def main():
         x = bands.setdefault(b, {"n": 0, "won": 0, "px": 0.0})
         x["n"] += 1
         x["won"] += r[16]
-        x["px"] += p
+        x["px"] += p + row_fee(r)                 # Dec 11 (James): break-even includes the fee you pay
     summ["by_price"] = {b: {"n": x["n"], "won": x["won"], "pct": round(100 * x["won"] / x["n"], 1), "need": round(x["px"] / x["n"], 1)}
                         for b, x in sorted(bands.items())}
     g3a = (st.get("by_grade3") or {}).get("A")    # Dec 8 (James): model portfolio, $100 in every A-graded contract at our listed price
