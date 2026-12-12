@@ -5,7 +5,7 @@ side the row lists and add row["ch"] = {"sw": high - low (cents), "hi", "lo", "p
 "src": "hist" | "snap", "h": hours of data}. A swing of 10 cents or more = CHOPPY (the page shows a flag and the
 mini-chart). It is NOT part of the DZ Grade yet: the track record logs it, and after 30+ results we check whether
 choppy contracts miss more often.
-  - Polymarket: CLOB prices-history for the row's token (hourly)
+  - Polymarket: Data API /v2/prices-history for the row's token (hourly)
   - Kalshi: hourly candlesticks (midpoint of yes bid/ask, else last trade)
   - Alpha Arcade: no public history, so our own record: dz_alpha_hist.json (the feed price from alpha_hist.json,
     one point per run, kept 50 h; the first run copies the ~26 h alpha_hist.json already holds)

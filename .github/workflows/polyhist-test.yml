@@ -1,0 +1,13 @@
+name: polyhist test (throwaway)
+on:
+  push:
+    branches: [polyhist-test]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -c "import gap_chart as g; p=g.poly_hist('113379839734351069617987084078322474966003108854908079701423911002443710490196'); print('POINTS', len(p), p[:2], p[-2:])"
+          python3 dz_chop.py 2>&1 | grep -i -E "chop|failed" | head -20
+          python3 gap_chart.py 2>&1 | grep -i -E "polymarket|failed|wrote" | head -30
