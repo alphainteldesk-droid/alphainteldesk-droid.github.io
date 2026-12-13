@@ -1700,7 +1700,7 @@
       var g = (x.dz && x.dz.g) || G[Math.floor((l + r) / 2)];   /* Nov 27 (James): v2 = + Type + Flip risk, worked out by the update */
       var p3 = x.dz && x.dz.v === 3 && x.dz.parts;   /* Nov 29 (James): v3 = Rules + Cushion + Story (liquidity is the EXIT bar) */
       if (p3) return '<span class="dzg ' + g.toLowerCase() + '" title="DZ Grade ' + g + ': Rules ' + p3.rules + (p3.flip ? ' + Cushion ' + p3.flip : '') + ' + Story ' + p3.story + '. Details on the Danger Zone page.">' + g + '</span>';
-      return '<span class="dzg ' + g.toLowerCase() + '" title="DZ Grade ' + g + ': Liquidity ' + G[l] + ' + Rules ' + G[r] + (x.dz && x.dz.parts ? ' + Type ' + x.dz.parts.type + (x.dz.parts.flip ? ' + Flip risk ' + x.dz.parts.flip : '') : '') + '. Details on the Danger Zone page.">' + g + '</span>'; }
+      return '<span class="dzg ' + g.toLowerCase() + '" title="DZ Grade ' + g + ': Liquidity ' + G[l] + ' + Source ' + G[r] + (x.dz && x.dz.parts ? ' + Type ' + x.dz.parts.type + (x.dz.parts.flip ? ' + Flip risk ' + x.dz.parts.flip : '') : '') + '. Details on the Danger Zone page.">' + g + '</span>'; }
     function expRow(x) {   // Nov 15 (James): just the side, the price now, the return if right, and the close date
       var cd = new Date(x.close), y = cd.getFullYear() !== new Date().getFullYear();
       return '<a class="hub-r" href="/expiry-returns.html#c=' + ckey(x) + '" title="Open on the Danger Zone page. Return after a ' + x.fee.toFixed(2) + '¢ fee, if it resolves this way">' +
@@ -1728,7 +1728,7 @@
         hubRows.innerHTML = soonList.length ? soonList.slice(0, 10).map(soonRow).join('') : '<p class="cal-none">No markets closing in the next few days.</p>';
         fillHub(soonList.slice(10, 20).map(soonRow)); return;
       }
-      hubCols.innerHTML = '<span>CONTRACT</span><span>SIDE</span><span>PRICE</span><span title="After fees, if it resolves this way">RETURN</span><span title="DZ Grade: Rules + Cushion + Story" class="dzh">DZ<br>GRADE</span><span>CLOSES</span>';
+      hubCols.innerHTML = '<span>CONTRACT</span><span>SIDE</span><span>PRICE</span><span title="After fees, if it resolves this way">RETURN</span><span title="DZ Grade: Source + Cushion + Headline risk" class="dzh">DZ<br>GRADE</span><span>CLOSES</span>';
       if (!exp) { hubRows.innerHTML = '<p class="cal-none">Loading&hellip;</p>'; return; }
       var long = hubTab === 'long';
       var list = exp.filter(function (x) { var dd = (new Date(x.close) - Date.now()) / 86400000;

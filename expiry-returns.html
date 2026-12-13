@@ -284,9 +284,9 @@
     </dl>
     <p class="gkl-h">The grade combines three checks:</p>
     <dl class="gkl">
-      <dt><span class="tg">RULES</span></dt><dd>How the result is decided.</dd>
+      <dt><span class="tg">SOURCE</span></dt><dd>Who decides the result. A = one solid official source (an official statement, website or government announcement). Lower grades lean on unofficial reports or a consensus of several sources.</dd>
       <dt><span class="tg">CUSHION</span></dt><dd>The distance between the current price and 50¢ (at 85¢, a 35¢ cushion), compared with how much the price moves.</dd>
-      <dt><span class="tg">STORY</span></dt><dd>Is it riding on someone or something in the news (a CEO, a leader, a war)? Then one headline can flip it overnight. Contracts settled on a measured number, like an official report, score better.</dd>
+      <dt><span class="tg">HEADLINE RISK</span></dt><dd>Is it riding on someone or something in the news (a CEO, a leader, a war)? Then one headline can flip it overnight. Contracts settled on a measured number, like an official report, score better.</dd>
     </dl>
     <p class="gkl-l">How easily you can sell back is the EXIT bar, shown separately. Tap any grade for details. <a href="#exit-qa">How it works</a></p></div>
   <div class="gkey gk-list"><b>ON EACH ROW</b>   <!-- Dec 8 (James): one line per tag, not a paragraph -->
@@ -300,7 +300,7 @@
       <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper. This could be a sign of a lagging market or a leading market.</dd>
     </dl>
     <p class="gkl-l"><a href="#warn-qa">What the warnings mean</a> · <a href="#chop-qa">More on EXIT, cushion and stories</a></p></div>
-  <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>MARKET</th><th>SIDE</th><th>PRICE NOW</th><th title="After fees, if it resolves this way">RETURN IF RIGHT <span class="th-sub">after fees</span></th><th title="Rules + Cushion + Story, combined. Tap a grade for details.">DZ GRADE <span class="th-sub">tap for details</span></th><th>CLOSES</th></tr></thead>
+  <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>MARKET</th><th>SIDE</th><th>PRICE NOW</th><th title="After fees, if it resolves this way">RETURN IF RIGHT <span class="th-sub">after fees</span></th><th title="Source + Cushion + Headline risk, combined. Tap a grade for details.">DZ GRADE <span class="th-sub">tap for details</span></th><th>CLOSES</th></tr></thead>
     <tbody id="x-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
   <div class="x-more" id="x-more" hidden><button type="button" aria-expanded="false"></button></div>
   <p class="confirm"><b>Prices change by the minute.</b> Always confirm the price, the fee and the rules on the site itself before you buy.</p>
@@ -314,7 +314,7 @@
     <p class="note" id="trk-grp"></p>
     <p class="trk-rm" id="trk-rm" hidden></p>
     <div class="trk-gr" id="trk-gr" hidden><p class="tt-sub">RESULTS BY DZ GRADE</p>
-      <p class="sub">Do better grades pay out more often? We save each contract's DZ Grade on the day we list it, then record what happened. These cards count the current grade (Rules + Cushion + Story, since Nov 29, 2026). Contracts already listed on Nov 29 got the new grade that day.</p>
+      <p class="sub">Do better grades pay out more often? We save each contract's DZ Grade on the day we list it, then record what happened. These cards count the current grade (Source + Cushion + Headline risk, since Nov 29, 2026; renamed Dec 12). Contracts already listed on Nov 29 got the new grade that day.</p>
       <div class="trk-gc" id="trk-gc"></div></div>
     <div class="trk-pr" id="trk-pr" hidden><p class="tt-sub">PAID OUT BY PRICE</p>
       <p class="sub">The price we listed at, plus the fee, is how often you need to be right to break even. Does it hold up? Every contract that has settled since Nov 27, 2026, grouped by its listed price.</p>
@@ -342,7 +342,7 @@
   <div class="qa"><b>How do I read a row?</b><span>The bold line is the market. The line under it is the exact question for that contract, and whether you need the answer to be YES or NO. If it is, you get $1 per contract; if not, you lose what you paid.</span></div>
   <div class="qa"><b>What is "Price now"?</b><span>The price you can actually buy at right now: the best ask for Yes, or 100¢ minus the best bid for No. Never the midpoint. We skip any contract whose bid and ask are more than 4¢ apart.</span></div>
   <div class="qa"><b>How is the return worked out?</b><span>(100¢ − price − fee) ÷ (price + fee). The fee is the trading fee each site publishes for that exact market, read fresh every update. If a site doesn't publish one, we estimate it and mark it "est". Holding to settlement has no second fee. Kalshi rounds each order's fee up to the next cent, so a very small order (a few contracts) pays a little more than shown.</span></div>
-  <div class="qa" id="exit-qa"><b>What is the DZ Grade?</b><span>One letter for how safe a contract is to hold, from three checks (updated Nov 29, 2026, after our first 81 results). <b>Rules</b>: how the result is decided (A = a clear named source like the BLS or the Federal Reserve, B = a named source with "credible reporting" as a backup, C = no source named, D = a judgement call). <b>Cushion</b>: the distance between the current price and 50¢ (at 85¢, a 35¢ cushion). We compare how far the price is above the 50/50 line with how much prices like it usually move before they settle. A contract at 85¢ is 35¢ above 50/50; if it usually moves 3¢ a day it has plenty of room, if it moves 15¢ a day one bad day could make it a coin flip. Comfortable = A or B, Thin = C or D, and a price falling 5¢+ below its high of the last 2 days drops a letter. <b>Story</b>: is it riding on a news story? A = it settles on a measured number (weekly shipping traffic, the AAA gas average, a review score, an official release); C = it rides on a named person, company or country in the news. In our first 81 results, every contract on a measured number paid out, while those tied to a news story paid out 71%, and one headline (Jensen Huang) took out four at once. The grade is the average of the three with Story counted twice, rounded toward the weaker one, so a contract riding on a news story can reach B at best; the thinnest cushions cap it at C. <b>Why isn't liquidity in the grade any more?</b> It tells you whether you can sell, not whether you'll get paid, and in our results the busiest order books missed the most (they're usually the hottest news). It's still on every row as the EXIT bar: A = $10,000+ of buy orders within 2¢ of the best bid, B = $2,000+, C = $300+, D = less. D contracts aren't listed, except Alpha Arcade's 10 busiest, which are usually thin: plan to hold those. It does not tell you whether the contract will pay out, and at an 85¢ price you need to be right 85% of the time just to break even.</span></div>
+  <div class="qa" id="exit-qa"><b>What is the DZ Grade?</b><span>One letter for how safe a contract is to hold, from three checks (updated Nov 29, 2026, after our first 81 results). <b>Source</b>: who decides the result (A = one solid official source: an official statement, official website or government announcement, like the BLS or the Federal Reserve; B = an official source with unofficial reporting as a backup; C = no single source named; D = a judgement call that needs a consensus of several sources). <b>Cushion</b>: the distance between the current price and 50¢ (at 85¢, a 35¢ cushion). We compare how far the price is above the 50/50 line with how much prices like it usually move before they settle. A contract at 85¢ is 35¢ above 50/50; if it usually moves 3¢ a day it has plenty of room, if it moves 15¢ a day one bad day could make it a coin flip. Comfortable = A or B, Thin = C or D, and a price falling 5¢+ below its high of the last 2 days drops a letter. <b>Headline risk</b>: is it riding on a news story? A = it settles on a measured number (weekly shipping traffic, the AAA gas average, a review score, an official release); C = it rides on a named person, company or country in the news. In our first 81 results, every contract on a measured number paid out, while those tied to a news story paid out 71%, and one headline (Jensen Huang) took out four at once. The grade is the average of the three with Headline risk counted twice, rounded toward the weaker one, so a contract riding on a news story can reach B at best; the thinnest cushions cap it at C. <b>Why isn't liquidity in the grade any more?</b> It tells you whether you can sell, not whether you'll get paid, and in our results the busiest order books missed the most (they're usually the hottest news). It's still on every row as the EXIT bar: A = $10,000+ of buy orders within 2¢ of the best bid, B = $2,000+, C = $300+, D = less. D contracts aren't listed, except Alpha Arcade's 10 busiest, which are usually thin: plan to hold those. It does not tell you whether the contract will pay out, and at an 85¢ price you need to be right 85% of the time just to break even.</span></div>
   <div class="qa" id="watch-qa"><b>What is ⚑ EXIT WATCH?</b><span>A flag for contracts where something has changed since we first listed them: the cushion was comfortable and is now thin, or the buy orders you could sell into have dropped by more than half. (A falling price has its own tag, ▼ SLIPPING.) It is not advice to sell. It's a reason to take another look, and the EXIT bar next to it shows how much you could sell back right now. It's checked on every update, about every 20 minutes.</span></div>
   <div class="qa" id="warn-qa"><b>What do ▼ SLIPPING and CHEAPER ON … mean?</b><span>Two warning signs, in plain terms. Neither is advice, and neither means a contract will lose. They mean "look twice".<br><br>
     <b>▼ SLIPPING</b>Down 5¢ or more since we listed it (or in the last 2 days). Example: we listed YES at 90¢ and it's now 85¢. The market is moving the wrong way: traders now think YES is less likely than they did.
@@ -487,28 +487,28 @@
     if ((e.usd ? e.g : 'D') === 'D') t += '. Thin order book: plan to hold until it settles';   /* Nov 17 (James): Alpha rows can be D */
     return { g: e.usd ? e.g : 'D', t: t }; }
   function rul(x) { var r = x.st; if (!r || !RL[r.g]) return null;
-    var t = { clear: 'clear source: ' + esc(r.src), mixed: 'named source (' + esc(r.src) + '), with "credible reporting" as a backup',
-              none: 'the rules don\'t name a source', judgement: 'judgement call: settled on "credible reporting", no single source' }[r.g];
+    var t = { clear: 'one solid official source: ' + esc(r.src), mixed: 'official source (' + esc(r.src) + '), with unofficial reporting as a backup',
+              none: 'no single source named in the rules', judgement: 'judgement call: settled on a consensus of "credible reporting", no single official source' }[r.g];
     return { g: LET[RL[r.g]], t: t }; }
   function dz(x) { if (x.dz && x.dz.g) return x.dz.g;   /* Nov 27: v2 grade, worked out by the update (dz_grade.py) */
     var l = liq(x), r = rul(x); if (!l || !r) return null;
     return LET[Math.floor((LQ[l.g] + LQ[r.g]) / 2)]; }
   function exit(x) {
     if (x.site === 'alpha' && !x.ex) { var ra = rul(x);   /* Alpha without a book reading this run: Rules only */
-      return '<span class="xg s" title="Alpha Arcade liquidity grade coming soon">soon</span>' + (ra ? '<small>Rules ' + ra.g + '</small>' : ''); }
+      return '<span class="xg s" title="Alpha Arcade liquidity grade coming soon">soon</span>' + (ra ? '<small>Source ' + ra.g + '</small>' : ''); }
     var g = dz(x); if (!g) return '<span class="est">—</span>';
     var pp = x.dz && x.dz.parts;
     return '<button class="xg ' + g.toLowerCase() + ' xbtn" aria-expanded="false" title="Tap for details">' + g + '</button>' +
-      (pp && pp.story ? '<small>Rules ' + pp.rules + (pp.flip ? ' · Cushion ' + pp.flip : '') + ' · Story ' + pp.story + '</small>'   /* Nov 29: v3 */
-          : pp ? '<small>Liq ' + pp.liq + ' · Rules ' + pp.rules + (pp.flip ? ' · Cushion ' + pp.flip : '') + '</small>'
-          : '<small>Liq ' + liq(x).g + ' · Rules ' + rul(x).g + '</small>'); }
+      (pp && pp.story ? '<small>Source ' + pp.rules + (pp.flip ? ' · Cushion ' + pp.flip : '') + ' · Headline ' + pp.story + '</small>'   /* Nov 29: v3 */
+          : pp ? '<small>Liq ' + pp.liq + ' · Source ' + pp.rules + (pp.flip ? ' · Cushion ' + pp.flip : '') + '</small>'
+          : '<small>Liq ' + liq(x).g + ' · Source ' + rul(x).g + '</small>'); }
   function detail2(x) { var l = liq(x), r = rul(x), z = x.dz, p = z.parts, g = z.g, f = z.flip;
     var line = function (k, nm, t) { return '<p><span class="xg ' + k.toLowerCase() + '">' + k + '</span> <b>' + nm + '</b> · ' + t + '.</p>'; };
     return '<tr class="xd"><td colspan="6"><div class="xdd">' +
       '<p><span class="xg ' + g.toLowerCase() + '">' + g + '</span> <b>DZ Grade</b>: how safe this contract is to hold, from three checks. It doesn\'t tell you whether you\'re right.</p>' +
-      (p.story ? '' : line(p.liq, 'Liquidity', l.t)) + line(p.rules, 'Rules', r.t) +
+      (p.story ? '' : line(p.liq, 'Liquidity', l.t)) + line(p.rules, 'Source', r.t) +
       (f ? line(p.flip, 'Cushion', '<i>the distance between the current price and 50¢.</i> ' + esc(f.t.replace('and sliding:', 'and falling:'))) : '<p><b>Cushion</b> · not enough price history yet.</p>') +
-      (p.story ? line(p.story, 'Story', '<i>is it riding on a news story?</i> ' + esc((z.why || {}).story || '')) : '') +   /* Nov 29: v3 */
+      (p.story ? line(p.story, 'Headline risk', '<i>is it riding on a news story?</i> ' + esc((z.why || {}).story || '')) : '') +   /* Nov 29: v3 */
       (x.story && x.story.n > 1 ? '<p><b>Same story</b> · ' + (x.story.n - 1) + ' more contract' + (x.story.n > 2 ? 's' : '') + (/ \/ |^[A-Z][\w .-]{0,24}$/.test(x.story.name) ? ' on <i>' + esc(x.story.name) + '</i>' : ' asking nearly the same question') + ' (we list only the best one): ' +
         (x.story.also || []).map(function (a) { return esc(a.t) + (a.o && a.o !== 'Yes' ? ' — ' + esc(a.o) : ''); }).join('; ') + '. One headline can settle them all, so holding several is one bet, not many.</p>' : '') +
       (slipDrop(x) ? '<p><span class="slp">▼ SLIPPING</span> <b>' + esc(slipDrop(x).t) + '.</b> What it means: traders now think this side is less likely than when we listed it, so the market is moving against it. What it could mean next: in our track record, contracts that slipped 5¢ or more paid out less often than the rest. It isn\'t a sure thing (one big seller can do it, and prices can bounce back), but it\'s the moment to check the news before buying or holding.</p>' : '') +
@@ -518,13 +518,13 @@
       beLine(x) +
       (p.story ? '<p><span class="xg ' + l.g.toLowerCase() + '">' + l.g + '</span> <b>Exit</b> (not part of the grade) · ' + l.t + (x.ex && x.ex.u5 != null ? '; ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>'
         : x.ex && x.ex.usd ? '<p><b>Exit</b> · sell about ' + usd(x.ex.usd) + ' within 2¢ of the ' + x.ex.bid.toFixed(1) + '¢ best bid' + (x.ex.u5 != null ? ', ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>' : '') +
-      '<p class="xh">How it\'s combined: ' + (p.story ? 'the average of the three with Story counted twice' : 'the average of the three') + ', rounded toward the weaker one. The thinnest cushions cap the grade at C. <a href="#exit-qa">More</a></p></div></td></tr>'; }
+      '<p class="xh">How it\'s combined: ' + (p.story ? 'the average of the three with Headline risk counted twice' : 'the average of the three') + ', rounded toward the weaker one. The thinnest cushions cap the grade at C. <a href="#exit-qa">More</a></p></div></td></tr>'; }
   function detail(x) { if (x.dz && x.dz.parts) return detail2(x);
     var l = liq(x), r = rul(x), g = dz(x);
     return '<tr class="xd"><td colspan="6"><div class="xdd">' +
       '<p><span class="xg ' + g.toLowerCase() + '">' + g + '</span> <b>DZ Grade</b>: how clean this contract is to hold. Can you get out, and how is the result decided? It doesn\'t tell you whether you\'re right.</p>' +
       '<p><span class="xg ' + l.g.toLowerCase() + '">' + l.g + '</span> <b>Liquidity</b> · ' + l.t + '.</p>' +
-      '<p><span class="xg ' + r.g.toLowerCase() + '">' + r.g + '</span> <b>Rules</b> · ' + r.t + '.</p>' +
+      '<p><span class="xg ' + r.g.toLowerCase() + '">' + r.g + '</span> <b>Source</b> · ' + r.t + '.</p>' +
       (x.ex && x.ex.usd ? '<p><b>Exit</b> · sell about ' + usd(x.ex.usd) + ' within 2¢ of the ' + x.ex.bid.toFixed(1) + '¢ best bid' + (x.ex.u5 != null ? ', ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>' : '') +
       (x.ch ? '<p><b>Chop</b> · ' + x.side.toUpperCase() + ' ranged ' + x.ch.lo.toFixed(1) + '¢–' + x.ch.hi.toFixed(1) + '¢ over the last ' + hrs(x.ch) + ' (' + x.ch.sw.toFixed(1) + '¢ swing' + (x.ch.sw >= CHOPPY ? ', choppy' : ', steady') + '). Not part of the grade yet.' + (x.site === 'alpha' ? ' Alpha: last-trade prices recorded by our desk.' : '') + '</p>' : '') +
       '<p class="xh">How it\'s combined: the average of the two, rounded toward the weaker one, so one bad half always pulls the grade down. <a href="#exit-qa">More</a></p></div></td></tr>'; }
@@ -620,7 +620,7 @@
       var o = m.by_grade || {}, ol = ['A', 'B', 'C', 'D'].filter(function (k) { return o[k] && o[k].n; }).map(function (k) { return k + ' ' + o[k].pct.toFixed(0) + '% (' + o[k].won + ' of ' + o[k].n + ')'; });
       var tl = [];
       document.getElementById('trk-gc').insertAdjacentHTML('afterend', (ol.length ? '<p class="trk-old">First version of the grade (Liquidity + Rules only, Nov 17-27): ' + ol.join(' · ') + '. It barely separated winners from misses, which is why we added Cushion and stopped listing the kinds of markets that missed most.' +
-          (v3 ? ' On Nov 29 we replaced Liquidity with Story (does one headline decide it?): rechecked against our first 81 results, contracts on a measured number all paid out, while the busiest order books missed the most.' : '') + '</p>' : '') +
+          (v3 ? ' On Nov 29 we replaced Liquidity with Headline risk (does one headline decide it?): rechecked against our first 81 results, contracts on a measured number all paid out, while the busiest order books missed the most.' : '') + '</p>' : '') +
         (tl.length ? '<p class="trk-ty">By market type: ' + tl.join(' · ') + '.</p>' : '')); }
     var bp = m.by_price || {}, bk = ['80-84', '85-89', '90-94', '95+'].filter(function (k) { return bp[k] && bp[k].n; });   /* Dec 8 (James) */
     if (bk.length) { document.getElementById('trk-pr').hidden = false;
