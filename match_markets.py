@@ -1209,6 +1209,11 @@ def poly_kalshi(poly, kalshi, used):
         row["gap"] = round(max(ps) - min(ps), 1) if len(ps) > 1 and label == "SAME" else None
         if e["url"] not in best or s > best[e["url"]]["score"]:
             best[e["url"]] = row
+        if re.search(r"(?i)oscar|golden globe|grammy|critics choice", p["title"]):   # Dec 12 TEMP probe (remove)
+            print("  AWPROBE %s | %s | P end %s K end %s | flags %s | fine %s" % (p["title"][:50], e["title"][:50],
+                  datetime.fromtimestamp(a["end"] or 0, timezone.utc).date(), datetime.fromtimestamp(e["end"] or 0, timezone.utc).date(), fl, fp))
+            print("    P rules: %s" % p["rules"][:700].replace("\n", " "))
+            print("    K rules: %s" % e["rules"][:700].replace("\n", " "))
     return list(best.values())
 
 
