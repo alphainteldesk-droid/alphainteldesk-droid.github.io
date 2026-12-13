@@ -150,6 +150,46 @@ def conflict(n=12):
                     "url": (i.findtext("link") or "").strip(), "time": (i.findtext("pubDate") or "").strip()})
         if len(out) >= n:
             break
+    if len(out) < n:
+        # Dec 13: Google News' "when:1d" often hands back weeks-old stories (Oct 30, Nov 20 items showed as live). With
+        # the 2-day rule above, top the radar up from the free world feeds the news line already reads, newest first.
+        from email.utils import parsedate_to_datetime, format_datetime
+        extra = []
+        for src_name, feed in (("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+                               ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
+                               ("The Guardian", "https://www.theguardian.com/world/rss"),
+                               ("DW", "https://rss.dw.com/xml/rss-en-world"),
+                               ("NPR", "https://feeds.npr.org/1004/rss.xml")):
+            try:
+                froot = ET.fromstring(get(feed, raw=True))
+            except Exception as err:
+                print("Conflict Radar top-up feed failed:", feed, err)
+                continue
+            for i in froot.iter("item"):
+                title = (i.findtext("title") or "").strip()
+                try:
+                    when = parsedate_to_datetime(i.findtext("pubDate") or "")
+                    if (datetime.now(timezone.utc) - when).total_seconds() > 2 * 86400:
+                        continue
+                except Exception:
+                    continue
+                low = " " + title.lower().replace("\u2019", "'") + " "
+                if not any(w in low for w in CONFLICT_WORDS) or any(w in low for w in NOT_CONFLICT):
+                    continue
+                extra.append((when, src_name, title, (i.findtext("link") or "").strip().split("?")[0], low))
+        for when, src_name, title, link, low in sorted(extra, key=lambda x: x[0], reverse=True):
+            ws = set(re.findall(r"[a-z]{4,}", low))
+            if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen):
+                continue
+            seen.append(ws)
+            region = next((r for r, words in REGIONS if any(re.search(r"\b" + re.escape(w) + r"(?:\b|['\u2019]s)", low)
+                                                             for w in words.split())), "WORLD")
+            out.append({"region": region, "title": title, "source": src_name, "url": link,
+                        "time": format_datetime(when.astimezone(timezone.utc), usegmt=True)})
+            if len(out) >= n:
+                break
+        print("Conflict Radar: %d headlines (%d topped up from world feeds)" % (len(out), sum(1 for x in out if x["source"] in
+              ("BBC", "Al Jazeera", "The Guardian", "DW", "NPR") and "news.google" not in x["url"])))
     return out
 
 
