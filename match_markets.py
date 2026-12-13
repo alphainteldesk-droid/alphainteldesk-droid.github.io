@@ -647,6 +647,29 @@ _COUNT = (re.compile(r"(?i)^\s*(\d+)\s*\(\s*\d+\s*bps?\s*\)\s*$"),        # "1 (
           re.compile(r"(?i)^\s*(\d+)\s+(?:cuts?|hikes?)\s*$"))                 # "1 cut"
 
 
+_HOLD = re.compile(r"(?i)^\s*(no change|maintain(?:s|ed)?(?: current)?(?: rate)?|hold|unchanged|pause)\s*$")
+_MOVE = re.compile(r"(?i)^\s*(?:(?P<n1>\d+)(?P<p1>\+)?\s*bps?\s+(?P<d1>increase|decrease|hike|cut)"
+                   r"|(?P<d2>hike|cut|increase|decrease)\s+(?:(?:1\s*-\s*)?(?P<n2>\d+)\s*bps?|(?P<more>more than|over|>)\s*(?P<n3>\d+)\s*bps?))\s*$")
+
+
+def rate_move(label):
+    """Dec 12 (James): a central-bank decision outcome as (direction, size): Polymarket "25 bps increase" = Kalshi
+    "Hike 25bps" / "Hike 1-25bps"; "50+ bps increase" = "Hike more than 25bps"; "No change" = "Maintain current rate"."""
+    t = (label or "").strip()
+    if _HOLD.match(t):
+        return (0, 0)
+    m = _MOVE.match(t)
+    if not m:
+        return None
+    d = (m.group("d1") or m.group("d2")).lower()
+    sign = 1 if d in ("increase", "hike") else -1
+    if m.group("n1"):
+        return (sign, "50+" if m.group("p1") else int(m.group("n1")))
+    if m.group("n2"):
+        return (sign, int(m.group("n2")))
+    return (sign, "50+" if int(m.group("n3")) >= 25 else int(m.group("n3")))
+
+
 def _count(label):
     """Dec 12: an exact count of rate moves in an outcome name, else None."""
     for rx in _COUNT:
@@ -669,6 +692,11 @@ def map_outcome(label, outs, ends=None, a_end=0):
     k = by_date_label(label, outs, ends, a_end)
     if k:
         return k
+    rm = rate_move(label)                              # Dec 12 (James): "25 bps increase" = "Hike 25bps"
+    if rm is not None:
+        hits = [k for k in outs if rate_move(k) == rm]
+        if len(hits) == 1:
+            return hits[0]
     cn = _count(label)                                 # Dec 12 (James): Alpha "1 (25 bps)" = Kalshi "Exactly 1 cut"
     if cn is not None:
         hits = [k for k in outs if _count(k) == cn]
@@ -1066,6 +1094,18 @@ def rules_twin(r1, r2):
     return round(SequenceMatcher(None, c(r1), c(r2)).ratio(), 2) if r1 and r2 else 0.0
 
 
+def same_keys(t1, t2):
+    """Dec 12: every key word of each title has a match in the other (order and filler words ignored). Numbers must
+    agree when both titles have them ("Oscars 2027: Best Picture Winner" = "Oscar Winner: Best Picture")."""
+    k1, k2 = key_words(t1), key_words(t2)
+    if len(k1) < 2 or len(k2) < 2:
+        return False
+    n1, n2 = numbers(t1), numbers(t2)
+    if n1 and n2 and n1 != n2:
+        return False
+    return all(any(same_word(w, x) for x in k2) for w in k1) and all(any(same_word(w, x) for x in k1) for w in k2)
+
+
 def ladder_overlap(a, e):
     """Dec 12: how many of Alpha's deadline options fall within 2 days of one of the other site's deadlines."""
     ad = [d for d in (label_date(l, a["end"]) for l in list(a["outcomes"])[:20]) if d]
@@ -1089,7 +1129,9 @@ def best_match(a, events, idx, loose=False):
                 loose and gap_s <= LOOSE_DAYS * 86400 and twin_question(a, e)) and not (
                 loose and NAMEQ.match(a["title"] or "") and shared_names(a, e) >= 3) and not (   # Nov 29: "who will be next X"
                 loose and ladder_overlap(a, e) >= 2) and not (   # Dec 12: two deadlines in common (RSA-2048: Alpha ends 2028, Kalshi 2035)
-                gap_s <= 16 * 86400 and same_month(a["title"], e["title"])):   # Nov 28: monthly contracts settle days later
+                gap_s <= 16 * 86400 and same_month(a["title"], e["title"])) and not (   # Nov 28: monthly contracts settle days later
+                gap_s <= 400 * 86400 and same_keys(a["title"], e["title"]) and shared_names(a, e) >= 3):   # Dec 12: Oscars,
+                                                       # Nigeria: same title, same field; one site lists a later settle date
             continue                                   # Nov 14: for Alpha rows, word-for-word the same question still gets scored
         s, fl, om = score(a, e, alt_ok=loose)
         if s > best[0]:
@@ -1689,32 +1731,6 @@ def main():
     used = {r["sites"]["polymarket"]["url"] for r in out if "polymarket" in r["sites"]
             and r["sites"]["polymarket"]["label"] == "SAME"}   # Nov 14: a SIMILAR Alpha row must not hide a SAME Polymarket-Kalshi pair
     pk = poly_kalshi(sites["polymarket"], sites["kalshi"], used)
-    try:                                           # Dec 12 (TEMP probe, remove after review): busy Polymarket events with no Kalshi pair
-        pku = {r["sites"]["polymarket"]["url"] for r in pk} | used
-        ks = [e for e in sites["kalshi"] if not sporty(e)]
-        kw = {}
-        for ev in ks:
-            for w in set(key_words(ev["title"] + " " + (ev.get("alt") or ""))):
-                kw.setdefault(w, []).append(ev)
-        fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") if t else "-"
-        busy = sorted([p for p in sites["polymarket"] if p["url"] not in pku and not sporty(p) and p["volume24h"] >= 20000
-                       and not PRICE_TITLE.search(p["title"]) and not MENTION.search(p["title"])], key=lambda p: -p["volume24h"])
-        for p0 in busy[:45]:
-            ws = sorted([w for w in set(key_words(p0["title"])) if w in kw and w not in SCOPE], key=lambda w: len(kw[w]))
-            if not ws:
-                print("  PKPROBE none | %s" % p0["title"][:60]); continue
-            aw = set(key_words(p0["title"]))
-            pool = {id(ev): ev for w in ws[:2] for ev in kw[w]}.values()
-            top = sorted(pool, key=lambda ev: -len(aw & set(key_words(ev["title"]))))[:3]
-            outs = list(p0["outcomes"].items())[:5]
-            print("  PKPROBE $%dk/24h | %s | end %s | %s" % (p0["volume24h"] / 1000, p0["title"][:60], fmt(p0["end"]), outs))
-            for ev in top:
-                a0 = {"id": p0["url"], "title": p0["title"], "end": p0["end"], "outcomes": p0["outcomes"], "rules": p0["rules"]}
-                sc = score(a0, ev, alt_ok=True)
-                print("      K %s | %s | end %s | %s | score %s %s | rules %.2f" % (ev["title"][:60], ev["url"].split("/")[-1], fmt(ev["end"]),
-                      list(ev["outcomes"].items())[:5], sc[0], sc[1][:1], rules_twin(p0["rules"], ev["rules"])))
-    except Exception as err:
-        print("PK probe failed:", err)
     print("Matcher: %d Polymarket-Kalshi pairs (%d SAME)" % (len(pk), sum(r["label"] == "SAME" for r in pk)))
     for r in sorted(pk, key=lambda r: -r["score"])[:25]:
         x = r["sites"]["kalshi"]
