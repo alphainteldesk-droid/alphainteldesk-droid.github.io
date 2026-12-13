@@ -1159,6 +1159,16 @@ def sporty(e):
         or bool(sides(e["title"]))
 
 
+REVIEW = []      # Dec 12 (James): near-miss / SIMILAR pairs with both rules texts, written to match_review.json every run
+
+
+def review(kind, a_title, a_url, a_rules, e, s, fl, om, prices=None, fp=None):
+    """Dec 12: keep a pair someone should read before it can count (score 50-89, or SIMILAR)."""
+    REVIEW.append({"kind": kind, "score": s, "flags": fl, "fine": fp or {}, "title": a_title, "url": a_url,
+                   "other": e["title"], "other_url": e["url"], "map": {k: v for k, v in list((om or {}).items())[:6]},
+                   "prices": prices or {}, "rules": (a_rules or "")[:600], "other_rules": (e.get("rules") or "")[:600]})
+
+
 AWARD = re.compile(r"(?i)\b(oscars?|academy awards?|golden globes?|grammys?|critics choice)\b")
 CEREMONY = re.compile(r"(?i)\b(\d{1,3})(?:st|nd|rd|th)\s+(?:annual\s+)?(academy awards?|golden globe|critics choice|grammy)")
 
@@ -1200,6 +1210,8 @@ def poly_kalshi(poly, kalshi, used):
                 s1, fl1, om1, e1 = best_match(a1, ks, idx)
                 if e1 and s1 > s and om1.get(lbl) is not None:
                     s, fl, om, e, a, outs = s1, fl1, om1, e1, a1, a1["outcomes"]
+        if e and 50 <= s < 70:
+            review("poly-kalshi near miss", p["title"], p["url"], p["rules"], e, s, fl, om)
         if not e or s < 70:
             continue
         lead = lead_of(outs)
@@ -1208,6 +1220,9 @@ def poly_kalshi(poly, kalshi, used):
             s, fl = max(s, 90), []                     # settle date differs (Kalshi's is a placeholder). Ties differ: B grade
             fp = dict(fp, tie="differs")
         label = "SAME" if s >= 90 else "SIMILAR"
+        if label == "SIMILAR":
+            review("poly-kalshi similar", p["title"], p["url"], p["rules"], e, s, fl, om,
+                   {"polymarket": outs.get(lead), "kalshi": e["outcomes"].get(om.get(lead))}, fp)
         k = {"url": e["url"], "title": e["title"], "score": s, "flags": fl, "label": label, "fine": fp,
              "volume": round(e["volume"]), "volume24h": round(e["volume24h"]), "matched_outcome": om.get(lead),
              "outcomes": {l: e["outcomes"][x] for l, x in om.items() if x is not None},
@@ -1689,6 +1704,9 @@ def main():
                     s, om = 0, {}
                 near.append((a["title"], s, e["title"] if e else "-", (om or {}).get(lead_of(a["outcomes"]))))
                 e = None if s < 70 else e
+            if e and 50 <= s < 90 and not sporty(a):
+                review("alpha-" + name + (" similar" if s >= 70 else " near miss"), a["title"], a["url"], a["rules"], e, s, fl, om,
+                       {"alpha": a["outcomes"].get(lead), name: e["outcomes"].get(om.get(lead))})
             if not e or s < 70 or (a["id"], e["url"]) in blocked:
                 continue
             row["sites"][name] = {"url": e["url"], "title": e["title"], "score": s, "flags": fl,
@@ -1761,6 +1779,19 @@ def main():
     out += pk
 
     out.sort(key=lambda r: (r["label"] != "SAME", -(r["gap"] or 0)))
+    try:                                           # Dec 12 (James): the scheduled scan keeps its own review list
+        seen_r, rv = set(), []
+        for r in sorted(REVIEW, key=lambda r: -r["score"]):
+            key = (r["url"], r["other_url"])
+            if key not in seen_r:
+                seen_r.add(key)
+                rv.append(r)
+        json.dump({"updated": n.strftime(f), "note": "Pairs to read before they count: SIMILAR (score 70-89) and near misses "
+                   "(50-69). Rules texts trimmed to 600 characters.", "pairs": rv[:150]},
+                  open("match_review.json", "w"), indent=1, ensure_ascii=False)
+        print("Match review: %d pairs to read -> match_review.json" % len(rv))
+    except Exception as err:
+        print("Match review failed:", err)
     json.dump({"updated": n.strftime(f), "note": NOTE, "matches": out,
                "counts": {"alpha": len(alpha), "polymarket": len(sites["polymarket"]), "kalshi": len(sites["kalshi"]),
                           "matched": len(out), "poly_kalshi": len(pk)}},
