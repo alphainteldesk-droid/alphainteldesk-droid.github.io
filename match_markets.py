@@ -125,7 +125,9 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\b(afc|nfc)\s+(champion|championship)\b"), r" \1 conference \2 "),   # Dec 2: AFC title != Super Bowl
            (re.compile(r"\bprime minister of (\w+) after the (?:next|20\d\d) election\b"), r" next prime minister of \1 "),
            (re.compile(r"\bby-elections?\b"), " byelection "),             # Dec 2: kept apart from "election" via SCOPE
-           (re.compile(r"\bhow many fed rate cuts\b"), " number of rate cuts ")]   # Dec 9: = Kalshi "Number of rate cuts in 2026?"
+           (re.compile(r"\bhow many fed rate cuts\b"), " number of rate cuts "),   # Dec 9: = Kalshi "Number of rate cuts in 2026?"
+           (re.compile(r"\bwill ai labs announce solving\b"), " will ai solve "),   # Dec 12: Polymarket's title for the same math market
+           (re.compile(r"\bnothing ever happens:?\s*(20\d\d)\b"), r" will nothing happen in \1 ")]   # Dec 12: same rules as Alpha
 GLOBAL_CHARTS = {"spotify", "youtube", "google"}   # Nov 28: with no place named these mean worldwide, not the US
 
 
@@ -526,6 +528,14 @@ MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oc
 def label_date(label, ref=None):
     """'December 31' / 'Dec 31, 2026' / 'Before Jan 1, 2027' / 'Before 2027' / 'In 2026' -> timestamp, else None."""
     t = (label or "").lower()
+    my = re.fullmatch(r"\s*(before|by|in|end of|through)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)\s*", t)
+    if my:                                           # Dec 12 (James): "Before July 2027" (Kalshi) = by June 30, 2027; "In July 2027"
+        mo, yr = MONTHS[my.group(2)], int(my.group(3))   # = by July 31. Was read as "July 20" (the 20 of 2027 taken as the day).
+        first = datetime(yr, mo, 1, tzinfo=timezone.utc)
+        if my.group(1) == "before":
+            return (first - timedelta(days=1)).timestamp()
+        nxt = datetime(yr + (mo == 12), mo % 12 + 1, 1, tzinfo=timezone.utc)
+        return (nxt - timedelta(days=1)).timestamp()
     m = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?", t)
     if m:
         mo, d = MONTHS[m.group(1)], int(m.group(2))
@@ -632,6 +642,20 @@ def first_name_clash(a, b):
     return not same_word(wa[0], wb[0])
 
 
+_COUNT = (re.compile(r"(?i)^\s*(\d+)\s*\(\s*\d+\s*bps?\s*\)\s*$"),        # "1 (25 bps)"
+          re.compile(r"(?i)^\s*exactly\s+(\d+)\s+(?:cuts?|hikes?)\s*$"),    # "Exactly 1 cut"
+          re.compile(r"(?i)^\s*(\d+)\s+(?:cuts?|hikes?)\s*$"))                 # "1 cut"
+
+
+def _count(label):
+    """Dec 12: an exact count of rate moves in an outcome name, else None."""
+    for rx in _COUNT:
+        m = rx.match(label or "")
+        if m:
+            return int(m.group(1))
+    return None
+
+
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
     if label.lower() in ("draw", "tie"):
@@ -645,6 +669,11 @@ def map_outcome(label, outs, ends=None, a_end=0):
     k = by_date_label(label, outs, ends, a_end)
     if k:
         return k
+    cn = _count(label)                                 # Dec 12 (James): Alpha "1 (25 bps)" = Kalshi "Exactly 1 cut"
+    if cn is not None:
+        hits = [k for k in outs if _count(k) == cn]
+        if len(hits) == 1:
+            return hits[0]
     if numbers(label) and not key_words(label):        # Nov 28: a bare price level ("Above $10.00") had no words left to
         for k in outs:                                 # compare, so it never lined up: same number + same direction = same
             if numbers(k) == numbers(label) and not key_words(k) and direction(k) == direction(label):
@@ -944,14 +973,16 @@ def score(a, e, alt_ok=False):
         if k:                                                   # "Largest IPO by market cap in 2026?"
             omap[lead] = k
     s = name + (20 if omap.get(lead) is not None else 0)
-    mo = omap.get(lead)
+    mo, a_ref = omap.get(lead), a["end"]
     if mo is None and alt_ok:                                   # Nov 28: lead price level not listed there (Alpha $8.40 vs
         alt = [l for l in a["outcomes"] if omap.get(l) is not None]     # Kalshi 50c steps): score on a shared level
         if alt:
-            mo = omap[max(alt, key=lambda l: a["outcomes"][l] or 0)]
-            s += 15
+            al = max(alt, key=lambda l: a["outcomes"][l] or 0)
+            mo = omap[al]
+            a_ref = label_date(al, a["end"]) or a["end"]         # Dec 12: a shared DEADLINE is compared on its own date
+            s += 15                                             # (RSA-2048: Alpha's last date isn't listed on Kalshi)
     e_end = (label_date(mo) if mo else None) or (e.get("ends") or {}).get(mo) or e["end"]
-    hours = abs(a["end"] - e_end) / 3600 if a["end"] and e_end else 9999
+    hours = abs(a_ref - e_end) / 3600 if a_ref and e_end else 9999
     if same_month(a["title"], e["title"]):
         hours = 0                                               # Nov 28: same named month = same period
     away = max(0.0, (a["end"] - n.timestamp()) / 3600)          # hours until the Alpha market ends
@@ -1035,6 +1066,15 @@ def rules_twin(r1, r2):
     return round(SequenceMatcher(None, c(r1), c(r2)).ratio(), 2) if r1 and r2 else 0.0
 
 
+def ladder_overlap(a, e):
+    """Dec 12: how many of Alpha's deadline options fall within 2 days of one of the other site's deadlines."""
+    ad = [d for d in (label_date(l, a["end"]) for l in list(a["outcomes"])[:20]) if d]
+    if len(ad) < 2:
+        return 0
+    ed = [d for d in [label_date(k) for k in list(e["outcomes"])[:40]] + list((e.get("ends") or {}).values()) if d]
+    return sum(any(abs(x - y) <= 2 * 86400 for y in ed) for x in ad)
+
+
 LOOSE_DAYS = 135         # identical question: listed end dates may differ by up to this many days and still be scored
 
 
@@ -1048,6 +1088,7 @@ def best_match(a, events, idx, loose=False):
         if gap_s > max(4 * 86400, away * 0.15) and not (
                 loose and gap_s <= LOOSE_DAYS * 86400 and twin_question(a, e)) and not (
                 loose and NAMEQ.match(a["title"] or "") and shared_names(a, e) >= 3) and not (   # Nov 29: "who will be next X"
+                loose and ladder_overlap(a, e) >= 2) and not (   # Dec 12: two deadlines in common (RSA-2048: Alpha ends 2028, Kalshi 2035)
                 gap_s <= 16 * 86400 and same_month(a["title"], e["title"])):   # Nov 28: monthly contracts settle days later
             continue                                   # Nov 14: for Alpha rows, word-for-word the same question still gets scored
         s, fl, om = score(a, e, alt_ok=loose)
@@ -1645,42 +1686,6 @@ def main():
                                                     " || ".join("%s [%s]" % (ev["title"][:52], why(a0, ev)) for ev in top)))
     except Exception as err:
         print("Kalshi subject check failed:", err)
-    try:                                           # Dec 12 (TEMP probe, remove after review): full detail for candidate pairs
-        PROBE = [("fed rate cuts in 2026", "kalshi", "number of rate cuts in 2026"),
-                 ("gta vi online released", "kalshi", "gta vi online: release date"),
-                 ("government shutdown by", "kalshi", "government shutdown in 2027"),
-                 ("rsa-2048", "kalshi", "rsa-2048 challenge number be factored?"),
-                 ("next press secretary", "kalshi", "trump's next press secretary"),
-                 ("us recession by end of 2026", "kalshi", "recession this year"),
-                 ("us recession by end of 2026", "kalshi", "next us recession start")]
-        for at, site, et in PROBE:
-            a0 = next((x for x in alpha if at in x["title"].lower()), None)
-            e0 = next((x for x in sites[site] if et in x["title"].lower()), None)
-            if not a0 or not e0:
-                print("  PROBE missing:", at, "->", et, bool(a0), bool(e0))
-                continue
-            fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") if t else "-"
-            print("  PROBE A: %s | end %s | outs %s" % (a0["title"], fmt(a0["end"]), list(a0["outcomes"].items())[:8]))
-            print("  PROBE A rules: %s" % a0["rules"][:420].replace("\n", " "))
-            print("  PROBE %s: %s | %s | end %s | outs %s | ends %s" % (site[0].upper(), e0["title"], e0["url"], fmt(e0["end"]),
-                  list(e0["outcomes"].items())[:10], {k: fmt(v) for k, v in list((e0.get("ends") or {}).items())[:10]}))
-            print("  PROBE %s rules: %s" % (site[0].upper(), e0["rules"][:420].replace("\n", " ")))
-            print("  PROBE score: %s | why %s" % (score(a0, e0, alt_ok=True)[:2], why(a0, e0)))
-        kw = {}
-        for ev in sites["polymarket"]:
-            for w in set(key_words(ev["title"])):
-                kw.setdefault(w, []).append(ev)
-        solo = [a for a in alpha if a["url"] not in {r["sites"]["alpha"]["url"] for r in out if "polymarket" in r["sites"]} and not sporty(a)]
-        for a0 in sorted(solo, key=lambda a: -a["volume"])[:30]:
-            ws = sorted([w for w in set(key_words(a0["title"])) if w in kw and w not in SCOPE], key=lambda w: len(kw[w]))
-            if not ws:
-                print("  POLY-HAS nothing | %s" % a0["title"][:50]); continue
-            aw = set(key_words(a0["title"]))
-            pool = {id(ev): ev for w in ws[:2] for ev in kw[w]}.values()
-            top = sorted(pool, key=lambda ev: -len(aw & set(key_words(ev["title"]))))[:4]
-            print("  POLY-HAS %s | %s" % (a0["title"][:46], " || ".join("%s [%s]" % (ev["title"][:56], why(a0, ev)) for ev in top)))
-    except Exception as err:
-        print("Probe failed:", err)
     used = {r["sites"]["polymarket"]["url"] for r in out if "polymarket" in r["sites"]
             and r["sites"]["polymarket"]["label"] == "SAME"}   # Nov 14: a SIMILAR Alpha row must not hide a SAME Polymarket-Kalshi pair
     pk = poly_kalshi(sites["polymarket"], sites["kalshi"], used)
