@@ -1159,6 +1159,24 @@ def sporty(e):
         or bool(sides(e["title"]))
 
 
+AWARD = re.compile(r"(?i)\b(oscars?|academy awards?|golden globes?|grammys?|critics choice)\b")
+CEREMONY = re.compile(r"(?i)\b(\d{1,3})(?:st|nd|rd|th)\s+(?:annual\s+)?(academy awards?|golden globe|critics choice|grammy)")
+
+
+def award_twin(p, e, fl, fp):
+    """Dec 12 (James): an award category listed on both sites. Rules read for all 26 pairs on Dec 12: same ceremony, same
+    category, same official source; Polymarket pays one winner in a tie (alphabetical), Kalshi pays every winner.
+    True only when the titles have the same key words, the same ceremony number is in both rules texts, the source
+    matches and the end date is the only flag."""
+    if not (AWARD.search(p["title"]) and AWARD.search(e["title"]) and same_keys(p["title"], e["title"])):
+        return False
+    if fp.get("src") != "match" or not fl or not all("end dates differ" in x for x in fl):
+        return False
+    c1 = {(m.group(1), m.group(2).lower()[:6]) for m in CEREMONY.finditer(p["rules"] or "")}
+    c2 = {(m.group(1), m.group(2).lower()[:6]) for m in CEREMONY.finditer(e["rules"] or "")}
+    return bool(c1) and c1 == c2
+
+
 def poly_kalshi(poly, kalshi, used):
     """Polymarket <-> Kalshi pairs with no Alpha market in between (non-sports only)."""
     ks = [e for e in kalshi if not sporty(e)]
@@ -1185,8 +1203,11 @@ def poly_kalshi(poly, kalshi, used):
         if not e or s < 70:
             continue
         lead = lead_of(outs)
-        label = "SAME" if s >= 90 else "SIMILAR"
         fp = fine_print(p["rules"], e["rules"])
+        if award_twin(p, e, fl, fp):                   # Dec 12 (James): same ceremony + category + source; only the listed
+            s, fl = max(s, 90), []                     # settle date differs (Kalshi's is a placeholder). Ties differ: B grade
+            fp = dict(fp, tie="differs")
+        label = "SAME" if s >= 90 else "SIMILAR"
         k = {"url": e["url"], "title": e["title"], "score": s, "flags": fl, "label": label, "fine": fp,
              "volume": round(e["volume"]), "volume24h": round(e["volume24h"]), "matched_outcome": om.get(lead),
              "outcomes": {l: e["outcomes"][x] for l, x in om.items() if x is not None},
@@ -1209,11 +1230,6 @@ def poly_kalshi(poly, kalshi, used):
         row["gap"] = round(max(ps) - min(ps), 1) if len(ps) > 1 and label == "SAME" else None
         if e["url"] not in best or s > best[e["url"]]["score"]:
             best[e["url"]] = row
-        if re.search(r"(?i)oscar|golden globe|grammy|critics choice", p["title"]):   # Dec 12 TEMP probe (remove)
-            print("  AWPROBE %s | %s | P end %s K end %s | flags %s | fine %s" % (p["title"][:50], e["title"][:50],
-                  datetime.fromtimestamp(a["end"] or 0, timezone.utc).date(), datetime.fromtimestamp(e["end"] or 0, timezone.utc).date(), fl, fp))
-            print("    P rules: %s" % p["rules"][:700].replace("\n", " "))
-            print("    K rules: %s" % e["rules"][:700].replace("\n", " "))
     return list(best.values())
 
 
