@@ -87,6 +87,11 @@ PAYWALLED_NAMES = ("wsj", "wall street journal", "washington post", "new york ti
                    "nikkei", "south china morning post", "japan times", "seeking alpha", "marketwatch")
 
 
+TOPUP_STRONG = re.compile(r"\b(wars?|missiles?|air ?strikes?|strikes?|drones?|ceasefire|truce|troops|shell(?:s|ed|ing)|drills?|invasion|invade[sd]?|"
+                          r"military|army|navy|attacks?|bomb\w*|blockade|sanctions?|rebels?|militants?|hostages?|"
+                          r"nuclear|coup|warships?|offensive|frontline|front line|insurgen\w*|escalat\w*)\b")
+TOPUP_NOT = re.compile(r"(?i)turf war|gang|police|shooting|trade deal|strikes? (?:a )?deal|strike action|workers|"
+                       r"border patrol|off-duty|helicopter crash|plane crash|sculpture|money man")
 SOCIAL = {"facebook", "instagram", "x", "x.com", "twitter", "tiktok", "linkedin", "threads", "reddit", "youtube"}
 
 
@@ -174,8 +179,11 @@ def conflict(n=12):
                 except Exception:
                     continue
                 low = " " + title.lower().replace("\u2019", "'") + " "
-                if not any(w in low for w in CONFLICT_WORDS) or any(w in low for w in NOT_CONFLICT):
-                    continue
+                if not TOPUP_STRONG.search(low) or TOPUP_NOT.search(low) or any(w in low for w in NOT_CONFLICT):
+                    continue                     # whole words only ("warning" is not "war"), no crime / trade stories
+                if not any(re.search(r"\b" + re.escape(w) + r"(?:\b|'s)", low) for r, ws_ in REGIONS[:4]
+                           for w in ws_.split()) and not re.search(r"\b(nato|pentagon|venezuela|cuba|cartel|houthis?)\b", low):
+                    continue                     # must name a conflict region (US-only stories stay out)
                 extra.append((when, src_name, title, (i.findtext("link") or "").strip().split("?")[0], low))
         for when, src_name, title, link, low in sorted(extra, key=lambda x: x[0], reverse=True):
             ws = set(re.findall(r"[a-z]{4,}", low))
