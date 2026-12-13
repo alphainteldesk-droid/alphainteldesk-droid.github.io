@@ -70,8 +70,13 @@ def main():
             continue
         r = st["open"].get(k)
         if r is None:
-            if any(d["k"] == k and d["t0"] > now - 30 * 86400 for d in st["done"][:300]):
-                continue
+            back = next((d for d in st["done"][:300] if d["k"] == k and d.get("res") == "left" and d["t0"] > now - 30 * 86400), None)
+            if back is not None:                                # Dec 12: a gap that left the matched list and came back keeps
+                st["done"].remove(back)                         # its first-seen date (was skipped, so no NEW/STUCK tag)
+                for f_ in ("res", "end"):
+                    back.pop(f_, None)
+                r = st["open"][k] = back
+        if r is None:
             pl, ph = g["low"]["price"], g["high"]["price"]
             r = st["open"][k] = {"k": k, "n": g["title"] + ("" if g.get("outcome") in (None, "", "Yes") else " · " + g["outcome"]),
                                  "t0": now, "s": [lo, hi], "p0": [pl, ph], "g0": round(ph - pl, 1), "net0": g.get("net"),
