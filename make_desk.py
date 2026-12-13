@@ -91,7 +91,7 @@ TOPUP_STRONG = re.compile(r"\b(wars?|missiles?|air ?strikes?|strikes?|drones?|ce
                           r"military|army|navy|attacks?|bomb\w*|blockade|sanctions?|rebels?|militants?|hostages?|"
                           r"nuclear|coup|warships?|offensive|frontline|front line|insurgen\w*|escalat\w*)\b")
 TOPUP_NOT = re.compile(r"(?i)turf war|gang|police|shooting|trade deal|strikes? (?:a )?deal|strike action|workers|"
-                       r"border patrol|off-duty|helicopter crash|plane crash|sculpture|money man")
+                       r"border patrol|off-duty|helicopter crash|plane crash|sculpture|money man|fire drill|earthquake drill")
 SOCIAL = {"facebook", "instagram", "x", "x.com", "twitter", "tiktok", "linkedin", "threads", "reddit", "youtube"}
 
 
