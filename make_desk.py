@@ -66,7 +66,13 @@ NOT_CONFLICT = ("nfl", "nba", "mlb", "nhl", "game", "season", "coach", "box offi
                 # campus research, memorial honours, interviews about past events)
                 # ("school" alone stays allowed: "airstrike hits school" is real conflict news)
                 "tuition", "base schools", "scholarship", "first responder", "veterans day",
-                "[interview]", "[opinion]", "(opinion)", "opinion:")
+                "[interview]", "[opinion]", "(opinion)", "opinion:",
+                # Dec 13 (James): consumer / hobby drones and gadget shopping, not conflict (Amazon Ring's indoor
+                # security drone). Words like "deal", "review" and "amazon" stay allowed: "ceasefire deal", "Pentagon
+                # review", "Amazon hit by cyberattack" are real.
+                "amazon ring", "ring's", "home security", "smart home", "indoor drone", "drone delivery",
+                "delivery drone", "drone show", "light show", "drone racing", "hobbyist", "camera drone", "selfie",
+                "gift guide", "black friday", "cyber monday", "prime day", "unboxing", "best drones", "dji mini")
 # Paywalled outlets: their links make visitors pay, so the radar only shows free-to-read sources.
 PAYWALLED = ("wsj.com", "washingtonpost.com", "nytimes.com", "bloomberg.com", "ft.com", "economist.com",
              "theatlantic.com", "barrons.com", "thetimes.co.uk", "thetimes.com", "telegraph.co.uk", "haaretz.com",
@@ -116,7 +122,7 @@ def conflict(n=12):
             source = src.text
         if paywalled(domain, source):
             continue                                     # skip paywalled outlets: links must be free to read
-        low = " " + title.lower() + " "
+        low = " " + title.lower().replace("\u2019", "'") + " "   # curly apostrophe = straight
         if not any(w in low for w in CONFLICT_WORDS) or any(w in low for w in NOT_CONFLICT):
             continue
         ws = set(re.findall(r"[a-z]{4,}", low))          # same story, different headline? skip it
