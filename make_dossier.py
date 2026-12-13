@@ -10,10 +10,10 @@ SITE = "https://alphainteldesk.com"
 
 
 FOLLOW = '''<section class="follow" aria-label="Follow Alpha Intel Desk">
-  <div><h3>Get this every morning</h3>
-  <p>Free 7 AM desk brief on Telegram: the biggest price gaps, Danger Zone picks and today's market-moving events. Follow on X for the best finds during the day.</p></div>
-  <div class="follow-b"><a class="chip on" href="https://t.me/alphainteldesk" rel="noopener">Join on Telegram</a>
-  <a class="chip" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a></div>
+  <div><h3>Follow the desk</h3>
+  <p>The best finds during the day on X, and short videos of the day's biggest price gaps and Danger Zone picks on YouTube.</p></div>
+  <div class="follow-b"><a class="chip on" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
+  <a class="chip" href="https://www.youtube.com/@alphainteldesk" rel="noopener">Subscribe on YouTube</a></div>
 </section>
 '''
 

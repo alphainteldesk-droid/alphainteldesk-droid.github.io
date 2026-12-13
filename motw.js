@@ -90,7 +90,7 @@
       '<p class="cnote">Picked automatically by formula. No sports, no daily price markets, no repeats within 8 weeks.</p></div></div>' +
       (st.foot ? '<p class="cnote">* ' + esc(st.foot) + '</p>' : '') +   /* Dec 6 (James): honest footnote, only when a story sets "foot" */
       '<div class="cta">' + have.map(function (s, i) { return '<a class="btn' + (i ? '' : ' solid') + '" href="' + esc(e.urls[s]) + '" rel="nofollow noopener" target="_blank">Open on ' + LONG[s] + '</a>'; }).join('') +
-      '<a class="btn" href="#" data-share="' + esc(link(e)) + '" data-title="' + esc(e.title) + '">Share this pick</a><a class="btn" href="https://t.me/alphainteldesk">Get it on Telegram</a></div>';
+      '<a class="btn" href="#" data-share="' + esc(link(e)) + '" data-title="' + esc(e.title) + '">Share this pick</a><a class="btn" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a></div>';
     return out;
   }
 
