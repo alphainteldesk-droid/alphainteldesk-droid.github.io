@@ -1645,6 +1645,42 @@ def main():
                                                     " || ".join("%s [%s]" % (ev["title"][:52], why(a0, ev)) for ev in top)))
     except Exception as err:
         print("Kalshi subject check failed:", err)
+    try:                                           # Dec 12 (TEMP probe, remove after review): full detail for candidate pairs
+        PROBE = [("fed rate cuts in 2026", "kalshi", "number of rate cuts in 2026"),
+                 ("gta vi online released", "kalshi", "gta vi online: release date"),
+                 ("government shutdown by", "kalshi", "government shutdown in 2027"),
+                 ("rsa-2048", "kalshi", "rsa-2048 challenge number be factored?"),
+                 ("next press secretary", "kalshi", "trump's next press secretary"),
+                 ("us recession by end of 2026", "kalshi", "recession this year"),
+                 ("us recession by end of 2026", "kalshi", "next us recession start")]
+        for at, site, et in PROBE:
+            a0 = next((x for x in alpha if at in x["title"].lower()), None)
+            e0 = next((x for x in sites[site] if et in x["title"].lower()), None)
+            if not a0 or not e0:
+                print("  PROBE missing:", at, "->", et, bool(a0), bool(e0))
+                continue
+            fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") if t else "-"
+            print("  PROBE A: %s | end %s | outs %s" % (a0["title"], fmt(a0["end"]), list(a0["outcomes"].items())[:8]))
+            print("  PROBE A rules: %s" % a0["rules"][:420].replace("\n", " "))
+            print("  PROBE %s: %s | %s | end %s | outs %s | ends %s" % (site[0].upper(), e0["title"], e0["url"], fmt(e0["end"]),
+                  list(e0["outcomes"].items())[:10], {k: fmt(v) for k, v in list((e0.get("ends") or {}).items())[:10]}))
+            print("  PROBE %s rules: %s" % (site[0].upper(), e0["rules"][:420].replace("\n", " ")))
+            print("  PROBE score: %s | why %s" % (score(a0, e0, alt_ok=True)[:2], why(a0, e0)))
+        kw = {}
+        for ev in sites["polymarket"]:
+            for w in set(key_words(ev["title"])):
+                kw.setdefault(w, []).append(ev)
+        solo = [a for a in alpha if a["url"] not in {r["sites"]["alpha"]["url"] for r in out if "polymarket" in r["sites"]} and not sporty(a)]
+        for a0 in sorted(solo, key=lambda a: -a["volume"])[:30]:
+            ws = sorted([w for w in set(key_words(a0["title"])) if w in kw and w not in SCOPE], key=lambda w: len(kw[w]))
+            if not ws:
+                print("  POLY-HAS nothing | %s" % a0["title"][:50]); continue
+            aw = set(key_words(a0["title"]))
+            pool = {id(ev): ev for w in ws[:2] for ev in kw[w]}.values()
+            top = sorted(pool, key=lambda ev: -len(aw & set(key_words(ev["title"]))))[:4]
+            print("  POLY-HAS %s | %s" % (a0["title"][:46], " || ".join("%s [%s]" % (ev["title"][:56], why(a0, ev)) for ev in top)))
+    except Exception as err:
+        print("Probe failed:", err)
     used = {r["sites"]["polymarket"]["url"] for r in out if "polymarket" in r["sites"]
             and r["sites"]["polymarket"]["label"] == "SAME"}   # Nov 14: a SIMILAR Alpha row must not hide a SAME Polymarket-Kalshi pair
     pk = poly_kalshi(sites["polymarket"], sites["kalshi"], used)
