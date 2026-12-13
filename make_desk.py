@@ -92,6 +92,18 @@ TOPUP_STRONG = re.compile(r"\b(wars?|missiles?|air ?strikes?|strikes?|drones?|ce
                           r"nuclear|coup|warships?|offensive|frontline|front line|insurgen\w*|escalat\w*)\b")
 TOPUP_NOT = re.compile(r"(?i)turf war|gang|police|shooting|trade deal|strikes? (?:a )?deal|strike action|workers|"
                        r"border patrol|off-duty|helicopter crash|plane crash|sculpture|money man|fire drill|earthquake drill")
+_KEY_STOP = {"after", "from", "with", "says", "said", "over", "into", "amid", "that", "this", "their", "they", "have",
+             "been", "were", "will", "what", "when", "more", "than", "about", "news", "live", "update", "updates"}
+
+
+def story_key(low):
+    """Dec 13 (James: "tighten"): word roots of a headline, so the same story told two ways counts as one
+    ("Gaza baby saved by C-section after Israeli airstrike kills mother" = "Gaza doctors save baby ... killed in
+    Israeli air strike"). First 4 letters of each word (save/saved, kill/kills/killed), "air strike" = "airstrike"."""
+    low = re.sub(r"\bair strikes?\b", "airstrike", low)
+    return {w[:4] for w in re.findall(r"[a-z]{4,}", low) if w not in _KEY_STOP}
+
+
 SOCIAL = {"facebook", "instagram", "x", "x.com", "twitter", "tiktok", "linkedin", "threads", "reddit", "youtube"}
 
 
@@ -145,8 +157,8 @@ def conflict(n=12):
         low = " " + title.lower().replace("\u2019", "'") + " "   # curly apostrophe = straight
         if not any(w in low for w in CONFLICT_WORDS) or any(w in low for w in NOT_CONFLICT):
             continue
-        ws = set(re.findall(r"[a-z]{4,}", low))          # same story, different headline? skip it
-        if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen):
+        ws = story_key(low)                              # same story, different headline? skip it
+        if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen if k):
             continue
         seen.append(ws)
         region = next((r for r, words in REGIONS if any(re.search(r"\b" + re.escape(w) + r"(?:\b|['\u2019]s)", low)
@@ -186,8 +198,8 @@ def conflict(n=12):
                     continue                     # must name a conflict region (US-only stories stay out)
                 extra.append((when, src_name, title, (i.findtext("link") or "").strip().split("?")[0], low))
         for when, src_name, title, link, low in sorted(extra, key=lambda x: x[0], reverse=True):
-            ws = set(re.findall(r"[a-z]{4,}", low))
-            if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen):
+            ws = story_key(low)
+            if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen if k):
                 continue
             seen.append(ws)
             region = next((r for r, words in REGIONS if any(re.search(r"\b" + re.escape(w) + r"(?:\b|['\u2019]s)", low)
