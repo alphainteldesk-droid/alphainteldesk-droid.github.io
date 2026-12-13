@@ -7,6 +7,7 @@ Signals per hotspot (each scored against its own normal, learned in warroom_hist
   radar    - our Conflict Radar headlines (desk.json) about the region
   markets  - the biggest 24 h price move on the region's prediction markets (movers.json + Alpha history)
   ships    - IMF PortWatch transit calls through the region's chokepoints vs their 30-day normal (a drop = stress)
+  airspace - Dec 12, 2026: ALL planes over Iran / Israel vs normal for the hour (a drop = stress); learning for its first 14 days
 Heat = 25% "how much is going on" (level, compared across hotspots) + 75% "how unusual is it" (vs its own normal).
 Nov 27 (James): escalation must be earned. ELEVATED needs 2+ signals clearly above normal, HOT needs 3+; a level has to
 show on 2 updates in a row before the label goes up, and comes down one step at a time. Peace/talks news does not count.
@@ -186,7 +187,7 @@ IGNORE = NOISE_WORDS + "".join(", " + w for w in (CFG.get("ignore") or "").split
 
 def is_sport(text):
     return matches(text, SPORTS_WORDS)
-WEIGHTS = dict({"flights": 1, "news": 1, "trends": 1, "radar": 1, "markets": 1, "ships": 1, "oil": 1}, **(CFG.get("weights") or {}))
+WEIGHTS = dict({"flights": 1, "news": 1, "trends": 1, "radar": 1, "markets": 1, "ships": 1, "oil": 1, "airspace": 1}, **(CFG.get("weights") or {}))
 
 
 def matches(text, terms):
@@ -296,6 +297,61 @@ for h in HOTSPOTS:
     for k, _ in note:
         kinds[k] = kinds.get(k, 0) + 1
     flights[h["id"]] = {"n": len(near), "notable": kinds, "w": w}
+
+# ---------------------------------------------------------------- 1b. airspace (Dec 12, 2026, James)
+# ALL planes (airliners too) broadcasting inside a country's outline, vs what's normal there at this time of day.
+# Airliners leave a sky before strikes (Iran closed its airspace in June 2025; Polymarket runs "Iran full airspace
+# closure by...?"). An emptying sky = stress, like ships staying away from a chokepoint. adsb.lol point queries
+# (250 nm max per circle). Feed-health check: planes around Frankfurt, far from any hotspot. If those drop too, the feed
+# is broken, not the sky, and nothing is recorded (a check next door would vanish in a regional closure). Learning mode: shown, not scored, for its first 14 days.
+SKY = {
+    "gulf": {"name": "Iran", "circles": [(36.5, 47.5, 250), (36.5, 55.5, 250), (31.5, 49.5, 250), (31, 57.5, 250), (27, 55, 250), (32.5, 60, 250), (27, 61.5, 150)],
+             "poly": [(39.7, 44.8), (39.4, 47.9), (38.4, 48.9), (37.4, 49.1), (36.8, 51.5), (36.9, 54.0), (37.5, 55.4), (38.1, 57.3), (37.3, 59.4),
+                      (36.6, 61.2), (34.4, 60.5), (31.4, 61.8), (29.9, 60.9), (27.2, 63.3), (25.3, 61.6), (25.6, 57.3), (27.1, 56.2),
+                      (26.5, 54.5), (27.8, 51.5), (29.5, 50.3), (30.0, 48.6), (31.0, 47.7), (32.4, 47.4), (33.6, 45.9), (34.8, 45.5),
+                      (35.8, 46.0), (36.9, 45.0), (38.3, 44.3)]},
+    "levant": {"name": "Israel", "circles": [(31.6, 34.9, 150)],
+               "poly": [(33.3, 35.1), (33.3, 35.6), (32.7, 35.6), (32.4, 35.55), (31.5, 35.45), (29.5, 34.95), (31.2, 34.25), (31.6, 34.45), (32.0, 34.65), (32.9, 34.95)]},
+}
+
+
+def inside(la, lo, poly):
+    """Point-in-polygon (ray casting), poly = [(lat, lon), ...]."""
+    ok, j = False, len(poly) - 1
+    for k in range(len(poly)):
+        (a1, o1), (a2, o2) = poly[k], poly[j]
+        if (o1 > lo) != (o2 > lo) and la < (a2 - a1) * (lo - o1) / (o2 - o1) + a1:
+            ok = not ok
+        j = k
+    return ok
+
+
+sky = {}
+_ref = get("https://api.adsb.lol/v2/point/50.03/8.57/100", 20, tries=1)
+_ref = len([p for p in _ref.get("ac") or [] if p.get("alt_baro") != "ground"]) if isinstance(_ref, dict) else None
+_refn = normal_tod("g:skyref")
+if _ref is None or (_refn and _ref < 0.3 * _refn):
+    print("  WR airspace: feed looks broken (Frankfurt reference %s planes, normally ~%s), skipped" % (_ref, _refn))
+    SKY_RUN = {}
+else:
+    remember("g:skyref", _ref, keep_days=60)
+    SKY_RUN = SKY
+for i, a in SKY_RUN.items():
+    seen_s, n, ok = set(), 0, True
+    for la, lo, r in a["circles"]:
+        d = get("https://api.adsb.lol/v2/point/%s/%s/%s" % (la, lo, r), 20, tries=1)
+        if not isinstance(d, dict):
+            ok = False
+            break
+        for p in d.get("ac") or []:
+            if p.get("lat") is None or p.get("hex") in seen_s or p.get("alt_baro") == "ground":
+                continue
+            seen_s.add(p.get("hex"))
+            if inside(p["lat"], p["lon"], a["poly"]):
+                n += 1
+    if ok:
+        sky[i] = {"name": a["name"], "n": n}
+print("WR airspace:", {v["name"]: v["n"] for v in sky.values()}, "· Frankfurt reference:", _ref)
 
 # ---------------------------------------------------------------- 2. news surge (GDELT, hourly)
 news = prev.get("news_raw") or {}
@@ -434,7 +490,10 @@ def escalation(r):
     return max(0.0, -mv if PEACE.search(t) else mv)
 
 
+# Dec 12 (James, formula review): + leader-out / government-type markets. "Netanyahu out by...?" +18 to +40c and "What kind
+# of government will Israel form?" were the Levant's top "moves toward conflict" Dec 8-12.
 NOT_CONFLICT = re.compile(r"(?i)\b(elections?|elected|government formed|form(?:s|ing)? (?:a|the|next) government|coalition|"
+                          r"out (?:by|as|of office)|resign\w*|step(?:s)? down|leave office|ousted|impeach\w*|kind of government|"
                           r"nominee|primary|knesset|polls?|vote share|seats)\b")
 
 
@@ -735,7 +794,7 @@ this_week = sorted([{"days": days_to(x["md"]), "year": x["year"], "what": x["wha
 print("WR dates:", {k: len(v) for k, v in dates.items() if v})
 
 # ---------------------------------------------------------------- score
-SIG = ("flights", "news", "trends", "radar", "markets", "ships", "oil")
+SIG = ("flights", "news", "trends", "radar", "markets", "ships", "oil", "airspace")
 cur, mk_norm = {}, {}
 oil_norm = normal("g:oilabs")                              # Nov 27: a usual day's oil move (size), so +2% means more on a calm week
 if oilchg is not None:
@@ -750,11 +809,23 @@ for h in HOTSPOTS:
         flights[i]["dark"] = True
     if i in news:
         c["news"] = news[i]["day"]
-    drops = [1 - choke[n]["ma7"] / choke[n]["normal90"] for n in h["choke"] if n in choke and choke[n]["normal90"]]
+    # Dec 12 (James, formula review): +5 ships/day floor. Hormuz runs ~3/day, so 1.7 vs 3 read as a 43% drop (72/100) and
+    # kept "shipping" clearly up in 71% of Gulf readings Nov 24-Dec 12. Big lanes (Suez ~43/day) barely change.
+    drops = [1 - (choke[n]["ma7"] + 5) / (choke[n]["normal90"] + 5) for n in h["choke"] if n in choke and choke[n]["normal90"]]
     if drops:
         c["ships"] = round(max(0, max(drops)) * 100)         # % below the 90-day normal
     if h["oil"] and oilchg is not None:
         c["oil"] = max(0.0, oilchg)                          # oil up today, % (a fall counts as calm)
+    if i in sky:                                             # Dec 12: airspace, % below normal for this hour
+        s_ = sky[i]
+        base = normal_tod(i + ":sky")
+        s_["normal"] = base
+        s_["since"] = min([t for t, v in hist["obs"].get(i + ":sky", [])] or [NOW])
+        s_["learning"] = NOW - s_["since"] < 14 * 86400
+        if base is not None and base >= 8:                   # too few planes normally = the bar can't speak
+            now_ = recent_avg(i + ":sky", s_["n"], mins=45)
+            c["airspace"] = round(max(0.0, 1 - (now_ + 2) / (base + 2)) * 100)
+        remember(i + ":sky", s_["n"], keep_days=60)
     cur[i] = c
     remember(i + ":flights", flights[i]["w"])               # raw reading (smoothing is applied when scoring)
     for k in ("radar", "trends"):
@@ -766,7 +837,7 @@ hot = []
 MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (James): 75% of each signal = unusual for THIS region
 RANK, TH = ["CALM", "ACTIVE", "ELEVATED", "HOT"], [0, 25, 50, 75]
 PREVH = {x.get("id"): x for x in prev.get("hotspots") or []}
-FLOOR = dict({"flights": 12, "news": 300, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4}, **(CFG.get("floor") or {}))   # "a lot" for each signal
+FLOOR = dict({"flights": 12, "news": 300, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4, "airspace": 60}, **(CFG.get("floor") or {}))   # "a lot" for each signal
 maxv = {k: max([cur[i].get(k, 0) for i in cur] + [FLOOR[k]]) for k in SIG}
 for h in HOTSPOTS:
     i, c = h["id"], cur[h["id"]]
@@ -781,8 +852,8 @@ for h in HOTSPOTS:
             u = max(0.0, min(1.0, (c[k] - 3) / 12))                    # 3c move = 0, 15c+ = 1
             if mk_norm.get(i) is not None and c[k] >= 3:               # Nov 27: and vs this region's usual biggest move
                 u = min(u, unusual(c[k], mk_norm[i], floor=3)) if c[k] < 15 else u
-        elif k == "ships":
-            u = max(0.0, min(1.0, c[k] / 60))                          # traffic 60%+ below normal = 1
+        elif k in ("ships", "airspace"):
+            u = max(0.0, min(1.0, c[k] / 60))                          # 60%+ below normal = 1                          # traffic 60%+ below normal = 1
         elif k == "oil":
             level, u = clamp(c[k] / FLOOR["oil"]), clamp((c[k] - 1) / 4)  # +1% = 0, +5% = 1
             if oil_norm is not None and c[k] > 0:                      # Nov 27: and vs a usual day's oil move
@@ -811,7 +882,8 @@ for h in HOTSPOTS:
             fcheck = "not backed by news yet, counted at half"
             parts["flights"] = round(parts["flights"] / 2)
     flights[i]["check"] = fcheck
-    wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) for k in parts}
+    learn = (sky.get(i) or {}).get("learning", True)
+    wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) * (0 if k == "airspace" and learn else 1) for k in parts}
     score = round(sum(parts[k] * wt[k] for k in parts) / sum(wt.values())) if parts and sum(wt.values()) else 0
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
@@ -825,6 +897,12 @@ for h in HOTSPOTS:
         why.append({"k": "flights", "t": "%d military aircraft broadcasting near the region%s%s" % (f["n"], (" incl. " + nt) if nt else "",
                     (" · " + f["check"]) if f.get("check") else ""),
                     "u": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"])})
+    if i in sky:
+        s_ = sky[i]
+        why.append({"k": "airspace", "t": "Airspace over %s: %d planes broadcasting now%s%s" % (s_["name"], s_["n"],
+                    " (normally ~%d at this hour)" % s_["normal"] if s_.get("normal") is not None else "",
+                    " · learning, not in the score yet" if s_.get("learning") else ""),
+                    "u": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5" % SKY[i]["circles"][0][:2]})
     if i in news:
         r = (news[i]["day"] + 5) / (news[i]["normal"] + 5)
         why.append({"k": "news", "t": ("%s conflict events reported in the area in the last day" if news[i].get("src") == "files"
@@ -863,7 +941,7 @@ for h in HOTSPOTS:
         when = "today" if r["days"] == 0 else ("in %d day%s" % (r["days"], "s" * (r["days"] != 1)) if r["days"] > 0 else "%d day%s ago" % (-r["days"], "s" * (r["days"] != -1)))
         why.append({"k": "date", "t": {"anniversary": "Anniversary: ", "scheduled": "Scheduled: ", "black swan": "Black swan on this date: "}[r["kind"]] + "%s, %s" % (r["what"], when)})
     # Nov 27 (James): escalation must be earned. Signals "clearly up" = at least half-way to 3x their own normal.
-    strong = sorted([k for k, u in us.items() if u >= 0.5 and k != "oil"], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
+    strong = sorted([k for k, u in us.items() if u >= 0.5 and k != "oil" and not (k == "airspace" and learn)], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
     raw_score, gate = score, None
     if len(strong) < 3 and score >= 75:
         score, gate = 74, "HOT needs 3 signals clearly above normal"
@@ -887,7 +965,7 @@ for h in HOTSPOTS:
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
-    names = {"flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil"}
+    names = {"flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace"}
     if gate and shown == raw:
         why.append({"k": "gate", "t": "Held below %s: %s (now: %s)" % ("HOT" if "HOT" in gate else "ELEVATED", gate,
                     ", ".join(names[k] for k in strong) or "none")})
@@ -899,7 +977,7 @@ for h in HOTSPOTS:
         why.append({"k": "base", "t": "Baselines still building: %d of 14 days of history" % bdays})
     hot.append({"id": i, "name": h["name"], "lat": h["lat"], "lon": h["lon"], "score": score, "level": lvl, "parts": parts,
                 "raw_score": raw_score, "raw_level": raw, "strong": strong, "baseline_days": bdays,
-                "why": why, "calibrating": calib, "markets": mk[i], "flights": f, "news": news.get(i), "trends": trends.get(i) or [],
+                "why": why, "calibrating": calib, "markets": mk[i], "flights": f, "sky": sky.get(i), "news": news.get(i), "trends": trends.get(i) or [],
                 "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date},
                 "radar_n": len(radar[i]), "oil_w": h["oil"], "choke": h["choke"],   # Dec 1 (James): for the plain-English bar notes
                 "local": gd_local.get(i) or []})            # Nov 29 (James): local press reports from GDELT's files
