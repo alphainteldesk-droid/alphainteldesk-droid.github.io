@@ -185,6 +185,8 @@ def grade(r):
     g = LET[math.floor(sum(N[v] for v in used) / len(used))]              # average, rounded toward the weaker
     if parts.get("flip") == "D" and N[g] > N["C"]:        # a very thin cushion caps the grade at C
         g = "C"
+    if parts.get("rules") == "D" and N[g] > N["C"]:       # Dec 12 (James): Source D (a judgement call, settled on a consensus of
+        g = "C"                                           # "credible reporting") caps at C: 2 of 4 paid under v3, 81% vs 88% all-time
     return {"g": g, "parts": parts, "why": why, "type": tname, "flip": f, "story_name": sname, "v": 3}
 
 

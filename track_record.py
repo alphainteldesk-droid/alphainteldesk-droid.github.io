@@ -174,6 +174,7 @@ def main():
         sw = (x.get("ch") or {}).get("sw")              # Nov 22 (James): Chop = 48h swing; keep the biggest seen while listed
         if k in st["open"]:
             st["open"][k]["ls"] = now
+            st["open"][k]["la"], st["open"][k]["lsa"] = x["ask"], now   # Dec 12 (James): still 80c+ now = "on track"
             if "mn" in st["open"][k]:                        # Dec 8 (James): lowest price seen while listed (A-tier "slipping" check)
                 st["open"][k]["mn"] = min(st["open"][k]["mn"], x["ask"])
             else:
@@ -197,7 +198,7 @@ def main():
             continue
         st["open"][k] = {"t": x["title"], "o": x["outcome"], "s": x["side"], "a": x["ask"], "f": x["fee"],
                          "r": x["ret"], "c": x["close"], "d": x["days"], "u": x["url"], "fs": now, "ls": now,
-                         "px": bool(x["days"] < 3 and PX.search(x["title"] + " " + (x.get("cat") or ""))), "mn": x["ask"]}
+                         "px": bool(x["days"] < 3 and PX.search(x["title"] + " " + (x.get("cat") or ""))), "mn": x["ask"], "la": x["ask"], "lsa": now}
         tw = (x.get("dz") or {}).get("twin")               # Dec 8 (James): was it cheaper on another site when we listed it?
         st["open"][k]["tw"] = tw["diff"] if tw else 0
         st["open"][k]["tl"] = 1 if tw and tw.get("lead") else 0     # ...and was that site the busier one?
@@ -210,6 +211,8 @@ def main():
     for x in json.load(open("expiry.json")).get("all") or []:   # Nov 17: grade older entries from the full list too
         if x.get("id"):
             v = st["open"].get("%s|%s|%s" % (x.get("site"), x["id"], x.get("side")))
+            if v is not None and x.get("ask") is not None:      # Dec 12: the full 80c+ list, for "still open, on track"
+                v["la"], v["lsa"] = x["ask"], now
             if v is not None and "g" not in v:
                 v.update(grades(x), gl=1)
 
@@ -338,6 +341,35 @@ def main():
         x["px"] += p + row_fee(r)                 # Dec 11 (James): break-even includes the fee you pay
     summ["by_price"] = {b: {"n": x["n"], "won": x["won"], "pct": round(100 * x["won"] / x["n"], 1), "need": round(x["px"] / x["n"], 1)}
                         for b, x in sorted(bands.items())}
+    # Dec 12 (James, track-record review): early vs on-schedule settlements, and open contracts on track. A "No" bet can
+    # only settle before its close date if the event happens, so early results lean toward misses while the winners of
+    # long contracts are still waiting. 98 of the first 231 results settled early (73% of early "No" bets paid out vs
+    # 95.5% of "No" bets whose close date had passed). Counting only settled results made long contracts look worse.
+    tm = {"early": {"n": 0, "won": 0, "pl": 0.0}, "on schedule": {"n": 0, "won": 0, "pl": 0.0}}
+    tm3 = {}
+    for r in st.get("results") or []:
+        try:
+            early = r[17] < ts(r[6] + "T00:00:00Z")
+        except Exception:
+            continue
+        cost = r[4] + row_fee(r)
+        pl = (100 - cost) / cost if r[16] else -1.0
+        for b in [tm["early" if early else "on schedule"]] + ([tm3.setdefault(r[18], {"early": {"n": 0, "won": 0, "pl": 0.0}, "on schedule": {"n": 0, "won": 0, "pl": 0.0}})["early" if early else "on schedule"]] if len(r) > 18 and r[18] else []):
+            b["n"] += 1
+            b["won"] += r[16]
+            b["pl"] += pl
+    fin = lambda b: {"n": b["n"], "won": b["won"], "pct": round(100 * b["won"] / b["n"], 1) if b["n"] else None,
+                     "ret": round(100 * b["pl"] / b["n"], 2) if b["n"] else None}
+    summ["timing"] = {k: fin(b) for k, b in tm.items()}
+    summ["timing_by_grade3"] = {g: {k: fin(b) for k, b in x.items()} for g, x in sorted(tm3.items())}
+    ot = {}
+    for v in st["open"].values():
+        if v["px"] or not v.get("g3"):
+            continue
+        o = ot.setdefault(v["g3"], {"n": 0, "on_track": 0})
+        o["n"] += 1
+        o["on_track"] += now - v.get("lsa", 0) < 6 * 3600   # still in the 80c+ list right now (the rest fell under 80c or left it)
+    summ["open_by_grade3"] = ot
     g3a = (st.get("by_grade3") or {}).get("A")    # Dec 8 (James): model portfolio, $100 in every A-graded contract at our listed price
     if g3a and g3a["n"]:
         summ["portfolio"] = {"grade": "A", "n": g3a["n"], "won": g3a["won"], "in": 100 * g3a["n"], "profit": round(100 * g3a["pl"], 2),

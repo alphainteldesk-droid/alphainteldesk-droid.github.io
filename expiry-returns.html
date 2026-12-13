@@ -207,6 +207,8 @@
   .xdd .bev { border-left:3px solid var(--amber); padding-left:10px; }
   .wch { display:inline-flex; align-items:center; gap:5px; font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#ff9f43; border:1px solid rgba(255,159,67,.5); border-radius:6px; padding:2px 7px; cursor:help; white-space:nowrap; }
   .xdd .wtc { border-left:3px solid #ff9f43; padding-left:10px; } .xdd .wtc ul { margin:4px 0 0 18px; padding:0; }
+  .lwt { display:inline-flex; align-items:center; gap:4px; font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#d4b06a; border:1px solid rgba(212,176,106,.5); border-radius:6px; padding:2px 7px; margin:4px 4px 0 0; white-space:nowrap; }
+  .trk-tm { margin:8px 0 0; line-height:1.5; } .trk-gc span small { font-size:.74rem; opacity:.85; }
   .trk-old, .trk-ty { color:var(--muted); font-size:.82rem; margin:6px 0; }
   @media (max-width:640px) { .eg .eg-b { width:44px; } .eg .eg-k, .eg .eg-5, .chp .c-in, .chp .c-w { display:none; } .chp { gap:4px; padding:1px 5px; } .chp svg { width:40px; } .eg .eg-b { width:36px; } .xm { gap:6px 8px; } }
   .xt .mcl { display:none; } @media (max-width:640px) { .xt .mcl { display:block; } }
@@ -295,6 +297,7 @@
       <dt><span class="tg">EXIT BAR</span></dt><dd>How much you could sell back right now: giving up 2¢ or less (bright part), 5¢ or less (faint part).</dd>
       <dt><span class="chp">⚠ THIN CUSHION</span></dt><dd>Cushion = the distance between the current price and 50¢. At 85¢, that's a 35¢ cushion. Thin means that's small for how much this market moves.</dd>
       <dt><span class="wch">⚑ EXIT WATCH</span></dt><dd>Something changed since we listed it (the cushion got thin, or fewer buyers to sell to): a reason to take another look.</dd>
+      <dt><span class="lwt">⏳ LONG WAIT</span></dt><dd>A "No" bet with more than 30 days to go: a long time for the thing to happen.</dd>
       <dt><span class="sty">SAME STORY +2</span></dt><dd>Other contracts ride on the same news. We list only the best one.</dd>
       <dt><span class="slp">▼ SLIPPING</span></dt><dd>Down 5¢ or more since we listed it (or in the last 2 days). The market is moving the wrong way.</dd>
       <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper. This could be a sign of a lagging market or a leading market.</dd>
@@ -342,7 +345,7 @@
   <div class="qa"><b>How do I read a row?</b><span>The bold line is the market. The line under it is the exact question for that contract, and whether you need the answer to be YES or NO. If it is, you get $1 per contract; if not, you lose what you paid.</span></div>
   <div class="qa"><b>What is "Price now"?</b><span>The price you can actually buy at right now: the best ask for Yes, or 100¢ minus the best bid for No. Never the midpoint. We skip any contract whose bid and ask are more than 4¢ apart.</span></div>
   <div class="qa"><b>How is the return worked out?</b><span>(100¢ − price − fee) ÷ (price + fee). The fee is the trading fee each site publishes for that exact market, read fresh every update. If a site doesn't publish one, we estimate it and mark it "est". Holding to settlement has no second fee. Kalshi rounds each order's fee up to the next cent, so a very small order (a few contracts) pays a little more than shown.</span></div>
-  <div class="qa" id="exit-qa"><b>What is the DZ Grade?</b><span>One letter for how safe a contract is to hold, from three checks (updated Nov 29, 2026, after our first 81 results). <b>Source</b>: who decides the result (A = one solid official source: an official statement, official website or government announcement, like the BLS or the Federal Reserve; B = an official source with unofficial reporting as a backup; C = no single source named; D = a judgement call that needs a consensus of several sources). <b>Cushion</b>: the distance between the current price and 50¢ (at 85¢, a 35¢ cushion). We compare how far the price is above the 50/50 line with how much prices like it usually move before they settle. A contract at 85¢ is 35¢ above 50/50; if it usually moves 3¢ a day it has plenty of room, if it moves 15¢ a day one bad day could make it a coin flip. Comfortable = A or B, Thin = C or D, and a price falling 5¢+ below its high of the last 2 days drops a letter. <b>Headline risk</b>: is it riding on a news story? A = it settles on a measured number (weekly shipping traffic, the AAA gas average, a review score, an official release); C = it rides on a named person, company or country in the news. In our first 81 results, every contract on a measured number paid out, while those tied to a news story paid out 71%, and one headline (Jensen Huang) took out four at once. The grade is the average of the three with Headline risk counted twice, rounded toward the weaker one, so a contract riding on a news story can reach B at best; the thinnest cushions cap it at C. <b>Why isn't liquidity in the grade any more?</b> It tells you whether you can sell, not whether you'll get paid, and in our results the busiest order books missed the most (they're usually the hottest news). It's still on every row as the EXIT bar: A = $10,000+ of buy orders within 2¢ of the best bid, B = $2,000+, C = $300+, D = less. D contracts aren't listed, except Alpha Arcade's 10 busiest, which are usually thin: plan to hold those. It does not tell you whether the contract will pay out, and at an 85¢ price you need to be right 85% of the time just to break even.</span></div>
+  <div class="qa" id="exit-qa"><b>What is the DZ Grade?</b><span>One letter for how safe a contract is to hold, from three checks (updated Nov 29, 2026, after our first 81 results). <b>Source</b>: who decides the result (A = one solid official source: an official statement, official website or government announcement, like the BLS or the Federal Reserve; B = an official source with unofficial reporting as a backup; C = no single source named; D = a judgement call that needs a consensus of several sources). <b>Cushion</b>: the distance between the current price and 50¢ (at 85¢, a 35¢ cushion). We compare how far the price is above the 50/50 line with how much prices like it usually move before they settle. A contract at 85¢ is 35¢ above 50/50; if it usually moves 3¢ a day it has plenty of room, if it moves 15¢ a day one bad day could make it a coin flip. Comfortable = A or B, Thin = C or D, and a price falling 5¢+ below its high of the last 2 days drops a letter. <b>Headline risk</b>: is it riding on a news story? A = it settles on a measured number (weekly shipping traffic, the AAA gas average, a review score, an official release); C = it rides on a named person, company or country in the news. In our first 81 results, every contract on a measured number paid out, while those tied to a news story paid out 71%, and one headline (Jensen Huang) took out four at once. The grade is the average of the three with Headline risk counted twice, rounded toward the weaker one, so a contract riding on a news story can reach B at best; the thinnest cushions cap it at C, and so does a Source D (a judgement call). <b>Why isn't liquidity in the grade any more?</b> It tells you whether you can sell, not whether you'll get paid, and in our results the busiest order books missed the most (they're usually the hottest news). It's still on every row as the EXIT bar: A = $10,000+ of buy orders within 2¢ of the best bid, B = $2,000+, C = $300+, D = less. D contracts aren't listed, except Alpha Arcade's 10 busiest, which are usually thin: plan to hold those. It does not tell you whether the contract will pay out, and at an 85¢ price you need to be right 85% of the time just to break even.</span></div>
   <div class="qa" id="watch-qa"><b>What is ⚑ EXIT WATCH?</b><span>A flag for contracts where something has changed since we first listed them: the cushion was comfortable and is now thin, or the buy orders you could sell into have dropped by more than half. (A falling price has its own tag, ▼ SLIPPING.) It is not advice to sell. It's a reason to take another look, and the EXIT bar next to it shows how much you could sell back right now. It's checked on every update, about every 20 minutes.</span></div>
   <div class="qa" id="warn-qa"><b>What do ▼ SLIPPING and CHEAPER ON … mean?</b><span>Two warning signs, in plain terms. Neither is advice, and neither means a contract will lose. They mean "look twice".<br><br>
     <b>▼ SLIPPING</b>Down 5¢ or more since we listed it (or in the last 2 days). Example: we listed YES at 90¢ and it's now 85¢. The market is moving the wrong way: traders now think YES is less likely than they did.
@@ -469,6 +472,9 @@
     return SITE_N[t.site] + ' sells this same side ' + t.diff.toFixed(0) + '¢ cheaper (about ' + t.px.toFixed(0) + '¢). This could be a sign of a lagging market or a leading market.'; }
   function twinTag(x) { var t = x.dz && x.dz.twin; if (!t) return '';
     return '<span class="twn" title=""' + esc(twinWhy(t)) + '">' + t.diff.toFixed(0) + '¢ CHEAPER ON ' + SITE_N[t.site].toUpperCase() + '</span>'; }
+  /* Dec 12 (James): a "No" bet more than 30 days out = a long time for the thing to happen. Shown, not graded (yet). */
+  function longTag(x) { if (x.side !== 'No' || !(x.days > 30)) return '';
+    return '<span class="lwt" title="LONG WAIT: you are betting this does NOT happen for another ' + Math.round(x.days) + ' days. Every extra week is more time for it to happen; in our results, No bets that settled early (because it happened) paid out far less often.">⏳ LONG WAIT</span>'; }
   function watchTag(x) { var w = ((x.dz && x.dz.watch) || []).filter(function (v) { return v.k !== 'price' && v.k !== 'slide'; }); if (!w.length) return '';   /* Nov 27 (James): facts, never "sell" */
     return '<span class="wch" title="' + esc('Exit watch (a reason to take another look, not advice): ' + w.map(function (v) { return v.t; }).join('; ')) + '">⚑ EXIT WATCH</span>'; }
   var TRK = null;
@@ -518,7 +524,7 @@
       beLine(x) +
       (p.story ? '<p><span class="xg ' + l.g.toLowerCase() + '">' + l.g + '</span> <b>Exit</b> (not part of the grade) · ' + l.t + (x.ex && x.ex.u5 != null ? '; ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>'
         : x.ex && x.ex.usd ? '<p><b>Exit</b> · sell about ' + usd(x.ex.usd) + ' within 2¢ of the ' + x.ex.bid.toFixed(1) + '¢ best bid' + (x.ex.u5 != null ? ', ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>' : '') +
-      '<p class="xh">How it\'s combined: ' + (p.story ? 'the average of the three with Headline risk counted twice' : 'the average of the three') + ', rounded toward the weaker one. The thinnest cushions cap the grade at C. <a href="#exit-qa">More</a></p></div></td></tr>'; }
+      '<p class="xh">How it\'s combined: ' + (p.story ? 'the average of the three with Headline risk counted twice' : 'the average of the three') + ', rounded toward the weaker one. The thinnest cushions cap the grade at C, and so does a Source D (a judgement call). <a href="#exit-qa">More</a></p></div></td></tr>'; }
   function detail(x) { if (x.dz && x.dz.parts) return detail2(x);
     var l = liq(x), r = rul(x), g = dz(x);
     return '<tr class="xd"><td colspan="6"><div class="xdd">' +
@@ -558,7 +564,7 @@
     document.getElementById('x-rows').innerHTML = r.length ? shown.slice(0, more ? shown.length : FIRST).map(function (x, i) {
       var cd = new Date(x.close), yr2 = cd.getFullYear() !== new Date().getFullYear();
       var day = cd.toLocaleDateString('en-US', yr2 ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
-      var mt = slipTag(x) + twinTag(x) + gauge(x) + watchTag(x) + flipTag(x) + storyTag(x);
+      var mt = slipTag(x) + twinTag(x) + gauge(x) + watchTag(x) + flipTag(x) + storyTag(x) + longTag(x);
       var what = pays(x) + '<span class="xm">' + mt + '<button class="dz-sh" data-i="' + i + '" title="Share a link to this contract on Alpha Intel Desk">↗ Share</button></span>' +
         '<span class="o mcl">Closes ' + day + ' · in ' + left(x.close) + '</span>';   /* phones: the close date moves under the market */
       return '<tr id="c-' + ckey(x) + '"><td><span class="v">' + NAMES[x.site] + '</span><a href="' + esc(x.url) + '" rel="noopener">' + esc(x.title) + '</a>' + what + '</td>' +
@@ -598,6 +604,12 @@
           ': ' + x.won + ' of ' + x.n + ' paid out, ' + pct(x.ret));
       });
       document.getElementById('trk-grp').textContent = parts.join(' · ');
+      var tmg = m.timing;   /* Dec 12 (James): early vs on-schedule results, so long contracts aren't judged on their misses alone */
+      if (tmg && tmg.early && tmg['on schedule'] && tmg.early.n && tmg['on schedule'].n) {
+        var te = tmg.early, ts = tmg['on schedule'];
+        document.getElementById('trk-grp').insertAdjacentHTML('afterend', '<p class="note trk-tm">Of the ' + (te.n + ts.n) + ' results we have saved one by one (since Nov 27, 2026): <b>settled on their close date:</b> ' + ts.won + ' of ' + ts.n + ' paid out (' + ts.pct.toFixed(1) + '%, ' + pct(ts.ret) + ') · ' +
+          '<b>settled early:</b> ' + te.won + ' of ' + te.n + ' (' + te.pct.toFixed(1) + '%, ' + pct(te.ret) + ').<br>Why it matters: a "No" bet can only settle early if the thing happens, so early results lean toward misses, while long contracts that are on track only show up here on their close date. ' +
+          (m.waiting || 0) + ' are still waiting.</p>'); }
     }
     var rm = m.removed && m.removed.short_crypto;   /* Nov 21 (James): say openly what was taken out */
     if (rm && rm.n) { var e = document.getElementById('trk-rm'); e.hidden = false;
@@ -608,11 +620,15 @@
     var w2 = m.waiting_by_grade2 || {}, v2 = Object.keys(w2).some(function (k) { return k !== '?'; }) || Object.keys(m.by_grade2 || {}).length;
     var w3 = m.waiting_by_grade3 || {}, v3 = Object.keys(w3).length || Object.keys(m.by_grade3 || {}).length;   /* Nov 29: v3 cards */
     var by = v3 ? (m.by_grade3 || {}) : v2 ? (m.by_grade2 || {}) : (m.by_grade || {}), wb = v3 ? w3 : v2 ? w2 : (m.waiting_by_grade || {}), GMIN = 5, any = 0;
+    var ob = v3 ? (m.open_by_grade3 || {}) : {}, tb = v3 ? (m.timing_by_grade3 || {}) : {};   /* Dec 12 (James) */
+    var wt = function (k, w) { var o = ob[k]; return w + ' waiting' + (o && o.n ? ' (' + o.on_track + ' still at 80¢+ today)' : ''); };
+    var tl3 = function (k) { var t = tb[k]; if (!t || !t.early) return ''; var e = t.early, o = t['on schedule'];
+      return '<br><small>' + (o.n ? 'on close date: ' + o.won + ' of ' + o.n : 'none reached its close date yet') + ' · early: ' + e.won + ' of ' + e.n + '</small>'; };
     document.getElementById('trk-gc').innerHTML = ['A', 'B', 'C', 'D'].map(function (k) {
       var x = by[k] || { n: 0 }, w = wb[k] || 0; any += x.n + w;
       var big = x.n >= GMIN ? x.pct.toFixed(0) + '%' : '—';
-      var txt = x.n >= GMIN ? 'paid out (' + x.won + ' of ' + x.n + ')' + (x.be ? '<br>break-even ' + x.be.toFixed(0) + '%' : '') + '<br>$1 each: ' + (x.ret > 0 ? '+' : '') + x.ret.toFixed(1) + '%' + (w ? '<br>' + w + ' waiting' : '')
-                            : (x.n ? x.won + ' of ' + x.n + ' paid out so far' : 'none settled yet') + '<br>' + w + ' waiting · % shows after ' + GMIN + ' settle';
+      var txt = x.n >= GMIN ? 'paid out (' + x.won + ' of ' + x.n + ')' + (x.be ? '<br>break-even ' + x.be.toFixed(0) + '%' : '') + '<br>$1 each: ' + (x.ret > 0 ? '+' : '') + x.ret.toFixed(1) + '%' + (w ? '<br>' + wt(k, w) : '') + tl3(k)
+                            : (x.n ? x.won + ' of ' + x.n + ' paid out so far' : 'none settled yet') + '<br>' + wt(k, w) + ' · % shows after ' + GMIN + ' settle' + tl3(k);
       return '<div><span class="xg ' + k.toLowerCase() + '">' + k + '</span><i>' + { A: 'clean', B: 'solid', C: 'watch out', D: 'risky' }[k] + '</i><b>' + big + '</b><span>' + txt + '</span></div>';
     }).join('');
     if (any) document.getElementById('trk-gr').hidden = false;

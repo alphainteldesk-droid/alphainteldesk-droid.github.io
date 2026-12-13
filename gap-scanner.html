@@ -60,6 +60,11 @@
   .gp-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
   .gp-t { font-weight:700; color:var(--text); }
   .gp-o { color:var(--muted); font-size:.92rem; }
+  .gp-age { display:inline-block; font:700 .68rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.05em; color:var(--muted); border:1px solid rgba(143,163,184,.4); border-radius:5px; padding:1px 6px; margin-left:6px; vertical-align:1px; text-transform:uppercase; cursor:help; }
+  .gp-age.new { color:#3ee88a; border-color:rgba(62,232,138,.5); } .gp-age.stuck { color:#ffb347; border-color:rgba(255,179,71,.55); }
+  .gt { background:var(--panel, #0f1a27); border:1px solid var(--line, #1e2c3e); border-radius:12px; padding:16px 20px; margin:26px 0; } .gt:empty { display:none; }
+  .gt h2 { margin:0 0 6px; } .gt-big { display:flex; flex-wrap:wrap; gap:12px 30px; margin:12px 0 6px; } .gt-big div { min-width:120px; max-width:170px; }
+  .gt-big b { display:block; font:700 1.6rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan, #3fdbe6); } .gt-big b.neg { color:#ffb347; } .gt-big span { color:var(--muted); font-size:.8rem; }
   .gp-net { flex:none; text-align:right; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--amber);
     font-size:1.35rem; font-weight:500; line-height:1.1; }
   .gp-net small { display:block; font-size:.72rem; letter-spacing:.06em; color:var(--muted); }
@@ -200,6 +205,7 @@
     Vol is the total traded on each site's market, 24h the last day (Polymarket and Alpha Arcade in dollars,
     Kalshi in contracts). Low volume can mean a price is hard to trade at.
     Matches are automatic. Always check each site's rules before you trade.</p>
+  <section class="gt" id="gap-track"></section>
   <h2 id="details">The details</h2>
 
   <h3 class="sub" id="fees">Fees</h3>
@@ -368,7 +374,27 @@
     var t = g.title + '|' + g.outcome, h = 5381;
     for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0;
     return h.toString(36); }
+  /* Dec 12 (James): how long a gap has been on the board. In our first 5 weeks, 41% of gaps were gone within a day,
+     but a third were still listed a week later, and those rarely closed. */
+  function ageTag(g) { if (!g.first) return ''; var d = (Date.now() / 1000 - g.first) / 86400;
+    if (d < 1) return ' <span class="gp-age new" title="First listed in the last 24 hours. Fresh gaps are the ones most likely to close.">NEW</span>';
+    var n = Math.floor(d);
+    if (d >= 7) return ' <span class="gp-age stuck" title="On the board for ' + n + ' days. Gaps this old rarely close: the two sites may simply disagree, or their rules differ. Don\'t count on it closing.">STUCK ' + n + ' DAYS</span>';
+    return ' <span class="gp-age">listed ' + n + ' day' + (n === 1 ? '' : 's') + '</span>'; }
+  function trackBox(t) { var el = document.getElementById('gap-track'); if (!el || !t || !t.week_old) return;
+    var w = t.week_old, p = function (x) { return Math.round(100 * x / w) + '%'; };
+    var since = new Date(t.since + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    var rt = t.right || {}, nm = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' };
+    var rl = Object.keys(rt).filter(function (k) { return rt[k].right + rt[k].wrong; }).map(function (k) { return nm[k] + ' ' + rt[k].right + ' of ' + (rt[k].right + rt[k].wrong); });
+    el.innerHTML = '<h2>Did the gaps close?</h2><p class="sub">Every gap we have listed since ' + since + ' (' + t.tracked + ' so far), followed until its market closes. Counted here: the ' + w + ' we could follow for at least a week.</p>' +
+      '<div class="gt-big"><div><b>' + p(t.half['1']) + '</b><span>shrank by half or more within a day</span></div>' +
+      '<div><b>' + p(t.half['3']) + '</b><span>within 3 days</span></div><div><b>' + p(t.half['7']) + '</b><span>within a week</span></div>' +
+      '<div><b class="neg">' + p(t.never_half) + '</b><span>never shrank by half</span></div></div>' +
+      '<p class="note">' + p(w - t.half['7'] - t.never_half) + ' shrank by half but took longer than a week. ' + t.shut + ' of the ' + w + ' closed completely (within 2¢), and ' + t.widened + ' got 3¢+ wider first. A gap is two sites disagreeing: it can stay open, or widen, right up to the close.</p>' +
+      '<p class="note"><b>Who was right when it settled?</b> ' + (t.settled >= 10 && rl.length ? 'The site whose first price was nearer the result: ' + rl.join(' · ') + '.'
+        : t.settled + ' settled so far; this shows after 10 (read from the last prices before the close, not the sites\' official results).') + '</p>'; }
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    trackBox(d.track);
     var stamp = function () {
       var m = Math.max(0, Math.round((Date.now() - new Date(d.updated).getTime()) / 60000));
       document.getElementById('gr-updated').textContent = 'Last checked ' + when(d.updated) + ' (' +
@@ -397,7 +423,7 @@
                  : '<div class="' + cls + '">' + inner + '</div>';
       }).join('');
       return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
-        '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + '</div></div>' +
+        '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + ageTag(g) + '</div></div>' +
         '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
         '<div class="gp-px">' + px + '</div>' +
         finePrint(g) + fillLine(g) + ticket(g) + '<div class="gp-math">' + feeMath(g) + ' · lowest on ' +

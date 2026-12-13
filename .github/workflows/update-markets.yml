@@ -50,6 +50,8 @@ jobs:
         continue-on-error: true
       - run: python3 week_gaps.py   # Nov 22: 8-day log of listed gaps for the Sunday weekly recap (recap.py)
         continue-on-error: true
+      - run: python3 gap_track.py   # Dec 12 (James): "Did the gaps close?" + NEW / STUCK tags (adds "first" to gaps.json)
+        continue-on-error: true
       - run: python3 make_ics.py   # Nov 21: "Add to my calendar" feed (catalyst-calendar.ics) from calendar.json
         continue-on-error: true
       - run: python3 track_record.py   # Nov 15: Danger Zone track record (did listed contracts pay out?)
@@ -90,6 +92,7 @@ jobs:
           [ -f calendar.json ] && git add calendar.json
           [ -f catalyst-calendar.ics ] && git add catalyst-calendar.ics
           [ -f week_gaps.json ] && git add week_gaps.json
+          [ -f gap_track.json ] && git add gap_track.json
           [ -f movers.json ] && git add movers.json
           [ -f warroom.json ] && git add warroom.json warroom_hist.json
           [ -f gas.json ] && git add gas.json
