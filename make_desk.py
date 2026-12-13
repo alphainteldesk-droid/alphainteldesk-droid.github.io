@@ -87,6 +87,9 @@ PAYWALLED_NAMES = ("wsj", "wall street journal", "washington post", "new york ti
                    "nikkei", "south china morning post", "japan times", "seeking alpha", "marketwatch")
 
 
+SOCIAL = {"facebook", "instagram", "x", "x.com", "twitter", "tiktok", "linkedin", "threads", "reddit", "youtube"}
+
+
 def paywalled(domain, name):
     d, nm = (domain or "").lower(), (name or "").lower().strip()
     return any(d == p or d.endswith("." + p) for p in PAYWALLED) or any(nm == p or nm.startswith(p) for p in PAYWALLED_NAMES)
@@ -122,6 +125,18 @@ def conflict(n=12):
             source = src.text
         if paywalled(domain, source):
             continue                                     # skip paywalled outlets: links must be free to read
+        # Dec 13: social-media posts aren't articles (Facebook captions with hashtags, a 3-week-old reshared NYT link)
+        if (source or "").strip().lower() in SOCIAL or any(d in domain for d in ("facebook.", "instagram.", "tiktok.",
+                                                                                 "linkedin.", "threads.", "reddit.")):
+            continue
+        try:
+            from email.utils import parsedate_to_datetime
+            if (datetime.now(timezone.utc) - parsedate_to_datetime(i.findtext("pubDate") or "")).total_seconds() > 2 * 86400:
+                continue                                 # older than 2 days: Google News sometimes slips old items in
+        except Exception:
+            pass
+        if "#" in title or "visitlink.me" in title or len(title) > 220:
+            continue                                     # a post caption, not a headline
         low = " " + title.lower().replace("\u2019", "'") + " "   # curly apostrophe = straight
         if not any(w in low for w in CONFLICT_WORDS) or any(w in low for w in NOT_CONFLICT):
             continue
