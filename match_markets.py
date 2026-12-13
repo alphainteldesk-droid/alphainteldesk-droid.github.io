@@ -1689,6 +1689,32 @@ def main():
     used = {r["sites"]["polymarket"]["url"] for r in out if "polymarket" in r["sites"]
             and r["sites"]["polymarket"]["label"] == "SAME"}   # Nov 14: a SIMILAR Alpha row must not hide a SAME Polymarket-Kalshi pair
     pk = poly_kalshi(sites["polymarket"], sites["kalshi"], used)
+    try:                                           # Dec 12 (TEMP probe, remove after review): busy Polymarket events with no Kalshi pair
+        pku = {r["sites"]["polymarket"]["url"] for r in pk} | used
+        ks = [e for e in sites["kalshi"] if not sporty(e)]
+        kw = {}
+        for ev in ks:
+            for w in set(key_words(ev["title"] + " " + (ev.get("alt") or ""))):
+                kw.setdefault(w, []).append(ev)
+        fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") if t else "-"
+        busy = sorted([p for p in sites["polymarket"] if p["url"] not in pku and not sporty(p) and p["volume24h"] >= 20000
+                       and not PRICE_TITLE.search(p["title"]) and not MENTION.search(p["title"])], key=lambda p: -p["volume24h"])
+        for p0 in busy[:45]:
+            ws = sorted([w for w in set(key_words(p0["title"])) if w in kw and w not in SCOPE], key=lambda w: len(kw[w]))
+            if not ws:
+                print("  PKPROBE none | %s" % p0["title"][:60]); continue
+            aw = set(key_words(p0["title"]))
+            pool = {id(ev): ev for w in ws[:2] for ev in kw[w]}.values()
+            top = sorted(pool, key=lambda ev: -len(aw & set(key_words(ev["title"]))))[:3]
+            outs = list(p0["outcomes"].items())[:5]
+            print("  PKPROBE $%dk/24h | %s | end %s | %s" % (p0["volume24h"] / 1000, p0["title"][:60], fmt(p0["end"]), outs))
+            for ev in top:
+                a0 = {"id": p0["url"], "title": p0["title"], "end": p0["end"], "outcomes": p0["outcomes"], "rules": p0["rules"]}
+                sc = score(a0, ev, alt_ok=True)
+                print("      K %s | %s | end %s | %s | score %s %s | rules %.2f" % (ev["title"][:60], ev["url"].split("/")[-1], fmt(ev["end"]),
+                      list(ev["outcomes"].items())[:5], sc[0], sc[1][:1], rules_twin(p0["rules"], ev["rules"])))
+    except Exception as err:
+        print("PK probe failed:", err)
     print("Matcher: %d Polymarket-Kalshi pairs (%d SAME)" % (len(pk), sum(r["label"] == "SAME" for r in pk)))
     for r in sorted(pk, key=lambda r: -r["score"])[:25]:
         x = r["sites"]["kalshi"]
