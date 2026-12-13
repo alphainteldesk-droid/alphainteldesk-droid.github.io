@@ -953,6 +953,9 @@ def score(a, e, alt_ok=False):
     alt_ok (Alpha rows only): when the leading level isn't listed there, score on a level both list."""
     if period_clash(a["title"], e["title"]):
         return 0, [], {}                                        # Nov 12: different month / year / quarter
+    if bool(STAGE.search(a["title"])) != bool(STAGE.search(e["title"])):
+        return 0, [], {}                                        # Dec 12: "first round winner" / "advance to the runoff" is not
+                                                                # the election winner (Chicago 2027 was paired both ways)
     sd = sides(a["title"])
     text = key_words(e["title"] + " " + e["text"])
     if sd:
@@ -1169,8 +1172,58 @@ def review(kind, a_title, a_url, a_rules, e, s, fl, om, prices=None, fp=None):
                    "prices": prices or {}, "rules": (a_rules or "")[:600], "other_rules": (e.get("rules") or "")[:600]})
 
 
-AWARD = re.compile(r"(?i)\b(oscars?|academy awards?|golden globes?|grammys?|critics choice)\b")
-CEREMONY = re.compile(r"(?i)\b(\d{1,3})(?:st|nd|rd|th)\s+(?:annual\s+)?(academy awards?|golden globe|critics choice|grammy)")
+STAGE = re.compile(r"(?i)\bfirst round\b|\brunoff\b|\badvance\b|\bsecond round\b")
+FILLER_WIN = {"winner", "winners", "win", "wins", "next", "who"}
+ELECTION = re.compile(r"(?i)\b(election|primary|nominee|nomination|mayoral|caucus)\b")
+TITLE_OF_YEAR = re.compile(r"(?i)\b(person|ceo|athlete|entertainer)s? of the year\b")
+NOTE_ELECTION = "results: one site may settle on a media call, the other on the official count"
+NOTE_SEATS = "ties on seats are broken differently"
+NOTE_JOINT = "joint winners are counted slightly differently"
+NOTE_TIE = "ties: Polymarket pays one winner, Kalshi pays every winner"
+
+
+def keys_no_filler(t):
+    return [w for w in key_words(t) if w not in FILLER_WIN]
+
+
+def same_keys_loose(t1, t2):
+    """Dec 12: same_keys, ignoring "winner / next / who" ("2027 Chicago Mayoral Election" = "Chicago mayoral election
+    winner? (2027)")."""
+    k1, k2 = keys_no_filler(t1), keys_no_filler(t2)
+    if len(k1) < 2 or len(k2) < 2:
+        return False
+    n1, n2 = numbers(t1), numbers(t2)
+    if n1 and n2 and n1 != n2:
+        return False
+    return all(any(same_word(w, x) for x in k2) for w in k1) and all(any(same_word(w, x) for x in k1) for w in k2)
+
+
+def family_note(p, e, fl, fp):
+    """Dec 12 (James): families of pairs whose rules were read on Dec 12 and match apart from one known difference.
+    Returns the note to show (the pair then counts as SAME, grade B), or None. Each needs: same title words, a source
+    that isn't different, and the end date as the only flag (or no flag)."""
+    if fp.get("src") == "differ" or (fl and not all("end dates differ" in x for x in fl)):
+        return None
+    pt, et, pr, er = p["title"], e["title"], (p.get("rules") or ""), (e.get("rules") or "")
+    if award_twin(p, e, fl or ["end dates differ"], fp):
+        return NOTE_TIE
+    if TITLE_OF_YEAR.search(pt) and TITLE_OF_YEAR.search(et) and same_keys_loose(pt, et) and numbers(pt) and numbers(pt) == numbers(et):
+        return NOTE_JOINT                                       # FT Person of the Year, TIME CEO of the Year
+    if re.search(r"(?i)\bballot\b|turnout|vote share|share of the vote|margin|how many|seats won|by how much", pt + " " + et):
+        return None                                             # Dec 12: winner questions only (not ballot access, counts, margins)
+    if ELECTION.search(pt) and ELECTION.search(et) and same_keys_loose(pt, et):
+        if re.search(r"(?i)inaugurat|sworn in|takes office", pr + " " + er):
+            return None                                         # one side settles on who takes office (2028 president, Kentucky)
+        if re.search(r"(?i)most seats|greatest number of seats", pr + " " + er):
+            return NOTE_SEATS                                   # Estonia, Goa
+        return NOTE_ELECTION                                    # Nigeria, Serbia, Chicago, Kathmandu, KY / MS nominees, SC / NV primaries
+    return None
+
+
+AWARD = re.compile(r"(?i)\b(oscars?|academy awards?|golden globes?|grammys?|critics choice|emmys?|baftas?|"
+                   r"sag awards?|screen actors guild|tony awards?|tonys)\b")
+CEREMONY = re.compile(r"(?i)\b(\d{1,3})(?:st|nd|rd|th)\s+(?:annual\s+)?(academy awards?|golden globe|critics choice|grammy|"
+                      r"primetime emmy|emmy|british academy|bafta|screen actors guild|sag award|tony award)")
 
 
 def award_twin(p, e, fl, fp):
@@ -1216,9 +1269,10 @@ def poly_kalshi(poly, kalshi, used):
             continue
         lead = lead_of(outs)
         fp = fine_print(p["rules"], e["rules"])
-        if award_twin(p, e, fl, fp):                   # Dec 12 (James): same ceremony + category + source; only the listed
-            s, fl = max(s, 90), []                     # settle date differs (Kalshi's is a placeholder). Ties differ: B grade
-            fp = dict(fp, tie="differs")
+        note = family_note(p, e, fl, fp) if s < 90 else None   # Dec 12 (James): award / election / of-the-year families,
+        if note:                                       # rules read: SAME, grade B, the one known difference shown on the gap
+            s, fl = 90, []
+            fp = dict(fp, note=note)
         label = "SAME" if s >= 90 else "SIMILAR"
         if label == "SIMILAR":
             review("poly-kalshi similar", p["title"], p["url"], p["rules"], e, s, fl, om,

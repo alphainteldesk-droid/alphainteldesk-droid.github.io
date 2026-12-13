@@ -82,11 +82,11 @@ def fine_grade(row, lo, hi):
     src = max((f["src"] for f in fps), key=RANK.get)
     srcs = sorted({n for f in fps for n in f["srcs"]})
     void = "check" if any(f["void"] == "check" for f in fps) else "same" if all(f["void"] == "same" for f in fps) else "none"
-    tie = any(f.get("tie") == "differs" for f in fps)     # Dec 12 (James): award pairs, ties paid differently
-    grade = "A" if src == "match" and void != "check" and not tie else "B"
+    note = next((f["note"] for f in fps if f.get("note")), None)   # Dec 12 (James): a known rules difference (award ties,
+    grade = "A" if src == "match" and void != "check" and not note else "B"   # election results, joint winners)
     fine = {"src": src, "srcs": srcs[:4], "void": void}
-    if tie:
-        fine["tie"] = True
+    if note:
+        fine["note"] = note
     if fps and all(f.get("twin") for f in fps):
         fine["twin"] = True                             # Nov 14: same rules text on both sites
     return grade, fine
