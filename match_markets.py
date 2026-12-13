@@ -1019,7 +1019,12 @@ def score(a, e, alt_ok=False):
     away = max(0.0, (a["end"] - n.timestamp()) / 3600)          # hours until the Alpha market ends
     s += 20 if hours <= max(12, away * 0.03) else 10 if hours <= max(36, away * 0.06) else 0
     mapped = sum(v is not None for v in omap.values())
-    s += 10 if mapped >= 0.6 * len(omap) else 0               # most outcomes line up (fields of candidates differ a bit)
+    need = len(omap)
+    if "alphaarcade" in (a.get("url") or "") and omap and all(re.match(r"[\u2191\u2193]", l) for l in omap):
+        need = min(len(omap), len(e["outcomes"]))              # Dec 13: an Alpha price ladder (up/down levels) often lists more
+                                                                # levels than Polymarket; each level is its own contract, so count
+                                                                # the levels the shorter ladder has (Anthropic valuation: 10 of 10)
+    s += 10 if mapped >= 0.6 * need else 0                    # most outcomes line up (fields of candidates differ a bit)
     flags = []
     if hours > max(12, away * 0.03):
         flags.append("end dates differ by %s" % ("%dh" % hours if hours < 72 else "%d days" % (hours / 24)))
@@ -1180,6 +1185,15 @@ NOTE_ELECTION = "results: one site may settle on a media call, the other on the 
 NOTE_SEATS = "ties on seats are broken differently"
 NOTE_JOINT = "joint winners are counted slightly differently"
 NOTE_TIE = "ties: Polymarket pays one winner, Kalshi pays every winner"
+NOTE_MEET = "both need an in-person meeting where they interact; edge cases are worded differently (read both rules)"
+NOTE_IMPEACH = "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
+MEET = re.compile(r"(?i)\bmeets?\b")
+_NOT_NAME = {"Will", "When", "Who", "The", "In", "By", "Before", "With", "And", "During", "His", "Term", "Ends", "Again", "Be"}
+
+
+def title_names(t):
+    """Dec 13: the capitalised names in a title (Trump, Putin, Kim Jong Un), filler words left out."""
+    return {w for w in re.findall(r"[A-Z\u00c0-\u024f][\w\u00c0-\u024f'.-]+", t) if w not in _NOT_NAME}
 
 
 def keys_no_filler(t):
@@ -1209,6 +1223,12 @@ def family_note(p, e, fl, fp):
         return NOTE_TIE
     if TITLE_OF_YEAR.search(pt) and TITLE_OF_YEAR.search(et) and same_keys_loose(pt, et) and numbers(pt) and numbers(pt) == numbers(et):
         return NOTE_JOINT                                       # FT Person of the Year, TIME CEO of the Year
+    if MEET.search(pt) and MEET.search(et) and title_names(pt) == title_names(et) and len(title_names(pt)) >= 2 \
+            and re.search(r"(?i)in person|physically present", pr + " " + er) and not re.search(r"(?i)together", pt + " " + et):
+        return NOTE_MEET                                        # Dec 13 (rules read): Trump-Putin, Putin-Zelenskyy, Trump-Kim, Bolsonaro
+    if re.search(r"(?i)\bimpeach", pt) and re.search(r"(?i)\bimpeach", et) and title_names(pt) & title_names(et) \
+            and not re.search(r"(?i)remov|convict", pt + " " + et) and "house of representatives" in (pr + " " + er).lower():
+        return NOTE_IMPEACH                                     # Dec 13 (rules read): Trump impeached before his term ends
     if re.search(r"(?i)\bballot\b|turnout|vote share|share of the vote|margin|how many|seats won|by how much", pt + " " + et):
         return None                                             # Dec 12: winner questions only (not ballot access, counts, margins)
     if ELECTION.search(pt) and ELECTION.search(et) and same_keys_loose(pt, et):

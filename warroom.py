@@ -735,12 +735,23 @@ clamp = lambda x: max(0.0, min(1.0, x))
 oilchg = max([v for v in (qv("brent", "change"), qv("wti", "change")) if v is not None], key=abs, default=None)
 macro, fear = {"oil": {"brent": qv("brent"), "wti": qv("wti"), "change": oilchg}}, []
 vix, gold = qv("vix"), qv("gold")
+# Dec 13: a quote only counts toward "normal" once per new price print. Weekends / after hours repeated Friday's close
+# every 20 min (~30% of the VIX and gold history), pulling "normal" toward closing prices. Old repeats collapsed once.
+for _k in ("g:vix", "g:gold"):
+    _s = hist["obs"].get(_k) or []
+    hist["obs"][_k] = [x for i, x in enumerate(_s) if i == 0 or x[1] != _s[i - 1][1]]
+def remember_quote(key, value):
+    t, seen = qv(key[2:], "time"), hist.setdefault("qt", {})
+    if t and seen.get(key) == t:
+        return                                              # same print as last run (market closed): don't count it again
+    seen[key] = t
+    remember(key, value)
 if vix:
-    nv = normal("g:vix", 12); remember("g:vix", vix)
+    nv = normal("g:vix", 12); remember_quote("g:vix", vix)
     p_ = 0.5 * clamp((vix - 15) / 20) + 0.5 * (clamp((vix / nv - 1) / 0.5) if nv else clamp((vix - 15) / 20))   # VIX 15 calm, 35 panic
     macro["vix"] = {"price": vix, "change": qv("vix", "change"), "normal": nv, "part": round(100 * p_)}; fear.append(p_)
 if gold:
-    ng = normal("g:gold", 12); remember("g:gold", gold)
+    ng = normal("g:gold", 12); remember_quote("g:gold", gold)
     p_ = 0.5 * clamp((qv("gold", "change") or 0) / 2.5) + 0.5 * (clamp((gold / ng - 1) / 0.05) if ng else 0)   # +2.5% day / +5% vs normal = 1
     macro["gold"] = {"price": gold, "change": qv("gold", "change"), "normal": ng, "part": round(100 * p_)}; fear.append(p_)
 gasj = load("gas.json", {}) or {}

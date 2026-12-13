@@ -61,7 +61,12 @@ CONFLICT_WORDS = ("war", "military", "troops", "missile", "strike", "drone", "ce
 NOT_CONFLICT = ("nfl", "nba", "mlb", "nhl", "game", "season", "coach", "box office", "movie", "trailer",
                 "video game", "star wars", "price war", "culture war", "bidding war", "recipe", "stock",
                 "holy war", "rivalry", "podcast", "lifestyle", "fashion", "album", "byu", "playoff", "tournament",
-                "life hack", "lifehack", "hackathon")
+                "life hack", "lifehack", "hackathon",
+                # Dec 13: home-front military admin and feature pieces, not conflict (tuition cuts, base schools,
+                # campus research, memorial honours, interviews about past events)
+                # ("school" alone stays allowed: "airstrike hits school" is real conflict news)
+                "tuition", "base schools", "scholarship", "first responder", "veterans day",
+                "[interview]", "[opinion]", "(opinion)", "opinion:")
 # Paywalled outlets: their links make visitors pay, so the radar only shows free-to-read sources.
 PAYWALLED = ("wsj.com", "washingtonpost.com", "nytimes.com", "bloomberg.com", "ft.com", "economist.com",
              "theatlantic.com", "barrons.com", "thetimes.co.uk", "thetimes.com", "telegraph.co.uk", "haaretz.com",
