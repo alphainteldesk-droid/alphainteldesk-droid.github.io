@@ -22,20 +22,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Skip if today's Short is already out (scheduled runs only)
+        id: guard
+        # Dec 13: scheduled runs start 12-16 h late, after the 7:30 AM task already built and posted the day's Short.
+        # Manual runs (workflow_dispatch) always go ahead.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today="Daily Short ($(TZ=America/New_York date '+%a %b %-d'))"
+          title=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/daily-short" -q .name 2>/dev/null || true)
+          echo "event=${{ github.event_name }}  release title='$title'  today='$today'"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$title" = "$today" ]; then
+            echo "skip=true" | tee -a "$GITHUB_OUTPUT"
+            echo "Today's Short already exists: nothing built, released, posted or saved."
+          else
+            echo "skip=false" | tee -a "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
         with:
           ref: main
       - name: Tools (ffmpeg, fonts, Playwright with the runner's own Chrome)
+        if: steps.guard.outputs.skip != 'true'
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f >/dev/null
           python3 -m pip install --quiet --break-system-packages playwright numpy scipy || python3 -m pip install --quiet playwright numpy scipy
       - name: Build the Short
+        if: steps.guard.outputs.skip != 'true'
         run: |
           mkdir -p /tmp/out
           python3 make_short.py . /tmp/out/alpha-intel-desk-short.mp4 short_state.json
           cat /tmp/out/alpha-intel-desk-short.txt
       - name: Put it on the daily-short release (same download link every day)
+        if: steps.guard.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -43,12 +63,13 @@ jobs:
           gh release upload daily-short /tmp/out/alpha-intel-desk-short.mp4 /tmp/out/alpha-intel-desk-short.txt --clobber
           gh release edit daily-short --title "Daily Short ($(TZ=America/New_York date '+%a %b %-d'))" --notes-file /tmp/out/alpha-intel-desk-short.txt
       - name: Post to Telegram (after the release, so the download page is ready when the post appears)
-        if: github.event_name == 'schedule' || inputs.telegram
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.telegram)
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python3 send_short.py /tmp/out/alpha-intel-desk-short.mp4
       - name: Save which markets were featured
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
