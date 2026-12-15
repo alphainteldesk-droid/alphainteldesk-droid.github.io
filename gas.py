@@ -8,6 +8,11 @@ Writes gas.json. Every source is optional: if one fails, the last good reading i
 """
 import io, json, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
+try:
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo("America/New_York")
+except Exception:
+    NY = timezone(timedelta(hours=-5))
 
 NOW = time.time()
 UA = {"User-Agent": "Mozilla/5.0 (compatible; AlphaIntelDesk/1.0; +https://alphainteldesk.com)"}
@@ -77,9 +82,11 @@ if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
         t = b.decode("utf-8", "ignore")
         m = re.search(r"National Average[^$]{0,200}\$\s*([0-9]\.[0-9]{2,3})", t, re.S)
         if m:
-            out["aaa"] = {"at": NOW, "price": float(m.group(1))}
-            print("GAS AAA:", m.group(1))
-            day = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%d")      # Nov 28 (James): daily AAA for the chart
+            # Dec 15 (James): "via" + "for" on every AAA read so the Operations Manager (Cato) can tell the source and date.
+            # Day is New York time (AAA posts once each US morning); UTC labelled 8 PM-midnight ET reads as tomorrow.
+            day = datetime.fromtimestamp(NOW, timezone.utc).astimezone(NY).strftime("%Y-%m-%d")
+            out["aaa"] = {"at": NOW, "price": float(m.group(1)), "via": "aaa", "for": day}
+            print("GAS AAA:", m.group(1), "for", day)
             h = [x for x in (prev.get("aaa_hist") or []) if x[0] != day] + [[day, float(m.group(1))]]
             out["aaa_hist"] = h[-120:]
         else:
