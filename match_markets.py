@@ -745,7 +745,7 @@ SOURCES = [
     ("Reuters", "news", r"reuters"), ("Bloomberg", "news", r"bloomberg"), ("Decision Desk", "news", r"decision desk"),
     ("BLS", "gov", r"bureau of labor statistics|\bbls\b"), ("BEA", "gov", r"bureau of economic analysis|\bbea\b"),
     ("Federal Reserve", "gov", r"federal reserve|\bfomc\b"), ("US Treasury", "gov", r"treasury"),
-    ("Census Bureau", "gov", r"census bureau"), ("Congress", "gov", r"congress\.gov|clerk of the house|senate\.gov|library of congress|resolution source: (?:the )?us senate|resolution source:[^.]*united states congress"),
+    ("Census Bureau", "gov", r"census bureau"), ("Congress", "gov", r"congress\.gov|clerk of the house|senate\.gov|library of congress|resolution source: (?:the )?us senate|resolution source:[^.]*united states congress|office of the senate (?:republican|democratic|majority|minority) leader"),
     ("Federal Register", "gov", r"federal register"), ("NOAA / NWS", "gov", r"\bnoaa\b|national weather service|national oceanic and atmospheric|aviationweather|aviation weather center"),
     ("Binance", "crypto", r"binance"), ("Coinbase", "crypto", r"coinbase"), ("CoinGecko", "crypto", r"coingecko"),
     ("CoinMarketCap", "crypto", r"coinmarketcap"), ("Kraken", "crypto", r"kraken"), ("Chainlink", "crypto", r"chainlink"),
@@ -770,7 +770,7 @@ SOURCES = [
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
     ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
-    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es"),
+    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es|election management commission|electoral committee|electoral administration"),
     ("BBC", "news", r"\bbbc\b"), ("Prime Minister's Office", "gov", r"prime minister's office|resolution source: prime minister of"),
     ("Office of the Presidency", "election", r"office of the presidency"),
     ("SEC EDGAR", "gov", r"\bedgar\b|securities and exchange commission"),
@@ -790,7 +790,7 @@ SOURCES = [
     ("Riksdag", "gov", r"riksdag"), ("xAI", "data", r"resolution source: xai|official (?:information|announcements?) from xai"),
     ("ISM", "data", r"institute for supply management|\bism\b"),
     ("Marvel", "data", r"resolution source: marvel|official (?:information|announcements?) from marvel"),
-    ("TIME", "news", r"time magazine|resolution source: time\b"), ("FAA", "gov", r"federal aviation administration|\bfaa\b"),
+    ("TIME", "news", r"time magazine|resolution source: time\b|time's official|time's (?:person|ceo|athlete) of the year"), ("FAA", "gov", r"federal aviation administration|\bfaa\b"),
     ("CDC", "gov", r"\bcdc\b|centers for disease control"), ("FDA", "gov", r"\bfda\b|food and drug administration"),
     ("Supreme Court", "gov", r"resolution source:[^.]*supreme court"), ("Brazil STF", "gov", r"supremo tribunal federal"),
     ("Merriam-Webster", "data", r"merriam-webster"), ("TMZ", "news", r"\btmz\b"),
@@ -827,8 +827,14 @@ SOURCES = [
     ("Swiss Federal Chancellery", "election", r"swiss federal chancellery|swiss federal statistical office"),
     ("Local council", "election", r"resolution source:[^.]*\b(?:city|borough|county|district) council\b|city of [a-z]+ council"),
     ("Moonshot AI", "data", r"moonshot ai\b"),
+    # Dec 14 grade check (James approved): housing/stats/Nobel/UN/parliaments
+    ("Freddie Mac", "data", r"freddie mac"), ("INEGI", "gov", r"\binegi\b|mexican national institute of stat"),
+    ("Forbes", "news", r"resolution source:[^.]*\bforbes\b|according to forbes"),
+    ("Nobel Committee", "data", r"nobel committee|nobel prize organization|nobelprize\.org"),
+    ("United Nations", "gov", r"resolution source: (?:the )?(?:un|united nations)\b"),
+    ("National parliament", "gov", r"parliament of finland|finnish government|\briigikogu\b|government of estonia|berlin house of representatives|\bnitijela\b|resolution source: (?:the )?national assembly"),
 ]
-CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon"
+CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair) price"   # Dec 14: Kalshi death clause
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
 
 
