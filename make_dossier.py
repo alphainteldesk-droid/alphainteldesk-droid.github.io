@@ -106,8 +106,9 @@ def build_index():
            ("Market: &ldquo;%s&rdquo; &rarr; %s" % (html.escape(x["market"]), x["side"])) if x.get("market") else "Scored against official statements",
            " · ".join("%s %s¢" % ({"polymarket": "Polymarket", "kalshi": "Kalshi", "alpha": "Alpha Arcade"}[k], v) for k, v in x["price_on_publish"].items()) or "No market",
            st[x["status"]][0], st[x["status"]][1] + ("" if x["status"] != "pending" else "<br><small>checks %s</small>" % when(x["check"])))
-        for x in items if x.get("call"))      # Dec 3: an open-ended Dossier (no call) isn't in Receipts
-    won = sum(x["status"] == "won" for x in items); lost = sum(x["status"] == "lost" for x in items)
+        for x in [dict(it, **c) for it in items for c in [{}] + it.get("more_calls", [])] if x.get("call"))      # Dec 3: an open-ended Dossier (no call) isn't in Receipts; Dec 15: more_calls = extra rows
+    allc = [dict(it, **c) for it in items for c in [{}] + it.get("more_calls", [])]
+    won = sum(x["status"] == "won" for x in allc); lost = sum(x["status"] == "lost" for x in allc)
     body = ('<span class="tag">The Dossier · Opinion</span>\n<h1>The Dossier</h1>\n<p class="dos-dek">Opinion and analysis: our calls on the stories moving prediction markets.</p>\n'
             '<p>Op-eds with the numbers to back them up: our view on a story, argued with stats, data and sources, '
             'plus live prices from Polymarket, Kalshi and Alpha Arcade when a market exists. Some end with a dated call; every call goes on the record below, hit or miss.</p>\n'
@@ -115,7 +116,7 @@ def build_index():
             '<h2 id="receipts">Receipts</h2>\n<p>Every call we have made, with the market price on the day we published. '
             'Calls are scored when the market settles. Misses stay up. Record so far: <b>%d called it · %d missed · %d pending</b>.</p>\n'
             '<div class="tw"><table class="rc"><thead><tr><th>Published</th><th>Dossier</th><th>The call</th><th>Price that day</th><th>Status</th></tr></thead><tbody>'
-            % (won, lost, sum(x["status"] == "pending" for x in items)) + rows + '</tbody></table></div>\n'
+            % (won, lost, sum(x["status"] == "pending" for x in allc)) + rows + '</tbody></table></div>\n'
             '<p class="note" style="margin-top:24px">The Dossier is opinion, not financial advice. The author may hold positions in markets discussed. '
             'Read our <a href="/disclosures.html">disclosures</a>.</p>')
     css = '<style>.gl .card{display:block;color:inherit;text-decoration:none}.gl .card h3{color:var(--text);margin:6px 0}.gl .kind{font-size:.74rem;letter-spacing:.06em;color:var(--amber)}.gl .go{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700;font-size:.9rem}</style>'

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D8TDJGLE2W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D8TDJGLE2W');
+</script>
+<!-- GoatCounter: public visitor counter (Nov 14) -->
+<script data-goatcounter="https://alphainteldesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count Them Up: Jensen Huang&#x27;s Affairs, Still Counting</title>
+<meta name="description" content="New NYT report: Huang admitted more foreign affairs in closed-door testimony. Our view: he keeps the job through year-end, but not through 2027.">
+<link rel="canonical" href="https://alphainteldesk.com/dossier/huang-count-them-up.html">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<meta property="og:title" content="Count Them Up: Huang&#x27;s Affairs, More and Counting (Allegedly, per the NY Times)">
+<meta property="og:description" content="Trump got Jensen Huang his job back once. Our view: he survives the holidays, but he doesn&#x27;t survive the count, and tonight the count went up again.">
+<meta property="og:image" content="https://alphainteldesk.com/banner.png">
+<meta property="og:url" content="https://alphainteldesk.com/dossier/huang-count-them-up.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alphainteldesk">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
+    --cyan:#3fdbe6; --amber:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--navy); color:var(--text);
+    font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.65; }
+  a { color:var(--cyan); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:800px; margin:0 auto; padding:0 16px; }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0;
+    background:rgba(11,20,32,.92); backdrop-filter:blur(8px); z-index:10; }
+  .bar { display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:12px 16px; max-width:1120px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text);
+    font-weight:700; font-size:1.1rem; }
+  .brand img { width:36px; height:36px; }
+  nav { display:flex; gap:20px; flex-wrap:wrap; font-size:.95rem; }
+  nav a { color:var(--muted); }
+  nav a:hover, nav a.on { color:var(--text); text-decoration:none; }
+  .tag { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.75rem;
+    letter-spacing:.06em; color:var(--amber); text-transform:uppercase; }
+  h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:8px 0 12px; line-height:1.2; }
+  h2 { font-size:1.35rem; margin:44px 0 10px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+  .lead { color:var(--muted); font-size:1.08rem; }
+  .meta { color:var(--muted); font-size:.82rem; font-family:"Space Grotesk",system-ui,sans-serif; }
+  main { padding:40px 0 8px; }
+  ul { padding-left:20px; } li { margin:4px 0; }
+
+  .short { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan);
+    border-radius:10px; padding:16px 20px; margin:24px 0; }
+  .short p { margin:6px 0; }
+
+  .table-wrap { overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:620px; font-size:.92rem; }
+  th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { background:var(--panel); font-family:"Space Grotesk",system-ui,sans-serif; font-weight:500;
+    font-size:.74rem; letter-spacing:.06em; color:var(--cyan); }
+  tbody th { color:var(--muted); font-weight:500; width:22%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom:0; }
+
+  .venue { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.72rem;
+    letter-spacing:.06em; color:var(--cyan); border:1px solid var(--line); border-radius:6px;
+    padding:2px 8px; }
+  .pick { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:16px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card h3 { margin:10px 0 6px; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+
+  .cta { background:var(--panel); border:1px solid var(--amber); border-radius:12px;
+    padding:18px 20px; margin:36px 0 0; }
+  .cta p { margin:6px 0; }
+  .note { color:var(--muted); font-size:.88rem; }
+
+  footer { margin-top:48px; border-top:1px solid var(--line);
+    padding:28px 0 40px; color:var(--muted); font-size:.88rem; }
+  .foot { display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; }
+  .social { display:flex; gap:16px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    nav { gap:14px; font-size:.9rem; }
+    .bar { flex-direction:column; align-items:flex-start; }
+  }
+  .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0; counter-reset:s; }
+  .step { position:relative; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--cyan);
+    border-radius:12px; padding:14px 14px 12px; }
+  .step b { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--cyan);
+    color:var(--navy); font-family:"Space Grotesk",system-ui,sans-serif; }
+  .step h3 { margin:8px 0 4px; } .step p { margin:0 0 10px; color:var(--muted); font-size:.92rem; line-height:1.45; }
+  .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.78rem; color:var(--amber);
+    border:1px solid rgba(255,179,71,.45); border-radius:6px; padding:3px 7px; }
+  .step:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:44%; color:var(--cyan); font-size:1.1rem; }
+  .pay { width:100%; max-width:480px; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 4px; }
+  @media (max-width:760px) {
+    .flow { grid-template-columns:1fr; gap:22px; }
+    .step:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-21px; }
+  }
+  .gl { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:16px 0; }
+  .gl a.card { display:block; color:inherit; text-decoration:none; transition:border-color .15s, box-shadow .15s; }
+  .gl a.card:hover { border-color:var(--cyan); box-shadow:0 0 16px rgba(63,219,230,.15); }
+  .gl .card h3 { color:var(--text); } .gl .go { display:inline-block; margin-top:10px; color:var(--cyan); font-weight:700; font-size:.9rem; }
+  .gl .kind { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.72rem; letter-spacing:.06em; color:var(--amber); }
+</style>
+<meta property="og:site_name" content="Alpha Intel Desk">
+<link rel="stylesheet" href="/nav.css?v=2">
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/site.css?v=7">
+<style>/* Dec 6 (James): one site border */ .cta { border:2px solid var(--amber) !important; }</style>
+<link rel="stylesheet" href="/dossier.css?v=1">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo.svg" alt="Alpha Intel Desk logo">Alpha Intel Desk</a>
+    <nav>
+      <a class="nav-home" href="/">Home</a>
+      <a href="/gap-scanner.html">Gap Scanner</a>
+      <a href="/expiry-returns.html">Danger Zone</a>
+      <a href="/market-of-the-week.html">Market of the Week</a>
+      <a class="on" href="/dossier/">Dossier</a>
+      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/intel-hub.html">Intel Hub<small>Conflict heat map, gas, shipping and GPU prices, live</small></a><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/calendar.html">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
+      <a href="/guides.html">Guides</a>
+      <a class="nav-so" href="https://x.com/alphainteldesk" rel="noopener" title="Follow @alphainteldesk on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg>Follow</a><a class="nav-so nav-yt" href="https://www.youtube.com/@alphainteldesk" rel="noopener" title="Subscribe on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="dos-grid"><article class="dos">
+  <p class="dos-eb"><a href="/dossier/">THE DOSSIER</a> · <span class="dos-op-eb">OPINION</span> · No. 7 · Published Dec 15, 2026 · Tech</p>
+  <h1>Count Them Up: Huang's Affairs, More and Counting (Allegedly, per the NY Times)</h1>
+  <p class="dos-dek">Trump got Jensen Huang his job back once. Our view: he survives the holidays, but he doesn't survive the count, and tonight the count went up again.</p>
+
+  <p>The trouble with a comeback built on "there's nothing else" is that the "nothing else" keeps turning up.</p>
+  <p>Tonight The New York Times reported that in a classified House Intelligence Committee session last week, Huang admitted to sexual relationships with <b>more foreign nationals than he had disclosed before, including at least one woman in Taiwan</b>. The Times cites people familiar with his testimony, and Reuters said it couldn't immediately verify it. So treat it as alleged. But it's the latest entry on a list that only gets longer.</p>
+
+  <h2>Count them up</h2>
+  <ul class="dos-facts">
+    <li><b>1. Alice Huang</b>, the former Megaspeed executive US officials suspect of working for Chinese intelligence (no relation). Huang admitted the affair in a letter to staff on Nov 8.</li>
+    <li><b>2. Kimberly Powell</b>, Nvidia's vice president of health care, who reported directly to him. The Times reported it on Nov 11. At the Senate on Dec 3, Huang admitted an affair with a senior Nvidia employee without naming her.</li>
+    <li><b>3. A second Nvidia employee</b>, unnamed, reported by Reuters.</li>
+    <li><b>4. "Additional affairs"</b> that he told the board about before it voted to bring him back, according to the Wall Street Journal. The plural alone puts the count at four or more.</li>
+    <li><b>5. Now: more foreign women</b>, including one in Taiwan, according to tonight's Times report. Nobody has said how many, or whether they overlap with the ones he told the board about.</li>
+  </ul>
+  <p><b>The honest total: at least four, and counting.</b> Nobody outside the board room and a secure House hearing room knows the real number. The board may not know it either.</p>
+
+  <h2>Why Trump's cover has a shelf life</h2>
+  <p>On Nov 17, Nvidia's board chair told investors the company didn't intend to bring Huang back. Six days later it did. In between, Trump publicly pushed for Huang's return and says he spoke to the board himself. Afterward he told CNBC, "The board decided to do what we wanted to do," and said one of the things the board wanted to know was whether there was a national security problem.</p>
+  <p>That's the weak spot. The deal wasn't about a cheating husband. It rested on two claims: there's no security problem, and the board has the full picture. Every new disclosure chips at the second one. Nvidia's own Dec 9 filing now says Huang resigned in November because he violated the company's Code of Conduct and Conflict of Interest Policy. It also says he gave up about $189 million in unvested stock awards and is working for a $1 salary. A board that wrote that down can't keep acting surprised.</p>
+  <p>Now Congress is checking whether his sworn accounts line up. Members of both parties came out of the Dec 10 classified session unhappy, and the Times report raises the question of whether his Dec 1 testimony was complete. A board can look past an affair. It's much harder to look past a CEO who may not have given Congress the whole story, because that turns a question of conscience into a legal risk.</p>
+  <p>Trump can lean on a board once. He can't make it sign off on the same CEO over and over while each round brings a fresh disclosure, a late filing and a nervous stock.</p>
+
+  <h2>But not before New Year's</h2>
+  <p>That doesn't mean he's gone next week. A board that just did a very public U-turn isn't going to do a second one over the holidays because of more affairs. <b>The line is China.</b> If any of the new relationships turns out to be tied to Chinese intelligence or the Chinese government, the "no national security problem" defense falls apart, and Trump's cover goes with it. Until then the clock is running, but it hasn't hit zero.</p>
+
+  <h2>What the market says</h2>
+  <p>All three venues list the same question, "Jensen Huang out as NVIDIA CEO again by…?", and the Times story moved all of them tonight. On <a href="https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt" rel="noopener">Polymarket</a>, the chance he's out by Dec 31 was about <b>4¢</b> this afternoon and about <b>12¢</b> by evening. <a href="https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by" rel="noopener">Alpha Arcade</a> had it at about <b>12¢</b> and <a href="https://kalshi.com/markets/kxjensenout" rel="noopener">Kalshi</a> at about <b>10¢</b>. Further out, the odds that he's gone by the end of 2027 sit at about <b>42¢</b> on Alpha Arcade, <b>43¢</b> on Polymarket and <b>51¢</b> on Kalshi. The longer-dated contract opened near 20¢ the day he came back, and it has climbed after almost every hearing since.</p>
+
+  <h2>The best argument against us</h2>
+  <p>To investors, Huang is Nvidia. The stock added roughly $1 trillion in value the day he returned, the White House calls him a genius worth protecting, and the board has already shown it will put the company's value ahead of the CEO's private life. If nothing new turns out to be illegal, as opposed to just embarrassing, this could fade.</p>
+
+  <h2 class="dos-take-h">The Desk's Take</h2>
+  <div class="dos-take card">
+    <span class="dos-op">OPINION</span>
+    <p>The board bought one story: affairs, yes, but no security risk and nothing more to come. Five weeks later there's more to come, it's foreign, and it was told to Congress in a secure room before anyone told the public. He keeps the job through the holidays. He doesn't keep it through the count.</p>
+  </div>
+
+  <div class="dos-call card">
+    <b>THE CALLS</b>
+    <p class="dos-call-p">1. Huang is still Nvidia's CEO on December 31, 2026.</p>
+    <div class="dos-call-g">
+      <div><small>Market</small><span>"Jensen Huang out as NVIDIA CEO again by…?": December 31, 2026 → NO</span></div>
+      <div><small>NO price on Dec 15, 2026</small><span>Alpha Arcade 88¢ · Polymarket 88¢ · Kalshi 90¢</span></div>
+      <div><small>What changes our mind</small><span>A report tying any of the new relationships to Chinese intelligence or the Chinese government</span></div>
+      <div><small>Status</small><span class="pend">⏳ Pending: checks Jan 1, 2027</span></div>
+    </div>
+    <p class="dos-call-p">2. Huang's exit as Nvidia CEO is officially announced by December 31, 2027.</p>
+    <div class="dos-call-g">
+      <div><small>Market</small><span>"Jensen Huang out as NVIDIA CEO again by…?": December 31, 2027 → YES</span></div>
+      <div><small>YES price on Dec 15, 2026</small><span>Alpha Arcade 42¢ · Polymarket 43¢ · Kalshi 51¢</span></div>
+      <div><small>Status</small><span class="pend">⏳ Pending: checks Jan 1, 2028</span></div>
+    </div>
+    <p class="dos-call-n">Both logged in our <a href="/dossier/#receipts">Receipts</a>. Hit or miss, they stay on the record.</p>
+  </div>
+
+  <h2>What to watch</h2>
+  <ul class="dos-watch">
+    <li><b>Next few weeks:</b> more leaks from the Dec 10 House Intelligence session, and whether any committee questions his earlier sworn testimony.</li>
+    <li><b>Any day:</b> the identity of the new women, and above all whether any of them has a link to the Chinese state. That's the tripwire for call No. 1.</li>
+    <li><b>Dec 31:</b> the year-end deadline. Call No. 1 is scored Jan 1.</li>
+    <li><b>2027:</b> the board's investigation findings, Nvidia's next filings, and Huang's standing with the White House.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="dos-src">
+    <li>New York Times report, Dec 15, via <a href="https://www.tipranks.com/news/the-fly/nvidia-ceo-admits-to-sex-with-more-foreign-nationals-ny-times-reports-thefly-news" rel="noopener">The Fly / TipRanks</a> · <a href="https://www.devdiscourse.com/article/international/4021736-nvidia-ceo-huang-disclosed-more-sexual-encounters-with-foreign-nationals-nyt-reports" rel="noopener">Reuters via Devdiscourse</a> · <a href="https://unusualwhales.com/news/huang-classified-testimony-more-foreign-nationals-taiwan-nyt" rel="noopener">Unusual Whales</a></li>
+    <li><a href="https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/" rel="noopener">TechCrunch: scandal timeline</a> · <a href="https://www.forbes.com/sites/saradorn/2026/12/03/heres-what-we-learned-from-jensen-huangs-senate-testimony/" rel="noopener">Forbes: Senate testimony</a> · <a href="https://en.wikipedia.org/wiki/Jensen_Huang_scandal" rel="noopener">Wikipedia: Jensen Huang scandal</a></li>
+    <li><a href="https://gizmodo.com/the-jensen-huang-affair-tally-is-reportedly-up-to-at-least-four-2000844456" rel="noopener">Gizmodo: WSJ report, at least four</a> · <a href="https://futurism.com/future-society/nvidia-reinstates-jensen-huang-philandering" rel="noopener">Futurism: WSJ report</a></li>
+    <li><a href="https://newsweek.com/trump-jensen-huang-reinstatement-scrutiny-12757470" rel="noopener">Newsweek: Trump and the reinstatement</a> · <a href="https://news.bgov.com/artificial-intelligence/nvidias-board-was-no-match-for-trump-or-jensen-huangs-backers" rel="noopener">Bloomberg Government</a> · <a href="https://theedgemalaysia.com/node/826975" rel="noopener">The Edge (Reuters): Trump on CNBC</a> · <a href="https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/" rel="noopener">CBS News: timeline</a></li>
+    <li><a href="https://247wallst.com/investing/2026/12/10/nvidia-says-jensen-huang-resigned-last-month-over-code-of-conduct-violations-hes-back-at-a-1-salary/" rel="noopener">24/7 Wall St.: Nvidia's Dec 9 filing</a> · <a href="https://qz.com/how-jensen-huang-resignation-led-to-nvidia-missed-10-q-in-a-timeline" rel="noopener">Quartz: the late 10-Q</a></li>
+    <li><a href="https://neuralmarkettrends.com/2026-12-12-huang-classified-testimony-house-intel/" rel="noopener">WIRED report on the Dec 10 session, summarized</a> · <a href="https://hellostake.com/nz/blog/the-wrap/the-jensen-effect" rel="noopener">Stake: the $1 trillion day</a> · <a href="https://finance.yahoo.com/markets/article/nvidia-stock-erases-most-of-jensen-huang-return-gains-as-polymarket-exit-odds-hit-40-122745137.html" rel="noopener">Yahoo Finance: exit odds since his return</a></li>
+    <li>Market prices: Alpha Arcade, Polymarket and Kalshi via the Alpha Intel Desk scanner, Dec 15, 2026, evening ET.</li>
+  </ol>
+
+  <p class="dos-disc">The views in this piece are the author's personal opinion, not financial advice. The author may hold positions in markets discussed. The new allegations are reported by The New York Times from people familiar with closed-door testimony and have not been confirmed by Huang or Nvidia. Facts are checked against at least two sources where possible; prices are as of publication and change constantly. Always read each market's own rules before you trade.</p>
+</article>
+<aside class="dos-side"><div class="card">
+  <b>AT A GLANCE</b>
+  <div class="sd-call"><small>THE CALLS</small><span>Still CEO on Dec 31. Out by end of 2027.</span><em>NO on Dec 31, 2026 (88¢) · YES on Dec 31, 2027 (42–51¢)</em></div>
+  <div class="sd-row"><small>The count so far</small>
+    <div class="sd-d"><b>Admitted</b><span>Alice Huang (Nov 8)</span></div>
+    <div class="sd-d"><b>Admitted</b><span>Senior Nvidia exec (Dec 3)</span></div>
+    <div class="sd-d"><b>Reported</b><span>2nd Nvidia employee (Reuters)</span></div>
+    <div class="sd-d"><b>Told the board</b><span>"Additional affairs" (WSJ)</span></div>
+    <div class="sd-d"><b>Alleged tonight</b><span>More foreign women (NYT)</span></div></div>
+  <div class="sd-row"><small>Out by Dec 31, 2026 (YES)</small>
+    <div class="sd-p"><span>Alpha</span><b>12¢</b></div><div class="sd-p"><span>Polymarket</span><b>12¢</b></div><div class="sd-p"><span>Kalshi</span><b>10¢</b></div></div>
+  <div class="sd-row"><small>Out by Dec 31, 2027 (YES)</small>
+    <div class="sd-p"><span>Alpha</span><b>42¢</b></div><div class="sd-p"><span>Polymarket</span><b>43¢</b></div><div class="sd-p"><span>Kalshi</span><b>51¢</b></div></div>
+  <div class="sd-row"><small>Key dates</small>
+    <div class="sd-d"><b>Nov 12</b><span>Resigns</span></div>
+    <div class="sd-d"><b>Nov 23</b><span>Reinstated after Trump push</span></div>
+    <div class="sd-d"><b>Dec 9</b><span>Filing: conduct violations</span></div>
+    <div class="sd-d"><b>Dec 10</b><span>Classified House Intel session</span></div>
+    <div class="sd-d"><b>Dec 15</b><span>NYT: more foreign women</span></div></div>
+  <a class="sd-l" href="https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by" rel="noopener">The market on Alpha Arcade &rarr;</a>
+  <a class="sd-l" href="/dossier/jensen-huang-comeback-bets.html">Dossier No. 2: the comeback bets &rarr;</a>
+  <a class="sd-l" href="/dossier/#receipts">All our calls (Receipts) &rarr;</a>
+  <a class="dz-sh sd-sh" href="https://x.com/intent/post?text=The%20Dossier%3A%20Count%20them%20up.%20Jensen%20Huang%27s%20affairs%2C%20more%20and%20counting%20(allegedly%2C%20per%20the%20NYT).%20Trump%20saved%20him%20once.%20Can%20he%20do%20it%20every%20time%3F&amp;url=https%3A%2F%2Falphainteldesk.com%2Fdossier%2Fhuang-count-them-up.html%3Futm_source%3Dx%26utm_medium%3Dshare" target="_blank" rel="noopener">↗ Share on X</a>
+</div></aside></div>
+
+<section class="follow" aria-label="Follow Alpha Intel Desk">
+  <div><h3>Follow the desk</h3>
+  <p>The best finds during the day on X, and short videos of the day's biggest price gaps and Danger Zone picks on YouTube.</p></div>
+  <div class="follow-b"><a class="chip on" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
+  <a class="chip" href="https://www.youtube.com/@alphainteldesk" rel="noopener">Subscribe on YouTube</a></div>
+</section>
+<section class="cmt" id="comments" data-kind="dossier" aria-label="Comments">
+  <h3>What do you think?</h3>
+  <p>Join the conversation on X. Reply to our post, or share your own take and tag @alphainteldesk.</p>
+</section>
+</main>
+<script src="/comments.js?v=2" defer></script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><strong style="color:var(--text)">Alpha Intel Desk</strong><br>Information is our edge.</div>
+      <div class="social">
+        <a href="https://x.com/alphainteldesk" rel="noopener">X</a>
+        <a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a>
+        
+        <a href="/top-traders.html">Top Traders</a>
+        <a href="/about.html">About</a>
+        <a href="/disclosures.html">Disclosures</a>
+      </div>
+    </div>
+    <p>Not financial advice. Prediction markets involve risk, and you can lose money.
+      Some links on this site are referral links and may earn us a commission at no cost to you.</p>
+    <p>&copy; 2026 Alpha Intel Desk</p>
+  </div>
+</footer>
+
+</body>
+</html>
