@@ -124,6 +124,8 @@ PHRASES = [(re.compile(r"\bu\.\s?s\.\s?a\b\.?"), " usa "),               # U.S.A
            (re.compile(r"\bnfl\b"), " pro football "),                     # Dec 2: Polymarket/Kalshi now say "Pro Football"
            (re.compile(r"\b(afc|nfc)\s+(champion|championship)\b"), r" \1 conference \2 "),   # Dec 2: AFC title != Super Bowl
            (re.compile(r"\bprime minister of (\w+) after the (?:next|20\d\d) election\b"), r" next prime minister of \1 "),
+           (re.compile(r"\bprime minister after the (?:next|20\d\d) israeli? election\b"), " next prime minister of israel "),   # Dec 16: Kalshi KXISRAELPM
+           (re.compile(r"\bo\s?/\s?u\b"), " total "),                   # Dec 16: "Mavericks vs. Nets: O/U" is a totals market
            (re.compile(r"\bby-elections?\b"), " byelection "),             # Dec 2: kept apart from "election" via SCOPE
            (re.compile(r"\bhow many fed rate cuts\b"), " number of rate cuts "),   # Dec 9: = Kalshi "Number of rate cuts in 2026?"
            (re.compile(r"\bwill ai labs announce solving\b"), " will ai solve "),   # Dec 12: Polymarket's title for the same math market
@@ -215,7 +217,7 @@ def sides(title):
     if m:
         return [m.group(1), m.group(2)]
     parts = re.split(r"(?i)\s+(?:vs\.?|v\.?|versus|@)\s+", t)
-    if len(parts) == 2:
+    if len(parts) == 2 and all(key_words(p) for p in parts):     # Dec 16: "P vs NP" is not a match-up
         return [parts[0], re.sub(r"[?:].*$", "", parts[1])]
     return []
 
@@ -988,7 +990,7 @@ def score(a, e, alt_ok=False):
                                                                 # often drops it); "Xi visit US" vs "Xi visit Taiwan" stays apart
             if diff:
                 continue                                        # one says "US", the other doesn't
-            if {w for w in aw ^ ew if re.fullmatch(r"(?:gb|rtx|[abh])\d{2,4}", w)}:
+            if {w for w in aw ^ ew if re.fullmatch(r"(?:gb|rtx|[abh])\d{2,4}|np|bqp", w)}:
                 continue                                        # Dec 2: chip models must match (B300 is not B200)
             if name_clash(a["title"], t):
                 continue                                        # Dec 5: AOC is not J.B. Pritzker; SSI is not Tesla
@@ -1000,6 +1002,8 @@ def score(a, e, alt_ok=False):
         name = 50 * best_j
     if (PROPS & set(words(e["title"]))) and not (PROPS & set(words(a["title"]))):
         return 0, [], {}                                        # totals/spreads are a different market
+    if (PROPS & set(words(a["title"]))) and not (PROPS & set(words(e["title"]))) and sides(a["title"]):
+        return 0, [], {}                                        # Dec 16: and the other way (Alpha O/U is not Kalshi "Overtime")
     an, en = title_numbers(a["title"]), title_numbers(e["title"])
     if sd and an and en and an != en:
         return 0, [], {}                                        # different line or threshold
