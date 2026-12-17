@@ -354,6 +354,7 @@
       GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
   var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
   var usd = function (v) { return '$' + (+v).toFixed(2); };
+  var rough = function (r) { return r.coarse ? ' &middot; rough (' + ((r.levels || []).length || 3) + ' levels)' : ''; };   // Dec 17 (James)
   function gpuDraw() {
     var el = document.getElementById('wr-gpu'), rows = (GP && GP.rows) || [];
     if (!rows.length) { el.innerHTML = '<div class="wr-li"><small>No monthly GPU price markets are open right now.</small></div>'; return; }
@@ -375,7 +376,7 @@
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
       if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
       pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
-        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '');
+        var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + rough(r);
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
           '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
           '<circle class="gp-hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="transparent" data-c="' + GCOL[s] + '" data-t="' + tip + '"/>'; });
@@ -386,17 +387,28 @@
       return '<tr><td><b>' + mlab(m) + '</b></td>' + GORD.map(function (s) { var r = cell[m + '|' + s];
         if (!r) return '<td class="na">&mdash;</td>';
         var big = r.edge === 'above' ? 'over ' + usd(r.mid) : r.edge === 'below' ? 'under ' + usd(r.mid) : usd(r.mid);
-        return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+        return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + rough(r) + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    var vx = GP.vast && GP.vast.gpus && GP.vast.gpus[GSEL], vb = '';   /* Dec 17 (James): live listings, Vast.ai public feed (display with credit) */
+    if (vx) {
+      var ch = vx.median_ago ? (vx.median - vx.median_ago) / vx.median_ago * 100 : null;
+      vb = '<p class="lb">LIVE RENTAL LISTINGS &middot; ' + E(vx.name) + ' ON VAST.AI ($ PER GPU-HOUR)</p>' +
+        '<table class="gp-t"><tr><th>MEDIAN ASKING PRICE</th><th>CHEAPEST OFFER</th><th>OFFERS LISTED</th><th>MEDIAN 30 DAYS AGO</th></tr><tr>' +
+        '<td><b>' + usd(vx.median) + '</b></td><td>' + (vx.min != null ? usd(vx.min) : '&mdash;') + '</td><td>' + (vx.offers != null ? vx.offers : '&mdash;') + '</td>' +
+        '<td>' + (vx.median_ago ? usd(vx.median_ago) + '<small>' + (ch >= 0 ? '+' : '&minus;') + Math.abs(ch).toFixed(1) + '% since</small>' : '&mdash;') + '</td></tr></table>' +
+        '<p class="gp-x">What renters are <b>asking</b> right now on one GPU marketplace. Useful as a live temperature check, but it is <b>not the Ornn index</b> these markets settle on, so the numbers won\'t match.</p>' +
+        '<div class="wr-li"><small>Source: <a href="' + E(vx.url || 'https://vast.ai/pricing') + '" target="_blank" rel="noopener">Vast.ai</a> public pricing feed' +
+        (GP.vast.updated ? ', updated ' + new Date(GP.vast.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '.</small></div>';
+    }
     el.innerHTML = '<p class="lb">GPU RENTAL PRICES &middot; WHAT TRADERS EXPECT THE MONTHLY AVERAGE TO BE ($ PER GPU-HOUR)</p>' +
       '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
       '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span class="gp-h">Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
-      '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') +
+      '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') + vb +
       '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
       'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
       '<p class="gp-x"><b>As a forecast, it\'s usually good.</b> These markets pay out on the Ornn index, so traders have real money riding on getting it right. ' +
       'As the month goes on, more of the average is already known, and the market number moves toward the real one. By the last few days it\'s normally very close.</p>' +
       '<p class="gp-x">It is a forecast, not today\'s price, and <b>not the Ornn index</b> itself. For the official index, see <a href="https://ornn.com" target="_blank" rel="noopener">Ornn</a>. ' +
-      'Markets with few trades are marked thin. Different numbers on different sites for the same month can mean a price gap.</p>' +
+      'Markets with few trades are marked thin. <b>Rough</b> means the site lists only a few price levels, so its best guess is a wide estimate: compare the same &ldquo;Above $X&rdquo; question across sites instead. Different numbers on different sites for the same month can mean a price gap.</p>' +
       '<div class="wr-li"><small>Built from each site\'s market prices' + (GP.updated ? ', updated ' + new Date(GP.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Always check each site\'s rules before you trade. Not financial advice.</small></div>';
     [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); GALL = false; gpuDraw(); }; });
     var mb = el.querySelector('.gp-more'); if (mb) mb.onclick = function () { GALL = !GALL; gpuDraw(); };

@@ -11,7 +11,8 @@ which already has every market from all three sites loaded.
 """
 import json
 import re
-from datetime import datetime, timezone
+import urllib.request
+from datetime import datetime, timedelta, timezone
 
 GPUS = ["H100", "H200", "B200", "B300", "GB200", "A100", "RTX 5090"]
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -25,6 +26,14 @@ _DOWN = re.compile(r"\b(below|under|less than|lower than|at most|or (?:less|lowe
 MAX_SPREAD = 15          # Nov 28: a level whose buy/sell offers are further apart than this isn't really trading
 MIN_VOL = {"alpha": 50, "kalshi": 200, "polymarket": 200}     # below this a site's guess is shown as "thin"
 HIST_DAYS = 45
+COARSE = 3               # Dec 17 (James): a ladder with this many levels or fewer gives only a rough best guess (Alpha lists 3)
+
+# Dec 17 (James): live rental listings from Vast.ai's public pricing feed (hourly). Its license: "Free for display and
+# citation with attribution. Bulk collection, redistribution, or use in any index, benchmark, or derivative product
+# requires a data license". So: show the feed's current numbers with credit, keep no history of our own.
+VAST_URL = "https://storage.googleapis.com/vast-public-gpu-pricing/gpu-pricing-public.json"
+VAST_KEYS = {"H100": ["h100 sxm", "h100 sxm5", "h100"], "H200": ["h200"], "B200": ["b200"], "B300": ["b300"],
+             "GB200": ["gb200"], "A100": ["a100 sxm4", "a100 sxm"], "RTX 5090": ["rtx 5090"]}
 
 
 def gpu_of(title):
@@ -80,6 +89,34 @@ def crossing(pts, q):
     return pts[-1][0], "above"                          # even the highest level is more likely than q
 
 
+def vast(now):
+    """Current Vast.ai asking prices per GPU, or None. Display only (feed's own numbers, credited)."""
+    try:
+        req = urllib.request.Request(VAST_URL, headers={"User-Agent": "alphainteldesk.com"})
+        f = json.load(urllib.request.urlopen(req, timeout=25))
+    except Exception as err:
+        print("GPU Vast feed failed:", str(err)[:120])
+        return None
+    gp, out, miss = f.get("gpus") or {}, {}, []
+    for g, keys in VAST_KEYS.items():
+        k = next((k for k in keys if k in gp), None)
+        cur = (gp.get(k) or {}).get("current") or {}
+        if not k or cur.get("median") is None:
+            miss.append(g)
+            continue
+        d = {x.get("date"): x.get("median") for x in gp[k].get("daily") or [] if x.get("median") is not None}
+        ago = (now - timedelta(days=30)).strftime("%Y-%m-%d")
+        old = min(d, key=lambda x: abs((datetime.strptime(x, "%Y-%m-%d") - datetime.strptime(ago, "%Y-%m-%d")).days)) if d else None
+        out[g] = {"name": gp[k].get("name") or k.upper(), "median": cur.get("median"), "min": cur.get("min"),
+                  "offers": cur.get("available"), "ago": old, "median_ago": d.get(old) if old else None,
+                  "url": "https://vast.ai/pricing/gpu/" + (gp[k].get("slug") or "")}
+    print("GPU Vast feed: %s (updated %s)%s" % (" ".join("%s $%.2f" % (g, v["median"]) for g, v in out.items()),
+          f.get("updated"), " | not in feed: " + ", ".join(miss) if miss else ""))
+    if not out:
+        return None
+    return {"updated": f.get("updated"), "license": f.get("license"), "gpus": out}
+
+
 def build(alpha, sites, now=None, path="gpu.json"):
     now = now or datetime.now(timezone.utc)
     rows = []
@@ -110,6 +147,7 @@ def build(alpha, sites, now=None, path="gpu.json"):
             rows.append({"gpu": g, "month": mo, "site": site, "mid": round(mid, 2), "edge": flag,
                          "lo": round(lo, 2), "hi": round(hi, 2), "levels": [[l, round(p * 100, 1)] for l, p in pts],
                          "vol": round(vol), "thin": vol < MIN_VOL.get(site, 200) or bool(wide),
+                         "coarse": len(pts) <= COARSE,
                          "url": e.get("url"), "title": t,
                          "close": datetime.fromtimestamp(e["end"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if e.get("end") else None})
     best = {}                                             # one row per site, GPU and month (the busiest)
@@ -139,7 +177,15 @@ def build(alpha, sites, now=None, path="gpu.json"):
         mo = k.split("|")[1]
         if mo < this_month:
             del hist[k]
-    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rows": rows, "hist": hist,
+    vx = vast(now)
+    if vx is None:                                        # feed down: keep the last good reading for up to a day
+        try:
+            old = json.load(open(path)).get("vast")
+            if old and old.get("updated") and now - datetime.strptime(old["updated"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) < timedelta(hours=24):
+                vx = old
+        except Exception:
+            pass
+    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rows": rows, "hist": hist, "vast": vx,
                "note": "Market-implied monthly average (what traders expect), from each site's 'Above $X' odds. "
                        "Not the Ornn index."}, open(path, "w"), separators=(",", ":"))
     from collections import Counter
