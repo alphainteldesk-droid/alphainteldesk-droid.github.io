@@ -765,14 +765,14 @@ SOURCES = [
     ("World Health Organization", "gov", r"world health organization|resolution source: who\b"),
     # Nov 16 grade check (unrecognised wording in fine_watch.json; Library of Congress folded into Congress, same source):
     ("Formula 1", "sports", r"formula 1\b|\bf1\b"), ("NHL", "sports", r"\bnhl\b"), ("NFL", "sports", r"\bnfl\b"),
-    ("Netflix", "data", r"(?:reported by|resolution source:) netflix"), ("Knesset", "gov", r"knesset"),
+    ("Netflix", "data", r"(?:reported by|resolution source:) netflix"), ("Knesset", "gov", r"knesset|resolution source:[^.]*government of israel"),
     ("Democratic Party", "gov", r"official democratic party|resolution source: democratic party|democratic national committee"),
     ("Republican Party", "gov", r"official republican party|resolution source: republican party|republican national committee|official gop sources"),
     ("OpenAI", "data", r"resolution source: openai|(?:official|public) (?:information|announcements?) from openai"),
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
     ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
-    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|election commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es|election management commission|electoral committee|electoral administration"),
+    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|elections? commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es|election management commission|electoral committee|electoral administration"),
     ("BBC", "news", r"\bbbc\b"), ("Prime Minister's Office", "gov", r"prime minister's office|resolution source: prime minister of"),
     ("Office of the Presidency", "election", r"office of the presidency"),
     ("SEC EDGAR", "gov", r"\bedgar\b|securities and exchange commission"),
@@ -835,8 +835,11 @@ SOURCES = [
     ("Nobel Committee", "data", r"nobel committee|nobel prize organization|nobelprize\.org"),
     ("United Nations", "gov", r"resolution source: (?:the )?(?:un|united nations)\b"),
     ("National parliament", "gov", r"parliament of finland|finnish government|\briigikogu\b|government of estonia|berlin house of representatives|\bnitijela\b|resolution source: (?:the )?national assembly"),
+    # Dec 17 grade check (James approved): Hong Kong weather, Taiwan government
+    ("Hong Kong Observatory", "gov", r"hong kong observatory"),
+    ("Taiwan Presidential Office", "gov", r"president of the republic of china|executive yuan"),
 ]
-CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair) price"   # Dec 14: Kalshi death clause
+CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair)(?: market)? price"   # Dec 14: Kalshi death clause; Dec 17: "last fair market price"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
 
 
@@ -911,6 +914,7 @@ def fine_print(ra, rb):
     elif (set(a.values()) | set(b.values()) <= {"news"} or set(a.values()) | set(b.values()) <= {"sports"}   # Nov 16: two sports
           or set(a.values()) | set(b.values()) <= {"news", "election"}   # Nov 20: news call vs official election body
           or set(a) | set(b) <= {"Congress", "White House", "Federal Register", "National Archives"}   # Dec 3: same US law, official records
+          or set(a) | set(b) <= {"INEGI", "Trading Economics"}   # Dec 17: Trading Economics republishes INEGI's figure
           or "Credible reporting" in a or "Credible reporting" in b):                                   # sources = similar
         src = "similar"                                  # different news outlets calling the same result; "a consensus of
                                                          # credible reporting" (Polymarket's stock wording) never counts as a different source
