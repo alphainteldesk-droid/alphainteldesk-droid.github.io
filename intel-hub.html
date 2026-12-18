@@ -168,10 +168,27 @@
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=5">
-<link rel="stylesheet" href="/intel-cc.css?v=1">
+<link rel="stylesheet" href="/intel-hub.css?v=6">
+<link rel="stylesheet" href="/intel-cc.css?v=3">
+<style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
+  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+  .ih-col { display:flex; flex-direction:column; gap:18px; min-width:0; }
+  .ih-page .ih-col .wr-pane { grid-column:auto !important; grid-row:auto !important; }
+  .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:none !important; max-height:none !important; overflow:visible !important; }
+  .ih-sub { margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,92,92,.25); }
+  .ih-h2 { margin:0 0 4px; font:800 2.2cqw "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#ff8a8a; }
+  .ih-hist { margin-top:12px; padding:12px 14px; }
+  .ih-hist .ih-h { font-size:15px; } .ih-hist .ih-use { font-size:13px; }
+  details.ih-ex { margin:4px 0 8px; border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
+  details.ih-ex summary { cursor:pointer; font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#ff8a8a; list-style:none; }
+  details.ih-ex summary::-webkit-details-marker { display:none; }
+  details.ih-ex summary::after { content:"  + show"; color:var(--cyan); font-weight:600; letter-spacing:.04em; }
+  details.ih-ex[open] summary::after { content:"  − hide"; }
+  details.ih-ex[open] { padding-bottom:4px; }
+  @media (max-width:900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-h2 { font-size:15px; } }
+</style>
 <style>   /* Dec 17 (James): the command center above replaces the heat-map card; the old pane stays (hidden) for the full evidence pop-up */
-  .ih-page .wr-pane[data-w="map"], .ih-page .wr-tabs button[data-w="map"] { display:none; }
+  .ih-page .wr-pane[data-w="map"] { display:none; }
 </style>
 <style>   /* Dec 1 (James): everything on the Intel Hub one step bigger (titles, cards, notes, pop-ups); the site menu stays the same */
   body.ih-page > main, body.ih-page > footer { zoom:1.08; }
@@ -214,7 +231,7 @@
   <div class="cc-main">
     <div>
       <div class="cc-card cc-map"><svg class="cc-w" viewBox="0 35 1000 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="World map of the areas we watch, coloured by heat">
-        <defs><radialGradient id="cc-g-HOT"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".55"/><stop offset=".45" stop-color="#ff3b3b" stop-opacity=".18"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-ELEVATED"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset=".45" stop-color="#ff8a3d" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-ACTIVE"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".18"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-CALM"><stop offset="0" stop-color="#3fdbe6" stop-opacity=".55"/><stop offset=".45" stop-color="#3fdbe6" stop-opacity=".18"/><stop offset="1" stop-color="#3fdbe6" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-EMERGING"><stop offset="0" stop-color="#e8eef5" stop-opacity=".55"/><stop offset=".45" stop-color="#e8eef5" stop-opacity=".18"/><stop offset="1" stop-color="#e8eef5" stop-opacity="0"/></radialGradient></defs><g class="cc-grid"><line x1="83" y1="0" x2="83" y2="383"/><line x1="167" y1="0" x2="167" y2="383"/><line x1="250" y1="0" x2="250" y2="383"/><line x1="333" y1="0" x2="333" y2="383"/><line x1="417" y1="0" x2="417" y2="383"/><line x1="500" y1="0" x2="500" y2="383"/><line x1="583" y1="0" x2="583" y2="383"/><line x1="667" y1="0" x2="667" y2="383"/><line x1="750" y1="0" x2="750" y2="383"/><line x1="833" y1="0" x2="833" y2="383"/><line x1="917" y1="0" x2="917" y2="383"/><line x1="1000" y1="0" x2="1000" y2="383"/><line x1="0" y1="333" x2="1000" y2="333"/><line x1="0" y1="278" x2="1000" y2="278"/><line x1="0" y1="222" x2="1000" y2="222"/><line x1="0" y1="167" x2="1000" y2="167"/><line x1="0" y1="111" x2="1000" y2="111"/><line x1="0" y1="56" x2="1000" y2="56"/><line x1="0" y1="0" x2="1000" y2="0"/></g><image class="cc-land" href="/world-land.svg" x="0" y="0" width="1000" height="383"/><g id="cc-dots"></g></svg>
+        <defs><radialGradient id="cc-g-HOT"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".55"/><stop offset=".45" stop-color="#ff3b3b" stop-opacity=".18"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-ELEVATED"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset=".45" stop-color="#ff8a3d" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-ACTIVE"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".18"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-CALM"><stop offset="0" stop-color="#3fdbe6" stop-opacity=".55"/><stop offset=".45" stop-color="#3fdbe6" stop-opacity=".18"/><stop offset="1" stop-color="#3fdbe6" stop-opacity="0"/></radialGradient><radialGradient id="cc-g-EMERGING"><stop offset="0" stop-color="#e8eef5" stop-opacity=".55"/><stop offset=".45" stop-color="#e8eef5" stop-opacity=".18"/><stop offset="1" stop-color="#e8eef5" stop-opacity="0"/></radialGradient></defs><g class="cc-grid"><line x1="83" y1="0" x2="83" y2="383"/><line x1="167" y1="0" x2="167" y2="383"/><line x1="250" y1="0" x2="250" y2="383"/><line x1="333" y1="0" x2="333" y2="383"/><line x1="417" y1="0" x2="417" y2="383"/><line x1="500" y1="0" x2="500" y2="383"/><line x1="583" y1="0" x2="583" y2="383"/><line x1="667" y1="0" x2="667" y2="383"/><line x1="750" y1="0" x2="750" y2="383"/><line x1="833" y1="0" x2="833" y2="383"/><line x1="917" y1="0" x2="917" y2="383"/><line x1="1000" y1="0" x2="1000" y2="383"/><line x1="0" y1="333" x2="1000" y2="333"/><line x1="0" y1="278" x2="1000" y2="278"/><line x1="0" y1="222" x2="1000" y2="222"/><line x1="0" y1="167" x2="1000" y2="167"/><line x1="0" y1="111" x2="1000" y2="111"/><line x1="0" y1="56" x2="1000" y2="56"/><line x1="0" y1="0" x2="1000" y2="0"/></g><image class="cc-land" href="/world-land.svg" x="0" y="0" width="1000" height="383"/><image class="cc-bord" href="/world-borders.svg" x="0" y="0" width="1000" height="383"/><g id="cc-dots"></g></svg>
         <span class="cc-hint">Tap a glow for its brief</span>
         <div class="cc-leg"><span><i style="background:#3fdbe6"></i>CALM 0&ndash;24</span><span><i style="background:#ffb347"></i>ACTIVE 25&ndash;49</span><span><i style="background:#ff8a3d"></i>ELEVATED 50&ndash;74</span><span><i style="background:#ff3b3b"></i>HOT 75+</span></div></div>
       <div class="cc-list" id="cc-list"></div>
@@ -226,9 +243,20 @@
 
 <section class="wrp" id="warroom" aria-label="Intel Hub">
   <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span>
-    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button><button data-w="hist">WEEK IN HISTORY</button></span>
+    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR &amp; TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
+    <div class="ih-col">
+    <div class="wr-pane" data-w="news" id="conflict-radar"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">The latest world-conflict headlines from free-to-read sources. A breaking story here often moves the markets on the heat map before their prices catch up.</p><div class="wr-list" id="wr-news"></div>
+      <div class="ih-sub" id="trending"><h3 class="ih-h2">TRENDING ON GOOGLE</h3><p class="ih-use">What the US and UK are searching for right now (Google Trends). Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div></div>
+    <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="hist" id="week-in-history"><h2 class="ih-h">WEEK IN HISTORY</h2><p class="ih-use">Anniversaries and past events around this week that can move today’s markets.</p><div class="wr-list" id="wr-hist"></div></div>
+    </div>
+    <div class="ih-col">
+    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
+    </div>
     <div class="wr-pane on" data-w="map" id="heat-map-old"><h2 class="ih-h">HEAT MAP</h2><p class="ih-use">Where conflict signals are adding up right now. Each score mixes military flights, conflict news, searches, market moves, shipping and oil. Tap a dot or a card for the evidence and the markets on that area.</p><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
       <image href="/world-land.svg" x="0" y="0" width="1000" height="383"/><g id="wr-dots"></g></svg>
       <div class="wr-scale" aria-label="Heat scale from 0 (calm) to 100 (major conflict under way)"><div class="wr-sc-t">HEAT SCALE</div>
@@ -236,13 +264,6 @@
         <div class="wr-sc-l"><span>0 Calm</span><span>25 Active</span><span>50 Elevated</span><span>75 Hot</span><span>100 Major conflict</span></div></div>
       <div class="wr-top" id="wr-top"><div class="wr-w">Reading the signals&hellip;</div></div>
     </div>
-    <div class="wr-pane" data-w="news" id="conflict-radar"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">The latest world-conflict headlines from free-to-read sources. A breaking story here often moves the markets on the heat map before their prices catch up.</p><div class="wr-list" id="wr-news"></div></div>
-    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="trend" id="trending"><h2 class="ih-h">TRENDING ON GOOGLE</h2><p class="ih-use">What the US and UK are searching for right now (Google Trends). Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div>
-    <div class="wr-pane" data-w="hist" id="week-in-history"><h2 class="ih-h">WEEK IN HISTORY</h2><p class="ih-use">Anniversaries and past events around this week that can move today’s markets.</p><div class="wr-list" id="wr-hist"></div></div>
     <div class="wr-det" id="wr-det" hidden></div>
   </div>
   <div class="wr-ft" id="wr-ft">Signals: military flights, airspace, conflict news, searches, Conflict Radar, market moves, shipping, oil, VIX, gold and key dates. Not financial advice.</div>
@@ -295,7 +316,7 @@
     <p>&copy; 2026 Alpha Intel Desk</p>
   </div>
 </footer>
-<script src="/intel-hub.js?v=10"></script>
-<script src="/intel-cc.js?v=2"></script>
+<script src="/intel-hub.js?v=11"></script>
+<script src="/intel-cc.js?v=3"></script>
 </body>
 </html>

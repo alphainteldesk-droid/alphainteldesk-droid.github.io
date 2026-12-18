@@ -36,14 +36,14 @@
     [].forEach.call(box.querySelectorAll('.wr-tabs button'), function (x) { x.classList.toggle('on', x === b); });
     if (e.isTrusted) track(b.getAttribute('data-w'));
     if (PAGE) {   // on the full page the tabs are a jump menu
-      var pn = box.querySelector('.wr-pane[data-w="' + b.getAttribute('data-w') + '"]');
+      var pw = b.getAttribute('data-w'), pn = pw === 'map' ? document.getElementById('heat-map') : document.querySelector('.wr-pane[data-w="' + pw + '"]');   // Dec 17: boxes can sit outside the hub
       if (pn) pn.scrollIntoView({ behavior: e.isTrusted ? 'smooth' : 'auto', block: 'start' });
       return;
     }
     [].forEach.call(box.querySelectorAll('.wr-pane'), function (x) { x.classList.toggle('on', x.getAttribute('data-w') === b.getAttribute('data-w')); });
   });
   var HASH = { 'gpu-prices': 'gpu', 'gpu': 'gpu', 'gas-prices': 'fuel', 'gas': 'fuel', 'shipping-traffic': 'ship', 'shipping': 'ship', 'war-room': 'map', 'situation-room': 'map', 'intel-hub': 'map',
-              'heat-map': 'map', 'conflict-radar': 'news', 'trending': 'trend', 'week-in-history': 'hist', 'bonds': 'bond', 'bond-market': 'bond' };
+              'heat-map': 'map', 'conflict-radar': 'news', 'trending': PAGE ? 'news' : 'trend', 'week-in-history': PAGE ? 'map' : 'hist', 'bonds': 'bond', 'bond-market': 'bond' };
   function fromHash() {
     var w = HASH[(location.hash || '').slice(1).toLowerCase()]; if (!w) return;
     var b = box.querySelector('.wr-tabs button[data-w="' + w + '"]'); if (b) b.click();
@@ -208,9 +208,9 @@
     if (!ks.length) { SHIPHTML = ''; return; }
     var fd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
     var last = ks.map(function (k) { return ch[k].latest; }).sort().pop(), ex = ch[ks[0]];
-    var intro = '<p class="lb">WHAT YOU\'RE LOOKING AT</p><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
+    var intro = '<details class="ih-ex"><summary>WHAT YOU\'RE LOOKING AT</summary><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
       '<b>The big number</b> is the average number of ships a day over the last 7 days: ' + E(ks[0]) + ' at <b>' + ex.ma7 + ' a day</b> means about ' + Math.round(ex.ma7) + ' ship' + (Math.round(ex.ma7) === 1 ? '' : 's') + ' a day. ' +
-      '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p>';
+      '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p></details>';
     var cards = ks.map(function (k) {
       var c = ch[k], ser = c.series || [], pts = ser.map(function (x) { return x[2]; }).filter(function (v) { return v != null; }),
           nm = c.normal90 || c.normal30, pct = nm ? Math.round((c.ma7 / nm - 1) * 100) : null;
@@ -407,12 +407,12 @@
       '<div class="gp-g">' + gpus.map(function (g) { return '<button data-g="' + E(g) + '"' + (g === GSEL ? ' class="on"' : '') + '>' + E(g) + '</button>'; }).join('') + '</div>' +
       '<div class="gp-k">' + used.map(function (s) { return '<span><i style="background:' + GCOL[s] + '"></i>' + GNAME[s] + '</span>'; }).join('') + '<span class="gp-h">Dot = best guess &middot; line = likely range &middot; hover or tap a dot for the price</span></div>' +
       '<div class="gp-cw">' + svg + '<div class="gp-tip" hidden></div></div>' + tbl + (more > 0 || GALL ? '<button class="gp-more">' + (GALL ? 'Show the next 6 months only' : 'Show all months (+' + more + ' further out)') + '</button>' : '') + vb +
-      '<p class="lb">WHAT IS THIS?</p><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
+      '<details class="ih-ex"><summary>WHAT IS THIS?</summary><p class="gp-x">Each site lists a ladder of questions for the month: will the ' + E(GSEL) + ' average be above $X? The price of each one is the crowd\'s chance. ' +
       'Where the odds cross 50% is the market\'s <b>best guess</b> for the month\'s average; where they cross 75% and 25% is the <b>likely range</b>.</p>' +
       '<p class="gp-x"><b>As a forecast, it\'s usually good.</b> These markets pay out on the Ornn index, so traders have real money riding on getting it right. ' +
       'As the month goes on, more of the average is already known, and the market number moves toward the real one. By the last few days it\'s normally very close.</p>' +
       '<p class="gp-x">It is a forecast, not today\'s price, and <b>not the Ornn index</b> itself. For the official index, see <a href="https://ornn.com" target="_blank" rel="noopener">Ornn</a>. ' +
-      'Markets with few trades are marked thin. <b>Rough</b> means the site lists only a few price levels, so its best guess is a wide estimate: compare the same &ldquo;Above $X&rdquo; question across sites instead. Different numbers on different sites for the same month can mean a price gap.</p>' +
+      'Markets with few trades are marked thin. <b>Rough</b> means the site lists only a few price levels, so its best guess is a wide estimate: compare the same &ldquo;Above $X&rdquo; question across sites instead. Different numbers on different sites for the same month can mean a price gap.</p></details>' +
       '<div class="wr-li"><small>Built from each site\'s market prices' + (GP.updated ? ', updated ' + new Date(GP.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Always check each site\'s rules before you trade. Not financial advice.</small></div>';
     [].forEach.call(el.querySelectorAll('.gp-g button'), function (b) { b.onclick = function () { GSEL = b.getAttribute('data-g'); GALL = false; gpuDraw(); }; });
     var mb = el.querySelector('.gp-more'); if (mb) mb.onclick = function () { GALL = !GALL; gpuDraw(); };

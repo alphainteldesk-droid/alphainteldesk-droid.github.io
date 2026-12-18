@@ -12,7 +12,7 @@
 .cc-main { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr); gap:14px; margin-top:14px; align-items:start; }
 .cc-card { background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.4); border-radius:8px; padding:14px 16px; }
 .cc-map { position:relative; padding:0; overflow:hidden; background:radial-gradient(ellipse at 50% 40%, #0e2233 0%, #050c14 75%); }
-.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:1000 / 270; }
+.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:1000 / 320; }
 .cc-map .cc-land { opacity:.55; }
 .cc-grid line { stroke:rgba(63,219,230,.07); stroke-width:1; }
 .cc-dot { cursor:pointer; outline:none; }
@@ -63,3 +63,7 @@
 .cc-brief .cc-mk b, .cc-why { overflow-wrap:anywhere; }
 @media (max-width:640px) { .cc-map svg.cc-w { aspect-ratio:1000 / 300; } .cc-row .cc-sp { display:none; } .cc-tile span { font-size:.75rem; } }
 @media (max-width:640px) { .cc-leg { position:static; padding:8px 12px 10px; } }
+/* Dec 17 (James): tighter brief, signal bars two to a row on wide screens */
+.cc-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+@media (max-width:640px) { .cc-bars { grid-template-columns:1fr; } }
+.cc-map .cc-bord { opacity:.75; }   /* Dec 17 (James): country borders */

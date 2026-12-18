@@ -85,7 +85,7 @@
   .brk-side .sign::after { transform:scaleX(-1); }
   .brk-side .sign { animation:none; text-shadow:0 0 6px rgba(255,179,71,.9), 0 0 18px rgba(255,179,71,.45); box-shadow:0 0 10px rgba(255,179,71,.45), inset 0 0 8px rgba(255,179,71,.2); }   /* Nov 25 (James): steady glow, no flicker */
   /* Nov 25 (James): LATEST line sits on the Intel Hub, same left edge and width, so the two read as one section (JS sets width/margin) */
-  .brk.hubw { max-width:none; box-sizing:border-box; padding:7px 12px; gap:12px; background:linear-gradient(90deg, rgba(255,179,71,.1), rgba(5,12,20,.93) 45%), rgba(5,12,20,.93);
+  .brk.hubw { max-width:none; box-sizing:border-box; padding:7px 12px 7px 0;   /* Dec 17 (James): LATEST tag flush with the Intel Hub box */ gap:12px; background:linear-gradient(90deg, rgba(255,179,71,.1), rgba(5,12,20,.93) 45%), rgba(5,12,20,.93);
     border:1px solid rgba(255,92,92,.55); border-bottom-color:rgba(255,92,92,.25); box-shadow:0 0 24px rgba(255,92,92,.14); position:relative; z-index:4; }
   .brk-tag { flex:none; display:inline-flex; align-items:center; gap:7px; font:800 .74rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em;
     color:#0b1420; background:var(--amber,#ffb347); padding:5px 9px; border-radius:3px; min-width:150px; }
@@ -99,6 +99,7 @@
   .brk-h.in { animation:brkIn .6s ease-out; }
   @keyframes brkIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   .brk-t { flex:none; color:var(--muted); font:500 .75rem "Space Grotesk",system-ui,sans-serif; }
+  .brk.hubw { gap:8px; } .brk.hubw .brk-tag { min-width:0; } .brk.hubw .brk-t { margin-left:-2px; }   /* Dec 17 (James): more room for the headline */
   @media (max-width:640px) { .brk { padding:6px 12px; gap:8px; font-size:.85rem; } .brk-t { display:none; } .brk-tag { font-size:.72rem; padding:4px 7px; } }
   @media (prefers-reduced-motion: reduce) { .brk-h.in, .brk-tag i { animation:none; } }
   #gb-health { margin-left:8px; font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ee88a; text-decoration:none; }
@@ -1123,7 +1124,7 @@
   @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; }
     .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=5">
+<link rel="stylesheet" href="/intel-hub.css?v=6">
 <link rel="canonical" href="https://alphainteldesk.com/">
 <meta property="og:url" content="https://alphainteldesk.com/">
 <meta property="og:type" content="website">
@@ -1374,12 +1375,12 @@
   </div>
 </div>
 <section class="wrp" id="warroom" aria-label="Intel Hub: where conflict signals are adding up">   <!-- Nov 24 (James) -->
-  <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span><a class="wr-open" href="/intel-hub.html" data-goatcounter-click="hub-open-full">FULL PAGE &rarr;</a>
+  <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span><a class="wr-open" href="/intel-hub.html" data-goatcounter-click="hub-open-full">OPEN FULL INTEL HUB &rarr;</a>
     <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
     <div class="wr-pane on" data-w="map"><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
-      <image href="/world-land.svg" x="0" y="0" width="1000" height="383"/><g id="wr-dots"></g></svg>
+      <image href="/world-land.svg" x="0" y="0" width="1000" height="383"/><image href="/world-borders.svg" x="0" y="0" width="1000" height="383" opacity=".45"/><g id="wr-dots"></g></svg>
       <div class="wr-scale" aria-label="Heat scale from 0 (calm) to 100 (major conflict under way)"><div class="wr-sc-t">HEAT SCALE</div>
         <div class="wr-sc-b" id="wr-sc-b"></div>
         <div class="wr-sc-l"><span>0 Calm</span><span>25 Active</span><span>50 Elevated</span><span>75 Hot</span><span>100 Major conflict</span></div></div>
@@ -1531,7 +1532,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=10"></script>
+<script src="/intel-hub.js?v=11"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };

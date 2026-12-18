@@ -64,7 +64,7 @@
     d.innerHTML = '<div class="cc-bh"><div><small>AREA BRIEF</small><h3>' + E(h.name) + '</h3><span class="cc-lv">' + h.level + '</span></div>' +
       '<div class="cc-sc"><b>' + h.score + '</b><small>/100</small>' + chg(tr.d1, '24h') + chg(tr.d7, '7d') + '</div></div>' +
       (tr.spark && tr.spark.length ? '<div class="cc-trd"><small>LAST 7 DAYS, THEN NOW</small>' + spark(h, 300, 42) + '</div>' : '') +
-      '<p class="cc-lb">WHAT\u2019S DRIVING THE SCORE <small>each signal rated 0\u2013100 by how unusual it is here</small></p>' + bars +
+      '<p class="cc-lb">WHAT\u2019S DRIVING THE SCORE <small>each signal rated 0\u2013100 by how unusual it is here</small></p><div class="cc-bars">' + bars + '</div>' +
       (why ? '<p class="cc-why"><b>Latest:</b> ' + E(why.t) + '</p>' : '') +
       '<p class="cc-lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="cc-why">No open markets matched yet.</p>') +
       '<button class="cc-more" data-full="' + E(h.id) + '">All evidence, local press and markets &rarr;</button>';

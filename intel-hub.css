@@ -147,10 +147,13 @@
 .gx-pace small { display:block; font-size:1.17cqw; color:#7f93a8; margin-top:0.225cqw; }
 @media (max-width: 760px) { .gx-pace { font-size:12px; margin-bottom:8px; } .gx-pace small { font-size:10px; } }
 /* Nov 29 (James): link from the homepage hub to the full page (/intel-hub.html) */
-.wr-open { margin-left:auto; font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#3fdbe6; border:1px solid rgba(63,219,230,.5); border-radius:3px; padding:0.27cqw 0.9cqw; white-space:nowrap; }
-.wr-open:hover { background:rgba(63,219,230,.1); text-decoration:none; }
+.wr-open { margin-left:auto; font:800 1.8cqw "Space Grotesk",sans-serif; letter-spacing:.06em; color:#05121c; background:#3fdbe6; border:1px solid #3fdbe6; border-radius:5px;
+  padding:0.6cqw 1.6cqw; white-space:nowrap; box-shadow:0 0 14px rgba(63,219,230,.45); animation:wrob 2.8s ease-in-out infinite; }   /* Dec 17 (James): bigger, filled, so people see it */
+.wr-open:hover { background:#7ff0f7; color:#05121c; text-decoration:none; box-shadow:0 0 22px rgba(63,219,230,.7); }
+@keyframes wrob { 50% { box-shadow:0 0 22px rgba(63,219,230,.75); } }
+@media (prefers-reduced-motion:reduce) { .wr-open { animation:none; } }
 .ih-page .wr-open { display:none; }
-@media (max-width: 760px) { .wr-open { font-size:11px; padding:3px 8px; } }
+@media (max-width: 760px) { .wr-open { font-size:13px; padding:6px 12px; } }
 /* Nov 29 (James): heat map trend (arrow + 24h change, 7-day line), every-area list on the full page, oil tanker table */
 .wr-tr { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.04em; margin-left:0.45cqw; white-space:nowrap; }
 .wr-tr.up { color:#ff7a7a; } .wr-tr.dn { color:#3ee88a; } .wr-tr.fl { color:#8fa3b8; }
