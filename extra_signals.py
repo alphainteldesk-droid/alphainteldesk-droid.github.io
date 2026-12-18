@@ -56,7 +56,7 @@ def _fires(hotspots, get):
             for src in ("VIIRS_NOAA20_NRT", "VIIRS_SNPP_NRT"):
                 if late():
                     break
-                raw = get("https://firms.modaps.eosdis.nasa.gov/api/area/csv/%s/%s/%s,%s,%s,%s/1" % (key, src, b[2], b[0], b[3], b[1]), 15, raw=True, tries=1)
+                raw = get("https://firms.modaps.eosdis.nasa.gov/api/area/csv/%s/%s/%s,%s,%s,%s/2" % (key, src, b[2], b[0], b[3], b[1]), 15, raw=True, tries=1)
                 if not raw:
                     continue
                 txt = raw.decode("utf-8", "replace")
@@ -64,7 +64,13 @@ def _fires(hotspots, get):
                     print("  XS fires: unexpected answer", txt[:80].replace("\n", " "))
                     continue
                 ok = True
-                n += sum(1 for r in csv.DictReader(io.StringIO(txt)) if (r.get("confidence") or "n").lower()[:1] != "l")
+                for r in csv.DictReader(io.StringIO(txt)):      # Dec 17: FIRMS days are UTC dates, so ask for 2 and keep the last 24 h
+                    try:
+                        t = datetime.strptime(r["acq_date"] + " " + r["acq_time"].zfill(4), "%Y-%m-%d %H%M").replace(tzinfo=timezone.utc).timestamp()
+                    except (KeyError, ValueError):
+                        continue
+                    if time.time() - t <= 86400 and (r.get("confidence") or "n").lower()[:1] != "l":
+                        n += 1
         if ok and not late():                 # a region cut short by the time budget keeps its last reading
             out[h["id"]] = {"n": n}
     return out
