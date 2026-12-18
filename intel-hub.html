@@ -171,7 +171,8 @@
 <link rel="stylesheet" href="/intel-hub.css?v=6">
 <link rel="stylesheet" href="/intel-cc.css?v=3">
 <style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
-  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Shipping start level */
+  .ih-col { align-self:start; }
   .ih-col { display:flex; flex-direction:column; gap:18px; min-width:0; }
   .ih-page .ih-col .wr-pane { grid-column:auto !important; grid-row:auto !important; }
   .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:none !important; max-height:none !important; overflow:visible !important; }
@@ -246,14 +247,14 @@
     <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR &amp; TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
-    <div class="ih-col">
     <div class="wr-pane" data-w="news" id="conflict-radar"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">The latest world-conflict headlines from free-to-read sources. A breaking story here often moves the markets on the heat map before their prices catch up.</p><div class="wr-list" id="wr-news"></div>
       <div class="ih-sub" id="trending"><h3 class="ih-h2">WHAT PEOPLE ARE SEARCHING RIGHT NOW</h3><p class="ih-use">What the US and UK are searching for right now (Google Trends). Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div></div>
+    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
+    <div class="ih-col">
     <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="hist" id="week-in-history"><h2 class="ih-h">WEEK IN HISTORY</h2><p class="ih-use">Anniversaries and past events around this week that can move today’s markets.</p><div class="wr-list" id="wr-hist"></div></div>
     </div>
     <div class="ih-col">
-    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
     <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
     </div>
