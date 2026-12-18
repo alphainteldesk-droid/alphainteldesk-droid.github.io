@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-18T03:48:10Z",
+ "updated": "2026-12-18T04:08:24Z",
  "note": "Pairs to read before they count: SIMILAR (score 70-89) and near misses (50-69). Rules texts trimmed to 600 characters.",
  "pairs": [
+  {
+   "kind": "poly-kalshi similar",
+   "score": 88,
+   "flags": [],
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "White House"
+    ],
+    "void": "check"
+   },
+   "title": "Who will leave Trump Administration before 2027?",
+   "url": "https://polymarket.com/event/who-will-leave-trump-administration-before-2027",
+   "other": "Who will leave their role in the Trump administration in 2026?",
+   "other_url": "https://kalshi.com/markets/kxtrumpadminleave",
+   "map": {
+    "Markwayne Mullin": null,
+    "Robert F. Kennedy Jr.": "Robert F. Kennedy Jr.",
+    "Pete Hegseth": "Pete Hegseth",
+    "Marco Rubio": "Marco Rubio",
+    "Scott Bessent": "Scott Bessent",
+    "Lee Zeldin": "Lee Zeldin"
+   },
+   "prices": {
+    "polymarket": 4.9,
+    "kalshi": 3.0
+   },
+   "rules": "This market will resolve to “Yes” if it is announced that that the listed individual will leave the Trump Administration, or otherwise ceases to be a member of administration by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of the listed individual's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nThe Trump administration includes individuals formally appointed by Donald Trump to roles within the U.S. federal government, such a",
+   "other_rules": "If Kash Patel leaves as Director of the FBI after Issuance and before 2027 (ET), then the market resolves to Yes. Kash Patel must have an actual departure date by vacating the role within the time period. \n\nIf the person leaves the role due to death (i.e., if the person dies while holding the role), all contracts on the person may resolve to the last fair price as determined in the sole discretion of the Exchange. Temporary leaves of absence, suspensions, or recusals do not constitute leaving, resigning from, or retiring from the role unless the individual formally and permanently ceases to ho"
+  },
   {
    "kind": "poly-kalshi similar",
    "score": 88,
@@ -522,7 +552,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 5.0,
+    "polymarket": 4.8,
     "kalshi": 4.5
    },
    "rules": "This market will resolve to “Yes” if Markwayne Mullin’s departure through resignation or removal as Secretary of Homeland Security is officially announced by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe departure will be considered to be announced when Markwayne Mullin, the White House, or their authorized representatives publicly and definitively announce that Mullin has resigned or been removed, or will resign or be removed, as Secretary of Homeland Security. Such an announcement will qualify regardless of when the specified person formally leaves the po",
@@ -593,6 +623,35 @@
    "fine": {
     "src": "match",
     "srcs": [
+     "Federal Reserve"
+    ],
+    "void": "check"
+   },
+   "title": "Fed Decision in March?",
+   "url": "https://polymarket.com/event/fed-decision-in-march-2027",
+   "other": "Fed decision in Mar 2027?",
+   "other_url": "https://kalshi.com/markets/kxfeddecision",
+   "map": {
+    "50+ bps decrease": "Cut >25bps",
+    "25 bps decrease": "Cut 25bps",
+    "No change": null,
+    "25 bps increase": "Hike 25bps",
+    "50+ bps increase": "Hike >25bps"
+   },
+   "prices": {
+    "polymarket": 59.5,
+    "kalshi": 60.5
+   },
+   "rules": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's March 2027 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g.",
+   "other_rules": "If the Federal Reserve does a Cut of more than 25bps on March 17, 2027, then the market resolves to Yes. The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No. Resolution source: Federal Reserve."
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 83,
+   "flags": [],
+   "fine": {
+    "src": "match",
+    "srcs": [
      "xAI"
     ],
     "void": "none"
@@ -649,35 +708,6 @@
    },
    "rules": "On September 22, U.S. Special Envoy Steve Witkoff and Jared Kushner met Iranian Foreign Minister Abbas Araghchi on the sidelines of the UN General Assembly in New York, with President Trump saying another meeting is scheduled in the near future.(see: https://www.israelhayom.com/2026/09/22/witkoff-kushner-attended-us-iran-meeting-another-expected-soon). \n\nThis market will resolve to “Yes” if there is a direct or indirect senior-level diplomatic meeting between the United States and Iran by the listed date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA diplomatic meeting occurs wh",
    "other_rules": "If the United States and Iran hold a senior-level diplomatic meeting after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. Only reporting from any of the Source Agencies qualifies for the purposes of this market. Reports that merely reference prior publications (from before Issuance) do not qualify, unless the new article itself explicitly reaffirms the truth of the topic as of the publication date. Republishing of content originally produced by other sources (e.g., wire services) only qualifies if the content is hosted on the outlet's official platform and the outlet is"
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 83,
-   "flags": [],
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Federal Reserve"
-    ],
-    "void": "check"
-   },
-   "title": "Fed Decision in March?",
-   "url": "https://polymarket.com/event/fed-decision-in-march-2027",
-   "other": "Fed decision in Mar 2027?",
-   "other_url": "https://kalshi.com/markets/kxfeddecision",
-   "map": {
-    "50+ bps decrease": "Cut >25bps",
-    "25 bps decrease": "Cut 25bps",
-    "No change": null,
-    "25 bps increase": "Hike 25bps",
-    "50+ bps increase": "Hike >25bps"
-   },
-   "prices": {
-    "polymarket": 59.5,
-    "kalshi": 60.5
-   },
-   "rules": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's March 2027 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g.",
-   "other_rules": "If the Federal Reserve does a Cut of more than 25bps on March 17, 2027, then the market resolves to Yes. The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No. Resolution source: Federal Reserve."
   },
   {
    "kind": "poly-kalshi similar",
@@ -777,7 +807,7 @@
    },
    "prices": {
     "alpha": 17.2,
-    "polymarket": 10.5
+    "polymarket": 10.8
    },
    "rules": "This market will resolve to 'Yes' if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to 'No'.\nFor the purposes of this market, a qualifying 'strike' is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within Cuba",
    "other_rules": "This market will resolve to \"Yes\" if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by the listed date ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, a qualifying \"strike\" is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within the listed coun"
@@ -831,7 +861,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 0.5,
+    "polymarket": 0.4,
     "kalshi": 4.5
    },
    "rules": "This market will resolve to “Yes” if Cho Jung-tai ceases to be Premier of Taiwan for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Cho Jung-tai's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this mark",
@@ -869,7 +899,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 1.2,
+    "polymarket": 1.8,
     "kalshi": 1.5
    },
    "rules": "This market will resolve to “Yes” if Sean Duffy’s departure through resignation or removal as Secretary of Transportation is officially announced by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe departure will be considered to be announced when Sean Duffy, the White House, or their authorized representatives publicly and definitively announce that Duffy has resigned or been removed, or will resign or be removed, as Secretary of Transportation. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation",
@@ -960,7 +990,7 @@
     "Yes": "Yes"
    },
    "prices": {
-    "polymarket": 2.9,
+    "polymarket": 2.8,
     "kalshi": 2.0
    },
    "rules": "This market will resolve to “Yes” if the US federal government passes legislation, issues an executive order, issues an export control, or takes any other formal action with the intent to ban distribution to, access for, or use of an open source AI model by the general public within the US, between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market resolves \"No\".\n\n“Open source AI model\" refers to a general-purpose large language or multimodal foundation model whose weights and source are publicly downloadable and usable on user-controlled hardware (e.g., Llama, Mistral,",
@@ -1367,7 +1397,7 @@
     "SELF DRIVE Act": "SELF DRIVE Act"
    },
    "prices": {
-    "polymarket": 85.5,
+    "polymarket": 86.0,
     "kalshi": null
    },
    "rules": "This market will resolve to \"Yes\" if X is passed by both chambers of the U.S. Congress and signed into law by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nQualifying legislation includes\n\nQualifying legislation may include joint resolutions and must pass both the House and the Senate, and must be signed by the President, become law without signature while Congress remains in session, or become law through veto override. Presidential pocket vetoes that expire resolve to \"No\".\n\nThe primary resolution sources for this market will be Congress.gov’s legislation trac",
@@ -1748,7 +1778,7 @@
     "Kristina Kallas": "Kristina Kallas"
    },
    "prices": {
-    "polymarket": 38.5,
+    "polymarket": 46.5,
     "kalshi": 35.0
    },
    "rules": "Parliamentary elections are scheduled to be held in Estonia on March 7, 2027. \n\nThis market will resolve to the next individual who is officially appointed and assumes office as Prime Minister of Estonia following the next parliamentary election.\n\nTo count for resolution, the individual must officially assume office. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister assumes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official informatio",
@@ -1841,7 +1871,7 @@
    },
    "prices": {
     "polymarket": 9.8,
-    "kalshi": 6.8
+    "kalshi": 6.7
    },
    "rules": "This market will resolve to \"Yes\" if the listed individual or organization is awarded the 2027 Nobel Peace Prize, as announced by the Norwegian Nobel Committee. Otherwise, this market will resolve to \"No\".\n\nIf the prize is awarded jointly, each listed individual or organization named among the recipients will resolve to \"Yes\". This market is not limited to a single winner.\n\nIf no official announcement regarding the 2027 Nobel Peace Prize has been made by March 31, 2028, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market will be the first official announcement",
    "other_rules": "If Donald Trump wins the Nobel Peace Prize in 2027, then the market resolves to Yes. If two or more listed candidates are named as laureates of the Nobel Peace Prize, each of their markets will receive 1/N of the Settlement Value, rounded down to the nearest cent, where N is the number of listed candidates named as laureates, and all other markets will resolve to No. Laureates who are not listed are not counted, and a listed candidate made up of more than one person counts as one candidate.\n\nThis market and these products have not been endorsed by the Nobel Foundation. Any references to the No"
@@ -2001,7 +2031,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 4.6,
+    "polymarket": 2.4,
     "kalshi": 0.8
    },
    "rules": "This market will resolve to \"Yes\" if Donald Trump officially invokes the Insurrection Act of 1807 by the listed date, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nFor the purposes of this market, \"invoke\" means that the President formally announces the use of the Insurrection Act as legal authority for deploying active-duty U.S. military forces or federalizing the National Guard in response to civil disorder, insurrection, or rebellion.\n\nThe resolution source will be a consensus of credible reporting.\n",
@@ -2065,8 +2095,8 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 11.6,
-    "kalshi": 12.0
+    "polymarket": 9.4,
+    "kalshi": 10.0
    },
    "rules": "This market will resolve to \"Yes\" if legislation becomes law by December 31, 2026, 11:59 PM ET, that authorizes appropriations for fiscal year 2027 for the military activities of the Department of Defense and for military construction (the annual national defense authorization). Otherwise, this market will resolve to \"No\".\n\nAny legislative vehicle containing such an authorization will qualify, regardless of its title or bill number. This includes H.R.8800 and S.4784 (each titled the \"National Defense Authorization Act for Fiscal Year 2027\"), any successor or substitute bill, and enactment as a",
    "other_rules": "If legislation designated as, or substantively serving as, the National Defense Authorization Act for Fiscal Year 2027 by authorizing national defense programs or defense policy for that fiscal year has become law after Issuance and before Dec 25, 2026 (ET), then the market resolves to Yes. Resolution source: White House, Library of Congress."
@@ -2131,7 +2161,7 @@
    },
    "prices": {
     "polymarket": 82.2,
-    "kalshi": 81.5
+    "kalshi": 81.0
    },
    "rules": "This market will resolve to \"Yes\" if any U.S. state enacts legislation that establishes a statewide moratorium on new data centers by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA qualifying moratorium must temporarily or indefinitely prohibit, suspend, or pause the approval, permitting, construction, connection to the electrical grid or other utility infrastructure, or operation of new data centers, or a defined category of new data centers, within that state.\n\nQualifying legislation includes any state bill that establishes such a data center moratorium.\n\nQua",
    "other_rules": "If legislation that temporarily or indefinitely prohibits, suspends, or pauses the approval, permitting, construction, connection to the electrical grid or other utility infrastructure, or operation of new data centers, or a defined category of new data centers, within the enacting state has become law in any U.S. state before Jan 1, 2027 (ET), then the market resolves to Yes. Enactment requires completion of all constitutional and legal requirements for the legislation to become binding law.\n\nStandard legislation requiring executive approval: final passage by all required legislative bodies, "
@@ -2207,6 +2237,36 @@
   {
    "kind": "poly-kalshi similar",
    "score": 73,
+   "flags": [],
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "US Treasury"
+    ],
+    "void": "none"
+   },
+   "title": "How low will 5-year Treasury yield get before 2027?",
+   "url": "https://polymarket.com/event/how-low-will-5-year-treasury-yield-get-before-2027",
+   "other": "How low will the 5-year US Treasury yield get in Dec 2026?",
+   "other_url": "https://kalshi.com/markets/kx5yrdirlm",
+   "map": {
+    "Below 4.00%": null,
+    "Below 4.10%": null,
+    "Below 4.20%": null,
+    "Below 4.25%": null,
+    "Below 4.30%": null,
+    "Below 4.35%": null
+   },
+   "prices": {
+    "polymarket": 6.0,
+    "kalshi": 6.5
+   },
+   "rules": "This market will resolve to \"Yes\" if the Treasury 5-year yield is lower than the listed value for any date between September 3, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 5-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specifically the data listed u",
+   "other_rules": "If the daily published par yield for the 5-year U.S. Treasury is below 4.66% on any business day between Dec 1, 2026 and Dec 31, 2026, then the market resolves to Yes. How this is resolved\nThis market covers the period between Dec 1, 2026 and Dec 31, 2026.\nResolution is based solely on the Daily Treasury Par Yield Curve Rate for the 5-year generic constant-maturity tenor as published by the U.S. Department of the Treasury for each business day in this period; intraday values are not considered.\nRevisions to the Underlying made after Expiration will not be accounted for in determining the Expir"
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 73,
    "flags": [
     "end dates differ by 28h"
    ],
@@ -2256,7 +2316,7 @@
     "Below 3.7%": null
    },
    "prices": {
-    "polymarket": 16.5,
+    "polymarket": 17.0,
     "kalshi": 15.0
    },
    "rules": "This market will resolve to \"Yes\" if the Treasury 10-year yield is lower than the listed value for any date between November 11, 2025 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 10-year yield is lower than the listed value, or once data is available for all days in the specified period. If data is not available for all days in the specified period within 14 calendar days (ET) of the end of that period, this market will resolve based on the available data at that time.\n\nThe resolution source for this market is the Departme",
@@ -2324,8 +2384,8 @@
     "Dinorah Figuera": "Dinorah Figuera"
    },
    "prices": {
-    "polymarket": 84.0,
-    "kalshi": 95.5
+    "polymarket": 84.1,
+    "kalshi": 95.6
    },
    "rules": "This market will resolve to the individual who officially holds the position of the head of state of Venezuela on Dec 31, 2026 at 12 PM ET.\n\nFor the purposes of this market, \"officially holds\" refers to the individual that was formally appointed, confirmed (if confirmation is required), and sworn in as the head of state of Venezuela or otherwise confirmed by official government information as being the head of state of Venezuela. \n\nIf the Venezuelan government does not clearly state who is the head of state, the market will resolve to the individual who is listed as the Head of State by the UN",
    "other_rules": "If Edmundo González Urrutia officially holds the position of the head of state of Venezuela on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes. For the purposes of this contract, \"officially holds\" means any of the following:\n\nEdmundo González Urrutia has been formally appointed, confirmed (if confirmation is required), and sworn in as the head of state of Venezuela\nEdmundo González Urrutia is listed in official government directories, organizational charts, or equivalent authoritative sources as the head of state of Venezuela\nEdmundo González Urrutia is actively serving as the he"
@@ -2433,7 +2493,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 13.5,
+    "polymarket": 13.0,
     "kalshi": 6.0
    },
    "rules": "This market will resolve to “Yes” if a diplomatic agreement between the United States and Canada to lower US tariffs on Canada is announced by August 31, 2026, 11:59 PM ET.\n\nA diplomatic agreement to lower US tariffs on Canada refers to an official agreement, treaty, deal, or substantially similar diplomatic instrument that commits or obligates the United States to lower any tariffs on Canada, or includes the lowering of US tariffs on Canada as part of its stated terms.\n\nAny reduction, revocation, or suspension of US tariffs on Canada, or the cancelled or suspended implementation of previously",
@@ -2495,7 +2555,7 @@
     "December 31, 2026": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 14.0,
+    "polymarket": 14.5,
     "kalshi": 7.5
    },
    "rules": "This market will resolve to “Yes” if Magdalena Andersson’s departure through resignation or removal as Leader of the Swedish Social Democratic Party is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation will not qualify.\n\nThe departure will be considered to be announced when Magdalena Andersson, the Swedish Social Democratic Party, or their authorized representatives publicly and definitively announce that Andersson has resigned or been removed, or will resign or be rem",
@@ -2804,7 +2864,7 @@
     "↑ 1.00": null
    },
    "prices": {
-    "polymarket": 46.0,
+    "polymarket": 43.5,
     "kalshi": null
    },
    "rules": "What price will XRP hit December 14-20?",
@@ -2833,7 +2893,7 @@
     "≥3.3%": "Above 3.3%"
    },
    "prices": {
-    "polymarket": 42.0,
+    "polymarket": 42.5,
     "kalshi": null
    },
    "rules": "This market will resolve according to the unemployment rate (not seasonally adjusted, 15 years and over, total) reported by the Mexican National Institute of Statistics and Geography (INEGI) for November 2026. The seasonally adjusted rate published in the same release will not count.\n\nThe resolution source for this market is the National Survey of Occupation and Employment, published by INEGI every month at https://en.www.inegi.org.mx/programas/enoe/15ymas/\n\nThe next data release is scheduled for December 24, 2026. This market will resolve as soon as the relevant data is issued. Any revisions ",
@@ -3404,15 +3464,15 @@
    "other": "Children of Blood and Bone · Rotten Tomatoes score",
    "other_url": "https://kalshi.com/markets/kxrt",
    "map": {
-    "45 or higher": null,
     "50 or higher": null,
     "55 or higher": null,
     "60 or higher": null,
     "65 or higher": null,
-    "70 or higher": null
+    "70 or higher": null,
+    "75 or higher": null
    },
    "prices": {
-    "polymarket": 78.0,
+    "polymarket": 56.5,
     "kalshi": null
    },
    "rules": "This market will resolve according to the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Children of Blood and Bone at 10:00 AM ET on January 18, 2027. The bucket that contains that score will resolve to \"Yes\" and every other bucket will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. Every bucket will resolve to \"No\" if no data is available by January 22, 2027, 11:59 PM ET.",
@@ -3455,6 +3515,34 @@
    },
    "rules": "On October 9, 2026, Donald Trump announced an agreement with Vladimir Putin to import Russian diesel fuel, and the United States Treasury issued General License 135 authorizing the importation of Russian-origin diesel fuel into the United States through April 7, 2027 (see: https://truthsocial.com/@realDonaldTrump/posts/117412435306815143 & https://ofac.treasury.gov/recent-actions/20261009_33).\n\nThis market will resolve to “Yes” if Russian diesel fuel is imported to the United States between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nRussi",
    "other_rules": "If Russian-origin diesel fuel is imported into the United States after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. Only reporting from any of the Source Agencies qualifies for the purposes of this market. Reports that merely reference prior publications (from before Issuance) do not qualify, unless the new article itself explicitly reaffirms the truth of the topic as of the publication date. Republishing of content originally produced by other sources (e.g., wire services) only qualifies if the content is hosted on the outlet's official platform and the outlet is cle"
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 70,
+   "flags": [],
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "NSIDC"
+    ],
+    "void": "check"
+   },
+   "title": "Arctic sea ice max in winter 2026-2027?",
+   "url": "https://polymarket.com/event/arctic-sea-ice-max-in-winter-2026-2027",
+   "other": "Arctic sea ice max in winter 2026–2027",
+   "other_url": "https://kalshi.com/markets/kxarcticicemax",
+   "map": {
+    "Less than 14.2m": null,
+    "14.2m-14.5m": null,
+    "14.5m-14.8m": null,
+    "14.8m or more": null
+   },
+   "prices": {
+    "polymarket": 34.0,
+    "kalshi": null
+   },
+   "rules": "This market will resolve according to the highest daily Arctic sea ice extent published by the National Snow and Ice Data Center (NSIDC) for any day from December 1, 2026 through April 1, 2027. Exactly one outcome in this market will resolve to \"Yes\". If the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. Each bracket includes its lower bound and excludes its upper bound, so a value exactly equal to a bound shared by two brackets belongs to the higher bracket.\n\nThe qualifying value is the largest daily extent, in millions of square ",
+   "other_rules": "If the National Snow & Ice Data Center records a day between December 18, 2026 and April 01, 2027 where the extent of Arctic sea ice is above 13.7 million square kilometers, then the market resolves to Yes. Arctic sea ice expands during the colder months and typically reaches its annual maximum in March. NSIDC measures sea-ice extent using small grid cells covering the ocean. If ice covers at least 15% of a cell, that cell’s entire area is counted. These areas are added together to give the total extent in millions of square kilometers. The market thresholds refer to this total area. Resolutio"
   },
   {
    "kind": "poly-kalshi similar",
@@ -3587,34 +3675,6 @@
   {
    "kind": "poly-kalshi similar",
    "score": 70,
-   "flags": [],
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "NSIDC"
-    ],
-    "void": "check"
-   },
-   "title": "Arctic sea ice max in winter 2026-2027?",
-   "url": "https://polymarket.com/event/arctic-sea-ice-max-in-winter-2026-2027",
-   "other": "Arctic sea ice max in winter 2026–2027",
-   "other_url": "https://kalshi.com/markets/kxarcticicemax",
-   "map": {
-    "Less than 14.2m": null,
-    "14.2m-14.5m": null,
-    "14.5m-14.8m": null,
-    "14.8m or more": null
-   },
-   "prices": {
-    "polymarket": 37.5,
-    "kalshi": null
-   },
-   "rules": "This market will resolve according to the highest daily Arctic sea ice extent published by the National Snow and Ice Data Center (NSIDC) for any day from December 1, 2026 through April 1, 2027. Exactly one outcome in this market will resolve to \"Yes\". If the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. Each bracket includes its lower bound and excludes its upper bound, so a value exactly equal to a bound shared by two brackets belongs to the higher bracket.\n\nThe qualifying value is the largest daily extent, in millions of square ",
-   "other_rules": "If the National Snow & Ice Data Center records a day between December 18, 2026 and April 01, 2027 where the extent of Arctic sea ice is above 13.7 million square kilometers, then the market resolves to Yes. Arctic sea ice expands during the colder months and typically reaches its annual maximum in March. NSIDC measures sea-ice extent using small grid cells covering the ocean. If ice covers at least 15% of a cell, that cell’s entire area is counted. These areas are added together to give the total extent in millions of square kilometers. The market thresholds refer to this total area. Resolutio"
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 70,
    "flags": [
     "end dates differ by 72 days"
    ],
@@ -3671,8 +3731,8 @@
     "Rafael Grossi": "Rafael Grossi"
    },
    "prices": {
-    "polymarket": 23.0,
-    "kalshi": 4.0
+    "polymarket": 20.5,
+    "kalshi": 6.5
    },
    "rules": "A United Nations Secretary-General selection is expected to be held in 2026 to choose the next Secretary-General of the United Nations.\n\nThis market will resolve according to the listed person who is officially chosen to be the next Secretary-General of the United Nations in this selection process.\n\nTemporary, interim, or placeholder Secretary-Generals appointed before the next Secretary-General selection will not count.\n\nIf no United Nations Secretary-General selection takes place or the results of this selection are not known by February 28, 2027, this market will resolve to \"Other\".\n\nThe pr",
    "other_rules": "If Mia Mottley is confirmed as Secretary-General for UN after Issuance and before Jan 5, 2027 (ET), then the market resolves to Yes. An announcement alone is sufficient to resolve the market. Interim or acting appointments do not count. The General Assembly’s appointment counts; a Security Council recommendation or straw poll result alone does not. Resolution source: The UN."
@@ -4112,27 +4172,6 @@
   {
    "kind": "poly-kalshi near miss",
    "score": 68,
-   "flags": [],
-   "fine": {},
-   "title": "Who will leave Trump Administration before 2027?",
-   "url": "https://polymarket.com/event/who-will-leave-trump-administration-before-2027",
-   "other": "Who will leave their role in the Trump administration in 2026?",
-   "other_url": "https://kalshi.com/markets/kxtrumpadminleave",
-   "map": {
-    "Markwayne Mullin": null,
-    "Robert F. Kennedy Jr.": "Robert F. Kennedy Jr.",
-    "Pete Hegseth": "Pete Hegseth",
-    "Marco Rubio": "Marco Rubio",
-    "Scott Bessent": "Scott Bessent",
-    "Lee Zeldin": "Lee Zeldin"
-   },
-   "prices": {},
-   "rules": "This market will resolve to “Yes” if it is announced that that the listed individual will leave the Trump Administration, or otherwise ceases to be a member of administration by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of the listed individual's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nThe Trump administration includes individuals formally appointed by Donald Trump to roles within the U.S. federal government, such a",
-   "other_rules": "If Kash Patel leaves as Director of the FBI after Issuance and before 2027 (ET), then the market resolves to Yes. Kash Patel must have an actual departure date by vacating the role within the time period. \n\nIf the person leaves the role due to death (i.e., if the person dies while holding the role), all contracts on the person may resolve to the last fair price as determined in the sole discretion of the Exchange. Temporary leaves of absence, suspensions, or recusals do not constitute leaving, resigning from, or retiring from the role unless the individual formally and permanently ceases to ho"
-  },
-  {
-   "kind": "poly-kalshi near miss",
-   "score": 68,
    "flags": [
     "end dates differ by 67h",
     "resolution sources differ (RealClearPolling, Silver Bulletin, VoteHub)"
@@ -4335,25 +4374,6 @@
    "prices": {},
    "rules": "This market will resolve according to the party that wins control of the United States House of Representatives in the 2028 United States general election.\n\nA party wins control of the United States House of Representatives if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the chamber will be deemed controlled by the party with which the first elected Speaker of the House of the Congress that convenes after the 2028 general election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the ch",
    "other_rules": "If the Democratic party has won control of the House in 2028, then the market resolves to Yes. This market may be determined early based on a consensus of media calls projecting control of the U.S. House. See full rules for details. Otherwise, victory will be determined by the party identification of the Speaker of the House on February 1, 2029. Resolution source: Library of Congress."
-  },
-  {
-   "kind": "poly-kalshi near miss",
-   "score": 63,
-   "flags": [
-    "end dates differ by 85 days"
-   ],
-   "fine": {},
-   "title": "Which party will win the Senate in 2028?",
-   "url": "https://polymarket.com/event/which-party-will-win-the-senate-in-2028",
-   "other": "2028 U.S. Senate winner?",
-   "other_url": "https://kalshi.com/markets/controls",
-   "map": {
-    "Democratic Party": "Democratic party",
-    "Republican Party": "Republican party"
-   },
-   "prices": {},
-   "rules": "This market will resolve according to the party that wins control of the United States Senate in the 2028 United States general election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and wins the Vice Presidency in the 2028 United States Presidential Election. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selec",
-   "other_rules": "If the Democratic party has won control of the Senate in 2028, then the market resolves to Yes. This market may be determined early based on a consensus of media calls projecting control of the U.S. Senate. See full rules for details. Otherwise, victory will be determined by the party identification of the President pro tempore of the Senate on February 1, 2029. Resolution source: Library of Congress."
   }
  ]
 }
