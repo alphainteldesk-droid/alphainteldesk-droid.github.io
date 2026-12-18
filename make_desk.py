@@ -72,7 +72,14 @@ NOT_CONFLICT = ("nfl", "nba", "mlb", "nhl", "game", "season", "coach", "box offi
                 # review", "Amazon hit by cyberattack" are real.
                 "amazon ring", "ring's", "home security", "smart home", "indoor drone", "drone delivery",
                 "delivery drone", "drone show", "light show", "drone racing", "hobbyist", "camera drone", "selfie",
-                "gift guide", "black friday", "cyber monday", "prime day", "unboxing", "best drones", "dji mini")
+                "gift guide", "black friday", "cyber monday", "prime day", "unboxing", "best drones", "dji mini",
+                # Dec 17 (James: "refine the filter for actual conflicts"): crime, traffic, ceremonies and home-front
+                # military admin/culture stories that slipped through ("home invasion", traffic "sanctions",
+                # "Military Appreciation Day", enlistment oaths, an armed forces "cultural overhaul")
+                "home invasion", "burglar", "robbery", "carjack", "homeowner", "hit-and-run", "motorist", "impaired",
+                "driving", "dui", "arrested in", "appreciation day", "appreciation month", "city council", "parade",
+                "ceremony", "commemorat", "enlistment", "oath", "recruiting", "recruitment", "bootcamp", "boot camp",
+                "cultural overhaul", "rebranding", "decoloni", "declonis", "haircut", "uniform policy", "[image")
 # Paywalled outlets: their links make visitors pay, so the radar only shows free-to-read sources.
 PAYWALLED = ("wsj.com", "washingtonpost.com", "nytimes.com", "bloomberg.com", "ft.com", "economist.com",
              "theatlantic.com", "barrons.com", "thetimes.co.uk", "thetimes.com", "telegraph.co.uk", "haaretz.com",
@@ -87,6 +94,11 @@ PAYWALLED_NAMES = ("wsj", "wall street journal", "washington post", "new york ti
                    "nikkei", "south china morning post", "japan times", "seeking alpha", "marketwatch")
 
 
+# Dec 17 (James): a headline that names no conflict region must carry a hard conflict word to stay on the radar.
+# Region-less items were almost all noise (US home-front admin, crime, ceremonies); real ones say missile, airstrike...
+HARD = re.compile(r"\b(missiles?|air ?strikes?|drone strikes?|shell(?:ed|ing)|warships?|(?<!home )invasion|invade[sd]?|coup|"
+                  r"blockade|ceasefire|truce|cyber ?attacks?|ransomware|insurgen\w*|militants?|hostages?|troops|naval|"
+                  r"frontline|front line|war ?zone|mobiliz\w*|escalat\w*|retaliat\w*)\b")
 TOPUP_STRONG = re.compile(r"\b(wars?|missiles?|air ?strikes?|strikes?|drones?|ceasefire|truce|troops|shell(?:s|ed|ing)|drills?|invasion|invade[sd]?|"
                           r"military|army|navy|attacks?|bomb\w*|blockade|sanctions?|rebels?|militants?|hostages?|"
                           r"nuclear|coup|warships?|offensive|frontline|front line|insurgen\w*|escalat\w*)\b")
@@ -117,7 +129,7 @@ REGIONS = [  # first match wins
             "west bank tehran tel aviv iranian israeli palestinian lebanese syrian yemeni iraqi saudi"),
     ("EUR", "ukraine russia kremlin kyiv moscow putin zelensky nato poland belarus moldova serbia kosovo "
             "baltic europe eu ukrainian russian polish belarusian serbian european"),
-    ("ASIA", "china taiwan beijing korea pyongyang japan india pakistan kashmir afghanistan myanmar "
+    ("ASIA", "china taiwan beijing korea pyongyang japan india modi pakistan kashmir afghanistan myanmar "
              "philippines south china sea thailand cambodia chinese taiwanese korean japanese indian pakistani afghan"),
     ("AFR", "sudan congo somalia ethiopia nigeria sahel mali niger libya burkina kenya chad sudanese somali "
             "ethiopian nigerian congolese libyan"),
@@ -160,9 +172,11 @@ def conflict(n=12):
         ws = story_key(low)                              # same story, different headline? skip it
         if any(len(ws & k) >= 0.5 * min(len(ws), len(k)) for k in seen if k):
             continue
-        seen.append(ws)
         region = next((r for r, words in REGIONS if any(re.search(r"\b" + re.escape(w) + r"(?:\b|['\u2019]s)", low)
                                                          for w in words.split())), "WORLD")
+        if region == "WORLD" and not HARD.search(low):
+            continue                                     # Dec 17: no region named and no hard conflict word = not conflict news
+        seen.append(ws)
         out.append({"region": region, "title": title, "source": source.strip(),
                     "url": (i.findtext("link") or "").strip(), "time": (i.findtext("pubDate") or "").strip()})
         if len(out) >= n:
