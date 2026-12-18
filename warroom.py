@@ -844,6 +844,15 @@ for h in HOTSPOTS:
     mk_norm[i] = normal(i + ":markets")                  # Nov 27: each region's usual biggest daily move
     remember(i + ":markets", c["markets"])
 
+# Dec 17 (James): four extra confirming signals (extra_signals.py): satellite fires, travel advisories, internet outages,
+# Wikipedia readers. They can ADD heat when they fire (u >= 0.3) and count toward the 2/3-signal rule; they never pull a score down.
+try:
+    import extra_signals as XS
+    xs, xs_state = XS.run(HOTSPOTS, prev, get, NOW, SLOW, remember, normal, unusual, hist["obs"])
+except Exception as _e:
+    print("  XS failed:", str(_e)[:120]); xs, xs_state = {}, prev.get("xs_state") or {}
+print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in xs.items() if r})
+
 hot = []
 MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (James): 75% of each signal = unusual for THIS region
 RANK, TH = ["CALM", "ACTIVE", "ELEVATED", "HOT"], [0, 25, 50, 75]
@@ -896,6 +905,14 @@ for h in HOTSPOTS:
     learn = (sky.get(i) or {}).get("learning", True)
     wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) * (0 if k == "airspace" and learn else 1) for k in parts}
     score = round(sum(parts[k] * wt[k] for k in parts) / sum(wt.values())) if parts and sum(wt.values()) else 0
+    for k, v in (xs.get(i) or {}).items():                  # Dec 17: extra signals (see above)
+        if v["u"] is None:
+            calib.append(k); continue
+        parts[k], us[k] = round(100 * v["u"]), v["u"]
+        if v["u"] >= 0.3:
+            wt[k] = WEIGHTS.get(k, 1)
+    if any(k in wt for k in ("fires", "advisory", "netout", "wiki")):
+        score = max(score, round(sum(parts[k] * wt[k] for k in wt) / sum(wt.values())))
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
     lift_fear = round(stress * 12 * act)
@@ -944,6 +961,8 @@ for h in HOTSPOTS:
             ch = choke[n]
             why.append({"k": "ships", "t": "%s: %s ships/day (7-day avg) vs %s normal, data through %s" % (
                 n, ch["ma7"], ch["normal90"], datetime.strptime(ch["latest"], "%Y-%m-%d").strftime("%b %-d")), "u": "https://portwatch.imf.org/"})
+    for k, v in (xs.get(i) or {}).items():
+        why.append({"k": k, "t": v["t"], "u": v.get("url")})
     if "oil" in c:
         why.append({"k": "oil", "t": "Oil %+.1f%% today (Brent $%s)" % (oilchg, qv("brent"))})
     if lift_fear:
@@ -976,7 +995,7 @@ for h in HOTSPOTS:
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
-    names = {"flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace"}
+    names = {"flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
     if gate and shown == raw:
         why.append({"k": "gate", "t": "Held below %s: %s (now: %s)" % ("HOT" if "HOT" in gate else "ELEVATED", gate,
                     ", ".join(names[k] for k in strong) or "none")})
@@ -1088,9 +1107,9 @@ except Exception as err:
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
-       "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state,
+       "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state, "xs_state": xs_state,
        "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
-                  "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
+                  "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])

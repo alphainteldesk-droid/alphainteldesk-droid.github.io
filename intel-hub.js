@@ -3,7 +3,7 @@
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var COL = { HOT: '#ff3b3b', ELEVATED: '#ff8a3d', ACTIVE: '#ffb347', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace' };
+  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers' };   // Dec 17: last 4 = confirming signals
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
   var box = document.getElementById('warroom'); if (!box) return;
@@ -61,7 +61,7 @@
     var t = h.trend || {}, d = t.d1;
     if (d == null) return '';
     if (Math.abs(d) < 3) return '<span class="wr-tr fl" title="Change in the last 24 hours">&#9654; steady</span>';
-    return '<span class="wr-tr ' + (d > 0 ? 'up' : 'dn') + '" title="Change in the last 24 hours">' + (d > 0 ? '&#9650; +' : '&#9660; ') + d + ' 24h</span>';
+    return '<span class="wr-tr ' + (d > 0 ? 'up' : 'dn') + '" title="Change in the last 24 hours">' + (d > 0 ? '&uarr; +' : '&darr; &minus;') + Math.abs(d) + ' 24h</span>';   // Dec 17 (James): plain arrow + sign
   }
   function trLine(h, wd, ht) {
     var sp = ((h.trend || {}).spark || []).concat([h.score]); if (sp.length < 2) return '';
@@ -100,6 +100,10 @@
       airspace: 'How far the number of planes (airliners included) over ' + (h.sky ? h.sky.name : 'this country') + ' is below normal for this time of day (open ADS-B data). Airlines leave a sky before strikes, so an emptying sky is a warning sign.' +
         (h.sky && h.sky.learning ? ' New: still learning what normal looks like, so it is shown but not counted in the score yet.' : ''),
       ships: 'How far ship traffic through ' + ch + ' is below its normal level (IMF PortWatch). Ships staying away is a sign of danger.',
+      fires: 'Fires and heat flashes seen by NASA satellites in this area in the last 24 hours, against its normal. Strikes and burning depots show up as heat; gas flares and farm fires are there every day, so only a jump counts. Adds heat only when it is clearly up.',
+      advisory: 'The US State Department raising its travel advisory for a country here in the last week, or pulling embassy staff out. Adds heat only when it happens; a long-standing Level 4 adds nothing.',
+      netout: 'Internet outages in the area\u2019s countries in the last 24 hours (IODA, Georgia Tech), against normal. Shutdowns often come right before a crackdown or an offensive. Adds heat only when clearly up.',
+      wiki: 'How many people read Wikipedia\u2019s main articles on this area yesterday, against the 4 weeks before. A crowd rushing to read up is a sign something is happening. Adds heat only when clearly up.',
       oil: 'How much the oil price rose today. ' + (ow >= 1 ? 'Counts in full here: this area matters for oil supply.' : ow ? 'Counts ' + Math.round(ow * 100) + '% here: this area has some effect on oil supply.' : '') + ' A fall counts as calm.' };
     var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };
     var bars = Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) {
