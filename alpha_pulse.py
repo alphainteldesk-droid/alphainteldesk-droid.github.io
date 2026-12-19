@@ -136,7 +136,7 @@ def trades(st, now):
             if d.get("key") == QF and (d.get("value") or {}).get("uint", 0) > 0:
                 return True
         return any(has_fill(i) for i in t.get("inner-txns") or [])
-    apps = sorted(st.get("apps") or {}, key=lambda a: -st["apps"][a])[:120]
+    apps = sorted(st.get("apps") or {}, key=lambda a: -st["apps"][a])[:300]   # first live run hit the old 120 cap: read them all (time budget still applies)
     t0 = time.time()
     for a in apps:
         if time.time() - t0 > 150:
