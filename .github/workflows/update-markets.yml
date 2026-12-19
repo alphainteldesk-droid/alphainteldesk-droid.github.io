@@ -49,6 +49,9 @@ jobs:
           FIRMS_KEY: ${{ secrets.FIRMS_KEY }}   # Dec 17: NASA FIRMS MAP_KEY (satellite fires); without it that signal is skipped
       - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (James): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
         continue-on-error: true
+        env:
+          TRADERS_EXCLUDE: ${{ secrets.TRADERS_EXCLUDE }}           # owner's wallets: kept out of BIGGEST ALPHA FILLS (list stays off without one)
+          ALPHA_PULSE_EXCLUDE: ${{ secrets.ALPHA_PULSE_EXCLUDE }}
       - run: python3 gap_chart.py   # Nov 21: Live Gap Chart (real 7-day price history for every gap)
         continue-on-error: true
       - run: python3 week_gaps.py   # Nov 22: 8-day log of listed gaps for the Sunday weekly recap (recap.py)
