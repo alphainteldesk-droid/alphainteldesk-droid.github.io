@@ -907,6 +907,8 @@
   .gb-more { display:flex; justify-content:space-between; align-items:center; gap:.6cqw; padding:.35cqw .5cqw; margin-top:.15cqw;
     border:1px dashed rgba(63,219,230,.4); border-radius:3px; color:var(--cyan); font:700 .82cqw "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; text-decoration:none; }
   .gb-more span { color:var(--amber); font-size:.72cqw; letter-spacing:.06em; }
+  .gb-more .gb-tki { margin-left:auto; font:800 .62cqw "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.08em; color:#071522; background:#3ee88a; padding:.1cqw .4cqw; border-radius:2px; white-space:nowrap; }   /* Dec 19 (James) */
+  @media (max-width:760px) { .gb-more .gb-tki { font-size:10px; padding:1px 5px; } }
   .gb-ch { font-style:normal; font-size:.55cqw; margin-left:.15cqw; vertical-align:.25cqw; }
   .gb-ch.up { color:var(--green, #3ee88a); } .gb-ch.dn { color:#ff7a7a; }
   .gb-p.moved { animation:gbflash 1.6s ease-out 2; border-radius:3px; }
@@ -1200,7 +1202,9 @@
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
-    document.getElementById('hx-card').href = '/gap-scanner.html#g=' + gkey(g);
+    var tko = fl && fl.usd && fl.buy && fl.sell;   /* Dec 19 (James): the top gap opens with its trade ticket open */
+    document.getElementById('hx-card').href = '/gap-scanner.html#g=' + gkey(g) + (tko ? '&tk=1' : '');
+    if (tko) document.querySelector('#hx-card .hx-foot').firstChild.textContent = 'Open the Trade Ticket \u2192 ';
     document.getElementById('hx-more').innerHTML = gs.slice(1, 3).map(function (x) {
       return '<span><em>' + e(x.title) + '</em><b>' + x.net.toFixed(1) + '¢</b></span>'; }).join('');
   }).catch(function () { document.getElementById('hx-q').textContent = 'Live gaps are loading late. Open the Gap Scanner for the latest.'; });
@@ -2011,6 +2015,11 @@
     shares.push({ text: text, url: url });
     return '<button class="gb-sh" data-i="' + (shares.length - 1) + '" title="Share" aria-label="Share">&#x2197;</button>';
   }
+  function gk(g) { var t = g.title + '|' + g.outcome, h = 5381; for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }   // same id as the Gap Scanner
+  function gapLink(x) {   // Dec 19 (James): each row opens its gap on the Gap Scanner, with the trade ticket already open when it has one
+    var f = x.fill || {};
+    return 'gap-scanner.html#g=' + gk(x) + (f.usd && f.buy && f.sell ? '&tk=1' : '');
+  }
   function gapRow(x) {
     var cell = function (site) {
       var p = x.prices[site], cl = 'gb-p' + (site === 'alpha' ? ' a' : '') +
@@ -2025,9 +2034,9 @@
     var txt = 'Price gap after est. fees: ' + x.net.toFixed(1) + '¢ on "' + x.title + '" (' + x.outcome + '): ' +
       x.low.name + ' ' + Math.round(x.low.price) + '¢ vs ' + x.high.name + ' ' + Math.round(x.high.price) +
       '¢. Check each site\'s rules. via @alphainteldesk';
-    return '<div class="gb-r"><a class="gb-m" href="/gap-scanner.html"><b>' + esc(x.title) + '</b><i>' + (x.grade ? '<em class="gb-gr gr-' + esc(x.grade) + '" title="How well the two sites\' rules match (A = same source, B = checks passed, small differences)"><span class="gb-gw">GRADED </span>' + esc(x.grade) + '</em>' : '') + esc(sub) + '</i></a>' +   /* Nov 19 (James): rule grade on the homepage rows */
+    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.grade ? '<em class="gb-gr gr-' + esc(x.grade) + '" title="How well the two sites\' rules match (A = same source, B = checks passed, small differences)"><span class="gb-gw">GRADED </span>' + esc(x.grade) + '</em>' : '') + esc(sub) + '</i></a>' +   /* Nov 19 (James): rule grade on the homepage rows */
       cell('polymarket') + cell('kalshi') + cell('alpha') +
-      '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + 'gap-scanner.html') + '</div>';
+      '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }
   function sideRow(x) {                                  // Alpha Arcade vs the others, gap or not
     var cell = function (site) { var p = x.prices[site], u = (x.urls || {})[site];
@@ -2091,7 +2100,7 @@
       if (al && list.indexOf(al) < 0 && list.length) list[list.length - 1] = al;   // keep one Alpha Arcade row when there is one
       box.innerHTML = (list.length ? list.map(gapRow).join('') : '<div class="gb-empty">' + T.empty + '</div>') +
         (side.length ? '<div class="gb-sh">ALSO ON ALPHA ARCADE &middot; TRADED TODAY, SAME QUESTION ON THE OTHER SITES</div>' + side.map(sideRow).join('') : '') +
-        '<a class="gb-more" href="/gap-scanner.html">Click here for more price gaps <span>OPEN GAP SCANNER &rarr;</span></a>';
+        '<a class="gb-more" href="/gap-scanner.html">Click here for more price gaps <i class="gb-tki">TRADE TICKET INSIDE</i><span>OPEN GAP SCANNER &rarr;</span></a>';
       return;
     }
     if (t === 'traders') {

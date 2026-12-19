@@ -47,6 +47,8 @@ jobs:
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
           FIRMS_KEY: ${{ secrets.FIRMS_KEY }}   # Dec 17: NASA FIRMS MAP_KEY (satellite fires); without it that signal is skipped
+      - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (James): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
+        continue-on-error: true
       - run: python3 gap_chart.py   # Nov 21: Live Gap Chart (real 7-day price history for every gap)
         continue-on-error: true
       - run: python3 week_gaps.py   # Nov 22: 8-day log of listed gaps for the Sunday weekly recap (recap.py)
@@ -100,6 +102,7 @@ jobs:
           [ -f gas.json ] && git add gas.json
           [ -f gpu.json ] && git add gpu.json          # Nov 28: Intel Hub GPU PRICES (gpu.py, run by match_markets.py)
           [ -f most_traded.json ] && git add most_traded.json
+          [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
           [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json index.html gap-scanner.html
           [ -f alpha_hist.json ] && git add alpha_hist.json
           [ -f indexnow_state.json ] && git add indexnow_state.json

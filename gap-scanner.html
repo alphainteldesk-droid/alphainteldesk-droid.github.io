@@ -146,6 +146,13 @@
   .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ee88a; }
   .tk summary::-webkit-details-marker { display:none; } .tk summary span { color:var(--muted); font-weight:500; letter-spacing:0; margin-left:6px; }
   .tk summary:after { content:" ▾"; } .tk[open] summary:after { content:" ▴"; }
+  /* Dec 19 (James): easier to find: a full-width green bar right under the prices */
+  .tk { margin-top:10px; border-color:rgba(62,232,138,.6); background:rgba(62,232,138,.08); }
+  .tk summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; padding:9px 12px; }
+  .tk summary b { font-weight:800; color:#071522; background:#3ee88a; padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
+  .tk summary span { margin-left:0; }
+  .tk summary:hover { background:rgba(62,232,138,.12); }
+  .tk-sh { margin-top:10px; }
   .tk-b { padding:2px 12px 12px; font-size:.88rem; }
   .tk-s { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; margin:4px 0 10px; }
   .tk-s b.n { font:700 .72rem "Space Grotesk",system-ui,sans-serif; color:var(--muted); letter-spacing:.06em; }
@@ -331,7 +338,7 @@
     var d = (Date.parse(iso) - Date.now()) / 86400000;
     return d < 14 ? ', ' + Math.max(1, Math.round(d)) + ' days away' : d < 60 ? ', about ' + Math.round(d / 7) + ' weeks away'
       : d < 548 ? ', about ' + Math.round(d / 30.4) + ' months away' : ', about ' + (Math.round(d / 365 * 2) / 2) + ' years away'; }
-  function ticket(g) {           // Nov 22 (James): trade ticket with the size ladder
+  function ticket(g, i) {        // Nov 22 (James): trade ticket with the size ladder. Dec 19 (James): easier to find, own share link (opens with the ticket open)
     var f = g.fill; if (!f || !f.usd || !f.buy || !f.sell) return '';
     var cost = 100 - f.exec, pct = f.exec / cost * 100;
     var t = new Date(f.t * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -342,7 +349,7 @@
         Math.max(4, Math.round(f.avg / Math.max(top, 0.1) * 90)) + 'px"></i></td></tr>' : '') +
       '<tr><td>above ' + money(f.usd) + '</td><td class="x">gone</td><td style="color:var(--muted)">gap under 1¢ after fees</td></tr>';
     var link = function (s) { var u = (g.urls || {})[s]; return u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener">open ↗</a>' : ''; };
-    return '<details class="tk"><summary>TRADE TICKET<span>which side where · cost · how far the gap holds as size grows</span></summary><div class="tk-b">' +
+    return '<details class="tk" id="tk-' + gkey(g) + '"><summary><b>TRADE TICKET</b><span>Step by step: which side on which site, what it costs, how far the gap holds as you size up</span></summary><div class="tk-b">' +
       '<div class="tk-s"><b class="n">STEP 1</b><div>Buy <span class="y">YES</span> on <b>' + esc(NM[f.buy.site]) + '</b> at ' + f.buy.yes.toFixed(1) + '¢' +
         (f.buy.fee >= 0.05 ? ' + ' + f.buy.fee.toFixed(1) + '¢ fee' : ' (no fee)') + link(f.buy.site) + '</div>' +
       '<b class="n">STEP 2</b><div>Buy <span class="no">NO</span> on <b>' + esc(NM[f.sell.site]) + '</b> at ' + f.sell.no.toFixed(1) + '¢' +
@@ -353,6 +360,7 @@
       '<div class="tk-n">Order books at the ' + esc(t) + ' check; they change by the minute, so check both before you trade. Filling everything up to ' + money(f.usd) +
         ' would lock in about ' + money(f.profit || 0) + ' if both sites settle the same way. That depends on the rules matching: see the GRADED line above. ' +
         'Your money is tied up until it settles (' + esc(new Date(g.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })) + away(g.close) + '). Kalshi rounds each order\'s fee up to the next cent, so very small orders pay a little more. Not financial advice.</div>' +
+      '<button class="gp-sh tk-sh" data-i="' + i + '">Share this ticket &#x2197;</button>' +
       '</div></details>';
   }
   function feeMath(g) {          // "5.0¢ gap − 0.9¢ Polymarket fee − 1.7¢ Kalshi fee = 2.4¢ after fees"
@@ -425,8 +433,8 @@
       return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
         '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + ageTag(g) + '</div></div>' +
         '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
-        '<div class="gp-px">' + px + '</div>' +
-        finePrint(g) + fillLine(g) + ticket(g) + '<div class="gp-math">' + feeMath(g) + ' · lowest on ' +
+        '<div class="gp-px">' + px + '</div>' + ticket(g, i) +
+        finePrint(g) + fillLine(g) + '<div class="gp-math">' + feeMath(g) + ' · lowest on ' +
         esc(g.low.name) + ', highest on ' + esc(g.high.name) +
         ' <button class="gp-sh" data-i="' + i + '">Share &#x2197;</button></div></div>';
     }).join('');
@@ -434,16 +442,29 @@
       b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px dashed rgba(255,179,71,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
     b.addEventListener('click', function (e) {
       var btn = e.target.closest('.gp-sh'); if (!btn) return;
-      var g = d.gaps[+btn.getAttribute('data-i')], url = 'https://alphainteldesk.com/gap-scanner.html#g=' + gkey(g);   // Nov 17: lands on this gap
+      var g = d.gaps[+btn.getAttribute('data-i')], tk = btn.classList.contains('tk-sh'), f = g.fill || {},
+          url = 'https://alphainteldesk.com/gap-scanner.html#g=' + gkey(g) + (tk ? '&tk=1' : '');   // Nov 17: lands on this gap. Dec 19: &tk=1 opens its trade ticket
+      if (tk && f.buy && f.sell) {
+        window.aidShare('Trade ticket: buy YES on ' + NM[f.buy.site] + ' at ' + f.buy.yes.toFixed(1) + '¢ + NO on ' + NM[f.sell.site] + ' at ' + f.sell.no.toFixed(1) +
+          '¢ on "' + g.title + '" (' + g.outcome + '): +' + f.exec.toFixed(1) + '¢ per pair after fees, up to ~$' + Math.round(f.usd).toLocaleString('en-US') +
+          '. Check both sites\' rules. via @alphainteldesk', url, btn);
+        return;
+      }
       var text = 'Price gap after est. fees: ' + g.net.toFixed(1) + '¢ on "' + g.title + '" (' + g.outcome + '): ' +
         g.low.name + ' ' + Math.round(g.low.price) + '¢ vs ' + g.high.name + ' ' + Math.round(g.high.price) +
         '¢. Check each site\'s rules. via @alphainteldesk';
       window.aidShare(text, url, btn);
     });
-    var gm = /#g=([0-9a-z]+)/.exec(location.hash);   // Nov 17 (James): a shared link opens at its gap, highlighted
+    var gm = /#g=([0-9a-z]+)(&tk=1)?/.exec(location.hash);   // Nov 17 (James): a shared link opens at its gap, highlighted. Dec 19: &tk=1 = ticket open
     if (gm) {
-      var el = document.getElementById('g-' + gm[1]);
-      if (el) { el.classList.add('shared'); setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 150); }
+      var el = document.getElementById('g-' + gm[1]), tkel = gm[2] && document.getElementById('tk-' + gm[1]);
+      if (tkel) tkel.open = true;
+      if (el) { el.classList.add('shared'); setTimeout(function () {
+        if (!tkel) { el.scrollIntoView({ block: 'center' }); return; }
+        // the market's title stays in view when the ticket still fits on screen below it (desktop); on phones, start at the ticket
+        var gap = tkel.getBoundingClientRect().top - el.getBoundingClientRect().top;
+        (gap < window.innerHeight * 0.55 ? el : tkel).scrollIntoView({ block: 'start' }); window.scrollBy(0, -80);
+      }, 150); }
       else b.insertAdjacentHTML('afterbegin', '<p class="g-shared">The gap in your link has closed or changed since it was shared: prices move through the day. Here are today\'s gaps.</p>');
     }
   }).catch(function () {
