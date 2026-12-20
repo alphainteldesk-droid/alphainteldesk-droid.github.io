@@ -157,6 +157,9 @@ main.wrap > .pg-head.howpay { text-align: left; }
 .deskwrap .wrp .wr-pane { border:0 !important; }
 .ih-page .wrp { border:0 !important; box-shadow:none !important; }
 .calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(255,179,71,.10), inset 0 0 22px rgba(255,179,71,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
+/* Dec 20 (James): every section box gets the same rounded corners (the scanners box was 6px, the Intel Hub panel square) */
+.calsec, .gbw, .wrp, .hx-card, .worldbar { border-radius: var(--radius) !important; }
+.wrp { overflow: hidden; }
 a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #ffd28a !important; }
 /* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
 .brk.hubw { border:0 !important; box-shadow:none !important; }
