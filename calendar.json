@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:20:42Z",
+ "updated": "2026-12-20T05:41:43Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "items": [
   {
@@ -77,6 +77,14 @@
      "url": "https://polymarket.com/event/core-pce-mom-november-2026",
      "end": "2026-12-23T13:30:00Z",
      "volume": 26124
+    },
+    "kalshi": {
+     "title": "How much will core PCE increase in Nov 2026?",
+     "outcome": "Above 0.2%",
+     "price": 44.5,
+     "url": "https://kalshi.com/markets/kxpcecore",
+     "end": "2026-12-23T15:00:00Z",
+     "volume": 22540
     }
    },
    "market": null
@@ -120,7 +128,16 @@
    "allday": false,
    "est": true,
    "impact": 1,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "Initial jobless claims for the week ending December 19, 2026",
+     "outcome": "At least 185,000",
+     "price": 48.0,
+     "url": "https://kalshi.com/markets/kxjoblessclaims",
+     "end": "2026-12-23T14:29:00Z",
+     "volume": 4231
+    }
+   },
    "market": null
   },
   {
@@ -152,10 +169,18 @@
     "polymarket": {
      "title": "Where will it snow on Christmas 2026?",
      "outcome": "Cleveland",
-     "price": 41.0,
+     "price": 40.0,
      "url": "https://polymarket.com/event/where-will-it-snow-on-christmas-2026",
      "end": "2026-12-25T12:00:00Z",
      "volume": 10603
+    },
+    "kalshi": {
+     "title": "Where will it snow on Christmas Eve?",
+     "outcome": "Chicago",
+     "price": 52.0,
+     "url": "https://kalshi.com/markets/kxsnowxmaseve",
+     "end": "2026-12-25T15:00:00Z",
+     "volume": 7706
     }
    },
    "market": null
@@ -270,15 +295,16 @@
     "title": "What price will Bitcoin hit in 2026?",
     "outcome": "\u2193 40,000",
     "prices": {
-     "polymarket": 24.5,
+     "polymarket": 24.8,
      "kalshi": null,
      "alpha": 68.4
     },
     "urls": {
      "alpha": "https://www.alphaarcade.com/market/what-price-will-bitcoin-hit-before-2027",
-     "polymarket": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+     "polymarket": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+     "kalshi": "https://kalshi.com/markets/kxbtcminy"
     },
-    "label": "SAME",
+    "label": "SIMILAR",
     "coiled": false
    }
   },
@@ -341,28 +367,6 @@
    }
   },
   {
-   "date": "2026-12-31T22:59:00Z",
-   "name": "Resolves: Will Bitcoin reach $100,000 by December 31, 2026?",
-   "kind": "resolves",
-   "cat": "resolves",
-   "impact": 1,
-   "market": {
-    "title": "Will Bitcoin reach $100,000 by December 31, 2026?",
-    "outcome": "Yes",
-    "prices": {
-     "polymarket": 0.6,
-     "kalshi": null,
-     "alpha": 10.0
-    },
-    "urls": {
-     "alpha": "https://www.alphaarcade.com/market/will-bitcoin-reach-100000-by-december-31-2026-01km5nvb",
-     "polymarket": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
-    },
-    "label": "SAME",
-    "coiled": false
-   }
-  },
-  {
    "date": "2026-12-31T23:59:00Z",
    "name": "New Year's Eve",
    "source": "",
@@ -381,6 +385,14 @@
      "url": "https://polymarket.com/event/where-will-it-snow-on-new-years-eve-2026",
      "end": "2026-12-31T12:00:00Z",
      "volume": 12170
+    },
+    "kalshi": {
+     "title": "Where will it snow on New Year's Eve?",
+     "outcome": "Pittsburgh",
+     "price": 42.5,
+     "url": "https://kalshi.com/markets/kxsnownye",
+     "end": "2027-01-01T15:00:00Z",
+     "volume": 132476
     }
    },
    "market": null
@@ -396,15 +408,38 @@
     "outcome": "December 31",
     "prices": {
      "polymarket": 0.9,
-     "kalshi": null,
+     "kalshi": 0.8,
      "alpha": 50.0
     },
     "urls": {
      "alpha": "https://www.alphaarcade.com/market/us-iran-final-nuclear-deal-by-jul26",
-     "polymarket": "https://polymarket.com/event/us-iran-final-nuclear-deal-by-20260621201254412"
+     "polymarket": "https://polymarket.com/event/us-iran-final-nuclear-deal-by-20260621201254412",
+     "kalshi": "https://kalshi.com/markets/kxusairanagreement"
     },
     "label": "SAME",
     "coiled": true
+   }
+  },
+  {
+   "date": "2027-01-01T04:59:00Z",
+   "name": "Resolves: Venezuela leader end of 2026?",
+   "kind": "resolves",
+   "cat": "resolves",
+   "impact": 1,
+   "market": {
+    "title": "Venezuela leader end of 2026?",
+    "outcome": "Nicol\u00e1s Maduro",
+    "prices": {
+     "polymarket": 85.2,
+     "kalshi": 97.0,
+     "alpha": null
+    },
+    "urls": {
+     "polymarket": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+     "kalshi": "https://kalshi.com/markets/kxvenezuelaleader"
+    },
+    "label": "SIMILAR",
+    "coiled": false
    }
   },
   {
@@ -484,34 +519,13 @@
     "outcome": "Yes",
     "prices": {
      "polymarket": 5.0,
-     "kalshi": null,
+     "kalshi": 4.0,
      "alpha": 8.4
     },
     "urls": {
      "alpha": "https://www.alphaarcade.com/market/pete-hegseth-out-as-secretary-of-defense-by-december-31",
-     "polymarket": "https://polymarket.com/event/pete-hegseth-out-as-secretary-of-defense-by-december-31"
-    },
-    "label": "SAME",
-    "coiled": false
-   }
-  },
-  {
-   "date": "2027-01-01T04:59:00Z",
-   "name": "Resolves: Which math problems will AI solve in 2026?",
-   "kind": "resolves",
-   "cat": "resolves",
-   "impact": 1,
-   "market": {
-    "title": "Which math problems will AI solve in 2026?",
-    "outcome": "Strong Goldbach Conjecture",
-    "prices": {
-     "polymarket": 10.1,
-     "kalshi": null,
-     "alpha": 6.0
-    },
-    "urls": {
-     "alpha": "https://www.alphaarcade.com/market/which-math-problems-will-ai-solve-in-2026",
-     "polymarket": "https://polymarket.com/event/which-math-problems-will-ai-solve-in-2026"
+     "polymarket": "https://polymarket.com/event/pete-hegseth-out-as-secretary-of-defense-by-december-31",
+     "kalshi": "https://kalshi.com/markets/kxtrumpadminleave"
     },
     "label": "SAME",
     "coiled": false
@@ -528,80 +542,103 @@
     "outcome": "December 31, 2027",
     "prices": {
      "polymarket": 57.0,
-     "kalshi": null,
+     "kalshi": 56.5,
      "alpha": 57.0
     },
     "urls": {
      "alpha": "https://www.alphaarcade.com/market/government-shutdown-by",
-     "polymarket": "https://polymarket.com/event/government-shutdown-by"
+     "polymarket": "https://polymarket.com/event/government-shutdown-by",
+     "kalshi": "https://kalshi.com/markets/kxgovtshutlength"
     },
     "label": "SAME",
     "coiled": true
    }
   },
   {
-   "date": "2027-01-01T04:59:00Z",
-   "name": "Resolves: Kimberly Powell announced resignation or removal by December 31, 2026?",
+   "date": "2027-01-01T05:00:00Z",
+   "name": "Resolves: What price will Ethereum hit in 2026?",
    "kind": "resolves",
    "cat": "resolves",
    "impact": 1,
    "market": {
-    "title": "Kimberly Powell announced resignation or removal by December 31, 2026?",
-    "outcome": "Yes",
+    "title": "What price will Ethereum hit in 2026?",
+    "outcome": "\u2191 1,750",
     "prices": {
-     "polymarket": 4.5,
-     "kalshi": null,
-     "alpha": 18.3
-    },
-    "urls": {
-     "alpha": "https://www.alphaarcade.com/market/kimberly-powell-announced-resignation-or-removal-by-de-c2356687",
-     "polymarket": "https://polymarket.com/event/nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt"
-    },
-    "label": "SAME",
-    "coiled": false
-   }
-  },
-  {
-   "date": "2027-01-01T04:59:00Z",
-   "name": "Resolves: US x Cuba military clash in 2026?",
-   "kind": "resolves",
-   "cat": "resolves",
-   "impact": 1,
-   "market": {
-    "title": "US x Cuba military clash in 2026?",
-    "outcome": "Yes",
-    "prices": {
-     "polymarket": 10.4,
+     "polymarket": 28.0,
      "kalshi": null,
      "alpha": null
     },
     "urls": {
-     "alpha": "https://www.alphaarcade.com/market/us-x-cuba-military-clash-in-2026",
-     "polymarket": "https://polymarket.com/event/us-x-cuba-military-clash-in-2026"
+     "polymarket": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027",
+     "kalshi": "https://kalshi.com/markets/kxethy"
     },
-    "label": "SAME",
+    "label": "SIMILAR",
     "coiled": false
    }
   },
   {
-   "date": "2027-01-01T04:59:00Z",
-   "name": "Resolves: Fed emergency rate cut before 2027?",
+   "date": "2027-01-01T05:00:00Z",
+   "name": "Resolves: What price will Solana hit in 2026?",
    "kind": "resolves",
    "cat": "resolves",
    "impact": 1,
    "market": {
-    "title": "Fed emergency rate cut before 2027?",
-    "outcome": "Yes",
+    "title": "What price will Solana hit in 2026?",
+    "outcome": "\u2193 50",
     "prices": {
-     "polymarket": 0.2,
+     "polymarket": 22.9,
      "kalshi": null,
-     "alpha": 25.0
+     "alpha": null
     },
     "urls": {
-     "alpha": "https://www.alphaarcade.com/market/fed-emergency-rate-cut-before-2027",
-     "polymarket": "https://polymarket.com/event/fed-emergency-rate-cut-before-2027"
+     "polymarket": "https://polymarket.com/event/what-price-will-solana-hit-before-2027",
+     "kalshi": "https://kalshi.com/markets/kxsold26"
     },
-    "label": "SAME",
+    "label": "SIMILAR",
+    "coiled": false
+   }
+  },
+  {
+   "date": "2027-01-01T05:00:00Z",
+   "name": "Resolves: What price will Hyperliquid hit in 2026?",
+   "kind": "resolves",
+   "cat": "resolves",
+   "impact": 1,
+   "market": {
+    "title": "What price will Hyperliquid hit in 2026?",
+    "outcome": "\u2193 50",
+    "prices": {
+     "polymarket": 8.0,
+     "kalshi": null,
+     "alpha": null
+    },
+    "urls": {
+     "polymarket": "https://polymarket.com/event/what-price-will-hyperliquid-hit-before-2027",
+     "kalshi": "https://kalshi.com/markets/kxhypey"
+    },
+    "label": "SIMILAR",
+    "coiled": false
+   }
+  },
+  {
+   "date": "2027-01-01T05:00:00Z",
+   "name": "Resolves: What price will XRP hit in 2026?",
+   "kind": "resolves",
+   "cat": "resolves",
+   "impact": 1,
+   "market": {
+    "title": "What price will XRP hit in 2026?",
+    "outcome": "\u2193 0.70",
+    "prices": {
+     "polymarket": 39.0,
+     "kalshi": null,
+     "alpha": null
+    },
+    "urls": {
+     "polymarket": "https://polymarket.com/event/what-price-will-xrp-hit-before-2027",
+     "kalshi": "https://kalshi.com/markets/kxxrpminy"
+    },
+    "label": "SIMILAR",
     "coiled": false
    }
   },
@@ -694,10 +731,10 @@
     "polymarket": {
      "title": "H100 average rental price in December 2026?",
      "outcome": "Above $2.80",
-     "price": 30.5,
+     "price": 30.0,
      "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
      "end": "2027-01-01T04:59:00Z",
-     "volume": 4765078
+     "volume": 4765867
     }
    },
    "market": null
@@ -712,7 +749,7 @@
     "title": "Will Anthropic's valuation hit ___ by December 31, 2026?",
     "outcome": "\u2191$2.25T",
     "prices": {
-     "polymarket": 47.7,
+     "polymarket": 47.9,
      "kalshi": null,
      "alpha": 47.7
     },
@@ -785,6 +822,14 @@
      "url": "https://polymarket.com/event/critics-choice-awards-2027-best-picture-winner",
      "end": "2027-01-04T04:59:00Z",
      "volume": 68392
+    },
+    "kalshi": {
+     "title": "How many awards will Dune: Part Three win at the 32nd Critics Choice Awards?",
+     "outcome": "At least 2",
+     "price": 23.5,
+     "url": "https://kalshi.com/markets/kxcccount",
+     "end": "2027-01-03T15:00:00Z",
+     "volume": 960
     }
    },
    "market": null
@@ -808,6 +853,14 @@
      "url": "https://polymarket.com/event/ism-manufacturing-pmi-december-2026",
      "end": "2027-01-05T06:00:00Z",
      "volume": 6408
+    },
+    "kalshi": {
+     "title": "ISM Manufacturing PMI in December",
+     "outcome": "At least 55",
+     "price": 39.0,
+     "url": "https://kalshi.com/markets/kxismpmi",
+     "end": "2027-01-05T15:00:00Z",
+     "volume": 16580
     }
    },
    "market": null
@@ -826,11 +879,19 @@
    "links": {
     "polymarket": {
      "title": "JOLTS Job Openings: November 2026",
-     "outcome": "7.7M to 7.8M",
-     "price": 28.5,
+     "outcome": "<7.4M",
+     "price": 25.0,
      "url": "https://polymarket.com/event/jolts-job-openings-november-2026",
      "end": "2027-01-05T08:00:00Z",
      "volume": 31776
+    },
+    "kalshi": {
+     "title": "US job openings in November",
+     "outcome": "Above 7.65M",
+     "price": 51.5,
+     "url": "https://kalshi.com/markets/kxjoltsopen",
+     "end": "2027-01-12T15:00:00Z",
+     "volume": 2537
     }
    },
    "market": null
@@ -846,7 +907,16 @@
    "allday": false,
    "est": true,
    "impact": 2,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "ADP employment change in Dec 2026?",
+     "outcome": "Above 25000",
+     "price": 49.5,
+     "url": "https://kalshi.com/markets/kxadp",
+     "end": "2027-01-06T15:00:00Z",
+     "volume": 9636
+    }
+   },
    "market": null
   },
   {
@@ -916,7 +986,16 @@
    "allday": false,
    "est": false,
    "impact": 2,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "US ISM Services PMI for December",
+     "outcome": "Above 55.20",
+     "price": 49.0,
+     "url": "https://kalshi.com/markets/kxusismserv",
+     "end": "2027-01-14T15:00:00Z",
+     "volume": 231
+    }
+   },
    "market": null
   },
   {
@@ -938,6 +1017,14 @@
      "url": "https://polymarket.com/event/how-many-jobs-added-in-december-20270108",
      "end": "2027-01-09T04:59:00Z",
      "volume": 11561
+    },
+    "kalshi": {
+     "title": "Jobs numbers in Dec 2026?",
+     "outcome": "Above 75,000",
+     "price": 53.5,
+     "url": "https://kalshi.com/markets/kxpayrolls",
+     "end": "2027-01-08T15:00:00Z",
+     "volume": 20660
     }
    },
    "market": null
@@ -989,6 +1076,14 @@
      "url": "https://polymarket.com/event/golden-globes-2027-best-television-series-drama-winner",
      "end": "2027-01-11T04:59:00Z",
      "volume": 25497
+    },
+    "kalshi": {
+     "title": "Golden Globe Winner: Best Original Song - Motion Picture",
+     "outcome": "La Nieve",
+     "price": 62.0,
+     "url": "https://kalshi.com/markets/kxggwinner",
+     "end": "2027-01-11T04:59:00Z",
+     "volume": 5198
     }
    },
    "market": null
@@ -1032,7 +1127,16 @@
    "allday": false,
    "est": false,
    "impact": 1,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "US existing home sales for December",
+     "outcome": "Above 3.70M",
+     "price": 45.5,
+     "url": "https://kalshi.com/markets/kxehsales",
+     "end": "2027-01-19T16:30:00Z",
+     "volume": 12308
+    }
+   },
    "market": null
   },
   {
@@ -1054,6 +1158,14 @@
      "url": "https://polymarket.com/event/december-inflation-us-monthly-20270113",
      "end": "2027-01-13T03:59:00Z",
      "volume": 24599
+    },
+    "kalshi": {
+     "title": "CPI in December",
+     "outcome": "Above -0.1%",
+     "price": 51.5,
+     "url": "https://kalshi.com/markets/kxcpi",
+     "end": "2027-01-13T18:30:00Z",
+     "volume": 765434
     }
    },
    "market": null
@@ -1115,10 +1227,18 @@
     "polymarket": {
      "title": "PPI YoY - December 2026",
      "outcome": "\u22645.2%",
-     "price": 45.0,
+     "price": 44.5,
      "url": "https://polymarket.com/event/ppi-yoy-december-2026",
      "end": "2027-01-15T04:59:00Z",
-     "volume": 8380
+     "volume": 8400
+    },
+    "kalshi": {
+     "title": "PPI MoM in December",
+     "outcome": "Above -0.1%",
+     "price": 41.0,
+     "url": "https://kalshi.com/markets/kxusppi",
+     "end": "2027-01-21T15:00:00Z",
+     "volume": 1007
     }
    },
    "market": null
@@ -1190,7 +1310,16 @@
    "allday": false,
    "est": false,
    "impact": 2,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "US retail sales in December",
+     "outcome": "Above 0.0%",
+     "price": 49.5,
+     "url": "https://kalshi.com/markets/kxusretail",
+     "end": "2027-01-22T15:00:00Z",
+     "volume": 43
+    }
+   },
    "market": null
   },
   {
@@ -1250,10 +1379,18 @@
     "polymarket": {
      "title": "Nigerian Presidential Election Winner",
      "outcome": "Bola Tinubu",
-     "price": 84.5,
+     "price": 84.0,
      "url": "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585",
      "end": "2027-01-17T04:59:00Z",
      "volume": 312488
+    },
+    "kalshi": {
+     "title": "Nigeria Presidential Election First Round: 2nd Place",
+     "outcome": "Peter Obi",
+     "price": 46.5,
+     "url": "https://kalshi.com/markets/kxngpres1r2nd",
+     "end": "2027-01-22T15:00:00Z",
+     "volume": 4
     }
    },
    "market": null
@@ -1325,7 +1462,16 @@
    "allday": false,
    "est": false,
    "impact": 1,
-   "links": null,
+   "links": {
+    "kalshi": {
+     "title": "US housing starts for December",
+     "outcome": "Above 1.200M",
+     "price": 43.0,
+     "url": "https://kalshi.com/markets/kxhousingstart",
+     "end": "2027-01-27T15:00:00Z",
+     "volume": 336
+    }
+   },
    "market": null
   },
   {
@@ -1347,6 +1493,14 @@
      "url": "https://polymarket.com/event/oscars-2026-best-actor-nominations-892",
      "end": "2027-01-21T00:00:00Z",
      "volume": 392948
+    },
+    "kalshi": {
+     "title": "How many Oscar nominations will The Odyssey get?",
+     "outcome": "Above 15",
+     "price": 46.0,
+     "url": "https://kalshi.com/markets/kxoscarnomscount",
+     "end": "2027-01-21T13:30:00Z",
+     "volume": 50405
     }
    },
    "market": null
@@ -1412,6 +1566,14 @@
      "url": "https://polymarket.com/event/bank-of-japan-decision-in-january-2027",
      "end": "2027-01-22T23:59:00Z",
      "volume": 59202
+    },
+    "kalshi": {
+     "title": "Bank of Japan rate decision in January",
+     "outcome": "Hike 1-25bps",
+     "price": 6.0,
+     "url": "https://kalshi.com/markets/kxcbdecisionjapan",
+     "end": "2027-01-22T03:30:00Z",
+     "volume": 11261
     }
    },
    "market": null
@@ -1547,6 +1709,14 @@
      "url": "https://polymarket.com/event/bank-of-canada-decision-in-january-2027",
      "end": "2027-01-27T23:59:00Z",
      "volume": 50752
+    },
+    "kalshi": {
+     "title": "Bank of Canada rate decision in January",
+     "outcome": "Hike 1-25bps",
+     "price": 12.5,
+     "url": "https://kalshi.com/markets/kxcbdecisioncanada",
+     "end": "2027-01-27T14:45:00Z",
+     "volume": 74142
     }
    },
    "market": null
@@ -1580,10 +1750,18 @@
     "polymarket": {
      "title": "Fed Decision in January?",
      "outcome": "25 bps increase",
-     "price": 82.5,
+     "price": 83.5,
      "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
      "end": "2027-01-28T04:59:00Z",
-     "volume": 21892790
+     "volume": 21934174
+    },
+    "kalshi": {
+     "title": "Fed decision in Jan 2027?",
+     "outcome": "Fed maintains rate",
+     "price": 16.5,
+     "url": "https://kalshi.com/markets/kxfeddecision",
+     "end": "2027-01-27T19:05:00Z",
+     "volume": 4354258
     }
    },
    "market": null
@@ -1621,6 +1799,14 @@
      "url": "https://polymarket.com/event/us-gdp-growth-in-q4-2026",
      "end": "2027-01-29T04:59:00Z",
      "volume": 76849
+    },
+    "kalshi": {
+     "title": "US real GDP growth in Q4 2026?",
+     "outcome": "Above 2.0%",
+     "price": 45.0,
+     "url": "https://kalshi.com/markets/kxgdp",
+     "end": "2027-01-28T18:30:00Z",
+     "volume": 110313
     }
    },
    "market": null
