@@ -159,9 +159,10 @@
   .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:none; color:var(--muted); cursor:pointer; }
   .gs-pick button[aria-pressed="true"] { color:#071522; background:#3fdbe6; border-color:#3fdbe6; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
+  .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#3fdbe6; }
   .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.78rem; }
   .gs-pick .gs-thin { margin-left:6px; }
-  .gs-pick .gs-thin[aria-pressed="true"] { background:#ffb347; border-color:#ffb347; }
+  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#3fdbe6; }   /* Dec 19 (James): same blue as the site buttons when on */
   .gp-liq { display:block; margin-top:4px; font:800 .66rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; padding:2px 6px; border-radius:3px; text-align:center; }
   .gp-liq.ok { color:#071522; background:#3ee88a; } .gp-liq.mid { color:#071522; background:#ffb347; } .gp-liq.thin { color:#ff8a8a; border:1px solid rgba(255,138,138,.5); }
   .tk-thin { font:800 .66rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#071522; background:#ffb347; padding:2px 6px; border-radius:3px; }
@@ -247,7 +248,7 @@
   <div class="gs-pick" id="gs-pick" role="group" aria-label="Sites you trade on"><span>I TRADE ON</span>
     <button type="button" data-s="polymarket" aria-pressed="true">Polymarket</button><button type="button" data-s="kalshi" aria-pressed="true">Kalshi</button><button type="button" data-s="alpha" aria-pressed="true">Alpha Arcade</button>
     <button type="button" class="gs-thin" data-thin="1" aria-pressed="false">Hide gaps under $100 fillable</button>
-    <small>Pick your sites: we show only the gaps you can trade, and each ticket uses your best pair. Saved in this browser.</small></div>
+    <small>Tap the sites you trade on (they turn blue) to see only gaps you can trade, with tickets for your best pair. None picked = all sites. Saved in this browser.</small></div>
   <div class="board" id="board"><p class="note">Loading the scanner&hellip;</p></div>
   <p class="note">How to read it: <span style="color:#3ee88a">green</span> is the lowest price for that outcome,
     <span style="color:#ff7a7a">red</span> the highest. The gap is the difference in cents per $1 share, minus
@@ -501,9 +502,10 @@
         : t.settled + ' settled so far; this shows after 10 (read from the last prices before the close, not the sites\' official results).') + '</p>'; }
   /* Dec 19 (James): "I trade on" picker. Each gap carries every site pair (gaps.json "pairs", fills in "pair_fills");
      a visitor sees only gaps between sites they picked, at the best pair among them. All three = the board as it was. */
-  var ALLS = ['polymarket', 'kalshi', 'alpha'], SEL = ALLS.slice(), THIN = false;
+  var ALLS = ['polymarket', 'kalshi', 'alpha'], PICK = [], SEL = ALLS.slice(), THIN = false;   /* Dec 19 (James): buttons start gray; tap = light blue = "I trade here"; none picked = all sites */
   try { THIN = localStorage.getItem('aid_thin') === '1'; } catch (e) {}
-  try { var sv = JSON.parse(localStorage.getItem('aid_sites') || 'null'); if (Array.isArray(sv) && sv.length) SEL = ALLS.filter(function (x) { return sv.indexOf(x) >= 0; }); } catch (e) {}
+  try { var sv = JSON.parse(localStorage.getItem('aid_sites2') || 'null'); if (Array.isArray(sv)) PICK = ALLS.filter(function (x) { return sv.indexOf(x) >= 0; }); } catch (e) {}
+  SEL = PICK.length ? PICK.slice() : ALLS.slice();
   function viewOf(g) {
     var on = function (x) { return SEL.indexOf(x) >= 0; }, pf = g.pair_fills || {};
     var ps = (g.pairs || []).filter(function (p) { return on(p.buy) && on(p.sell) && p.net >= 1; });
@@ -530,7 +532,7 @@
     var d = Object.assign({}, D);
     var pick = document.getElementById('gs-pick');
     function paint() { pick.querySelector('[data-thin]').setAttribute('aria-pressed', THIN ? 'true' : 'false');
-      [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
+      [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', PICK.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
     function build() {
       d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return !THIN || (g.fill && g.fill.usd >= 100); });
       if (SEL.length < 3) d.gaps.sort(function (a, c) { return c.net - a.net; });
@@ -539,10 +541,11 @@
     pick.addEventListener('click', function (e) {
       var x = e.target.closest('button'); if (!x) return;
       if (x.hasAttribute('data-thin')) { THIN = !THIN; try { localStorage.setItem('aid_thin', THIN ? '1' : ''); } catch (e4) {} paint(); build(); render(); return; }
-      var s0 = x.getAttribute('data-s'), k = SEL.indexOf(s0);
-      if (k >= 0) SEL.splice(k, 1); else SEL.push(s0);
-      SEL = ALLS.filter(function (z) { return SEL.indexOf(z) >= 0; });
-      try { localStorage.setItem('aid_sites', JSON.stringify(SEL)); } catch (e2) {}
+      var s0 = x.getAttribute('data-s'), k = PICK.indexOf(s0);
+      if (k >= 0) PICK.splice(k, 1); else PICK.push(s0);
+      PICK = ALLS.filter(function (z) { return PICK.indexOf(z) >= 0; });
+      SEL = PICK.length ? PICK.slice() : ALLS.slice();
+      try { localStorage.setItem('aid_sites2', JSON.stringify(PICK)); } catch (e2) {}
       try { gtag('event', 'gap_sites', { sites: SEL.join('+') }); } catch (e3) {}
       paint(); build(); render();
     });
@@ -555,7 +558,7 @@
     stamp(); setInterval(stamp, 30000);
     var b = document.getElementById('board');
     function render() {
-    if (SEL.length < 2) { b.innerHTML = '<div class="gp"><div class="gp-t">Pick at least two sites.</div><div class="gp-o">A gap is the same market priced differently on two sites, so we need two of yours to compare.</div></div>'; return; }
+    if (SEL.length < 2) { b.innerHTML = '<div class="gp"><div class="gp-t">Pick one more site.</div><div class="gp-o">A gap is the same market priced differently on two sites, so we need two of yours to compare.</div></div>'; return; }
     if (!d.gaps || !d.gaps.length) {
       b.innerHTML = '<div class="gp"><div class="gp-t">No gaps pass our filters right now' + (SEL.length < 3 ? ' between your sites' : '') + '.</div>' +
         '<div class="gp-o">That happens when prices line up across ' + SEL.map(function (x) { return NM[x]; }).join(', ') + '. The scanner checks again every 20 minutes.</div></div>';
