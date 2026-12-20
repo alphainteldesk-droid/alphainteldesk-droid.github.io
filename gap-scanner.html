@@ -153,6 +153,7 @@
   .tk summary span { margin-left:0; }
   .tk summary:hover { background:rgba(62,232,138,.12); }
   .tk-sh { margin-top:10px; }
+  .gp-on { color:var(--muted); font-size:.78rem; margin-left:4px; }
   /* Dec 19 (James): "I trade on" picker + the ticket's money picture */
   .gs-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:6px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
   .gs-pick > span { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--cyan); }
@@ -483,11 +484,17 @@
     return h.toString(36); }
   /* Dec 12 (James): how long a gap has been on the board. In our first 5 weeks, 41% of gaps were gone within a day,
      but a third were still listed a week later, and those rarely closed. */
-  function ageTag(g) { if (!g.first) return ''; var d = (Date.now() / 1000 - g.first) / 86400;
-    if (d < 1) return ' <span class="gp-age new" title="First listed in the last 24 hours. Fresh gaps are the ones most likely to close.">NEW</span>';
-    var n = Math.floor(d);
-    if (d >= 7) return ' <span class="gp-age stuck" title="On the board for ' + n + ' days. Gaps this old rarely close: the two sites may simply disagree, or their rules differ. Don\'t count on it closing.">STUCK ' + n + ' DAYS</span>';
-    return ' <span class="gp-age">listed ' + n + ' day' + (n === 1 ? '' : 's') + '</span>'; }
+  function ageTag(g) {   /* Dec 19 (James): the tag says when the market closes (how long your money is tied up); how long the gap has
+     been on our board moves to plain text, with the "these rarely close" warning kept in its tooltip */
+    var dd = (Date.parse(g.close) - Date.now()) / 86400000, cl;
+    cl = dd < 1 ? 'CLOSES IN ' + Math.max(1, Math.round(dd * 24)) + ' H' : dd < 60 ? 'CLOSES IN ' + Math.round(dd) + ' DAY' + (Math.round(dd) === 1 ? '' : 'S')
+      : dd < 548 ? 'CLOSES IN ' + Math.round(dd / 30.4) + ' MONTHS' : 'CLOSES IN ' + (Math.round(dd / 365 * 2) / 2) + ' YEARS';
+    var t = ' <span class="gp-age' + (dd < 14 ? ' new' : '') + '" title="Your money is tied up until the market settles.">' + cl + '</span>';
+    if (!g.first) return t;
+    var d = (Date.now() / 1000 - g.first) / 86400, n = Math.floor(d);
+    if (d < 1) return t + ' <small class="gp-on" title="First listed in the last 24 hours. Fresh gaps are the ones most likely to close.">new on the board</small>';
+    return t + ' <small class="gp-on"' + (d >= 7 ? ' title="On the board for ' + n + ' days. Gaps this old rarely close: the two sites may simply disagree, or their rules differ. Don\u2019t count on it closing."' : '') +
+      '>on the board ' + n + ' day' + (n === 1 ? '' : 's') + '</small>'; }
   function trackBox(t) { var el = document.getElementById('gap-track'); if (!el || !t || !t.week_old) return;
     var w = t.week_old, p = function (x) { return Math.round(100 * x / w) + '%'; };
     var since = new Date(t.since + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
