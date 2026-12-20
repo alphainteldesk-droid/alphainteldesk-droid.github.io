@@ -196,6 +196,75 @@ def alpha_real_prices(rows):
               % (real, noask, gone))
 
 
+def add_alts(rows, budget=45):
+    """Dec 19 (James): Danger Zone TICKET + "I trade on". For each listed contract, the SAME contract (matches.json, SAME
+    label, same outcome) on the other two sites, priced from their live order books: the real price to buy this side
+    there, that market's fee and the return after fees. Checked before it's kept: price 1-99c, within 5c of that site's
+    listed price, return worked out the same way as ours. r["alts"] = [{site, ask, fee, ret, q, url}]."""
+    from fillable import _book_id, READ
+    from make_gaps import fee_rate
+    try:
+        ms = json.load(open("matches.json")).get("matches") or []
+    except Exception:
+        return
+    idx = {}
+    for m in ms:
+        ss = m.get("sites") or {}
+        ok = {k: v for k, v in ss.items() if v.get("label") in (None, "SAME") and v.get("url")}
+        if len(ok) < 2:
+            continue
+        for k, v in ok.items():
+            for o in (v.get("outcomes") or {}):
+                idx.setdefault((k, v["url"], o), (m, ok))
+    t0, n, bad = time.time(), 0, 0
+    for r in rows:
+        if time.time() - t0 > budget:
+            print("DZ alts: time budget reached")
+            break
+        hit = idx.get((r.get("site"), r.get("url"), r.get("outcome")))
+        if not hit:
+            continue
+        m, ok = hit
+        out = []
+        for site, v in ok.items():
+            if site == r["site"] or v.get("label") is not None and ok[r["site"]].get("label") is not None:
+                continue                                   # two non-anchor sites were each matched to the anchor, not to each other
+            listed = (v.get("outcomes") or {}).get(r["outcome"])
+            try:
+                tid = _book_id(m, site, r["outcome"], v.get("url"))
+            except Exception:
+                tid = None
+            if listed is None or not tid:
+                continue
+            try:
+                asks, bids = READ[site](tid)
+            except Exception:
+                continue
+            if r["side"] == "Yes":
+                if not asks:
+                    continue
+                ask, q = asks[0][0] * 100, asks[0][1]
+                lp = listed
+            else:
+                if not bids:
+                    continue
+                ask, q = (1 - bids[0][0]) * 100, bids[0][1]
+                lp = 100 - listed
+            rate = fee_rate(site, m)
+            fee = 100 * rate * (ask / 100) * (1 - ask / 100)
+            cost = ask + fee
+            ret = (100 - cost) / cost * 100
+            if not (1 <= ask <= 99) or abs(ask - lp) > 5 or cost >= 100:
+                bad += 1
+                print("  DZ alt check failed | %s | %s ask %.1f vs listed %.1f" % (r.get("title", "")[:40], site, ask, lp))
+                continue
+            out.append({"site": site, "ask": round(ask, 1), "fee": round(fee, 2), "ret": round(ret, 2), "q": round(q), "url": v["url"]})
+        if out:
+            r["alts"] = out
+            n += 1
+    print("DZ alts: same contract priced on another site for %d of %d rows (%d failed checks, %.0fs)" % (n, len(rows), bad, time.time() - t0))
+
+
 def main(path="expiry.json"):
     d = json.load(open(path))
     todo = [r for r in d["rows"] if r.get("site") in ("polymarket", "kalshi", "alpha") and r.get("id")]
@@ -238,6 +307,10 @@ def main(path="expiry.json"):
             r.pop("_ask", None)
     d["all"] = d["rows"]                               # the full list stays in the file (the Daily Short falls back to it)
     d["rows"] = curate(d["rows"])
+    try:
+        add_alts(d["rows"])
+    except Exception as e:                             # never let this stop the Danger Zone building
+        print("DZ alts skipped (%s)" % e)
     from collections import Counter
     print("Danger Zone top %d: %s | windows %s" % (len(d["rows"]), dict(Counter(r["site"] for r in d["rows"])),
           dict(Counter("<7d" if r["days"] < 7 else "<31d" if r["days"] < 31 else "1-3m" if r["days"] < 91 else "3-6m" for r in d["rows"]))))

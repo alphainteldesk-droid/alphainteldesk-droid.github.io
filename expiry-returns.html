@@ -65,6 +65,38 @@
   .chip { font:600 .78rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:7px 12px; border-radius:6px;
     border:1px solid var(--line); background:var(--panel); color:var(--muted); cursor:pointer; }
   .chip.on { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(63,219,230,.25); }
+  /* Dec 19 (James): "I trade on" picker + Danger Zone ticket, same look as the Gap Scanner's */
+  .gs-pick { display:flex; flex-wrap:wrap; gap:8px; }
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(143,163,184,.7); background:none; color:var(--muted); cursor:pointer; }
+  .gs-pick button[aria-pressed="true"] { color:#071522; background:#3fdbe6; border-color:#3fdbe6; }
+  .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
+  .gs-pick button:not([aria-pressed="true"]):hover { color:var(--text); border-color:#3fdbe6; }
+  .dz-tkb { font:700 .7rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:2px 8px; margin-left:6px; border-radius:4px; border:1px solid #3ee88a; background:none; color:#3ee88a; cursor:pointer; }
+  .dz-tkb[aria-expanded="true"] { background:#3ee88a; color:#071522; }
+  .alt-on { display:block; font-size:.7rem; color:var(--cyan); font-weight:600; }
+  .tk-b { padding:4px 4px 6px; font-size:.88rem; }
+  .tk-hd { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ee88a; margin:0 0 6px; }
+  .tk-eq { font:600 .84rem/1.5 "Space Grotesk",system-ui,sans-serif; color:var(--text); padding:8px 10px; border-radius:6px; background:rgba(255,255,255,.04); }
+  .tk-pic { margin:10px 0 4px; }
+  .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
+  .tk-row > span { font:700 .84rem "Space Grotesk",system-ui,sans-serif; color:var(--text); line-height:1.2; }
+  .tk-row > span small { display:block; font-weight:500; font-size:.72rem; color:var(--muted); }
+  .tk-row > em { font:800 .9rem "Space Grotesk",system-ui,sans-serif; font-style:normal; text-align:right; color:var(--text); }
+  .tk-bar { display:flex; height:24px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.04); }
+  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .74rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#071522; white-space:nowrap; overflow:hidden; }
+  .tk-bar i.p, .tk-key i.p { background:#3fdbe6; } .tk-bar i.f, .tk-key i.f { background:#8fa3b8; } .tk-bar i.k, .tk-key i.k { background:#3ee88a; } .tk-bar i.l { background:rgba(255,138,138,.25); color:#ff8a8a; } .tk-bar i.b { background:rgba(63,219,230,.3); }
+  .tk-key { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 2px 120px; font-size:.78rem; color:var(--muted); }
+  .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+  .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+  .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
+  .tk-ifs b { color:var(--text); } .tk-ifs .w b { color:#3ee88a; } .tk-ifs .x b { color:#ff8a8a; }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px dashed rgba(62,232,138,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex b { color:#3ee88a; }
+  .tk-cmp { margin:8px 0; font-size:.82rem; color:var(--muted); line-height:1.6; } .tk-cmp b { color:var(--text); } .tk-cmp .best { color:#3ee88a; font-weight:700; }
+  .tk-held { margin-top:6px; padding:8px 12px; border:1px dashed var(--line); border-radius:8px; font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
+  .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
+  .xdd .tk-nfa, .tk-nfa { font-size:.74rem !important; color:var(--muted); margin-top:6px; }
+  @media (max-width:640px) { .tk-row { grid-template-columns:78px 1fr 48px; gap:6px; } .tk-key { margin-left:0; } .tk-ifs { grid-template-columns:1fr; } }
   .cols { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); align-items:start; margin-top:10px; }
   .venue { font:500 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan); border:1px solid var(--line); border-radius:5px; padding:3px 8px; }
   .sub { color:var(--muted); font-size:.82rem; margin:8px 0 0; }
@@ -273,7 +305,7 @@
   <p class="note"><a href="#edge">Gain an edge on your call: use the desk's free research tools before you buy &darr;</a> &middot; <a href="#track">Our track record &darr;</a></p>
 
   <div class="ctl">
-    <span class="lbl">SITE</span><div class="chips" id="f-site"></div>
+    <span class="lbl">I TRADE ON</span><div class="gs-pick" id="f-pick" title="Pick the sites you use. Each contract is priced on your site when it's listed there. Your choice is shared with the Gap Scanner."></div>
     <span class="lbl">SETTLES WITHIN</span><div class="chips" id="f-days"></div>
     <span class="lbl">SORT</span><div class="chips" id="f-sort"></div>
   </div>
@@ -396,7 +428,54 @@
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var NAMES = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' };
-  var st = { site: 'all', days: 180, sort: 'soon', px: 'hide' }, rows = [], shown = [];
+  var st = { site: 'all', days: 180, sort: 'soon', px: 'hide' }, rows = [], shown = [], UPD = 0;
+  /* Dec 19 (James): "I trade on". Saved in aid_sites2, the same choice as the Gap Scanner. Nothing picked = every site. */
+  var ALLS = ['polymarket', 'kalshi', 'alpha'], NM = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' }, PICK = [];
+  try { var sv = JSON.parse(localStorage.getItem('aid_sites2') || 'null'); if (Array.isArray(sv)) PICK = ALLS.filter(function (s) { return sv.indexOf(s) >= 0; }); } catch (e) {}
+  function opts(x) { return [{ site: x.site, ask: x.ask, fee: x.fee, ret: x.ret, url: x.url, home: true }].concat(x.alts || []); }
+  function view(x) {   /* the best-paying place to buy this contract among the sites picked; null = not on any of them */
+    var o = opts(x).filter(function (v) { return !PICK.length || PICK.indexOf(v.site) >= 0; });
+    if (!o.length) return null;
+    if (!PICK.length) return o[0];
+    return o.sort(function (a, b) { return b.ret - a.ret; })[0]; }
+  function paintPick() {
+    var el = document.getElementById('f-pick');
+    el.innerHTML = ALLS.map(function (s) { return '<button data-s="' + s + '" aria-pressed="' + (PICK.indexOf(s) >= 0) + '">' + NM[s] + '</button>'; }).join('');
+  }
+  function retOf(p, f) { return (100 - p - f) / (p + f) * 100; }
+  function tkHeld(x, v) {   /* the same kind of safeguards as the Gap Scanner ticket: never show a ticket from numbers that don't add up */
+    var age = (Date.now() - UPD) / 60000;
+    if (!(v.ask >= 1 && v.ask <= 99) || !(v.fee >= 0) || v.ask + v.fee >= 100) return 'the price on ' + NM[v.site] + ' didn\'t pass our checks this update';
+    if (Math.abs(retOf(v.ask, v.fee) - v.ret) > 0.3) return 'our numbers for this contract didn\'t add up on a re-check';
+    if (v.home && x.est) return 'nobody is selling this on ' + NM[v.site] + ' right now, so there is no real price to buy at';
+    if (!UPD || age > 90) return 'these prices are more than 90 minutes old';
+    if (Date.parse(x.close) <= Date.now()) return 'this contract has closed';
+    return ''; }
+  function ticket(x, v) {
+    var h = tkHeld(x, v), r1 = function (n) { return (Math.round(n * 10) / 10).toFixed(1); };
+    var hd = '<p class="tk-hd">DANGER ZONE TICKET · ' + x.side.toUpperCase() + ' ON ' + NM[v.site].toUpperCase() + '</p>';
+    if (h) return '<tr class="xd tkr"><td colspan="6"><div class="xdd tk-b">' + hd + '<div class="tk-held">TICKET HELD BACK<span>' + h + '. Check the live price on the site before you trade.</span></div></div></td></tr>';
+    var p = v.ask, f = v.fee, c = p + f, k = 100 - c, ret = retOf(p, f);
+    var seg = function (w, cls, t) { return '<i class="' + cls + '" style="width:' + Math.max(0.4, w) + '%">' + (w >= 12 ? t : '') + '</i>'; };
+    var pic = '<div class="tk-pic"><div class="tk-row"><span>You pay<small>price + fee</small></span><div class="tk-bar">' + seg(p, 'p', x.side.toUpperCase() + ' ' + r1(p) + '¢') + seg(f, 'f', '') + '</div><em>' + r1(c) + '¢</em></div>' +
+      '<div class="tk-row"><span>If you\'re right<small>it pays $1.00</small></span><div class="tk-bar">' + seg(c, 'b', '') + seg(k, 'k', '+' + r1(k) + '¢') + '</div><em>$1.00</em></div>' +
+      '<div class="tk-row"><span>If you\'re wrong<small>it pays $0</small></span><div class="tk-bar">' + seg(c, 'l', 'you lose ' + r1(c) + '¢') + '</div><em>$0</em></div>' +
+      '<div class="tk-key"><span><i class="p"></i>price ' + r1(p) + '¢</span><span><i class="f"></i>fee ' + f.toFixed(2) + '¢</span><span><i class="k"></i>yours if right +' + r1(k) + '¢</span></div></div>';
+    var eq = '<div class="tk-eq">' + r1(p) + '¢ price + ' + f.toFixed(2) + '¢ fee = <b>' + r1(c) + '¢</b> per share. Right: $1.00 back, <b>+' + r1(k) + '¢</b> (' + ret.toFixed(1) + '%). Wrong: $0, <b>−' + r1(c) + '¢</b>. Break-even: right <b>' + c.toFixed(0) + '%</b> of the time.</div>';
+    var sh = Math.floor(10000 / c), cost = sh * c / 100, win = sh - cost;
+    var ex = '<div class="tk-ex">Example: <b>$100</b> buys about <b>' + sh + ' shares</b> at ' + r1(c) + '¢ each, fee included ($' + cost.toFixed(2) + '). ' +
+      'If it settles ' + x.side.toUpperCase() + ', they pay <b>$' + sh + '</b>: <b>$' + win.toFixed(2) + '</b> profit. If it doesn\'t, you lose the $' + cost.toFixed(2) + '.</div>';
+    var o = opts(x), cmp = '';
+    if (o.length > 1) {
+      var bst = o.slice().sort(function (a, b) { return b.ret - a.ret; })[0];
+      cmp = '<div class="tk-cmp"><b>Same contract on each site</b> (price + fee → return): ' + o.map(function (a) {
+        return '<span' + (a === bst ? ' class="best"' : '') + '>' + NM[a.site] + ' ' + r1(a.ask) + '¢ + ' + a.fee.toFixed(2) + '¢ → +' + a.ret.toFixed(1) + '%' + (a === bst ? ' (best)' : '') + '</span>'; }).join(' · ') + '</div>'; }
+    var e = v.home && x.ex, xl = e && e.usd ? '<div class="tk-cmp"><b>Getting out early</b>: about ' + usd(e.usd) + ' could be sold within 2¢ of the ' + e.bid.toFixed(1) + '¢ best bid at the last update.</div>'
+      : '<div class="tk-cmp"><b>Getting out early</b>: we didn\'t measure buyers on ' + NM[v.site] + ' for this one. Check the order book before you size up.</div>';
+    var thin = v.q != null && v.q * c / 100 < 100 ? '<div class="tk-cmp"><b>Thin</b>: only about $' + Math.round(v.q * c / 100) + ' is for sale at this price on ' + NM[v.site] + '. A bigger order fills at worse prices.</div>' : '';
+    return '<tr class="xd tkr"><td colspan="6"><div class="xdd tk-b">' + hd + eq + pic +
+      '<div class="tk-ifs"><div class="w">If it settles <b>' + x.side.toUpperCase() + '</b>: each share pays <b>$1.00</b>.</div><div class="x">If it doesn\'t: each share pays <b>$0</b>. The whole stake is gone.</div></div>' +
+      ex + thin + cmp + xl + '<p class="tk-nfa">Prices from the last update; they move. Open ' + NM[v.site] + ' and check the live price first. Not financial advice.</p></div></td></tr>'; }
   /* Nov 14: "Bitcoin above X today", "gas prices tomorrow": a level that can flip within hours is not a steady return, so these are off by default */
   var PX = /bitcoin|ethereum|solana|dogecoin|\b(btc|eth|xrp|sol|doge|bnb)\b|\bprices?\b|\b(s&p|nasdaq|dow|nikkei|ftse|wti|brent|gold|silver|treasury|yield)\b|\bclose (above|below|at)\b/i;
   function daily(x) { return x.days < 3 && PX.test(x.title + ' ' + (x.cat || '')); }
@@ -554,8 +633,9 @@
     more = !more; draw();
     if (!more) document.getElementById('x-tw').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   function draw() {
-    var r = rows.filter(function (x) { return (st.site === 'all' || x.site === st.site) && (st.px === 'show' || !daily(x)) && (Date.parse(x.close) - Date.now()) / 86400000 <= st.days && Date.parse(x.close) > Date.now(); });
-    r.sort(st.sort === 'ret' ? function (a, b) { return b.ret - a.ret; } : function (a, b) { return Date.parse(a.close) - Date.parse(b.close); });
+    rows.forEach(function (x) { x.v = view(x); });
+    var r = rows.filter(function (x) { return x.v && (st.px === 'show' || !daily(x)) && (Date.parse(x.close) - Date.now()) / 86400000 <= st.days && Date.parse(x.close) > Date.now(); });
+    r.sort(st.sort === 'ret' ? function (a, b) { return b.v.ret - a.v.ret; } : function (a, b) { return Date.parse(a.close) - Date.parse(b.close); });
     shown = r.slice(0, 120);
     var mb = document.getElementById('x-more'), extra = shown.length - FIRST;   /* Nov 21 (James): first 25, button for the rest */
     mb.hidden = extra <= 0;
@@ -564,13 +644,15 @@
     document.getElementById('x-rows').innerHTML = r.length ? shown.slice(0, more ? shown.length : FIRST).map(function (x, i) {
       var cd = new Date(x.close), yr2 = cd.getFullYear() !== new Date().getFullYear();
       var day = cd.toLocaleDateString('en-US', yr2 ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
-      var mt = slipTag(x) + twinTag(x) + gauge(x) + watchTag(x) + flipTag(x) + storyTag(x) + longTag(x);
-      var what = pays(x) + '<span class="xm">' + mt + '<button class="dz-sh" data-i="' + i + '" title="Share a link to this contract on Alpha Intel Desk">↗ Share</button></span>' +
+      var mt = slipTag(x) + twinTag(x) + (x.v.home ? gauge(x) : '') +   /* the exit gauge measures the listed site's book, so not shown when priced on another site */ watchTag(x) + flipTag(x) + storyTag(x) + longTag(x);
+      var what = pays(x) + '<span class="xm">' + mt + '<button class="dz-sh" data-i="' + i + '" title="Share a link to this contract on Alpha Intel Desk">↗ Share</button><button class="dz-tkb" data-i="' + i + '" aria-expanded="false" title="What you pay, what you get back, and a $100 example">TICKET</button></span>' +
         '<span class="o mcl">Closes ' + day + ' · in ' + left(x.close) + '</span>';   /* phones: the close date moves under the market */
-      return '<tr id="c-' + ckey(x) + '"><td><span class="v">' + NAMES[x.site] + '</span><a href="' + esc(x.url) + '" rel="noopener">' + esc(x.title) + '</a>' + what + '</td>' +
+      var v = x.v, moved = !v.home;   /* Dec 19 (James): priced on the visitor's site */
+      return '<tr id="c-' + ckey(x) + '"><td><span class="v">' + NAMES[v.site] + '</span><a href="' + esc(v.url) + '" rel="noopener">' + esc(x.title) + '</a>' + what + '</td>' +
         '<td><span class="sd ' + (x.side === 'Yes' ? 'y' : 'n') + '">' + x.side.toUpperCase() + '</span></td>' +
-        '<td>' + x.ask.toFixed(1) + '¢' + (x.est ? ' <span class="est" title="No one is selling this on Alpha Arcade right now, so this is the last trade price">est</span>' : '') + '</td>' +
-        '<td class="ret" title="After a ' + x.fee.toFixed(2) + '¢ fee' + (x.fs === 'est' ? ' (our estimate)' : '') + '. Break-even: you need to be right ' + (x.ask + x.fee).toFixed(0) + '% of the time.">+' + x.ret.toFixed(1) + '%</td>' +
+        '<td>' + v.ask.toFixed(1) + '¢' + (!moved && x.est ? ' <span class="est" title="No one is selling this on Alpha Arcade right now, so this is the last trade price">est</span>' : '') +
+          (moved ? '<span class="alt-on" title="Listed from ' + NM[x.site] + ' at ' + x.ask.toFixed(1) + '¢; this is the same contract on your site">on your site</span>' : '') + '</td>' +
+        '<td class="ret" title="After a ' + v.fee.toFixed(2) + '¢ fee' + (!moved && x.fs === 'est' ? ' (our estimate)' : '') + '. Break-even: you need to be right ' + (v.ask + v.fee).toFixed(0) + '% of the time.">+' + v.ret.toFixed(1) + '%</td>' +
         '<td class="xe" data-i="' + i + '">' + exit(x) + '</td>' +
         '<td class="cl">' + day +
         '<small>in ' + left(x.close) + '</small></td></tr>'; }).join('')
@@ -578,11 +660,22 @@
   }
   document.getElementById('x-rows').addEventListener('click', function (e) {
     var sh = e.target.closest('.dz-sh'); if (sh) { shareIt(shown[+sh.getAttribute('data-i')], sh); return; }
+    var tb = e.target.closest('.dz-tkb');
+    if (tb) { var t0 = tb.closest('tr'), nx0 = t0.nextElementSibling;
+      while (nx0 && nx0.classList.contains('xd')) { var was = nx0.classList.contains('tkr'), nn = nx0.nextElementSibling; nx0.remove(); nx0 = nn; if (was) { tb.setAttribute('aria-expanded', 'false'); return; } }
+      var xx = shown[+tb.getAttribute('data-i')]; t0.insertAdjacentHTML('afterend', ticket(xx, xx.v)); tb.setAttribute('aria-expanded', 'true');
+      if (typeof gtag === 'function') gtag('event', 'dz_ticket', { site: xx.v.site }); return; }
     var b = e.target.closest('.xbtn'); if (!b) return;
     var tr = b.closest('tr'), nx = tr.nextElementSibling;
     if (nx && nx.classList.contains('xd')) { nx.remove(); b.setAttribute('aria-expanded', 'false'); return; }
     tr.insertAdjacentHTML('afterend', detail(shown[+b.parentNode.getAttribute('data-i')])); b.setAttribute('aria-expanded', 'true'); });
-  chips('f-site', 'site', [['all', 'All'], ['polymarket', 'Polymarket'], ['kalshi', 'Kalshi'], ['alpha', 'Alpha Arcade']]);
+  paintPick();
+  document.getElementById('f-pick').onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
+    var s2 = b.getAttribute('data-s'), j = PICK.indexOf(s2);
+    if (j >= 0) PICK.splice(j, 1); else PICK.push(s2);
+    PICK = ALLS.filter(function (s) { return PICK.indexOf(s) >= 0; });
+    try { localStorage.setItem('aid_sites2', JSON.stringify(PICK)); } catch (e2) {}
+    paintPick(); draw(); };
   chips('f-days', 'days', [[14, '14 days'], [30, '30 days'], [90, '3 months'], [180, '6 months']]);
   chips('f-sort', 'sort', [['soon', 'Closing soonest'], ['ret', 'Highest return']]);
   fetch('track.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
@@ -658,7 +751,7 @@
   }).catch(function () { document.getElementById('trk-sub').textContent = 'Track record unavailable right now.'; });
 
   fetch('expiry.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    rows = d.rows || [];
+    rows = d.rows || []; UPD = Date.parse(d.updated) || 0;
     var best = Math.max.apply(null, rows.filter(function (r) { var dd = (new Date(r.close) - Date.now()) / 86400000; return dd >= 30 && dd <= 183; })
       .map(function (r) { return r.ret; }).concat([0]));
     howWorks();
@@ -675,7 +768,7 @@
     var cm = /#c=([0-9a-z]+)/.exec(location.hash);
     if (cm) {
       var hit = rows.filter(function (x) { return ckey(x) === cm[1]; })[0];
-      if (hit) { st.site = 'all'; st.days = 180; more = true; draw(); }   /* a shared link may point past row 25 */
+      if (hit) { st.site = 'all'; st.days = 180; more = true; if (!view(hit)) { PICK = []; paintPick(); } draw(); }   /* a shared link may point past row 25 */
       var tr = document.getElementById('c-' + cm[1]), note = document.getElementById('x-shared');
       if (tr) { tr.classList.add('shared'); setTimeout(function () { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
       else { note.hidden = false; }
