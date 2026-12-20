@@ -232,7 +232,7 @@ def big_fills(txns):
             w.add(ow)
         if not ok or w & mine:
             continue
-        print("  Alpha Pulse big fill check: %s $%s" % (r["_id"], r["usd"]))
+        print("  Alpha Pulse big fill: %s $%s" % ((r["title"] or "")[:60], r["usd"]))   # Dec 19 (Cato): no transaction id in the public log
         out.append({k: v for k, v in r.items() if not k.startswith("_")})
     return out
 
