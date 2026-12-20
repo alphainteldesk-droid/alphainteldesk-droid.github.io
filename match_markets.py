@@ -681,8 +681,35 @@ def _count(label):
     return None
 
 
+_INCL = re.compile(r"(?i)^\s*(?:(\d+)\s*\+|(?:at least|\u2265)\s*(\d+)|(\d+)\s*or (?:more|above|higher))\s*$")
+_STRICT = re.compile(r"(?i)^\s*(?:above|over|more than|greater than|>)\s*(\d+)\s*$")
+
+
+def whole_bound(label):
+    """Dec 20 (James): ('incl', N) for "39+" / "at least 39" / "39 or more"; ('strict', N) for "Above 39" / "Over 39";
+    None for anything else (money, %, decimals, arrows). On a whole-number score "39+" means 39 or higher, but Kalshi's
+    "Above 39" means 40 or higher: pairing them made a fake 20-31c Avengers: Doomsday Rotten Tomatoes gap (Dec 17-19;
+    Poly 40+ was 41.5c vs Kalshi Above 39 at 43c, the real twin)."""
+    t = label or ""
+    m = _INCL.match(t)
+    if m:
+        return "incl", int(next(g for g in m.groups() if g))
+    m = _STRICT.match(t)
+    return ("strict", int(m.group(1))) if m else None
+
+
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
+    wb = whole_bound(label)
+    if wb:                                             # Dec 20: "N+" = "Above N-1"; never pair "N+" with "Above N"
+        kind, num = wb
+        want = ("strict", num - 1) if kind == "incl" else ("incl", num + 1)
+        for k in outs:
+            if whole_bound(k) == want:
+                return k
+        outs = {k: v for k, v in outs.items() if not (whole_bound(k) and whole_bound(k)[0] != kind
+                                                      and whole_bound(k)[1] == num)} if isinstance(outs, dict) else \
+               [k for k in outs if not (whole_bound(k) and whole_bound(k)[0] != kind and whole_bound(k)[1] == num)]
     if label.lower() in ("draw", "tie"):
         for k in outs:
             if k.lower() in ("draw", "tie") or "draw" in words(k) or "tie" in words(k):
@@ -1051,7 +1078,17 @@ def score(a, e, alt_ok=False):
     fp = fine_print(a["rules"], e["rules"])
     if fp["src"] == "differ":
         flags.append("resolution sources differ (%s)" % ", ".join(fp["srcs"][:4]))
-    return min(100, round(s)), flags, omap
+    s = min(100, round(s))
+    if bool(ANNOUNCE.search(a["title"])) != bool(ANNOUNCE.search(e["title"])):
+        flags.append("one site settles on an announcement, the other on the event itself")
+        s = min(s, 89)                                 # Dec 20 (James): "OpenAI IPO by" vs Kalshi "When will OpenAI
+                                                       # officially announce an IPO?" sat as a SAME 100 top gap for 4 days
+                                                       # (16-32c): an announcement comes first, so Kalshi is always higher.
+                                                       # Capped at SIMILAR: badge shown, never in the gap math
+    return s, flags, omap
+
+
+ANNOUNCE = re.compile(r"(?i)\bannounc")
 
 
 def name_answer(a_title, e):
