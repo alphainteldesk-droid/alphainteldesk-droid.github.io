@@ -541,7 +541,8 @@
     function paint() { pick.querySelector('[data-thin]').setAttribute('aria-pressed', THIN ? 'true' : 'false');
       [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', PICK.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
     function build() {
-      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return !THIN || (g.fill && g.fill.usd >= 100); });
+      // Dec 19 (James): a gap only shows once the order books confirm it can be traded (fillable after fees); none dimmed
+      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return g.fill && g.fill.usd > 0 && (!THIN || g.fill.usd >= 100); });
       if (SEL.length < 3) d.gaps.sort(function (a, c) { return c.net - a.net; });
     }
     paint(); build();
