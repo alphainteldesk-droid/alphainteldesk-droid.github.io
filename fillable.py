@@ -187,6 +187,41 @@ def add_fillable(gaps, matches):
                 f.update(avg=round(prof / sum(q for _, _, q in fills), 1), profit=round(prof / 100), ladder=ladder(fills))
             g["fill"] = f
             done += 1
+            # Dec 19 (James) RULE: when Alpha Arcade is one of the gap's sites, the TRADE TICKET always uses Alpha Arcade.
+            # The headline gap (and g["fill"], which decides whether a gap is real) stays cheapest vs dearest; when Alpha
+            # sits in the middle, the ticket pairs Alpha with whichever other site leaves the bigger gap after fees.
+            pr = g.get("prices") or {}
+            if pr.get("alpha") is not None and "alpha" not in (lo, hi):
+                rate = {lo: rl, hi: rh, "alpha": float((row["sites"].get("alpha") or {}).get("fee") or 70000) / 1e6}
+                fee = lambda site, c: 100 * rate[site] * (c / 100) * (1 - c / 100)
+                best = None
+                for o in (lo, hi):
+                    if pr.get(o) is None:
+                        continue
+                    b_, s_ = ("alpha", o) if pr["alpha"] < pr[o] else (o, "alpha")
+                    net = pr[s_] - pr[b_] - fee(b_, pr[b_]) - fee(s_, pr[s_])
+                    if best is None or net > best[2]:
+                        best = (b_, s_, net)
+                fa = {"alpha_rule": True, "best_pair": [lo, hi], "best_net": g.get("net"), "t": int(time.time())}
+                if best:
+                    b_, s_, _ = best
+                    urls = g.get("urls") or {}
+                    ta, tb = _book_id(row, b_, g["outcome"], urls.get(b_)), _book_id(row, s_, g["outcome"], urls.get(s_))
+                    if ta and tb:
+                        a2, _ = READ[b_](ta)
+                        _, b2 = READ[s_](tb)
+                        u2, sh2, ex2, fl2 = walk(a2, b2, rate[b_], rate[s_], full=True)
+                        fa.update(usd=u2, shares=sh2, exec=ex2)
+                        if a2 and b2:
+                            pa, pb = a2[0][0], b2[0][0]
+                            fa["buy"] = {"site": b_, "yes": round(100 * pa, 1), "fee": round(100 * rate[b_] * pa * (1 - pa), 2)}
+                            fa["sell"] = {"site": s_, "no": round(100 * (1 - pb), 1), "fee": round(100 * rate[s_] * pb * (1 - pb), 2)}
+                        if fl2:
+                            pf = sum(q * n for _, n, q in fl2)
+                            fa.update(avg=round(pf / sum(q for _, _, q in fl2), 1), profit=round(pf / 100), ladder=ladder(fl2))
+                g["fill_alpha"] = fa
+                print("  FILL ALPHA RULE | %s | %s>%s exec %s¢ $%s (best pair %s>%s %s¢)" % (g["title"][:40], fa.get("buy", {}).get("site"),
+                      fa.get("sell", {}).get("site"), fa.get("exec"), fa.get("usd"), lo, hi, g.get("net")))
             print("  FILL $%-7s %6s sh | exec %s¢ avg %s¢ (mid gap %s¢) | ladder %s | %s %s" % (
                 usd, sh, best, f.get("avg"), g["net"], f.get("ladder"), lo + ">" + hi, g["title"][:40]))
         except Exception as err:
