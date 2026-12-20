@@ -22,3 +22,10 @@ nav a.nav-yt:hover { background:rgba(255,60,60,.16); }
   nav a.nav-so svg { width:16px; height:16px; }
   nav .nt-m { left:0; right:auto; min-width:min(260px, calc(100vw - 32px)); }
 }
+/* Dec 19, 2026 (James): Intel Hub is its own top link, so the desktop menu gets a little more room and tighter spacing
+   to stay on one line; the brand name never wraps. Phones keep their own layout. */
+@media (min-width:641px) {
+  header .bar { max-width:1240px; }
+  header .brand { white-space:nowrap; flex:none; }
+  header nav { gap:16px; }
+}
