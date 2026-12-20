@@ -119,9 +119,7 @@ def fill_detail(t):
         for i in x.get("inner-txns") or []:
             walk(i)
     walk(t)
-    orders = {a: g for a, g in apps.items() if g.get("quantity_filled", 0) > 0}
-    taker = next((a for a in orders if a in created and orders[a].get("price")), None)
-    return taker, orders
+    return apps
 
 
 def trades(st, now):
@@ -152,12 +150,9 @@ def trades(st, now):
                 print("  Alpha Pulse indexer failed:", a, str(e)[:80])
                 break
             for t in d.get("transactions") or []:
-                if has_fill(t):
-                    if t.get("id") not in fills:
-                        big.append(t)
-                    fills.add(t.get("id"))
-                else:
-                    other.add(t.get("id"))
+                if t.get("id") not in fills and t.get("id") not in other:
+                    big.append(t)
+                (fills if has_fill(t) else other).add(t.get("id"))
             nxt = d.get("next-token") or ""
             if not nxt or len(d.get("transactions") or []) < 1000:
                 break
@@ -183,42 +178,59 @@ def big_fills(txns):
         for o in m.get("options") or []:
             if o.get("marketAppId"):
                 opt[o["marketAppId"]] = (m, o.get("label") if len(m.get("options") or []) > 1 else None)
-    rows = []
-    for t in txns:
+    # Dec 19 fix: Alpha fills are separate transactions from order creation, so a fill's size = how much each order's
+    # quantity_filled rose since we last saw it. Replaying every transaction of the last 24 h in chain order gives that
+    # (orders created in the window start at 0; price, side and owner come from the creation).
+    book, rows = {}, []
+    for t in sorted(txns, key=lambda x: (x.get("confirmed-round", 0), x.get("intra-round-offset", 0))):
         try:
-            taker, orders = fill_detail(t)
+            apps = fill_detail(t)
         except Exception:
             continue
-        if not taker:
+        hit = []
+        for a, g in apps.items():
+            o = book.setdefault(a, {})
+            if "quantity_filled" in g and "qf" in o and g["quantity_filled"] > o["qf"]:
+                hit.append((a, g["quantity_filled"] - o["qf"]))
+            for k, v in g.items():
+                o["qf" if k == "quantity_filled" else k] = v
+        if not hit:
             continue
-        g = orders[taker]
-        px, q = g.get("price", 0) / 1e6, g.get("quantity_filled", 0) / 1e6
-        if not (0 < px < 1) or q <= 0:
+        known = [(a, dq) for a, dq in hit if book[a].get("price") and book[a].get("market_app_id")]
+        if not known:
+            continue
+        a, dq = max(known, key=lambda x: x[0])           # the newest order in the match = the one that took the trade
+        g = book[a]
+        px, q = g["price"] / 1e6, max(x[1] for x in hit) / 1e6
+        mk = opt.get(g.get("market_app_id"))
+        if not mk or not (0 < px < 1):
             continue
         usd = q * px
-        mk = opt.get(g.get("market_app_id"))
-        if not mk or usd < 25 or usd > 250000:
+        if usd < 25 or usd > 250000:
             continue
-        owner = g.get("owner")
+        own = {x: (addr(book[x]["owner"]) if isinstance(book[x].get("owner"), bytes) and len(book[x]["owner"]) == 32 else None) for x, _ in hit}
         rows.append({"usd": round(usd), "price": round(px * 100, 1), "yes": g.get("position") == 1, "buy": g.get("side") == 1,
                      "title": mk[0].get("title"), "outcome": mk[1], "url": "https://www.alphaarcade.com/market/" + (mk[0].get("slug") or ""),
-                     "t": t.get("round-time"), "_w": {addr(owner) if isinstance(owner, bytes) and len(owner) == 32 else "", t.get("sender") or ""},
-                     "_m": [a for a in orders if a != taker], "_id": t.get("id")})
+                     "t": t.get("round-time"), "_own": own, "_snd": t.get("sender") or "", "_id": t.get("id")})
     rows.sort(key=lambda r: -r["usd"])
     out = []
     for r in rows:
         if len(out) >= 5:
             break
-        w = set(r["_w"])
-        for a in r["_m"][:6]:                              # makers: read each matched order's owner
-            try:
-                ga = (get("%s/applications/%s?include-all=true" % (IDX, a)).get("application") or {}).get("params", {}).get("global-state") or []
-                for kv in ga:
-                    if base64.b64decode(kv["key"]) == b"owner" and kv["value"].get("bytes"):
-                        w.add(addr(base64.b64decode(kv["value"]["bytes"])))
-            except Exception:
-                w.add("?")                                 # can't confirm who the maker was: leave the fill out
-        if w & mine or "?" in w:
+        w, ok = {r["_snd"]}, True
+        for a, ow in list(r["_own"].items())[:6]:          # every order in the fill: whose was it?
+            if ow is None:                                 # created before the window: read it from the chain
+                try:
+                    ga = (get("%s/applications/%s?include-all=true" % (IDX, a)).get("application") or {}).get("params", {}).get("global-state") or []
+                    ow = next((addr(base64.b64decode(kv["value"]["bytes"])) for kv in ga
+                               if base64.b64decode(kv["key"]) == b"owner" and kv["value"].get("bytes")), None)
+                except Exception:
+                    ow = None
+            if ow is None:
+                ok = False                                 # can't confirm who it was: leave the fill out
+                break
+            w.add(ow)
+        if not ok or w & mine:
             continue
         print("  Alpha Pulse big fill check: %s $%s" % (r["_id"], r["usd"]))
         out.append({k: v for k, v in r.items() if not k.startswith("_")})
