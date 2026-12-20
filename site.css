@@ -162,4 +162,9 @@ main.wrap > .pg-head.howpay { text-align: left; }
 .wrp { overflow: hidden; }
 a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #ffd28a !important; }
 /* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
-.brk.hubw { border:0 !important; box-shadow:none !important; }
+/* Dec 20 (James): the LATEST line is the Intel Hub's top row: one amber frame around both, thin divider between (still no red frame) */
+.brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(255,179,71,.3) !important; border-radius:12px 12px 0 0 !important;
+  box-shadow:0 -6px 22px rgba(255,179,71,.10) !important; }
+#brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (James): sign even with the LATEST line: same top, bottom and corners */
+#brk-side .sign { align-self:stretch; height:auto !important; border-radius:12px !important; }
+.wrp.joined { border-top:0 !important; border-top-left-radius:0 !important; border-top-right-radius:0 !important; }

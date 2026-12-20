@@ -10,13 +10,14 @@
   function align() {   // James: exactly as wide as the scanners box below it, same left edge (CSS calc is the fallback)
     var g = document.querySelector('.gbw'), dw = box.parentNode;
     var bk = document.getElementById('brk');   // Nov 25 (James): LATEST line matches the hub's width, sitting right on top of it
-    if (!g || innerWidth <= 760) { box.style.left = box.style.width = ''; if (bk) { bk.classList.remove('hubw'); bk.style.width = bk.style.marginLeft = ''; }
+    if (!g || innerWidth <= 760) { box.classList.remove('joined'); box.style.left = box.style.width = ''; if (bk) { bk.classList.remove('hubw'); bk.style.width = bk.style.marginLeft = ''; }
       var wb0 = document.getElementById('wire-bar'); if (wb0) wb0.style.width = wb0.style.marginLeft = wb0.style.maxWidth = '';
       var sd0 = document.getElementById('brk-side'); if (sd0) sd0.hidden = true; return; }
     var r = g.getBoundingClientRect(), d = dw.getBoundingClientRect();
     if (r.width) { box.style.left = (r.left - d.left) + 'px'; box.style.width = r.width + 'px';
       if (bk) { var pb = bk.parentNode.getBoundingClientRect(); bk.classList.add('hubw'); bk.style.marginLeft = (r.left - pb.left) + 'px'; bk.style.width = r.width + 'px'; } }
     var sd = document.getElementById('brk-side'), c2s = document.querySelector('.split > :last-child');   // Nov 25: DESK IS OPEN sign beside the LATEST line
+    box.classList.toggle('joined', !!(bk && bk.classList.contains('hubw') && !bk.hidden));   // Dec 20 (James): LATEST + hub = one frame
     if (sd && bk && c2s) { var w2 = d.right - r.right;   /* to the photo's right edge, so the whole top of the photo is covered */ sd.hidden = bk.hidden || w2 < 120; sd.style.width = w2 + 'px'; }
     var wb = document.getElementById('wire-bar'), c1 = document.querySelector('.split > :first-child'), c2 = document.querySelector('.split > :last-child');
     if (wb && c1 && c2) { var a1 = c1.getBoundingClientRect(), a2 = c2.getBoundingClientRect(), pw = wb.parentNode.getBoundingClientRect();

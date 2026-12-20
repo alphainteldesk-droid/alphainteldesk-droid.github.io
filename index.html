@@ -100,6 +100,8 @@
   @keyframes brkIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   .brk-t { flex:none; color:var(--muted); font:500 .75rem "Space Grotesk",system-ui,sans-serif; }
   .brk.hubw { gap:8px; } .brk.hubw .brk-tag { min-width:0; } .brk.hubw .brk-t { margin-left:-2px; }   /* Dec 17 (James): more room for the headline */
+  /* Dec 20 (James): LATEST line is the Intel Hub's top row: one amber frame around both, a thin divider between them */
+  .brk.hubw { padding:7px 12px 7px 10px; background:rgba(5,12,20,.93); }   /* frame: site.css */
   @media (max-width:640px) { .brk { padding:6px 12px; gap:8px; font-size:.85rem; } .brk-t { display:none; } .brk-tag { font-size:.72rem; padding:4px 7px; } }
   @media (prefers-reduced-motion: reduce) { .brk-h.in, .brk-tag i { animation:none; } }
   #gb-health { margin-left:8px; font:700 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ee88a; text-decoration:none; }
@@ -1134,7 +1136,7 @@
 <link rel="stylesheet" href="/nav.css?v=3">
 <script src="/nav.js" defer></script>
 <script src="/gapchart.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
 
@@ -1538,7 +1540,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=12"></script>
+<script src="/intel-hub.js?v=13"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
