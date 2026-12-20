@@ -432,9 +432,12 @@
   /* Dec 19 (James): "I trade on". Saved in aid_sites2, the same choice as the Gap Scanner. Nothing picked = every site. */
   var ALLS = ['polymarket', 'kalshi', 'alpha'], NM = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' }, PICK = [];
   try { var sv = JSON.parse(localStorage.getItem('aid_sites2') || 'null'); if (Array.isArray(sv)) PICK = ALLS.filter(function (s) { return sv.indexOf(s) >= 0; }); } catch (e) {}
-  function opts(x) { return [{ site: x.site, ask: x.ask, fee: x.fee, ret: x.ret, url: x.url, home: true }].concat(x.alts || []); }
+  var FAR = 5;   /* Dec 19 (James): sites more than 5c apart on the "same" contract may not be the same contract: no ticket, no "on your site" price */
+  function opts(x) { return [{ site: x.site, ask: x.ask, fee: x.fee, ret: x.ret, url: x.url, home: true }].concat((x.alts || []).map(function (a) {
+    var o = {}; for (var k in a) o[k] = a[k]; o.far = Math.abs(a.ask - x.ask) > FAR; return o; })); }
+  function spread(x) { var o = opts(x), hi = -1, lo = 999; o.forEach(function (a) { hi = Math.max(hi, a.ask); lo = Math.min(lo, a.ask); }); return o.length > 1 ? hi - lo : 0; }
   function view(x) {   /* the best-paying place to buy this contract among the sites picked; null = not on any of them */
-    var o = opts(x).filter(function (v) { return !PICK.length || PICK.indexOf(v.site) >= 0; });
+    var o = opts(x).filter(function (v) { return !v.far && (!PICK.length || PICK.indexOf(v.site) >= 0); });
     if (!o.length) return null;
     if (!PICK.length) return o[0];
     return o.sort(function (a, b) { return b.ret - a.ret; })[0]; }
@@ -447,6 +450,8 @@
     var age = (Date.now() - UPD) / 60000;
     if (!(v.ask >= 1 && v.ask <= 99) || !(v.fee >= 0) || v.ask + v.fee >= 100) return 'the price on ' + NM[v.site] + ' didn\'t pass our checks this update';
     if (Math.abs(retOf(v.ask, v.fee) - v.ret) > 0.3) return 'our numbers for this contract didn\'t add up on a re-check';
+    var sp = spread(x);
+    if (sp > FAR) return 'the sites are ' + sp.toFixed(1) + '¢ apart on this contract, so they may not be the same bet (different rules or dates). Read the rules on each site';
     if (v.home && x.est) return 'nobody is selling this on ' + NM[v.site] + ' right now, so there is no real price to buy at';
     if (!UPD || age > 90) return 'these prices are more than 90 minutes old';
     if (Date.parse(x.close) <= Date.now()) return 'this contract has closed';
