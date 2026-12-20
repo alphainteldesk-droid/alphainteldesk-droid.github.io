@@ -73,6 +73,21 @@ def fee_pts(r, price_pct):
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
 
 
+def site_pairs(row, ps):
+    """Dec 19 (James): each pair of sites with a price: buy YES on the cheaper, NO on the dearer, gap after fees, grade.
+    The page shows a visitor the best pair among the sites they trade on."""
+    out, ks = [], [k for k in ("polymarket", "kalshi", "alpha") if ps.get(k) is not None]
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            a, b = sorted((ks[i], ks[j]), key=lambda k: ps[k])
+            fa, fb = fee_pts(fee_rate(a, row), ps[a]), fee_pts(fee_rate(b, row), ps[b])
+            gr = fine_grade(row, a, b)
+            out.append({"buy": a, "sell": b, "raw": round(ps[b] - ps[a], 1), "fees": round(fa + fb, 1), "net": round(ps[b] - ps[a] - fa - fb, 1),
+                        "fee_low": round(fa, 2), "fee_high": round(fb, 2), "rate_low": fee_rate(a, row), "rate_high": fee_rate(b, row),
+                        "grade": gr[0], "fine": gr[1]})
+    return out
+
+
 def fine_grade(row, lo, hi):
     """Fine-print checks for the two sites in a gap (Nov 10). Grade A = sources named on both and the same,
     cancel rules consistent; B = passed every check we can run, but read the rules (source not named / differs in outlet)."""
@@ -273,7 +288,9 @@ def gaps(matches, alpha_fresh):
                         "fair": fair_price(row, ps),
                         "grade": fine_grade(row, lo, hi)[0], "fine": fine_grade(row, lo, hi)[1],
                         "rate_low": fee_rate(lo, row), "rate_high": fee_rate(hi, row),
-                        "category": (row.get("categories") or ["Other"])[0]}
+                        "category": (row.get("categories") or ["Other"])[0],
+                        # Dec 19 (James): every pair of sites on this outcome, for the Gap Scanner's "I trade on" picker
+                        "pairs": site_pairs(row, ps)}
         if best:
             out.append(best)
     print("Gaps: left out %d combo markets, %d bracket mismatches, %d idle Alpha Arcade prices (no trade in 48h), "

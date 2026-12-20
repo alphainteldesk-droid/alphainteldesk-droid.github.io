@@ -153,6 +153,35 @@
   .tk summary span { margin-left:0; }
   .tk summary:hover { background:rgba(62,232,138,.12); }
   .tk-sh { margin-top:10px; }
+  /* Dec 19 (James): "I trade on" picker + the ticket's money picture */
+  .gs-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:6px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+  .gs-pick > span { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--cyan); }
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:none; color:var(--muted); cursor:pointer; }
+  .gs-pick button[aria-pressed="true"] { color:#071522; background:#3fdbe6; border-color:#3fdbe6; }
+  .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
+  .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.78rem; }
+  .px.off { opacity:.45; } .px.off span { font-size:.8rem; color:var(--muted); }
+  .tk-pic { margin:10px 0 4px; }
+  .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
+  .tk-row > span { font:700 .84rem "Space Grotesk",system-ui,sans-serif; color:var(--text); line-height:1.2; }
+  .tk-row > span small { display:block; font-weight:500; font-size:.72rem; color:var(--muted); }
+  .tk-row > em { font:800 .9rem "Space Grotesk",system-ui,sans-serif; font-style:normal; text-align:right; color:var(--text); }
+  .tk-bar { display:flex; height:24px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.04); }
+  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .74rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#071522; white-space:nowrap; overflow:hidden; }
+  .tk-bar i.y, .tk-key i.y { background:#3ee88a; } .tk-bar i.n, .tk-key i.n { background:#ff8a8a; } .tk-bar i.f, .tk-key i.f { background:#8fa3b8; }
+  .tk-bar i.b { background:rgba(63,219,230,.3); color:var(--text); } .tk-bar i.k, .tk-key i.k { background:#ffb347; }
+  .tk-key { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 2px 120px; font-size:.78rem; color:var(--muted); }
+  .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0; }
+  .tk-key .kp { color:#ffb347; font-weight:700; }
+  .gp.alt .gc-row { display:none; }
+  .px.off span + span { display:block; font-size:.74rem; margin-top:2px; }
+  @media (max-width:640px) { .tk-row { grid-template-columns:78px 1fr 48px; gap:6px; } .tk-key { margin-left:0; } }
+  .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+  .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
+  .tk-ifs b { color:var(--text); }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px dashed rgba(62,232,138,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex b { color:#3ee88a; }
+  @media (max-width:640px) { .tk-ifs { grid-template-columns:1fr; } }
   .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(255,179,71,.45); border-radius:6px; background:rgba(255,179,71,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
   .tk-al b { color:#ffb347; font:800 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; margin-right:6px; }
   .tk-b { padding:2px 12px 12px; font-size:.88rem; }
@@ -208,6 +237,9 @@
   </div>
   <p class="note">Gaps can close at any time. Not financial advice. Always check each site's rules before you trade.</p>
   <p class="note" id="gr-updated"></p>
+  <div class="gs-pick" id="gs-pick" role="group" aria-label="Sites you trade on"><span>I TRADE ON</span>
+    <button type="button" data-s="polymarket" aria-pressed="true">Polymarket</button><button type="button" data-s="kalshi" aria-pressed="true">Kalshi</button><button type="button" data-s="alpha" aria-pressed="true">Alpha Arcade</button>
+    <small>Pick your sites: we show only the gaps you can trade, and each ticket uses your best pair. Saved in this browser.</small></div>
   <div class="board" id="board"><p class="note">Loading the scanner&hellip;</p></div>
   <p class="note">How to read it: <span style="color:#3ee88a">green</span> is the lowest price for that outcome,
     <span style="color:#ff7a7a">red</span> the highest. The gap is the difference in cents per $1 share, minus
@@ -353,6 +385,30 @@
     return '<div class="tk-al"><b>ALPHA ARCADE TICKET</b>We always show this trade with Alpha Arcade when it&rsquo;s part of the gap, so this example uses ' + pair +
       '. It isn&rsquo;t necessarily the most profitable pair: the widest gap here is ' + bp + ' at ' + (+a.best_net).toFixed(1) + '&cent; after fees (shown above).</div>';
   }
+  /* Dec 19 (James): a clearer, checkable example. Every number is built from the prices and fees printed in STEP 1-2,
+     so the picture adds up exactly: YES + NO + fees = what you pay; one of the two pays $1.00; the difference is yours. */
+  function tkPicture(f, g) {
+    var r1 = function (v) { return Math.round(v * 10) / 10; };
+    var y = r1(f.buy.yes), n = r1(f.sell.no), fe = r1(f.buy.fee) + r1(f.sell.fee), pay = r1(y + n + fe), keep = r1(100 - pay);
+    var seg = function (w, cls, txt) { return '<i class="' + cls + '" style="width:' + Math.max(0.4, w) + '%">' + (w >= 9 ? txt : '') + '</i>'; };
+    var svg = '<div class="tk-row"><span>You pay<small>YES + NO + fees</small></span><div class="tk-bar">' +
+        seg(y, 'y', 'YES ' + y + '¢') + seg(n, 'n', 'NO ' + n + '¢') + seg(fe, 'f', '') + '</div><em>' + pay + '¢</em></div>' +
+      '<div class="tk-row"><span>You get back<small>either way</small></span><div class="tk-bar">' +
+        seg(pay, 'b', 'your ' + pay + '¢ back') + seg(Math.max(keep, 0), 'k', '') + '</div><em>$1.00</em></div>' +
+      '<div class="tk-key"><span><i class="y"></i>YES on ' + esc(NM[f.buy.site]) + ' ' + y + '¢</span><span><i class="n"></i>NO on ' + esc(NM[f.sell.site]) + ' ' + n + '¢</span>' +
+        '<span><i class="f"></i>fees ' + r1(fe) + '¢</span><span class="kp"><i class="k"></i>yours +' + keep + '¢ a pair</span></div>';
+    var ifs = '<div class="tk-ifs"><div>If it settles <b>YES</b>: your YES on ' + esc(NM[f.buy.site]) + ' pays <b>$1.00</b>, your NO on ' + esc(NM[f.sell.site]) + ' pays $0.</div>' +
+      '<div>If it settles <b>NO</b>: your NO on ' + esc(NM[f.sell.site]) + ' pays <b>$1.00</b>, your YES on ' + esc(NM[f.buy.site]) + ' pays $0.</div></div>';
+    var size = Math.min(100, Math.floor(f.usd || 0)), lad = (f.ladder || [])[0], avg = lad && lad[0] === 100 ? lad[1] : keep;
+    var pairs = size ? Math.floor(size * 100 / pay) : 0, ex = '';
+    if (pairs) {
+      var cost = pairs * pay / 100, back = pairs, prof = pairs * Math.min(avg, keep) / 100;
+      ex = '<div class="tk-ex">Example: <b>$' + size + '</b> buys about <b>' + pairs + ' pairs</b> at ' + pay + '¢ each, fees included. When it settles, ' + pairs +
+        ' pairs pay back <b>$' + back.toLocaleString('en-US') + '</b>: about <b>$' + prof.toFixed(2) + '</b> more than you put in (' + (100 * prof / cost).toFixed(1) + '%)' +
+        (avg < keep ? ', a little under the best-price gap because the larger order fills at slightly worse prices' : '') + '.</div>';
+    }
+    return '<div class="tk-pic">' + svg + '</div>' + ifs + ex;
+  }
   function ticket(g, i) {        // Nov 22 (James): trade ticket with the size ladder. Dec 19 (James): easier to find, own share link (opens with the ticket open)
     var f = tkFill(g); if (!f || !f.usd || !f.buy || !f.sell) return '';
     var cost = 100 - f.exec, pct = f.exec / cost * 100;
@@ -369,12 +425,12 @@
         (f.buy.fee >= 0.05 ? ' + ' + f.buy.fee.toFixed(1) + '¢ fee' : ' (no fee)') + link(f.buy.site) + '</div>' +
       '<b class="n">STEP 2</b><div>Buy <span class="no">NO</span> on <b>' + esc(NM[f.sell.site]) + '</b> at ' + f.sell.no.toFixed(1) + '¢' +
         (f.sell.fee >= 0.05 ? ' + ' + f.sell.fee.toFixed(1) + '¢ fee' : ' (no fee)') + link(f.sell.site) + '</div></div>' +
-      '<div class="tk-eq">One YES + one NO costs <b>' + cost.toFixed(1) + '¢</b> · one of them pays <b>$1.00</b> whichever way it settles · ' +
-        '<b>+' + f.exec.toFixed(1) + '¢</b> per pair (' + pct.toFixed(1) + '%) at the best prices</div>' +
-      '<table class="tk-l"><tr><th>PUT IN (BOTH SIDES)</th><th>AVG GAP AFTER FEES</th><th></th></tr>' + rows + '</table>' +
+      tkPicture(f, g) +
+      '<table class="tk-l"><tr><th>PUT IN (BOTH SIDES, BEFORE FEES)</th><th>AVG GAP AFTER FEES, PER PAIR</th><th></th></tr>' + rows + '</table>' +
+      '<div class="tk-n" style="margin-top:2px">The best prices only cover the first shares; bigger orders dig into worse prices, so the average gap shrinks as you size up.</div>' +
       '<div class="tk-n">Order books at the ' + esc(t) + ' check; they change by the minute, so check both before you trade. Filling everything up to ' + money(f.usd) +
-        ' would lock in about ' + money(f.profit || 0) + ' if both sites settle the same way. That depends on the rules matching: see the GRADED line above. ' +
-        'Your money is tied up until it settles (' + esc(new Date(g.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })) + away(g.close) + '). Kalshi rounds each order\'s fee up to the next cent, so very small orders pay a little more. Not financial advice.</div>' +
+        ' would lock in about ' + money(f.profit || 0) + ' if both sites settle the same way. That depends on the rules matching: see the GRADED line below. ' +
+        'Your money is tied up until it settles (' + esc(new Date(g.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })) + away(g.close) + ').' + (f.buy.site === 'kalshi' || f.sell.site === 'kalshi' ? ' Kalshi rounds each order\'s fee up to the next cent, so very small orders pay a little more.' : '') + ' Not financial advice.</div>' +
       '<button class="gp-sh tk-sh" data-i="' + i + '">Share this ticket &#x2197;</button>' +
       '</div></details>';
   }
@@ -416,7 +472,50 @@
       '<p class="note">' + p(w - t.half['7'] - t.never_half) + ' shrank by half but took longer than a week. ' + t.shut + ' of the ' + w + ' closed completely (within 2¢), and ' + t.widened + ' got 3¢+ wider first. A gap is two sites disagreeing: it can stay open, or widen, right up to the close.</p>' +
       '<p class="note"><b>Who was right when it settled?</b> ' + (t.settled >= 10 && rl.length ? 'The site whose first price was nearer the result: ' + rl.join(' · ') + '.'
         : t.settled + ' settled so far; this shows after 10 (read from the last prices before the close, not the sites\' official results).') + '</p>'; }
-  fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+  /* Dec 19 (James): "I trade on" picker. Each gap carries every site pair (gaps.json "pairs", fills in "pair_fills");
+     a visitor sees only gaps between sites they picked, at the best pair among them. All three = the board as it was. */
+  var ALLS = ['polymarket', 'kalshi', 'alpha'], SEL = ALLS.slice();
+  try { var sv = JSON.parse(localStorage.getItem('aid_sites') || 'null'); if (Array.isArray(sv) && sv.length) SEL = ALLS.filter(function (x) { return sv.indexOf(x) >= 0; }); } catch (e) {}
+  function viewOf(g) {
+    var on = function (x) { return SEL.indexOf(x) >= 0; }, pf = g.pair_fills || {};
+    var ps = (g.pairs || []).filter(function (p) { return on(p.buy) && on(p.sell) && p.net >= 1; });
+    var ok = function (p) { var f = pf[p.buy + '>' + p.sell]; return !(f && !f.usd); };   // the order books don't rule it out
+    if (!g.pairs) return on(g.low.site) && on(g.high.site) ? g : null;      // older data: the listed pair only
+    if (!ps.length) return null;
+    var b = ps.slice().sort(function (a, c) { return (ok(c) - ok(a)) || (c.net - a.net); })[0], same = b.buy === g.low.site && b.sell === g.high.site;
+    var v = same ? Object.assign({}, g) : Object.assign({}, g, {
+      low: { site: b.buy, name: NM[b.buy], price: g.prices[b.buy], url: (g.urls || {})[b.buy] }, high: { site: b.sell, name: NM[b.sell], price: g.prices[b.sell], url: (g.urls || {})[b.sell] },
+      net: b.net, raw: b.raw, fees: b.fees, fee_low: b.fee_low, fee_high: b.fee_high, rate_low: b.rate_low, rate_high: b.rate_high, grade: b.grade, fine: b.fine,
+      fill: pf[b.buy + '>' + b.sell] || null });
+    v.all3 = g.all3 && SEL.length === 3;
+    v.alt = !same;                                        // a different pair from the headline one: its 7-day chart is for that pair, so hide it
+    v.fill_alpha = null;                                  // the Alpha ticket RULE, among the visitor's sites
+    if (on('alpha') && b.buy !== 'alpha' && b.sell !== 'alpha') {
+      var al = ps.filter(function (p) { var f = pf[p.buy + '>' + p.sell]; return (p.buy === 'alpha' || p.sell === 'alpha') && f && f.usd && f.buy && f.sell; })
+        .sort(function (a, c) { return (pf[c.buy + '>' + c.sell].exec || 0) - (pf[a.buy + '>' + a.sell].exec || 0); })[0];
+      if (al) v.fill_alpha = Object.assign({}, pf[al.buy + '>' + al.sell], { alpha_rule: true, best_pair: [b.buy, b.sell], best_net: b.net });
+      else if (!g.pair_fills && g.fill_alpha && SEL.length === 3) v.fill_alpha = g.fill_alpha;
+    }
+    return v;
+  }
+  fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (D) {
+    var d = Object.assign({}, D);
+    var pick = document.getElementById('gs-pick');
+    function paint() { [].forEach.call(pick.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
+    function build() {
+      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean);
+      if (SEL.length < 3) d.gaps.sort(function (a, c) { return c.net - a.net; });
+    }
+    paint(); build();
+    pick.addEventListener('click', function (e) {
+      var x = e.target.closest('button'); if (!x) return;
+      var s0 = x.getAttribute('data-s'), k = SEL.indexOf(s0);
+      if (k >= 0) SEL.splice(k, 1); else SEL.push(s0);
+      SEL = ALLS.filter(function (z) { return SEL.indexOf(z) >= 0; });
+      try { localStorage.setItem('aid_sites', JSON.stringify(SEL)); } catch (e2) {}
+      try { gtag('event', 'gap_sites', { sites: SEL.join('+') }); } catch (e3) {}
+      paint(); build(); render();
+    });
     trackBox(d.track);
     var stamp = function () {
       var m = Math.max(0, Math.round((Date.now() - new Date(d.updated).getTime()) / 60000));
@@ -425,9 +524,11 @@
     };
     stamp(); setInterval(stamp, 30000);
     var b = document.getElementById('board');
+    function render() {
+    if (SEL.length < 2) { b.innerHTML = '<div class="gp"><div class="gp-t">Pick at least two sites.</div><div class="gp-o">A gap is the same market priced differently on two sites, so we need two of yours to compare.</div></div>'; return; }
     if (!d.gaps || !d.gaps.length) {
-      b.innerHTML = '<div class="gp"><div class="gp-t">No gaps pass our filters right now.</div>' +
-        '<div class="gp-o">That happens when prices line up across Polymarket, Kalshi and Alpha Arcade. The scanner checks again every 20 minutes.</div></div>';
+      b.innerHTML = '<div class="gp"><div class="gp-t">No gaps pass our filters right now' + (SEL.length < 3 ? ' between your sites' : '') + '.</div>' +
+        '<div class="gp-o">That happens when prices line up across ' + SEL.map(function (x) { return NM[x]; }).join(', ') + '. The scanner checks again every 20 minutes.</div></div>';
       return;
     }
     var n3 = d.gaps.filter(function (g) { return g.all3; }).length;
@@ -438,14 +539,15 @@
         (n3 ? '' : '<p class="note">No market priced on all three sites has a gap after fees right now.</p>');
       var px = SITES.map(function (s) {
         var p = g.prices[s[0]], u = (g.urls || {})[s[0]];
+        var off = SEL.indexOf(s[0]) < 0;
         var cls = 'px' + (s[0] === 'alpha' ? ' aa' : '') + (s[0] === g.low.site ? ' lo' : s[0] === g.high.site ? ' hi' : '') +
-          (p == null ? ' none' : '');
+          (p == null ? ' none' : '') + (off ? ' off' : '');
         var ch = (g.chg || {})[s[0]], arrow = ch ? ' <em class="ch ' + (ch > 0 ? 'up' : 'dn') + '">' + (ch > 0 ? '▲' : '▼') + ' ' + Math.abs(ch) + '¢</em>' : '';
-        var inner = '<b>' + s[1] + '</b><span>' + (p == null ? (u ? 'not compared' : 'not listed') : esc(p) + '¢' + arrow) + '</span>' + vsFair(g, p) + vol(g, s[0]);
+        var inner = '<b>' + s[1] + '</b><span>' + (p == null ? (u ? 'not compared' : 'not listed') : esc(p) + '¢' + arrow) + '</span>' + (off && p != null ? '<span>not on your list</span>' : vsFair(g, p) + vol(g, s[0]));
         return u ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '</a>'
                  : '<div class="' + cls + '">' + inner + '</div>';
       }).join('');
-      return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
+      return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + (g.alt ? ' alt' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
         '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + ageTag(g) + '</div></div>' +
         '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
         '<div class="gp-px">' + px + '</div>' + ticket(g, i) +
@@ -453,8 +555,10 @@
         esc(g.low.name) + ', highest on ' + esc(g.high.name) +
         ' <button class="gp-sh" data-i="' + i + '">Share &#x2197;</button></div></div>';
     }).join('');
-    if (!d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21 (James): only when no Alpha gap is listed */
+    if (SEL.indexOf('alpha') >= 0 && !d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21 (James): only when no Alpha gap is listed */
       b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px dashed rgba(255,179,71,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
+    }
+    render();
     b.addEventListener('click', function (e) {
       var btn = e.target.closest('.gp-sh'); if (!btn) return;
       var g = d.gaps[+btn.getAttribute('data-i')], tk = btn.classList.contains('tk-sh'), f = tkFill(g) || {},
@@ -480,6 +584,7 @@
         var gap = tkel.getBoundingClientRect().top - el.getBoundingClientRect().top;
         (gap < window.innerHeight * 0.55 ? el : tkel).scrollIntoView({ block: 'start' }); window.scrollBy(0, -80);
       }, 150); }
+      else if (SEL.length < 3 && (D.gaps || []).some(function (x) { return gkey(x) === gm[1]; })) b.insertAdjacentHTML('afterbegin', '<p class="g-shared">The gap in your link is between sites you haven\u2019t picked. Tick all three sites above to see it.</p>');
       else b.insertAdjacentHTML('afterbegin', '<p class="g-shared">The gap in your link has closed or changed since it was shared: prices move through the day. Here are today\'s gaps.</p>');
     }
   }).catch(function () {
