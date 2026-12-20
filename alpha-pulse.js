@@ -50,8 +50,8 @@
     var ago = function (t) { var h = (Date.now() / 1000 - t) / 3600; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : Math.round(h) + ' h ago'; };
     /* Dec 19 (James): the biggest fills on Alpha in the last 24 hours (no wallets) */
     var bg = ((tr && tr.big) || []).slice(0, 3).map(function (f) {
-      return '<div class="sx-m"><b>' + E(f.title) + '<small>' + (f.buy ? 'Bought ' : 'Sold ') + (f.yes ? 'YES' : 'NO') + (f.outcome ? ' on ' + E(f.outcome) : '') +
-        ' at ' + f.price + '&cent; &middot; ' + ago(f.t) + '</small></b><span><a class="s alpha" href="' + E(f.url) + '" target="_blank" rel="noopener">' + usd(f.usd) + '</a></span></div>';
+      return '<div class="sx-m"><b>' + E(f.title) + '<small>' + (f.yes ? 'YES' : 'NO') + (f.outcome ? ' on ' + E(f.outcome) : '') +   /* Dec 19 (checked on-chain): every fill has a buyer and a seller, so no "bought/sold" */
+        ' traded at ' + f.price + '&cent; &middot; ' + ago(f.t) + '</small></b><span><a class="s alpha" href="' + E(f.url) + '" target="_blank" rel="noopener">' + usd(f.usd) + '</a></span></div>';
     }).join('');
     /* Dec 19 (James): Alpha prices that haven't moved while the same market keeps trading elsewhere */
     var NMS = { polymarket: 'Polymarket', kalshi: 'Kalshi' };
