@@ -160,6 +160,11 @@
   .gs-pick button[aria-pressed="true"] { color:#071522; background:#3fdbe6; border-color:#3fdbe6; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
   .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.78rem; }
+  .gs-pick .gs-thin { margin-left:6px; }
+  .gs-pick .gs-thin[aria-pressed="true"] { background:#ffb347; border-color:#ffb347; }
+  .gp-liq { display:block; margin-top:4px; font:800 .66rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; padding:2px 6px; border-radius:3px; text-align:center; }
+  .gp-liq.ok { color:#071522; background:#3ee88a; } .gp-liq.mid { color:#071522; background:#ffb347; } .gp-liq.thin { color:#ff8a8a; border:1px solid rgba(255,138,138,.5); }
+  .tk-thin { font:800 .66rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#071522; background:#ffb347; padding:2px 6px; border-radius:3px; }
   .px.off { opacity:.45; } .px.off span { font-size:.8rem; color:var(--muted); }
   .tk-pic { margin:10px 0 4px; }
   .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
@@ -241,6 +246,7 @@
   <p class="note" id="gr-updated"></p>
   <div class="gs-pick" id="gs-pick" role="group" aria-label="Sites you trade on"><span>I TRADE ON</span>
     <button type="button" data-s="polymarket" aria-pressed="true">Polymarket</button><button type="button" data-s="kalshi" aria-pressed="true">Kalshi</button><button type="button" data-s="alpha" aria-pressed="true">Alpha Arcade</button>
+    <button type="button" class="gs-thin" data-thin="1" aria-pressed="false">Hide gaps under $100 fillable</button>
     <small>Pick your sites: we show only the gaps you can trade, and each ticket uses your best pair. Saved in this browser.</small></div>
   <div class="board" id="board"><p class="note">Loading the scanner&hellip;</p></div>
   <p class="note">How to read it: <span style="color:#3ee88a">green</span> is the lowest price for that outcome,
@@ -383,10 +389,16 @@
      old, and the page's own sum (YES + NO + fees + gap) agrees with the books to 0.3 cents. Otherwise it says why. */
   function tkHeld(f) {
     if (f.ok !== true) return 'the order books didn\u2019t pass our checks on the last update, so we\u2019re not showing a trade until they do.';
+    if (f.usd < 25) return 'only about $' + Math.round(f.usd) + ' can be traded at these prices right now, too thin for a trade ticket.';   /* Dec 19 (James): liquidity floor */
     if (f.t && Date.now() / 1000 - f.t > 90 * 60) return 'the order books were last read over 90 minutes ago; we\u2019ll show it again after the next check.';
     var r1 = function (v) { return Math.round(v * 10) / 10; };
     if (Math.abs(100 - (r1(f.buy.yes) + r1(f.sell.no) + r1(f.buy.fee) + r1(f.sell.fee)) - f.exec) > 0.3) return 'the prices didn\u2019t add up on our final check, so we\u2019re not showing a trade.';
     return '';
+  }
+  function liq(g) {   /* Dec 19 (James): liquidity up front: how much can really be traded at a gap, from the order books */
+    var f = g.fill; if (!f) return '';
+    var u = f.usd || 0, k = u >= 1000 ? '$' + (u / 1000).toFixed(1) + 'K' : '$' + Math.round(u);
+    return '<span class="gp-liq ' + (u >= 500 ? 'ok' : u >= 100 ? 'mid' : 'thin') + '" title="How much you could put in at real buy and sell prices while the gap still pays after fees">' + (u ? k + ' FILLABLE' : 'NOT FILLABLE') + '</span>';
   }
   function tkFill(g) { var a = g.fill_alpha; return a && a.usd && a.buy && a.sell ? a : g.fill; }
   function tkNote(g) {
@@ -425,6 +437,7 @@
     var f = tkFill(g); if (!f || !f.usd || !f.buy || !f.sell) return '';
     var held = tkHeld(f);
     if (held) return '<div class="tk-held">TRADE TICKET HELD BACK <span>' + held + '</span></div>';
+    var thin = f.usd < 100;
     var cost = 100 - f.exec, pct = f.exec / cost * 100;
     var t = new Date(f.t * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     var lad = f.ladder || [], top = lad.length ? lad[0][1] : f.exec;
@@ -434,7 +447,7 @@
         Math.max(4, Math.round(f.avg / Math.max(top, 0.1) * 90)) + 'px"></i></td></tr>' : '') +
       '<tr><td>above ' + money(f.usd) + '</td><td class="x">gone</td><td style="color:var(--muted)">gap under 1¢ after fees</td></tr>';
     var link = function (s) { var u = (g.urls || {})[s]; return u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener">open ↗</a>' : ''; };
-    return '<details class="tk" id="tk-' + gkey(g) + '"><summary><b>TRADE TICKET</b><span>Step by step: which side on which site, what it costs, how far the gap holds as you size up</span></summary><div class="tk-b">' + tkNote(g) +
+    return '<details class="tk" id="tk-' + gkey(g) + '"><summary><b>TRADE TICKET</b>' + (thin ? '<em class="tk-thin">THIN: ABOUT $' + Math.round(f.usd) + ' FILLABLE</em>' : '') + '<span>Step by step: which side on which site, what it costs, how far the gap holds as you size up</span></summary><div class="tk-b">' + tkNote(g) +
       '<div class="tk-s"><b class="n">STEP 1</b><div>Buy <span class="y">YES</span> on <b>' + esc(NM[f.buy.site]) + '</b> at ' + f.buy.yes.toFixed(1) + '¢' +
         (f.buy.fee >= 0.05 ? ' + ' + f.buy.fee.toFixed(1) + '¢ fee' : ' (no fee)') + link(f.buy.site) + '</div>' +
       '<b class="n">STEP 2</b><div>Buy <span class="no">NO</span> on <b>' + esc(NM[f.sell.site]) + '</b> at ' + f.sell.no.toFixed(1) + '¢' +
@@ -488,7 +501,8 @@
         : t.settled + ' settled so far; this shows after 10 (read from the last prices before the close, not the sites\' official results).') + '</p>'; }
   /* Dec 19 (James): "I trade on" picker. Each gap carries every site pair (gaps.json "pairs", fills in "pair_fills");
      a visitor sees only gaps between sites they picked, at the best pair among them. All three = the board as it was. */
-  var ALLS = ['polymarket', 'kalshi', 'alpha'], SEL = ALLS.slice();
+  var ALLS = ['polymarket', 'kalshi', 'alpha'], SEL = ALLS.slice(), THIN = false;
+  try { THIN = localStorage.getItem('aid_thin') === '1'; } catch (e) {}
   try { var sv = JSON.parse(localStorage.getItem('aid_sites') || 'null'); if (Array.isArray(sv) && sv.length) SEL = ALLS.filter(function (x) { return sv.indexOf(x) >= 0; }); } catch (e) {}
   function viewOf(g) {
     var on = function (x) { return SEL.indexOf(x) >= 0; }, pf = g.pair_fills || {};
@@ -515,14 +529,16 @@
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (D) {
     var d = Object.assign({}, D);
     var pick = document.getElementById('gs-pick');
-    function paint() { [].forEach.call(pick.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
+    function paint() { pick.querySelector('[data-thin]').setAttribute('aria-pressed', THIN ? 'true' : 'false');
+      [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
     function build() {
-      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean);
+      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return !THIN || (g.fill && g.fill.usd >= 100); });
       if (SEL.length < 3) d.gaps.sort(function (a, c) { return c.net - a.net; });
     }
     paint(); build();
     pick.addEventListener('click', function (e) {
       var x = e.target.closest('button'); if (!x) return;
+      if (x.hasAttribute('data-thin')) { THIN = !THIN; try { localStorage.setItem('aid_thin', THIN ? '1' : ''); } catch (e4) {} paint(); build(); render(); return; }
       var s0 = x.getAttribute('data-s'), k = SEL.indexOf(s0);
       if (k >= 0) SEL.splice(k, 1); else SEL.push(s0);
       SEL = ALLS.filter(function (z) { return SEL.indexOf(z) >= 0; });
@@ -563,7 +579,7 @@
       }).join('');
       return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + (g.alt ? ' alt' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
         '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + ageTag(g) + '</div></div>' +
-        '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
+        '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + liq(g) + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
         '<div class="gp-px">' + px + '</div>' + ticket(g, i) +
         finePrint(g) + fillLine(g) + '<div class="gp-math">' + feeMath(g) + ' · lowest on ' +
         esc(g.low.name) + ', highest on ' + esc(g.high.name) +

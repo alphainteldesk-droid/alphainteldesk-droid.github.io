@@ -159,10 +159,12 @@ def check_ticket(f, g, buy, sell):
     """Dec 19 (James): no trade idea goes out unless its numbers add up. Sets f["ok"] (True/False) and f["why"].
     1. both books read, prices between 1 and 99 cents;
     2. the ticket adds up: YES + fee + NO + fee + gap = 100 cents (within 0.2);
-    3. the book prices sit near the prices we list (within 10 cents), so a wrong or stale book can't slip through;
+    3. the book prices sit near the prices we list (within 5 cents; Dec 19 data: the worst real case was 4.5), so a
+       wrong or stale book can't slip through, and the book's gap can't beat the listed gap by more than 3 cents;
     4. the ladder never claims more than the best price, and shrinks (or holds) as size grows;
     5. sizes and profit are not negative."""
     why = None
+    mid = next((p["net"] for p in g.get("pairs") or [] if p["buy"] == buy and p["sell"] == sell), g.get("net") if (buy, sell) == ((g.get("low") or {}).get("site"), (g.get("high") or {}).get("site")) else None)
     try:
         b, s_ = f.get("buy"), f.get("sell")
         pr = g.get("prices") or {}
@@ -170,12 +172,14 @@ def check_ticket(f, g, buy, sell):
             why = "book missing"
         elif not (1 <= b["yes"] <= 99 and 1 <= s_["no"] <= 99):
             why = "price out of range"
-        elif abs(b["yes"] + b["fee"] + s_["no"] + s_["fee"] + f["exec"] - 100) > 0.2:
+        elif abs(b["yes"] + b["fee"] + s_["no"] + s_["fee"] + f["exec"] - 100) > 0.15:   # rounding alone is under 0.12
             why = "does not add up: %s + %s + %s + %s + %s" % (b["yes"], b["fee"], s_["no"], s_["fee"], f["exec"])
-        elif pr.get(buy) is not None and abs(b["yes"] - pr[buy]) > 10:
+        elif pr.get(buy) is not None and abs(b["yes"] - pr[buy]) > 5:
             why = "%s book %s vs listed %s" % (buy, b["yes"], pr[buy])
-        elif pr.get(sell) is not None and abs((100 - s_["no"]) - pr[sell]) > 10:
+        elif pr.get(sell) is not None and abs((100 - s_["no"]) - pr[sell]) > 5:
             why = "%s book %s vs listed %s" % (sell, 100 - s_["no"], pr[sell])
+        elif mid is not None and f["exec"] > mid + 3:
+            why = "book gap %s beats listed gap %s by over 3c" % (f["exec"], mid)
         elif (f.get("usd") or 0) < 0 or (f.get("profit") or 0) < 0:
             why = "negative size"
         else:
