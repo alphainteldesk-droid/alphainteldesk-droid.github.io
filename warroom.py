@@ -298,6 +298,34 @@ for h in HOTSPOTS:
         kinds[k] = kinds.get(k, 0) + 1
     flights[h["id"]] = {"n": len(near), "notable": kinds, "w": w}
 
+# ---------------------------------------------------------------- 1a. planes on station (Dec 19, 2026, James)
+# Tankers, spy planes, AWACS and big drones that STAY near an area (seen inside its boxes on 3+ updates spanning 40+ min
+# within 2 h) are flying an orbit: refuelling tracks, surveillance racetracks, the set-up for a strike package. One pass
+# is just transit. Kept per aircraft for 3 h (no identities published, only counts and types).
+STATION = {"tanker", "spy plane", "AWACS", "drone", "command plane", "sub hunter"}
+lo_ = hist.setdefault("loiter", {})
+for a in ac:
+    kind = NOTABLE.get(a.get("t"))
+    if kind not in STATION:
+        continue
+    for h in HOTSPOTS:
+        if any(b[0] <= a["lat"] <= b[1] and b[2] <= a["lon"] <= b[3] for b in h["boxes"]):
+            lo_.setdefault(a.get("hex") or "?", []).append([round(NOW), h["id"], kind])
+            break
+hist["loiter"] = lo_ = {k: [p for p in v if NOW - p[0] < 3 * 3600] for k, v in lo_.items() if any(NOW - p[0] < 3 * 3600 for p in v)}
+station = {h["id"]: {} for h in HOTSPOTS}
+for k, v in lo_.items():
+    by = {}
+    for t, area, kind in v:
+        if NOW - t <= 2 * 3600:
+            by.setdefault(area, []).append((t, kind))
+    for area, pts in by.items():
+        ts_ = sorted({t for t, _ in pts})
+        if area in station and len(ts_) >= 3 and ts_[-1] - ts_[0] >= 40 * 60 and NOW - ts_[-1] <= 45 * 60:
+            kind = pts[-1][1]
+            station[area][kind] = station[area].get(kind, 0) + 1
+print("WR planes on station:", {k: v for k, v in station.items() if v})
+
 # ---------------------------------------------------------------- 1b. airspace (Dec 12, 2026, James)
 # ALL planes (airliners too) broadcasting inside a country's outline, vs what's normal there at this time of day.
 # Airliners leave a sky before strikes (Iran closed its airspace in June 2025; Polymarket runs "Iran full airspace
@@ -477,7 +505,10 @@ def alpha_traded(m):
 PEACE = re.compile(r"(?i)\b(cease-?fire|truce|peace|deal|agreement|accord|talks|summit|normali[sz]\w*|return\w* to normal|re-?open\w*|"
                    r"end(?:s|ed)? (?:of|to) (?:the )?(?:\w+ )?(?:war|blockade|conflict|fighting|hostilities|siege|occupation|invasion)|"
                    r"(?:war|conflict|fighting|hostilities)\b[^?]{0,25}\bends?|lift\w*|withdraw\w*|release\w*|recogni[sz]\w*|continues?|"
-                   r"agree\w*|disarm\w*)\b")
+                   r"agree\w*|disarm\w*|"
+                   # Dec 19 (James, recalibration): a prisoner exchange or a diplomatic meeting rising is a step toward calm.
+                   # 11 Dec 13-19 Ukraine "toward conflict" readings were "Russia x Ukraine prisoner exchange" up 36-38c.
+                   r"prisoners?|exchange\w*|swap\w*|diplomat\w*|meet\w*|negotiat\w*|de-?escalat\w*|humanitarian)\b")
 NO_DIRECTION = re.compile(r"(?i)\bvisit\w*\b")          # a leader's trip: no escalation direction
 
 
@@ -494,7 +525,8 @@ def escalation(r):
 # of government will Israel form?" were the Levant's top "moves toward conflict" Dec 8-12.
 NOT_CONFLICT = re.compile(r"(?i)\b(elections?|elected|government formed|form(?:s|ing)? (?:a|the|next) government|coalition|"
                           r"out (?:by|as|of office)|resign\w*|step(?:s)? down|leave office|ousted|impeach\w*|kind of government|"
-                          r"nominee|primary|knesset|polls?|vote share|seats)\b")
+                          r"nominee|primary|knesset|polls?|vote share|seats|"
+                          r"leader\b[^?]{0,20}\bend of|next leader|who will lead|head of state)\b")   # Dec 19: "Venezuela leader end of 2026?"
 
 
 def alpha_prices(m):
@@ -851,6 +883,15 @@ try:
     xs, xs_state = XS.run(HOTSPOTS, prev, get, NOW, SLOW, remember, normal, unusual, hist["obs"])
 except Exception as _e:
     print("  XS failed:", str(_e)[:120]); xs, xs_state = {}, prev.get("xs_state") or {}
+for h in HOTSPOTS:                                          # Dec 19: planes on station (section 1a)
+    i = h["id"]
+    n_ = sum(station[i].values())
+    base = normal(i + ":station", 24)
+    remember(i + ":station", n_)
+    u = unusual(n_, base, floor=2.0) if base is not None else None   # floor 2 like flights: 1 plane where there are usually none adds a little, 2+ = clearly up
+    kinds_ = ", ".join("%d %s%s" % (v, k, "s" if v > 1 else "") for k, v in sorted(station[i].items(), key=lambda kv: -kv[1]))
+    xs.setdefault(i, {})["station"] = {"v": n_, "u": u, "url": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"]),
+        "t": ("Planes holding on station nearby for 40+ min: " + kinds_) if n_ else "No tankers or spy planes holding on station nearby"}
 print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in xs.items() if r})
 
 hot = []
@@ -911,7 +952,7 @@ for h in HOTSPOTS:
         parts[k], us[k] = round(100 * v["u"]), v["u"]
         if v["u"] >= 0.3:
             wt[k] = WEIGHTS.get(k, 1)
-    if any(k in wt for k in ("fires", "advisory", "netout", "wiki")):
+    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station")):
         score = max(score, round(sum(parts[k] * wt[k] for k in wt) / sum(wt.values())))
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
@@ -966,12 +1007,16 @@ for h in HOTSPOTS:
     if "oil" in c:
         why.append({"k": "oil", "t": "Oil %+.1f%% today (Brent $%s)" % (oilchg, qv("brent"))})
     if lift_fear:
-        why.append({"k": "fear", "t": "Fear gauge %d/100 (VIX %s, gold %+.1f%%): +%d" % (macro["fear"], vix, qv("gold", "change") or 0, lift_fear)})
+        why.append({"k": "fear", "t": "Fear gauge %d/100 (VIX %s, gold %+.1f%%%s): +%d" % (macro["fear"], vix, qv("gold", "change") or 0,
+                    (", gasoline futures %+.1f¢ in 5 days" % macro["gasoline"]["chg5d"]) if macro.get("gasoline") else "", lift_fear)})
     for r in dates[i][:2]:
         when = "today" if r["days"] == 0 else ("in %d day%s" % (r["days"], "s" * (r["days"] != 1)) if r["days"] > 0 else "%d day%s ago" % (-r["days"], "s" * (r["days"] != -1)))
         why.append({"k": "date", "t": {"anniversary": "Anniversary: ", "scheduled": "Scheduled: ", "black swan": "Black swan on this date: "}[r["kind"]] + "%s, %s" % (r["what"], when)})
     # Nov 27 (James): escalation must be earned. Signals "clearly up" = at least half-way to 3x their own normal.
-    strong = sorted([k for k, u in us.items() if u >= 0.5 and k != "oil" and not (k == "airspace" and learn)], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
+    strong = sorted([k for k, u in us.items() if u >= 0.5 and k != "oil" and not (k == "airspace" and learn)
+                     # Dec 19 (James, recalibration): Dec 13-19, 10-18% of all readings had flights "clearly up" with no news behind
+                     # them (most of the flight agreements). An unbacked spike still adds heat (at half) but can't be one of the 2/3.
+                     and not (k == "flights" and "half" in str(flights[i].get("check")))], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
     raw_score, gate = score, None
     if len(strong) < 3 and score >= 75:
         score, gate = 74, "HOT needs 3 signals clearly above normal"
@@ -995,7 +1040,7 @@ for h in HOTSPOTS:
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
-    names = {"flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
+    names = {"station": "planes on station", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
     if gate and shown == raw:
         why.append({"k": "gate", "t": "Held below %s: %s (now: %s)" % ("HOT" if "HOT" in gate else "ELEVATED", gate,
                     ", ".join(names[k] for k in strong) or "none")})
@@ -1029,14 +1074,24 @@ for h_ in hot:
     def ago(hours, s_=s_):                           # the score about `hours` ago (the newest reading at least that old, within 12 h of it)
         old = [(t, v) for t, v in s_ if NOW - t >= hours * 3600]
         return old[-1][1] if old and NOW - old[-1][0] < (hours + 12) * 3600 else None
-    d1, d7 = ago(24), ago(24 * 6.5)
+    d1, d7, d6h = ago(24), ago(24 * 6.5), ago(6)
     day = {}
     for t, v in s_:
         if NOW - t <= 7 * 86400:
             day.setdefault(int((NOW - t) // 86400), []).append(v)   # each day's average, oldest day first
     h_["trend"] = {"d1": None if d1 is None else h_["score"] - d1, "d7": None if d7 is None else h_["score"] - d7,
+                   "h6": None if d6h is None else h_["score"] - d6h,      # Dec 19 (James): "heating in the last 6 h" before the day catches up
                    "spark": [round(sum(day[k]) / len(day[k])) for k in sorted(day, reverse=True)], "since": int(min(t for t, v in s_))}
-print("WR trend:", [(h_["id"], h_["trend"]["d1"], h_["trend"]["d7"]) for h_ in hot])
+print("WR trend:", [(h_["id"], h_["trend"]["h6"], h_["trend"]["d1"], h_["trend"]["d7"]) for h_ in hot])
+# Dec 19 (James): context, not scored. ISW's daily assessments (free to read) for the areas it covers.
+ISW = {"ukraine": ("Russia & Ukraine", "https://understandingwar.org/analysis/russia-ukraine/"),
+       "levant": ("Middle East", "https://understandingwar.org/analysis/middle-east/"),
+       "gulf": ("Middle East (Iran Update)", "https://understandingwar.org/analysis/middle-east/"),
+       "redsea": ("Middle East", "https://understandingwar.org/analysis/middle-east/"),
+       "taiwan": ("China & Taiwan", "https://understandingwar.org/analysis/china-taiwan/")}
+for h_ in hot:
+    if h_["id"] in ISW:
+        h_["context"] = {"name": "Institute for the Study of War: " + ISW[h_["id"]][0], "url": ISW[h_["id"]][1]}
 
 # ---------------------------------------------------------------- 9. emerging dots: signals converging outside the hotspots
 def in_hotspot(lat, lon):
@@ -1108,7 +1163,7 @@ out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
        "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state, "xs_state": xs_state,
-       "sources": "Military aircraft: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
+       "sources": "Military aircraft and planes on station: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))

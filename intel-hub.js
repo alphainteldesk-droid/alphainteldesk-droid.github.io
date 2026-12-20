@@ -3,7 +3,7 @@
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var COL = { HOT: '#ff3b3b', ELEVATED: '#ff8a3d', ACTIVE: '#ffb347', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers' };   // Dec 17: last 4 = confirming signals
+  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
   var box = document.getElementById('warroom'); if (!box) return;
@@ -91,18 +91,19 @@
     /* Dec 1 (James): one plain-English line under every bar: what it measures, for THIS area */
     var nr = nw.day != null && nw.normal ? (nw.day + 5) / (nw.normal + 5) : null, ow = h.oil_w, ch = (h.choke || []).map(function (x) { return 'the ' + x; }).join(' and ') || 'the nearby shipping lanes';
     var EX = {
-      flights: 'Military planes broadcasting their position over this area (3 open flight-tracking feeds), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
+      flights: 'Military planes broadcasting their position over this area (2 open flight-tracking feeds, adsb.lol and adsb.fi), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
       news: 'Conflict events (fighting, attacks, protests, threats) that news outlets worldwide reported in this area in the last 24 hours, counted by the GDELT Project. One article can log several events, so this is not a count of stories.' +
         (nr != null ? ' Today: ' + (nr >= 1.3 ? nr.toFixed(1) + '× a normal day here.' : nr > 0.77 ? 'about a normal day here.' : 'below a normal day here.') : ''),
       trends: 'Google trending searches in the countries involved (plus the US and UK) that are about conflict in this area. People searching is often an early sign something is happening.',
       radar: 'How many of our latest Conflict Radar headlines are about this area' + (h.radar_n != null ? ' (' + h.radar_n + ' now)' : '') + ', compared with how many it usually gets.',
-      markets: 'The biggest price move toward conflict in the last 24 hours on a prediction market about this area (a war market rising, or a ceasefire market falling). Moves toward calm are shown but add no heat. Traders often react before the news does.',
+      markets: 'The biggest price move toward conflict in the last 24 hours on a prediction market about this area (a war market rising, or a ceasefire, talks or prisoner-exchange market falling). Moves toward calm are shown but add no heat. Traders often react before the news does.',
       airspace: 'How far the number of planes (airliners included) over ' + (h.sky ? h.sky.name : 'this country') + ' is below normal for this time of day (open ADS-B data). Airlines leave a sky before strikes, so an emptying sky is a warning sign.' +
         (h.sky && h.sky.learning ? ' New: still learning what normal looks like, so it is shown but not counted in the score yet.' : ''),
       ships: 'How far ship traffic through ' + ch + ' is below its normal level (IMF PortWatch). Ships staying away is a sign of danger.',
       fires: 'Fires and heat flashes seen by NASA satellites in this area in the last 24 hours, against its normal. Strikes and burning depots show up as heat; gas flares and farm fires are there every day, so only a jump counts. Adds heat only when it is clearly up.',
       advisory: 'The US State Department raising its travel advisory for a country here in the last week, or pulling embassy staff out. Adds heat only when it happens; a long-standing Level 4 adds nothing.',
       netout: 'Internet outages in the area\u2019s countries in the last 24 hours (IODA, Georgia Tech), against normal. Shutdowns often come right before a crackdown or an offensive. Adds heat only when clearly up.',
+      station: 'Tankers, spy planes, AWACS and big drones holding near this area for 40 minutes or more (open ADS-B data), against its normal. Planes that stay on station fly refuelling and surveillance orbits, often the set-up for strikes; one passing through doesn\u2019t count. Adds heat only when clearly up.',
       wiki: 'How many people read Wikipedia\u2019s main articles on this area yesterday, against the 4 weeks before. A crowd rushing to read up is a sign something is happening. Adds heat only when clearly up.',
       oil: 'How much the oil price rose today. ' + (ow >= 1 ? 'Counts in full here: this area matters for oil supply.' : ow ? 'Counts ' + Math.round(ow * 100) + '% here: this area has some effect on oil supply.' : '') + ' A fall counts as calm.' };
     var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };
@@ -120,9 +121,10 @@
     d.innerHTML = '<button class="wr-x" aria-label="Close">&times;</button><div class="wr-dh"><b style="background:' + c + '">' + h.score + '</b><div><div class="wr-n">' + E(h.name) +
       ' <span style="color:' + c + '">' + h.level + '</span></div><div class="wr-w">' + (h.level === 'EMERGING' ? 'New dot: two or more signals are pointing here.' : 'Score out of 100, from the signals below.') + '</div></div></div>' +
       ((h.trend || {}).spark && h.trend.spark.length ? '<p class="lb">LAST 7 DAYS (DAILY AVERAGE, THEN NOW)</p><div class="wr-trd">' + trLine(h, 300, 40) + '<span>' +
-        (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
+        (h.trend.h6 != null ? '6h: <b>' + (h.trend.h6 > 0 ? '+' : '') + h.trend.h6 + '</b> &middot; ' : '') + (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
       '<p class="lb">WHAT GOES INTO THE SCORE</p><p class="wr-w" style="text-align:center">Each bar rates one signal from 0 to 100 by how unusual it is for this area. They are ratings, not counts.</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
-      '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h);
+      '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h) +
+      (h.context ? '<p class="lb">CONTEXT (NOT IN THE SCORE)</p><p class="wr-w"><a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ': daily assessments &rarr;</a></p>' : '');   /* Dec 19 (James) */
     d.hidden = false; d.scrollTop = 0;
   }
   box.addEventListener('click', function (e) {
@@ -145,7 +147,7 @@
     var lastAt = [-99, -99];   // stack a label one row up when two scores sit close together
     document.getElementById('wr-sc-b').innerHTML = top.slice().sort(function (a, b) { return a.score - b.score; }).map(function (h) {   // where the 3 hottest sit on the 0-100 scale
       var r = h.score - lastAt[0] >= 14 ? 0 : h.score - lastAt[1] >= 14 ? 1 : 0; lastAt[r] = h.score;
-      return '<i style="left:' + Math.min(100, h.score) + '%;--r:' + r + '" title="' + E(h.name + ': ' + h.score) + '"><em>' + E(h.name.replace(/^the\s+/i, '').split(/[ ,&]/)[0]) + ' ' + h.score + '</em></i>'; }).join('');
+      return '<i style="left:' + Math.min(100, h.score) + '%;--r:' + r + '" title="' + E(h.name + ': ' + h.score) + '"><em>' + E(h.name.replace(/^the\s+/i, '').split(/,| &/)[0]) + ' ' + h.score + '</em></i>'; }).join('');
     document.getElementById('wr-top').innerHTML = top.map(function (h) {
       var c = COL[h.level] || COL.CALM;
       return '<div class="wr-r" data-h="' + E(h.id) + '" role="button" tabindex="0"><b style="background:' + c + '">' + h.score + '</b><div style="min-width:0"><div class="wr-n">' + E(h.name) +

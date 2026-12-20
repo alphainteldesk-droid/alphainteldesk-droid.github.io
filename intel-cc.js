@@ -4,7 +4,7 @@
   var root = document.getElementById('heat-map'); if (!root) return;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var COL = { HOT: '#ff3b3b', ELEVATED: '#ff8a3d', ACTIVE: '#ffb347', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers' };
+  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
   var ALL = [], SEL = null;
@@ -24,12 +24,14 @@
     var hs = w.hotspots || [], top = hs.slice().sort(function (a, b) { return b.score - a.score; })[0] || {};
     var avg = hs.length ? Math.round(hs.reduce(function (s, h) { return s + h.score; }, 0) / hs.length) : 0;
     var up = hs.filter(function (h) { return ((h.trend || {}).d1 || 0) >= 3; }), hot = hs.filter(function (h) { return h.level !== 'CALM'; });
+    var now6 = hs.filter(function (h) { return ((h.trend || {}).h6 || 0) >= 5; });   /* Dec 19 (James): spiking in the last 6 hours */
     var m = w.macro || {}, fear = m.fear != null ? m.fear : '–', vix = (m.vix || {}).price;
     var mk = hs.reduce(function (s, h) { var x = h.markets || {}; return s + (x.alpha || []).length + (x.other || []).length; }, 0);
     var t = [
       ['WORLD HEAT', avg + '<small>/100</small>', 'Average of the ' + hs.length + ' areas we watch', COL.CALM],
       ['HOTTEST AREA', top.score != null ? top.score + ' <small>' + E(top.name) + '</small>' : '–', top.level ? top.level + (hot.length > 1 ? ' · ' + hot.length + ' areas above calm' : '') : '', top.level ? col(top) : COL.CALM],
-      ['HEATING UP (24H)', up.length + '<small> area' + (up.length === 1 ? '' : 's') + '</small>', up.length ? up.map(function (h) { return E(h.name.split(/[ ,&]/)[0]) + ' ' + sgn(h.trend.d1); }).join(' · ') : 'No area up 3+ points', up.length ? COL.HOT : COL.CALM],
+      ['HEATING UP (24H)', up.length + '<small> area' + (up.length === 1 ? '' : 's') + '</small>', (up.length ? up.map(function (h) { return E(h.name.split(/,| &/)[0]) + ' ' + sgn(h.trend.d1); }).join(' · ') : 'No area up 3+ points') +
+        (now6.length ? '<br>Spiking now (6h): ' + now6.map(function (h) { return E(h.name.split(/,| &/)[0]) + ' ' + sgn(h.trend.h6); }).join(' · ') : ''), (up.length || now6.length) ? COL.HOT : COL.CALM],
       ['FEAR GAUGE', fear + '<small>/100</small>', vix ? 'VIX ' + vix.toFixed(1) + ' · ' + mk + ' markets tied to these areas' : mk + ' markets tied to these areas', fear >= 50 ? COL.ELEVATED : COL.ACTIVE]];
     document.getElementById('cc-tiles').innerHTML = t.map(function (x) {
       return '<div class="cc-tile" style="--c:' + x[3] + '"><small>' + x[0] + '</small><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
@@ -62,11 +64,12 @@
       return '<a class="cc-mk" href="' + E(r.url) + '" target="_blank" rel="noopener"><span class="s ' + E(r.site) + '">' + (SITE[r.site] || '') + '</span><b>' + E(r.title) + '</b><em>' + pr + '</em></a>'; }).join('');
     d.style.setProperty('--c', c);
     d.innerHTML = '<div class="cc-bh"><div><small>AREA BRIEF</small><h3>' + E(h.name) + '</h3><span class="cc-lv">' + h.level + '</span></div>' +
-      '<div class="cc-sc"><b>' + h.score + '</b><small>/100</small>' + chg(tr.d1, '24h') + chg(tr.d7, '7d') + '</div></div>' +
+      '<div class="cc-sc"><b>' + h.score + '</b><small>/100</small>' + chg(tr.h6, '6h') + chg(tr.d1, '24h') + chg(tr.d7, '7d') + '</div></div>' +
       (tr.spark && tr.spark.length ? '<div class="cc-trd"><small>LAST 7 DAYS, THEN NOW</small>' + spark(h, 300, 42) + '</div>' : '') +
       '<p class="cc-lb">WHAT\u2019S DRIVING THE SCORE <small>each signal rated 0\u2013100 by how unusual it is here</small></p><div class="cc-bars">' + bars + '</div>' +
       (why ? '<p class="cc-why"><b>Latest:</b> ' + E(why.t) + '</p>' : '') +
       '<p class="cc-lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="cc-why">No open markets matched yet.</p>') +
+      (h.context ? '<p class="cc-why"><b>Context:</b> <a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ' daily assessments &rarr;</a> <small>(not in the score)</small></p>' : '') +   /* Dec 19 (James) */
       '<button class="cc-more" data-full="' + E(h.id) + '">All evidence, local press and markets &rarr;</button>';
   }
   function pick(id) { SEL = id; map(); list(); brief(); }
