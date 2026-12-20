@@ -152,6 +152,10 @@
   .ctl { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:14px 0 6px; }
   .ctl .lbl { font:600 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); margin-right:2px; }
   .ctl .chips { margin:0; }
+  /* Dec 19 (James): SETTLES WITHIN and SORT match the I TRADE ON buttons: gray when off, light blue when on, thicker border */
+  .ctl .chips .chip { font:700 .82rem/1.2 "Space Grotesk",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none; padding:5px 11px !important; border-radius:6px !important; border:2px solid rgba(143,163,184,.7) !important; background:none !important; color:var(--muted) !important; box-shadow:none !important; }
+  .ctl .chips .chip.on { color:#071522 !important; background:#3fdbe6 !important; border-color:#3fdbe6 !important; }
+  .ctl .chips .chip:not(.on):hover { color:var(--text) !important; border-color:#3fdbe6 !important; background:none !important; }
   .xt { width:100%; border-collapse:collapse; margin-top:10px; font-size:.92rem; }
   .xt th { text-align:right; font:600 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
   .xt th:first-child, .xt td:first-child { text-align:left; }
