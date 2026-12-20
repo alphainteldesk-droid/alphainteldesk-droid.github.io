@@ -107,6 +107,34 @@ def fine_grade(row, lo, hi):
     return grade, fine
 
 
+CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the Sun/Wed check redoes it
+
+
+def mark_checked(gaps_list):
+    """Dec 20 (James): gaps whose rules a person/Claude read on both sites and found the same question get
+    g["checked"] = "YYYY-MM-DD". verified_pairs.json: {"<title>|<outcome>": {"date", "sites": [..], "note"}}, written by the
+    twice-weekly Gap Scanner check. A check covers only the sites it read, and runs out after CHECK_DAYS."""
+    try:
+        ver = json.load(open("verified_pairs.json")).get("pairs", {})
+    except Exception:
+        return
+    for x in gaps_list:
+        v = ver.get(x["title"] + "|" + x["outcome"])
+        if v and v.get("result") == "different":
+            x["rules_differ"] = v.get("note") or "rules read: different questions"
+            continue
+        if not v or v.get("result") != "same":
+            continue
+        try:
+            age = (n - datetime.strptime(v["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
+        except Exception:
+            continue
+        sites = {(x.get("low") or {}).get("site"), (x.get("high") or {}).get("site")}
+        if age <= CHECK_DAYS and sites <= set(v.get("sites") or []):
+            x["checked"] = v["date"]
+            x["checked_sites"] = sorted(v["sites"])
+
+
 def fair_price(row, ps):
     """Fair price estimate (Nov 10): each site's price weighted by dollars traded there.
     Kalshi volume is in contracts, so it's converted at that price. Deep markets count more."""
@@ -557,7 +585,16 @@ def main():
     def top_ok(x):
         fl = x.get("fill")
         return not fl or (fl.get("usd") or 0) >= MIN_TOP_FILL
-    al = [x for x in g if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
+    mark_checked(g)
+    for x in [x for x in g if x.get("rules_differ")]:   # Dec 20: a pair the rules check found to be two different questions
+        print("Gaps: removed %s / %s: %s" % (x["title"][:40], x["outcome"][:20], x["rules_differ"]))
+        g.remove(x)
+    if any(x.get("checked") for x in g if top_ok(x)):
+        top_pool = [x for x in g if x.get("checked")]  # Dec 20 (James): the homepage card only shows a gap whose rules were
+    else:                                              # read on both sites (verified_pairs.json); none on the board = old pick
+        top_pool = g
+        print("Gaps: no rules-checked gap on the board; top card falls back to the best unchecked gap")
+    al = [x for x in top_pool if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
           and x.get("net", 0) >= ALPHA_RESERVED_MIN and top_ok(x)
           and n.timestamp() - (last.get(x["urls"].get("alpha"), {}).get("last") or 0) <= 24 * 3600]
     if al:
@@ -565,7 +602,7 @@ def main():
         print("Gaps: top gap = Alpha Arcade gap %s / %s, %.1fc after fees, %.1fc at real prices" % (
             top["title"][:40], top["outcome"][:20], top["net"], real_gap(top)))
     else:
-        ok = [x for x in g if top_ok(x)]
+        ok = [x for x in top_pool if top_ok(x)]
         top = max(ok, key=real_gap) if ok else (g[0] if g else None)
         print("Gaps: no tradeable Alpha Arcade gap at %.0fc+ after fees; top gap = %s, %.1fc at real prices" % (
             ALPHA_RESERVED_MIN, (top or {}).get("title", "-")[:40], real_gap(top) if top else 0))

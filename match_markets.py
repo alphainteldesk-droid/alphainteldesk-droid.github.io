@@ -1079,9 +1079,10 @@ def score(a, e, alt_ok=False):
     if fp["src"] == "differ":
         flags.append("resolution sources differ (%s)" % ", ".join(fp["srcs"][:4]))
     s = min(100, round(s))
-    if bool(ANNOUNCE.search(a["title"])) != bool(ANNOUNCE.search(e["title"])):
-        flags.append("one site settles on an announcement, the other on the event itself")
-        s = min(s, 89)                                 # Dec 20 (James): "OpenAI IPO by" vs Kalshi "When will OpenAI
+    for trap, why in STAGE_TRAPS:
+        if bool(trap(a["title"])) != bool(trap(e["title"])):
+            flags.append(why)
+            s = min(s, 89)                             # Dec 20 (James): "OpenAI IPO by" vs Kalshi "When will OpenAI
                                                        # officially announce an IPO?" sat as a SAME 100 top gap for 4 days
                                                        # (16-32c): an announcement comes first, so Kalshi is always higher.
                                                        # Capped at SIMILAR: badge shown, never in the gap math
@@ -1089,6 +1090,14 @@ def score(a, e, alt_ok=False):
 
 
 ANNOUNCE = re.compile(r"(?i)\bannounc")
+_NOMINATED = re.compile(r"(?i)\bnominat")
+_CONFIRMED = re.compile(r"(?i)\bconfirm")
+# Dec 20 (James): automatic wording check. Each trap is a step that comes BEFORE the event (announced, nominated) or a
+# different finish line; a pair where only one title names that step is two different questions.
+STAGE_TRAPS = [
+    (ANNOUNCE.search, "one site settles on an announcement, the other on the event itself"),
+    (lambda t: _NOMINATED.search(t) and not _CONFIRMED.search(t), "one site settles on a nomination, the other on a confirmation"),
+]
 
 
 def name_answer(a_title, e):

@@ -1199,7 +1199,9 @@
       return '<span class="' + (v == null ? 'off' : '') + '"><i style="color:' + C[k] + '">' + N[k] + '</i><b>' + (v == null ? '—' : Math.round(v * 10) / 10 + '¢') +
         '</b><small>' + (v == null ? 'not listed' : lo ? 'cheapest' : hi ? 'highest' : '') + '</small></span>'; }).join('');
     document.getElementById('hx-net').textContent = g.net.toFixed(1) + '¢';
-    document.getElementById('hx-gr').textContent = g.grade ? 'Rules graded ' + g.grade : '';
+    var md = /^(\d{4})-(\d\d)-(\d\d)$/.exec(g.checked || '');   /* Dec 20 (James): only a gap whose rules we read on both sites leads the card */
+    document.getElementById('hx-gr').textContent = (g.grade ? 'Rules graded ' + g.grade : '') +
+      (md ? (g.grade ? ' · ' : '') + '✓ Rules checked ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
