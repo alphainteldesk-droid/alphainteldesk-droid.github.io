@@ -155,6 +155,43 @@ def _book_id(row, site, outcome, url):
     return tid
 
 
+def check_ticket(f, g, buy, sell):
+    """Dec 19 (James): no trade idea goes out unless its numbers add up. Sets f["ok"] (True/False) and f["why"].
+    1. both books read, prices between 1 and 99 cents;
+    2. the ticket adds up: YES + fee + NO + fee + gap = 100 cents (within 0.2);
+    3. the book prices sit near the prices we list (within 10 cents), so a wrong or stale book can't slip through;
+    4. the ladder never claims more than the best price, and shrinks (or holds) as size grows;
+    5. sizes and profit are not negative."""
+    why = None
+    try:
+        b, s_ = f.get("buy"), f.get("sell")
+        pr = g.get("prices") or {}
+        if not b or not s_ or f.get("exec") is None:
+            why = "book missing"
+        elif not (1 <= b["yes"] <= 99 and 1 <= s_["no"] <= 99):
+            why = "price out of range"
+        elif abs(b["yes"] + b["fee"] + s_["no"] + s_["fee"] + f["exec"] - 100) > 0.2:
+            why = "does not add up: %s + %s + %s + %s + %s" % (b["yes"], b["fee"], s_["no"], s_["fee"], f["exec"])
+        elif pr.get(buy) is not None and abs(b["yes"] - pr[buy]) > 10:
+            why = "%s book %s vs listed %s" % (buy, b["yes"], pr[buy])
+        elif pr.get(sell) is not None and abs((100 - s_["no"]) - pr[sell]) > 10:
+            why = "%s book %s vs listed %s" % (sell, 100 - s_["no"], pr[sell])
+        elif (f.get("usd") or 0) < 0 or (f.get("profit") or 0) < 0:
+            why = "negative size"
+        else:
+            lad = [x[1] for x in f.get("ladder") or []]
+            if any(v > f["exec"] + 0.15 for v in lad) or any(lad[k + 1] > lad[k] + 0.15 for k in range(len(lad) - 1)):
+                why = "ladder inconsistent %s vs best %s" % (lad, f["exec"])
+            elif f.get("avg") is not None and f["avg"] > f["exec"] + 0.15:
+                why = "average above best"
+    except Exception as e:
+        why = "check error %s" % e
+    f["ok"], f["why"] = why is None, why
+    if why and f.get("usd"):
+        print("  TICKET CHECK FAILED | %s | %s>%s | %s" % (g.get("title", "")[:40], buy, sell, why))
+    return f
+
+
 def add_fillable(gaps, matches):
     """Adds g['fill'] where both books could be read. Never raises. Nov 22 (James): the TRADE TICKET.
     g['fill'] = {usd, shares, exec, avg (average gap over the whole fillable size), profit ($),
@@ -185,7 +222,7 @@ def add_fillable(gaps, matches):
             if fills:
                 prof = sum(q * n for _, n, q in fills)
                 f.update(avg=round(prof / sum(q for _, _, q in fills), 1), profit=round(prof / 100), ladder=ladder(fills))
-            g["fill"] = f
+            g["fill"] = check_ticket(f, g, lo, hi)
             done += 1
             # Dec 19 (James): fill every pair of sites on this gap (the page's "I trade on" picker shows the best pair
             # among a visitor's sites), and the Alpha Arcade ticket RULE: when Alpha is part of a gap and its book can fill
@@ -211,11 +248,11 @@ def add_fillable(gaps, matches):
                 if fl2:
                     pf2 = sum(q * n for _, n, q in fl2)
                     f2.update(avg=round(pf2 / sum(q for _, _, q in fl2), 1), profit=round(pf2 / 100), ladder=ladder(fl2))
-                pf[k] = f2
+                pf[k] = check_ticket(f2, g, b_, s_)
             g["pair_fills"] = pf
             if (g.get("prices") or {}).get("alpha") is not None and "alpha" not in (lo, hi):
                 al = [(pr_, pf.get(pr_["buy"] + ">" + pr_["sell"])) for pr_ in g.get("pairs") or [] if "alpha" in (pr_["buy"], pr_["sell"])]
-                al = [(pr_, x) for pr_, x in al if x and x.get("usd") and x.get("buy") and x.get("sell")]
+                al = [(pr_, x) for pr_, x in al if x and x.get("usd") and x.get("buy") and x.get("sell") and x.get("ok")]
                 if al:
                     pr_, x = max(al, key=lambda z: z[1].get("exec") or 0)
                     g["fill_alpha"] = dict(x, alpha_rule=True, best_pair=[lo, hi], best_net=g.get("net"))
@@ -223,4 +260,6 @@ def add_fillable(gaps, matches):
                           x.get("exec"), x.get("usd"), lo, hi, g.get("net")))
         except Exception as err:
             print("  FILL failed | %s | %s" % (g.get("title", "")[:44], err))
-    print("Fillable: order books read for %d of %d gaps" % (done, len(gaps)))
+    tk = [x for g in gaps for x in (g.get("pair_fills") or {}).values() if x.get("usd")]
+    print("Fillable: order books read for %d of %d gaps · ticket checks: %d passed, %d failed" % (done, len(gaps),
+          sum(1 for x in tk if x.get("ok")), sum(1 for x in tk if not x.get("ok"))))

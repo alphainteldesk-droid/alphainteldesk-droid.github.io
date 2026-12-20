@@ -174,6 +174,8 @@
   .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0; }
   .tk-key .kp { color:#ffb347; font-weight:700; }
   .gp.alt .gc-row { display:none; }
+  .tk-held { margin-top:10px; padding:8px 12px; border:1px dashed var(--line); border-radius:8px; font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
+  .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
   .px.off span + span { display:block; font-size:.74rem; margin-top:2px; }
   @media (max-width:640px) { .tk-row { grid-template-columns:78px 1fr 48px; gap:6px; } .tk-key { margin-left:0; } }
   .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
@@ -376,6 +378,16 @@
   /* Dec 19 (James) RULE: when Alpha Arcade is one of the gap's sites, the ticket always uses Alpha Arcade (fill_alpha from
      fillable.py pairs Alpha with the other site that leaves the bigger gap). Falls back to the widest pair only when Alpha's
      book can't fill a pair that pays after fees, and says so. */
+  /* Dec 19 (James): safeguards. No ticket unless the update job's checks passed (fillable.check_ticket: the numbers add
+     up to 100, book prices match the listed prices, the size ladder is consistent), the order books are under 90 minutes
+     old, and the page's own sum (YES + NO + fees + gap) agrees with the books to 0.3 cents. Otherwise it says why. */
+  function tkHeld(f) {
+    if (f.ok !== true) return 'the order books didn\u2019t pass our checks on the last update, so we\u2019re not showing a trade until they do.';
+    if (f.t && Date.now() / 1000 - f.t > 90 * 60) return 'the order books were last read over 90 minutes ago; we\u2019ll show it again after the next check.';
+    var r1 = function (v) { return Math.round(v * 10) / 10; };
+    if (Math.abs(100 - (r1(f.buy.yes) + r1(f.sell.no) + r1(f.buy.fee) + r1(f.sell.fee)) - f.exec) > 0.3) return 'the prices didn\u2019t add up on our final check, so we\u2019re not showing a trade.';
+    return '';
+  }
   function tkFill(g) { var a = g.fill_alpha; return a && a.usd && a.buy && a.sell ? a : g.fill; }
   function tkNote(g) {
     var a = g.fill_alpha; if (!a) return '';
@@ -411,6 +423,8 @@
   }
   function ticket(g, i) {        // Nov 22 (James): trade ticket with the size ladder. Dec 19 (James): easier to find, own share link (opens with the ticket open)
     var f = tkFill(g); if (!f || !f.usd || !f.buy || !f.sell) return '';
+    var held = tkHeld(f);
+    if (held) return '<div class="tk-held">TRADE TICKET HELD BACK <span>' + held + '</span></div>';
     var cost = 100 - f.exec, pct = f.exec / cost * 100;
     var t = new Date(f.t * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     var lad = f.ladder || [], top = lad.length ? lad[0][1] : f.exec;
@@ -491,7 +505,7 @@
     v.alt = !same;                                        // a different pair from the headline one: its 7-day chart is for that pair, so hide it
     v.fill_alpha = null;                                  // the Alpha ticket RULE, among the visitor's sites
     if (on('alpha') && b.buy !== 'alpha' && b.sell !== 'alpha') {
-      var al = ps.filter(function (p) { var f = pf[p.buy + '>' + p.sell]; return (p.buy === 'alpha' || p.sell === 'alpha') && f && f.usd && f.buy && f.sell; })
+      var al = ps.filter(function (p) { var f = pf[p.buy + '>' + p.sell]; return (p.buy === 'alpha' || p.sell === 'alpha') && f && f.usd && f.buy && f.sell && !tkHeld(f); })
         .sort(function (a, c) { return (pf[c.buy + '>' + c.sell].exec || 0) - (pf[a.buy + '>' + a.sell].exec || 0); })[0];
       if (al) v.fill_alpha = Object.assign({}, pf[al.buy + '>' + al.sell], { alpha_rule: true, best_pair: [b.buy, b.sell], best_net: b.net });
       else if (!g.pair_fills && g.fill_alpha && SEL.length === 3) v.fill_alpha = g.fill_alpha;
