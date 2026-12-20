@@ -1,4 +1,4 @@
-# Alpha Intel Desk: daily 15-second YouTube Short (Nov 15, 2026). Run by .github/workflows/daily-short.yml, which posts
+# Alpha Intel Desk: daily 15-second YouTube Short (about 20 s when it shows a trade ticket) (Nov 15, 2026). Run by .github/workflows/daily-short.yml, which posts
 # the video to the Telegram channel and puts it + the YouTube text on the "daily-short" release (fixed download link).
 # A phone-size screen recording of the real site: a mouse cursor moves to and clicks each link, captions say what
 # you're looking at, with music + click sounds. Numbers come from today's gaps.json / expiry.json.
@@ -44,6 +44,17 @@ pool = [x for x in gaps if gk(x) not in seen] or gaps
 g = sorted(pool, key=lambda x: (not x["all3"], -x["net"]))[0]           # all three sites first, then the biggest gap
 G_TITLE = label(g["title"], g["outcome"])
 GAP = ("Priced on all 3 sites · %.1f¢ gap after fees" if g["all3"] else "%.1f¢ gap after fees") % g["net"]
+# Dec 20 (James): show the gap's TRADE TICKET in the video when the page shows one. Same choice as the page's tkFill()
+# (the Alpha Arcade ticket when Alpha's book can fill a paying pair, else the normal one); the recorder also checks that
+# the page really shows it (not HELD BACK) and that its STEP prices match these numbers, else the scene is skipped.
+_fa = g.get("fill_alpha") or {}
+TK = _fa if (_fa.get("usd") and _fa.get("buy") and _fa.get("sell")) else g.get("fill")
+if not (TK and TK.get("ok") is True and (TK.get("usd") or 0) >= 25 and TK.get("buy") and TK.get("sell")):
+    TK = None
+SHOWN_TK = False
+_NM = {"polymarket": "Polymarket", "kalshi": "Kalshi", "alpha": "Alpha Arcade"}
+TK_CAP = TK and "<b>Trade ticket</b><small>YES on %s at %.1f¢<br>NO on %s at %.1f¢<br>+%.1f¢ a pair after fees</small>" % (
+    _NM[TK["buy"]["site"]], TK["buy"]["yes"], _NM[TK["sell"]["site"]], TK["sell"]["no"], TK["exec"])
 
 _ex = json.load(open(os.path.join(SITE, "expiry.json")))
 from short_crypto import is_crypto                # Dec 8 (James): no crypto on the Danger Zone, so none in the Short either
@@ -135,6 +146,7 @@ CTA_HTML = """<!doctype html><meta charset=utf-8><style>
 
 
 async def main():
+    global SHOWN_TK
     shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
     srv = subprocess.Popen(["python3", "-m", "http.server", str(PORT)], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
@@ -192,8 +204,47 @@ async def main():
             rp = (s - 4.8) / 0.5 if 4.8 <= s < 5.3 else 0
             hi = "#aid-pick" if 2.0 <= s < 3.7 else None
             return [x, y, pr, rp, dz[0], dz[1], cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, hi]
-        clicks.append(n[0] / FPS + 4.8)
-        await shoot(5.4, s2)
+        tk = None
+        if TK:   # the ticket's summary bar, only if the page shows a real ticket whose STEP prices match ours
+            tk = await pg.evaluate("p=>{const d=document.querySelector('#aid-pick details.tk');if(!d)return null;"
+                                   "const s=d.querySelector('.tk-s');if(!s||!p.every(x=>s.textContent.includes(x)))return null;"
+                                   "d.id='aid-tk';d.querySelector('summary').id='aid-tks';return 1}",
+                                   ["%.1f¢" % TK["buy"]["yes"], "%.1f¢" % TK["sell"]["no"], _NM[TK["buy"]["site"]], _NM[TK["sell"]["site"]]])
+            tk = tk and await rect(pg, "#aid-tks")
+        if not tk:
+            clicks.append(n[0] / FPS + 4.8)
+            await shoot(5.4, s2)
+        else:
+            # 2a. hover the card, then click TRADE TICKET (3.6 s)
+            syt = max(sy, tk[2] - 0.42 * H)   # the TRADE TICKET bar sits above the caption when it's clicked
+            def s2a(t, s):
+                scr = lerp(0, sy, (s - 0.3) / 1.4) if s < 2.2 else lerp(sy, syt, (s - 2.2) / 0.7)
+                if s < 2.2:
+                    x, y = lerp(gs[0], W * 0.55, s / 2.0), lerp(gs[1], bd[1] - sy, s / 2.0)
+                else:
+                    x, y = lerp(W * 0.55, tk[0] - 60, (s - 2.2) / 0.8), lerp(bd[1] - sy, tk[2] - syt, (s - 2.2) / 0.8)
+                pr = 0.85 if 3.05 <= s < 3.25 else 1
+                rp = (s - 3.1) / 0.5 if 3.1 <= s < 3.6 else 0
+                return [x, y, pr, rp, tk[0] - 60, tk[2] - syt, cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, "#aid-pick" if 2.0 <= s < 3.1 else None]
+            clicks.append(n[0] / FPS + 3.1)
+            await shoot(3.6, s2a)
+            # 2b. the ticket opens: scroll to STEP 1-2 and the money picture, then click Danger Zone (4.4 s)
+            await pg.evaluate("()=>{document.getElementById('aid-tk').open=true}")
+            await pg.wait_for_timeout(300)
+            tb = await rect(pg, "#aid-tk")
+            sy2 = max(0, tb[2] - 165)   # STEP 1 just under the sticky menu
+            def s2b(t, s):
+                scr = lerp(syt, sy2, s / 0.9)
+                if s < 2.8:
+                    x, y = lerp(tk[0] - 60, W * 0.5, s / 0.9), lerp(tk[2] - syt, tb[2] - sy2 + 120, s / 0.9)
+                else:
+                    x, y = lerp(W * 0.5, dz[0], (s - 2.8) / 0.9), lerp(tb[2] - sy2 + 120, dz[1], (s - 2.8) / 0.9)
+                pr = 0.85 if 3.75 <= s < 3.95 else 1
+                rp = (s - 3.8) / 0.5 if 3.8 <= s < 4.3 else 0
+                return [x, y, pr, rp, dz[0], dz[1], TK_CAP if s > 0.5 else "", min(1, max(0, (s - 0.5) / 0.3)), scr, "#aid-tk" if 0.9 <= s < 3.0 else None]
+            clicks.append(n[0] / FPS + 3.8)
+            await shoot(4.4, s2b)
+            SHOWN_TK = True
 
         # ---- 3. Danger Zone: scroll to the table, point at the return column (8.6 - 12.8 s)
         swooshes.append(n[0] / FPS)
@@ -251,7 +302,8 @@ async def main():
     desc = ("Today's biggest prediction market price gap after fees: %s. Plus a Danger Zone contract that closes %s: %s, %s at %.0f¢.\n"
             "See it on Alpha Intel Desk: %s\nNot financial advice." % (G_TITLE, D_WHEN, D_TITLE, d["side"].upper(), d["ask"], utm_tag(D_LINK, "youtube", "short")))
     tags = "#predictionmarkets #polymarket #kalshi #alphaarcade #algorand #trading #markets #shorts"
-    open(OUT.rsplit(".", 1)[0] + ".txt", "w").write("TITLE\n%s\n\nDESCRIPTION\n%s\n\nHASHTAGS\n%s\n\nLINK\n%s\n" % (title, desc, tags, D_LINK))
+    open(OUT.rsplit(".", 1)[0] + ".txt", "w").write("TITLE\n%s\n\nDESCRIPTION\n%s\n\nHASHTAGS\n%s\n\nLINK\n%s\n" % (title, desc, tags, D_LINK) +
+        ("\nTICKET\n%s | %s\n" % (re.sub(r"<[^>]+>", " ", TK_CAP).replace("  ", " ").strip(), g["title"]) if SHOWN_TK else "\nTICKET\nnone\n"))   # Dec 20: for the 7:30 AM double check
     print("Short: %s (%.1f s) | gap: %s | danger zone: %s (%s)" % (OUT, total, G_TITLE, D_TITLE, D_WHEN))
 
 
