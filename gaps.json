@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T01:08:35Z",
+ "updated": "2026-12-21T01:27:51Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "gaps": [
@@ -81,7 +81,7 @@
     "usd": 794,
     "shares": 882,
     "exec": 9.8,
-    "t": 1797815325,
+    "t": 1797816481,
     "buy": {
      "site": "kalshi",
      "yes": 18.0,
@@ -116,7 +116,7 @@
      "usd": 794,
      "shares": 882,
      "exec": 9.8,
-     "t": 1797815325,
+     "t": 1797816481,
      "buy": {
       "site": "kalshi",
       "yes": 18.0,
@@ -156,60 +156,57 @@
    "first": 1797339565
   },
   {
-   "title": "Marco Rubio out as Secretary of State by...?",
-   "outcome": "June 30, 2027",
-   "close": "2027-07-01T03:59:00Z",
+   "title": "Government shutdown by...?",
+   "outcome": "December 31, 2027",
+   "close": "2027-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 36.5,
-    "kalshi": 40.5,
-    "alpha": 36.1
+    "polymarket": 55.0,
+    "kalshi": 59.0,
+    "alpha": 55.7
    },
    "low": {
-    "site": "alpha",
-    "name": "Alpha Arcade",
-    "price": 36.1,
-    "url": "https://www.alphaarcade.com/market/marco-rubio-out-as-secretary-of-state-by"
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 55.0,
+    "url": "https://polymarket.com/event/government-shutdown-by"
    },
    "high": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 40.5,
-    "url": "https://kalshi.com/markets/kxrubioannounceout"
+    "price": 59.0,
+    "url": "https://kalshi.com/markets/kxgovtshutlength"
    },
    "urls": {
-    "alpha": "https://www.alphaarcade.com/market/marco-rubio-out-as-secretary-of-state-by",
-    "polymarket": "https://polymarket.com/event/marco-rubio-out-as-secretary-of-state-byptptpt",
-    "kalshi": "https://kalshi.com/markets/kxrubioannounceout"
+    "alpha": "https://www.alphaarcade.com/market/government-shutdown-by",
+    "polymarket": "https://polymarket.com/event/government-shutdown-by",
+    "kalshi": "https://kalshi.com/markets/kxgovtshutlength"
    },
    "volumes": {
-    "alpha": 1653,
-    "polymarket": 1694844,
-    "kalshi": 584584
+    "alpha": 4306,
+    "polymarket": 1579425,
+    "kalshi": 25412
    },
    "volumes24": {
-    "alpha": 790,
-    "polymarket": 39111,
-    "kalshi": 12365
+    "alpha": 388,
+    "polymarket": 2309,
+    "kalshi": 1
    },
-   "raw": 4.4,
-   "fees": 3.3,
-   "net": 1.1,
+   "raw": 4.0,
+   "fees": 1.9,
+   "net": 2.1,
    "all3": true,
-   "fee_low": 1.61,
+   "fee_low": 0.25,
    "fee_high": 1.69,
-   "fair": 37.0,
-   "grade": "B",
+   "fair": 55.0,
+   "grade": "A",
    "fine": {
-    "src": "similar",
+    "src": "match",
     "srcs": [
-     "ABC News",
-     "AP",
-     "BBC",
-     "Bloomberg"
+     "OMB / OPM"
     ],
-    "void": "check"
+    "void": "none"
    },
-   "rate_low": 0.07,
+   "rate_low": 0.01,
    "rate_high": 0.07,
    "category": "Politics",
    "pairs": [
@@ -219,37 +216,34 @@
      "raw": 4.0,
      "fees": 1.9,
      "net": 2.1,
-     "fee_low": 0.23,
+     "fee_low": 0.25,
      "fee_high": 1.69,
      "rate_low": 0.01,
      "rate_high": 0.07,
-     "grade": "B",
-     "fine": {
-      "src": "similar",
-      "srcs": [
-       "ABC News",
-       "AP",
-       "BBC",
-       "Bloomberg"
-      ],
-      "void": "check"
-     }
-    },
-    {
-     "buy": "alpha",
-     "sell": "polymarket",
-     "raw": 0.4,
-     "fees": 1.8,
-     "net": -1.4,
-     "fee_low": 1.61,
-     "fee_high": 0.23,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
      "grade": "A",
      "fine": {
       "src": "match",
       "srcs": [
-       "Credible reporting"
+       "OMB / OPM"
+      ],
+      "void": "none"
+     }
+    },
+    {
+     "buy": "polymarket",
+     "sell": "alpha",
+     "raw": 0.7,
+     "fees": 2.0,
+     "net": -1.3,
+     "fee_low": 0.25,
+     "fee_high": 1.73,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "OMB / OPM"
       ],
       "void": "none",
       "twin": true
@@ -258,251 +252,99 @@
     {
      "buy": "alpha",
      "sell": "kalshi",
-     "raw": 4.4,
-     "fees": 3.3,
-     "net": 1.1,
-     "fee_low": 1.61,
+     "raw": 3.3,
+     "fees": 3.4,
+     "net": -0.1,
+     "fee_low": 1.73,
      "fee_high": 1.69,
      "rate_low": 0.07,
      "rate_high": 0.07,
-     "grade": "B",
+     "grade": "A",
      "fine": {
-      "src": "similar",
+      "src": "match",
       "srcs": [
-       "ABC News",
-       "AP",
-       "BBC",
-       "Bloomberg"
+       "OMB / OPM"
       ],
-      "void": "check"
+      "void": "none"
      }
     }
    ],
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": -0.9,
-    "t": 1797815324,
+    "exec": 0.0,
+    "t": 1797816480,
     "buy": {
-     "site": "alpha",
-     "yes": 36.6,
-     "fee": 1.62
+     "site": "polymarket",
+     "yes": 56.0,
+     "fee": 0.25
     },
     "sell": {
      "site": "kalshi",
-     "no": 61.0,
-     "fee": 1.67
+     "no": 42.0,
+     "fee": 1.71
     },
     "ok": true,
     "why": null
    },
    "pair_fills": {
-    "alpha>kalshi": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -0.9,
-     "t": 1797815324,
-     "buy": {
-      "site": "alpha",
-      "yes": 36.6,
-      "fee": 1.62
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 61.0,
-      "fee": 1.67
-     },
-     "ok": true,
-     "why": null
-    },
     "polymarket>kalshi": {
      "usd": 0,
      "shares": 0,
-     "exec": 0.1,
-     "t": 1797815324,
+     "exec": 0.0,
+     "t": 1797816480,
      "buy": {
       "site": "polymarket",
-      "yes": 37.0,
-      "fee": 0.23
+      "yes": 56.0,
+      "fee": 0.25
      },
      "sell": {
       "site": "kalshi",
-      "no": 61.0,
-      "fee": 1.67
+      "no": 42.0,
+      "fee": 1.71
      },
      "ok": true,
      "why": null
     },
-    "alpha>polymarket": {
+    "polymarket>alpha": {
      "usd": 0,
      "shares": 0,
-     "exec": -2.5,
-     "t": 1797815324,
+     "exec": -3.0,
+     "t": 1797816480,
+     "buy": {
+      "site": "polymarket",
+      "yes": 56.0,
+      "fee": 0.25
+     },
+     "sell": {
+      "site": "alpha",
+      "no": 45.0,
+      "fee": 1.73
+     },
+     "ok": true,
+     "why": null
+    },
+    "alpha>kalshi": {
+     "usd": 0,
+     "shares": 0,
+     "exec": -1.8,
+     "t": 1797816480,
      "buy": {
       "site": "alpha",
-      "yes": 36.6,
-      "fee": 1.62
+      "yes": 56.4,
+      "fee": 1.72
      },
      "sell": {
-      "site": "polymarket",
-      "no": 64.0,
-      "fee": 0.23
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "chg": {
-    "alpha": -0.5
-   },
-   "first": 1797094446
-  },
-  {
-   "title": "2027 Mississippi Governor Democratic Nominee",
-   "outcome": "Priscilla Williams-Till",
-   "close": "2027-08-04T03:59:00Z",
-   "prices": {
-    "polymarket": 26.5,
-    "kalshi": 19.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 19.0,
-    "url": "https://kalshi.com/markets/kxgovnom"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 26.5,
-    "url": "https://polymarket.com/event/2027-mississippi-governor-democratic-nominee"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/2027-mississippi-governor-democratic-nominee",
-    "kalshi": "https://kalshi.com/markets/kxgovnom"
-   },
-   "volumes": {
-    "polymarket": 9805,
-    "kalshi": 35120
-   },
-   "volumes24": {
-    "polymarket": 0,
-    "kalshi": 1026
-   },
-   "raw": 7.5,
-   "fees": 2.1,
-   "net": 5.4,
-   "all3": false,
-   "fee_low": 1.08,
-   "fee_high": 0.97,
-   "fair": 23.5,
-   "grade": "B",
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "ABC News",
-     "AP",
-     "CBS",
-     "CNN"
-    ],
-    "void": "none",
-    "note": "results: one site may settle on a media call, the other on the official count"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.05,
-   "category": "Politics",
-   "pairs": [
-    {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 7.5,
-     "fees": 2.1,
-     "net": 5.4,
-     "fee_low": 1.08,
-     "fee_high": 0.97,
-     "rate_low": 0.07,
-     "rate_high": 0.05,
-     "grade": "B",
-     "fine": {
-      "src": "similar",
-      "srcs": [
-       "ABC News",
-       "AP",
-       "CBS",
-       "CNN"
-      ],
-      "void": "none",
-      "note": "results: one site may settle on a media call, the other on the official count"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 481,
-    "shares": 501,
-    "exec": 2.9,
-    "t": 1797815326,
-    "buy": {
-     "site": "kalshi",
-     "yes": 21.0,
-     "fee": 1.16
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 74.0,
-     "fee": 0.96
-    },
-    "avg": 1.8,
-    "profit": 9,
-    "ladder": [
-     [
-      100,
-      1.8
-     ],
-     [
-      250,
-      1.8
-     ]
-    ],
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 481,
-     "shares": 501,
-     "exec": 2.9,
-     "t": 1797815326,
-     "buy": {
       "site": "kalshi",
-      "yes": 21.0,
-      "fee": 1.16
+      "no": 42.0,
+      "fee": 1.71
      },
-     "sell": {
-      "site": "polymarket",
-      "no": 74.0,
-      "fee": 0.96
-     },
-     "avg": 1.8,
-     "profit": 9,
-     "ladder": [
-      [
-       100,
-       1.8
-      ],
-      [
-       250,
-       1.8
-      ]
-     ],
      "ok": true,
      "why": null
     }
    },
-   "chg": {
-    "kalshi": -1.0
-   },
-   "first": 1797731015
+   "chg": {},
+   "first": 1797224636
   },
   {
    "title": "Will a polynomial-time classical factoring algorithm be found by...?",
@@ -586,7 +428,7 @@
     "usd": 713,
     "shares": 736,
     "exec": 3.2,
-    "t": 1797815326,
+    "t": 1797816482,
     "buy": {
      "site": "polymarket",
      "yes": 16.0,
@@ -621,7 +463,7 @@
      "usd": 713,
      "shares": 736,
      "exec": 3.2,
-     "t": 1797815326,
+     "t": 1797816482,
      "buy": {
       "site": "polymarket",
       "yes": 16.0,
@@ -733,7 +575,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 7.1,
-    "t": 1797815325,
+    "t": 1797816482,
     "buy": {
      "site": "polymarket",
      "yes": 6.0,
@@ -755,7 +597,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 7.1,
-     "t": 1797815325,
+     "t": 1797816482,
      "buy": {
       "site": "polymarket",
       "yes": 6.0,
@@ -773,99 +615,101 @@
      "why": null
     }
    },
-   "chg": {
-    "kalshi": 0.5
-   },
+   "chg": {},
    "first": 1797130003
   },
   {
-   "title": "Critics Choice Awards 2027: Best Director Winner",
-   "outcome": "Nathan Fielder or Lance Oppenheim",
-   "close": "2027-01-04T04:59:00Z",
+   "title": "2027 Minnesota Senate Republican Nominee",
+   "outcome": "Pete Stauber",
+   "close": "2027-08-11T03:59:00Z",
    "prices": {
-    "polymarket": 14.1,
-    "kalshi": 21.5,
+    "polymarket": 6.4,
+    "kalshi": 12.4,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 14.1,
-    "url": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner"
+    "price": 6.4,
+    "url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
    },
    "high": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 21.5,
-    "url": "https://kalshi.com/markets/kxcriticsdir"
+    "price": 12.4,
+    "url": "https://kalshi.com/markets/kxsenatenom"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner",
-    "kalshi": "https://kalshi.com/markets/kxcriticsdir"
+    "polymarket": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee",
+    "kalshi": "https://kalshi.com/markets/kxsenatenom"
    },
    "volumes": {
-    "polymarket": 9599,
-    "kalshi": 38813
+    "polymarket": 5770,
+    "kalshi": 1510
    },
    "volumes24": {
-    "polymarket": 33,
-    "kalshi": 601
+    "polymarket": 1296,
+    "kalshi": 24
    },
-   "raw": 7.4,
-   "fees": 1.3,
-   "net": 6.1,
+   "raw": 6.0,
+   "fees": 1.1,
+   "net": 4.9,
    "all3": false,
-   "fee_low": 0.12,
-   "fee_high": 1.18,
-   "fair": 17.5,
+   "fee_low": 0.3,
+   "fee_high": 0.76,
+   "fair": 6.6,
    "grade": "B",
    "fine": {
-    "src": "match",
+    "src": "similar",
     "srcs": [
-     "Critics Choice Awards"
+     "ABC News",
+     "AP",
+     "CBS",
+     "CNN"
     ],
-    "void": "none",
-    "note": "ties: Polymarket pays one winner, Kalshi pays every winner"
+    "void": "none"
    },
-   "rate_low": 0.01,
+   "rate_low": 0.05,
    "rate_high": 0.07,
-   "category": "Awards",
+   "category": "Politics",
    "pairs": [
     {
      "buy": "polymarket",
      "sell": "kalshi",
-     "raw": 7.4,
-     "fees": 1.3,
-     "net": 6.1,
-     "fee_low": 0.12,
-     "fee_high": 1.18,
-     "rate_low": 0.01,
+     "raw": 6.0,
+     "fees": 1.1,
+     "net": 4.9,
+     "fee_low": 0.3,
+     "fee_high": 0.76,
+     "rate_low": 0.05,
      "rate_high": 0.07,
      "grade": "B",
      "fine": {
-      "src": "match",
+      "src": "similar",
       "srcs": [
-       "Critics Choice Awards"
+       "ABC News",
+       "AP",
+       "CBS",
+       "CNN"
       ],
-      "void": "none",
-      "note": "ties: Polymarket pays one winner, Kalshi pays every winner"
+      "void": "none"
      }
     }
    ],
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": 0.7,
-    "t": 1797815326,
+    "exec": -1.5,
+    "t": 1797816483,
     "buy": {
      "site": "polymarket",
-     "yes": 19.0,
-     "fee": 0.15
+     "yes": 8.4,
+     "fee": 0.38
     },
     "sell": {
      "site": "kalshi",
-     "no": 79.0,
-     "fee": 1.16
+     "no": 92.2,
+     "fee": 0.5
     },
     "ok": true,
     "why": null
@@ -874,24 +718,26 @@
     "polymarket>kalshi": {
      "usd": 0,
      "shares": 0,
-     "exec": 0.7,
-     "t": 1797815326,
+     "exec": -1.5,
+     "t": 1797816483,
      "buy": {
       "site": "polymarket",
-      "yes": 19.0,
-      "fee": 0.15
+      "yes": 8.4,
+      "fee": 0.38
      },
      "sell": {
       "site": "kalshi",
-      "no": 79.0,
-      "fee": 1.16
+      "no": 92.2,
+      "fee": 0.5
      },
      "ok": true,
      "why": null
     }
    },
-   "chg": {},
-   "first": 1797783884
+   "chg": {
+    "polymarket": -0.9
+   },
+   "first": 1797809315
   },
   {
    "title": "Who will leave Trump Administration before 2028?",
@@ -920,11 +766,11 @@
    },
    "volumes": {
     "polymarket": 109870,
-    "kalshi": 64581
+    "kalshi": 64625
    },
    "volumes24": {
     "polymarket": 3834,
-    "kalshi": 792
+    "kalshi": 813
    },
    "raw": 6.0,
    "fees": 1.2,
@@ -969,7 +815,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.1,
-    "t": 1797815327,
+    "t": 1797816483,
     "buy": {
      "site": "polymarket",
      "yes": 16.0,
@@ -988,7 +834,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.1,
-     "t": 1797815327,
+     "t": 1797816483,
      "buy": {
       "site": "polymarket",
       "yes": 16.0,
@@ -1005,6 +851,123 @@
    },
    "chg": {},
    "first": 1795948178
+  },
+  {
+   "title": "Critics Choice Awards 2027: Best Director Winner",
+   "outcome": "Nathan Fielder or Lance Oppenheim",
+   "close": "2027-01-04T04:59:00Z",
+   "prices": {
+    "polymarket": 15.4,
+    "kalshi": 21.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 15.4,
+    "url": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 21.5,
+    "url": "https://kalshi.com/markets/kxcriticsdir"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner",
+    "kalshi": "https://kalshi.com/markets/kxcriticsdir"
+   },
+   "volumes": {
+    "polymarket": 9599,
+    "kalshi": 38816
+   },
+   "volumes24": {
+    "polymarket": 33,
+    "kalshi": 604
+   },
+   "raw": 6.1,
+   "fees": 1.3,
+   "net": 4.8,
+   "all3": false,
+   "fee_low": 0.13,
+   "fee_high": 1.18,
+   "fair": 18.2,
+   "grade": "B",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "Critics Choice Awards"
+    ],
+    "void": "none",
+    "note": "ties: Polymarket pays one winner, Kalshi pays every winner"
+   },
+   "rate_low": 0.01,
+   "rate_high": 0.07,
+   "category": "Awards",
+   "pairs": [
+    {
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 6.1,
+     "fees": 1.3,
+     "net": 4.8,
+     "fee_low": 0.13,
+     "fee_high": 1.18,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "B",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "Critics Choice Awards"
+      ],
+      "void": "none",
+      "note": "ties: Polymarket pays one winner, Kalshi pays every winner"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": 0.7,
+    "t": 1797816483,
+    "buy": {
+     "site": "polymarket",
+     "yes": 19.0,
+     "fee": 0.15
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 79.0,
+     "fee": 1.16
+    },
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "polymarket>kalshi": {
+     "usd": 0,
+     "shares": 0,
+     "exec": 0.7,
+     "t": 1797816483,
+     "buy": {
+      "site": "polymarket",
+      "yes": 19.0,
+      "fee": 0.15
+     },
+     "sell": {
+      "site": "kalshi",
+      "no": 79.0,
+      "fee": 1.16
+     },
+     "ok": true,
+     "why": null
+    }
+   },
+   "chg": {
+    "polymarket": 1.3
+   },
+   "first": 1797783884
   },
   {
    "title": "Next UK general election held by...?",
@@ -1032,11 +995,11 @@
     "kalshi": "https://kalshi.com/markets/kxukgeyear"
    },
    "volumes": {
-    "polymarket": 8799,
+    "polymarket": 8810,
     "kalshi": 4933
    },
    "volumes24": {
-    "polymarket": 0,
+    "polymarket": 11,
     "kalshi": 0
    },
    "raw": 5.5,
@@ -1088,7 +1051,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.5,
-    "t": 1797815327,
+    "t": 1797816484,
     "buy": {
      "site": "kalshi",
      "yes": 24.0,
@@ -1107,7 +1070,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.5,
-     "t": 1797815327,
+     "t": 1797816484,
      "buy": {
       "site": "kalshi",
       "yes": 24.0,
@@ -1126,97 +1089,93 @@
    "first": 1797303479
   },
   {
-   "title": "2027 Minnesota Senate Republican Nominee",
-   "outcome": "Pete Stauber",
-   "close": "2027-08-11T03:59:00Z",
+   "title": "Vilnius Mayoral Election Winner",
+   "outcome": "Art\u016bras Zuokas",
+   "close": "2027-03-22T03:59:00Z",
    "prices": {
-    "polymarket": 7.3,
-    "kalshi": 12.4,
+    "polymarket": 5.0,
+    "kalshi": 9.5,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 7.3,
-    "url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
+    "price": 5.0,
+    "url": "https://polymarket.com/event/vilnius-mayoral-election-winner-2027"
    },
    "high": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 12.4,
-    "url": "https://kalshi.com/markets/kxsenatenom"
+    "price": 9.5,
+    "url": "https://kalshi.com/markets/kxvilniusmayor"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee",
-    "kalshi": "https://kalshi.com/markets/kxsenatenom"
+    "polymarket": "https://polymarket.com/event/vilnius-mayoral-election-winner-2027",
+    "kalshi": "https://kalshi.com/markets/kxvilniusmayor"
    },
    "volumes": {
-    "polymarket": 5770,
-    "kalshi": 1510
+    "polymarket": 5938,
+    "kalshi": 869
    },
    "volumes24": {
-    "polymarket": 1296,
-    "kalshi": 27
+    "polymarket": 249,
+    "kalshi": 171
    },
-   "raw": 5.1,
-   "fees": 1.1,
-   "net": 4.0,
+   "raw": 4.5,
+   "fees": 0.6,
+   "net": 3.9,
    "all3": false,
-   "fee_low": 0.34,
-   "fee_high": 0.76,
-   "fair": 7.5,
+   "fee_low": 0.05,
+   "fee_high": 0.6,
+   "fair": 5.1,
    "grade": "B",
    "fine": {
-    "src": "similar",
+    "src": "match",
     "srcs": [
-     "ABC News",
-     "AP",
-     "CBS",
-     "CNN"
+     "Election authority"
     ],
-    "void": "none"
+    "void": "none",
+    "note": "results: one site may settle on a media call, the other on the official count"
    },
-   "rate_low": 0.05,
+   "rate_low": 0.01,
    "rate_high": 0.07,
    "category": "Politics",
    "pairs": [
     {
      "buy": "polymarket",
      "sell": "kalshi",
-     "raw": 5.1,
-     "fees": 1.1,
-     "net": 4.0,
-     "fee_low": 0.34,
-     "fee_high": 0.76,
-     "rate_low": 0.05,
+     "raw": 4.5,
+     "fees": 0.6,
+     "net": 3.9,
+     "fee_low": 0.05,
+     "fee_high": 0.6,
+     "rate_low": 0.01,
      "rate_high": 0.07,
      "grade": "B",
      "fine": {
-      "src": "similar",
+      "src": "match",
       "srcs": [
-       "ABC News",
-       "AP",
-       "CBS",
-       "CNN"
+       "Election authority"
       ],
-      "void": "none"
+      "void": "none",
+      "note": "results: one site may settle on a media call, the other on the official count"
      }
     }
    ],
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": -1.4,
-    "t": 1797815327,
+    "exec": -1.5,
+    "t": 1797816484,
     "buy": {
      "site": "polymarket",
-     "yes": 8.3,
-     "fee": 0.38
+     "yes": 7.0,
+     "fee": 0.07
     },
     "sell": {
      "site": "kalshi",
-     "no": 92.2,
-     "fee": 0.5
+     "no": 94.0,
+     "fee": 0.39
     },
     "ok": true,
     "why": null
@@ -1225,26 +1184,24 @@
     "polymarket>kalshi": {
      "usd": 0,
      "shares": 0,
-     "exec": -1.4,
-     "t": 1797815327,
+     "exec": -1.5,
+     "t": 1797816484,
      "buy": {
       "site": "polymarket",
-      "yes": 8.3,
-      "fee": 0.38
+      "yes": 7.0,
+      "fee": 0.07
      },
      "sell": {
       "site": "kalshi",
-      "no": 92.2,
-      "fee": 0.5
+      "no": 94.0,
+      "fee": 0.39
      },
      "ok": true,
      "why": null
     }
    },
-   "chg": {
-    "polymarket": 0.8
-   },
-   "first": 1797809315
+   "chg": {},
+   "first": 1797604544
   }
  ],
  "alpha_side": [
@@ -1269,7 +1226,7 @@
    "outcome": "\u2191$2.25T",
    "close": "2027-01-01T12:00:00Z",
    "prices": {
-    "polymarket": 37.6,
+    "polymarket": 38.1,
     "kalshi": null,
     "alpha": 38.0
    },
@@ -1277,7 +1234,7 @@
     "alpha": "https://www.alphaarcade.com/market/will-anthropics-valuation-hit-by-december-31",
     "polymarket": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
    },
-   "diff": 0.4,
+   "diff": 0.1,
    "vol24": 5762
   },
   {
@@ -1304,13 +1261,13 @@
    "prices": {
     "polymarket": 22.5,
     "kalshi": null,
-    "alpha": 22.4
+    "alpha": 22.5
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/bitcoin-cryptography-broken-by",
     "polymarket": "https://polymarket.com/event/bitcoin-cryptography-broken-by"
    },
-   "diff": 0.1,
+   "diff": 0.0,
    "vol24": 2582
   },
   {
@@ -1353,13 +1310,13 @@
    "prices": {
     "polymarket": 19.5,
     "kalshi": null,
-    "alpha": 19.6
+    "alpha": 19.9
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/nvidia-resumes-china-ai-chip-shipments-by",
     "polymarket": "https://polymarket.com/event/nvidia-resumes-china-ai-chip-shipments-by"
    },
-   "diff": 0.1,
+   "diff": 0.4,
    "vol24": 1377
   },
   {
@@ -1376,7 +1333,7 @@
     "polymarket": "https://polymarket.com/event/quantum-breaks-bitcoin-by"
    },
    "diff": 0.2,
-   "vol24": 1270
+   "vol24": 930
   },
   {
    "title": "US announces end of Iranian blockade by...?",
@@ -1395,20 +1352,21 @@
    "vol24": 819
   },
   {
-   "title": "Plague pandemic in 2026?",
-   "outcome": "Yes",
-   "close": "2027-01-01T04:59:00Z",
+   "title": "Marco Rubio out as Secretary of State by...?",
+   "outcome": "June 30, 2027",
+   "close": "2027-07-01T03:59:00Z",
    "prices": {
-    "polymarket": 0.4,
-    "kalshi": null,
-    "alpha": 1.5
+    "polymarket": 36.5,
+    "kalshi": 36.5,
+    "alpha": 36.1
    },
    "urls": {
-    "alpha": "https://www.alphaarcade.com/market/plague-pandemic-in-2026",
-    "polymarket": "https://polymarket.com/event/plague-pandemic-in-2026"
+    "alpha": "https://www.alphaarcade.com/market/marco-rubio-out-as-secretary-of-state-by",
+    "polymarket": "https://polymarket.com/event/marco-rubio-out-as-secretary-of-state-byptptpt",
+    "kalshi": "https://kalshi.com/markets/kxrubioannounceout"
    },
-   "diff": 1.1,
-   "vol24": 651
+   "diff": 0.4,
+   "vol24": 790
   }
  ],
  "track": {
