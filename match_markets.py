@@ -1093,6 +1093,8 @@ def score(a, e, alt_ok=False):
     for why in rule_traps(a, e):                       # Dec 20 rules check (James approved): traps in the rules text / ticker
         flags.append(why)
         s = min(s, 89)
+    if hours != 9999 and hours > 3 * 365 * 24:        # Dec 20 (James): ends 3+ years apart = a different contest ("next Israeli
+        return 0, flags, {}                            # PM" after the 2026 vote vs after the NEXT election, 2129 days; UK PM in 2026)
     return s, flags, omap
 
 
