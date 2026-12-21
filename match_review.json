@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:46:11Z",
+ "updated": "2026-12-21T10:06:01Z",
  "note": "Pairs to read before they count: SIMILAR (score 70-89) and near misses (50-69). Rules texts trimmed to 600 characters.",
  "pairs": [
   {
@@ -18,7 +18,7 @@
    },
    "prices": {
     "alpha": 50.0,
-    "kalshi": 0.7
+    "kalshi": 0.8
    },
    "rules": "On June 14, 2026, the United States and Iran announced a written diplomatic agreement, including a 60-day extendable period in which both countries committed to negotiate toward a “final deal” regarding Iran’s nuclear program and other topics.\nThese markets resolve to “Yes” if a qualifying written diplomatic instrument between the United States and Iran has been mutually signed or adopted by the specified date, 11:59 PM ET. Otherwise, these markets resolve to “No.”\nUnless the written instrument is formally adopted without signature as described below, the instrument must be signed by both the ",
    "other_rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. An agreement also made with other countries (i.e. multilaterally) is still encompassed if the United States participates. \"A new Iran-US nuclear deal\" means a formal written agreement signed by authorized representatives of both the United States and Iran that (1) imposes verifiable restrictions on Iran's nuclear program, including limits on uranium enrichment, centrifuge numbers, or nuclear facility operations, AND (2) provides for the"
@@ -67,7 +67,7 @@
    },
    "prices": {
     "alpha": 38.6,
-    "kalshi": 44.0
+    "kalshi": 44.5
    },
    "rules": "On November 23, 2026, NVIDIA announced that its Board of Directors had reinstated Jensen Huang as President, Chief Executive Officer, and a member of the Board, effective immediately.\nThese markets will resolve to 'Yes' if Jensen Huang’s departure through resignation or removal as CEO of NVIDIA is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nAnnouncements made before these markets’s creation, including NVIDIA’s November 12, 2026 announcement of Jensen Huang’s resignation, will not qualify.\nThe departure will be",
    "other_rules": "If the CEO of NVIDIA Corporation leaves before Jan 1, 2027, then the market resolves to Yes. The CEO must actually leave their position for the market to resolve as Yes, rather than merely announcing it. Resolution source: Bloomberg."
@@ -246,8 +246,8 @@
     "Timothée Chalamet": "Timothée Chalamet"
    },
    "prices": {
-    "polymarket": 96.6,
-    "kalshi": 97.5
+    "polymarket": 96.4,
+    "kalshi": 97.0
    },
    "rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve to \"Yes\" if the listed actor is nominated for the 99th Academy Award for Best Actor. If an actor is not officially nominated for the Academy Award for Best Actor when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIf, for a",
    "other_rules": "If John Malkovich has been nominated for Best Actor at the 99th Academy Awards, then the market resolves to Yes. The 99th Academy Awards Nominations are expected to be announced in January 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi. Resolution source: Academy of Motion Picture Arts and Sciences."
@@ -375,7 +375,7 @@
     "Yes": "December 17, 2027"
    },
    "prices": {
-    "polymarket": 69.5,
+    "polymarket": 70.5,
     "kalshi": 70.0
    },
    "rules": "Avengers: Secret Wars is expected to be released on December 17, 2027.\n\nThis market will resolve to \"Yes\" if a new release date later than the one stated above is officially announced by December 16, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA qualifying announcement must be made through official communication channels of a competent entity such as the studio, distributor, production, or a parent company, or a subsidiary, or authorized representative thereof.\n\nResolution will be based on official statements from competent entities; however, a consensus of credible report",
@@ -660,7 +660,7 @@
     "Yvette Cooper": "Yvette Cooper"
    },
    "prices": {
-    "polymarket": 29.8,
+    "polymarket": 29.6,
     "kalshi": 5.0
    },
    "rules": "This market will resolve according to the first individual, of those named in this list, whose departure from his or her position in the cabinet of Andy Burnham is officially announced by December 31, 2027, 11:59 PM ET.\n\nThe departure will be considered to be announced when the specified individual, Andy Burnham, the Government of the United Kingdom, or their authorized representatives publicly and definitively announce that the specified individual has ceased or will cease to hold a United Kingdom cabinet position. Such an announcement will qualify regardless of when the specified person form",
@@ -853,7 +853,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 3.2,
+    "polymarket": 3.1,
     "kalshi": 3.5
    },
    "rules": "This market will resolve to “Yes” if Gyanesh Kumar ceases to be Chief Election Commissioner of India for any period of time between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of Gyanesh Kumar's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specifi",
@@ -887,6 +887,40 @@
    "fine": {
     "src": "similar",
     "srcs": [
+     "AP",
+     "Binance",
+     "Bloomberg",
+     "CoinGecko",
+     "CoinMarketCap",
+     "Coinbase",
+     "Credible reporting",
+     "Kraken",
+     "New York Times",
+     "Reuters"
+    ],
+    "void": "none"
+   },
+   "title": "Will Ostium launch a token by ___ ?",
+   "url": "https://polymarket.com/event/will-ostium-launch-a-token-in-2025",
+   "other": "Who will launch a token this year?",
+   "other_url": "https://kalshi.com/markets/kxtokenlaunch",
+   "map": {
+    "Yes": "Ostium"
+   },
+   "prices": {
+    "polymarket": 1.5,
+    "kalshi": 3.0
+   },
+   "rules": "This market will resolve to \"Yes\" if Ostium Labs officially launches a token by December 31, 2025, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe token must be actively and publicly transferable and tradable. Announcements alone do not qualify\n\nThe primary resolution source for this market will be information from Ostium Labs, however a consensus of credible reporting will also be used.\n",
+   "other_rules": "If OpenSea launches a token after Issuance and before Jan 1, 2027, then the market resolves to Yes. A token launch requires ALL of the following: a fungible token deployed on a blockchain network, officially announced by the project as their token, transferability between wallet addresses, real economic value (not testnet), a liquidity pool with real value, and distribution through public sale, private sale, airdrop, liquidity provision, or exchange listing. This includes ICOs, TGEs, airdrops, fair launches, migrations from testnet to mainnet, token swaps, and governance/utility tokens that be"
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 83,
+   "flags": [],
+   "fine": {
+    "src": "similar",
+    "srcs": [
      "Congress",
      "Credible reporting"
     ],
@@ -905,7 +939,7 @@
     "Indonesia": "Indonesia"
    },
    "prices": {
-    "polymarket": 2.5,
+    "polymarket": 2.6,
     "kalshi": 3.0
    },
    "rules": "This market will resolve to \"Yes\" if a free trade agreement with the specified country or entity becomes law in the United States by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis includes both agreements that become law through Senate ratification and Presidential approval, or through the enactment of a Congressional-Executive Agreement signed into law by the President.\n\nThe resolution source will be a consensus of credible reporting.",
@@ -971,8 +1005,8 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 0.7,
-    "kalshi": 0.9
+    "polymarket": 1.8,
+    "kalshi": 1.1
    },
    "rules": "This market will resolve to “Yes” if Lai Ching-te ceases to be President of Taiwan for any period of time between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of Lai Ching-te's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within",
    "other_rules": "If Lai Ching-te leaves office after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. An announcement that Lai Ching-te will leave the office within the next year is also encompassed by the Payout Criterion. If Lai Ching-te dies, the market may resolve at the last traded price before his death or before the circumstances giving rise to it became known or reasonably anticipated, or at another fair price. Resolution source: The New York Times, the Associated Press, Reuters, Axios, Politico, Semafor, The Information, The Washington Post, The Wall Street Journal, ABC, CBS, CNN"
@@ -1181,7 +1215,7 @@
    },
    "prices": {
     "polymarket": 36.5,
-    "kalshi": 49.0
+    "kalshi": 49.5
    },
    "rules": "This market will resolve to \"Yes\" if xAI's Grok 5 model is made available to the general public by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nGrok 5 refers to a product explicitly named Grok 5, or a model that is clearly recognized as xAI’s next flagship generation succeeding Grok 4. Models released under the Grok 4 generation, including Grok 4.6, Grok 4.7, or similar variants, will not qualify.\n\nQualifying releases of task-specialized models or cost-efficiency variants will not count unless they are explicitly branded as Grok 5 or otherwise clearly announce",
    "other_rules": "If xAI releases Grok 5 before Jan 1, 2027, then the market resolves to Yes. Release must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable. Resolution source: xAI."
@@ -1322,7 +1356,7 @@
    },
    "prices": {
     "alpha": 17.2,
-    "polymarket": 10.7
+    "polymarket": 11.7
    },
    "rules": "This market will resolve to 'Yes' if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to 'No'.\nFor the purposes of this market, a qualifying 'strike' is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within Cuba",
    "other_rules": "This market will resolve to \"Yes\" if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by the listed date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, a qualifying \"strike\" is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within the l"
@@ -1353,7 +1387,7 @@
     "A Deadly Affair: The Pamela Smart Story": "A Deadly Affair: The Pamela Smart Story"
    },
    "prices": {
-    "polymarket": 98.8,
+    "polymarket": 98.9,
     "kalshi": 98.5
    },
    "rules": "Netflix is expected to update its global Top 10 movies list on top10.netflix.com on Tuesday, December 22, 2026, 3:00 PM ET, reflecting viewership from the previous week (Monday to Sunday).\n\nThis market will resolve based on which movie this update ranks as the #1 global Netflix movie. If multiple movies tie for #1, this market will resolve according to the movie whose listed title comes first alphabetically.\n\nThe ranking is based on total views globally, as reported by Netflix for Global Top 10 Movies (English only).\n\nIf the top10.netflix.com update does not occur by December 25, 2026, 11:59 P",
@@ -1829,7 +1863,7 @@
     "Raising the Cannons: Season 1": "Raising The Cannons: Season 1"
    },
    "prices": {
-    "polymarket": 46.5,
+    "polymarket": 46.0,
     "kalshi": 46.5
    },
    "rules": "Netflix is expected to update its global Top 10 TV shows list on top10.netflix.com on Tuesday, December 22, 2026, 3:00 PM ET, reflecting viewership from the previous week (Monday to Sunday).\n\nThis market will resolve based on which show this update ranks as the #2 global Netflix show. Shows will be primarily ranked by chart ranking. If two or more shows are tied on chart ranking, ties will be broken by alphabetical order of the shows' listed titles. This market will resolve to the show that occupies the second-highest finishing position after applying this ranking.\n\nThe ranking is based on tot",
@@ -1861,7 +1895,7 @@
     "Raising the Cannons: Season 1": "Raising The Cannons: Season 1"
    },
    "prices": {
-    "polymarket": 96.8,
+    "polymarket": 96.7,
     "kalshi": 96.5
    },
    "rules": "Netflix is expected to update its Top 10 TV shows list on top10.netflix.com on Tuesday, December 22, 2026, 3:00 PM ET, reflecting viewership from the previous week (Monday to Sunday).\n\nThis market will resolve based on which show this update ranks as the #2 US Netflix show. Shows will be primarily ranked by chart ranking. If two or more shows are tied on chart ranking, ties will be broken by alphabetical order of the shows' listed titles. This market will resolve to the show that occupies the second-highest finishing position after applying this ranking.\n\nThe ranking is based on total views in",
@@ -2039,7 +2073,7 @@
     "Yes": "Before 2027"
    },
    "prices": {
-    "polymarket": 4.3,
+    "polymarket": 4.8,
     "kalshi": 1.0
    },
    "rules": "If any Blue Origin New Glenn rocket successfully launches from its launch pad by December 31, 2026, 11:59 PM ET, this market will resolve to “Yes”. Otherwise, this market will resolve to “No.”\n\nNew Glenn rocket refers to any Blue Origin rocket publicly identified by Blue Origin as New Glenn, including any newly manufactured, rebuilt, replacement, or reused New Glenn vehicle.\n\nThe outcome of any launch will be corroborated by examining official video provided by Blue Origin, as well as secondary video feeds and/or written reports if necessary.\n\nAny subsequent anomaly (e.g., explosion or failed ",
@@ -2140,7 +2174,7 @@
    },
    "prices": {
     "polymarket": 77.0,
-    "kalshi": 73.0
+    "kalshi": 74.0
    },
    "rules": "Parliamentary elections are scheduled to be held in Finland on April 18, 2027. \n\nThis market will resolve to the next individual who is officially appointed and assumes office as Prime Minister of Finland following the next parliamentary election.\n\nTo count for resolution, the individual must officially assume office. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister assumes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official informati",
    "other_rules": "If Antti Lindtman becomes Prime Minister of Finland as a result of government formation following the 2027 Finnish parliamentary election and meets all constitutional requirements after Issuance and before Apr 18, 2028 (ET), then the market resolves to Yes. The market resolves to the first person who, as a result of government formation following the election, is formally appointed, sworn in, or invested as Prime Minister according to the country's constitutional procedures, commands the confidence of the parliament/legislature, and exercises the full powers of the office (not serving in a car"
@@ -2335,7 +2369,7 @@
     "Kristina Kallas": "Kristina Kallas"
    },
    "prices": {
-    "polymarket": 37.0,
+    "polymarket": 36.5,
     "kalshi": 34.5
    },
    "rules": "Parliamentary elections are scheduled to be held in Estonia on March 7, 2027. \n\nThis market will resolve to the next individual who is officially appointed and assumes office as Prime Minister of Estonia following the next parliamentary election.\n\nTo count for resolution, the individual must officially assume office. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister assumes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official informatio",
@@ -2363,7 +2397,7 @@
    },
    "prices": {
     "polymarket": 41.5,
-    "kalshi": 36.6
+    "kalshi": 37.0
    },
    "rules": "This market will resolve to “Yes” if OpenAI, or an authorized representative of OpenAI, publicly and officially announces that OpenAI has created an artificial general intelligence or that OpenAI’s AI models constitute artificial general intelligence between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA qualifying announcement must be made through official channels, by an individual acting in an official capacity. Statements made incidentally or informally in a context not intended for official communication do not qualify.\n\nA qualifying an",
    "other_rules": "If OpenAI announces that they have attained AGI by Dec 31, 2026, then the market resolves to Yes. Resolution source: OpenAI."
@@ -2721,8 +2755,8 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 79.5,
-    "kalshi": 78.5
+    "polymarket": 79.0,
+    "kalshi": 77.0
    },
    "rules": "This market will resolve to \"Yes\" if any U.S. state enacts legislation that establishes a statewide moratorium on new data centers by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA qualifying moratorium must temporarily or indefinitely prohibit, suspend, or pause the approval, permitting, construction, connection to the electrical grid or other utility infrastructure, or operation of new data centers, or a defined category of new data centers, within that state.\n\nQualifying legislation includes any state bill that establishes such a data center moratorium.\n\nQua",
    "other_rules": "If legislation that temporarily or indefinitely prohibits, suspends, or pauses the approval, permitting, construction, connection to the electrical grid or other utility infrastructure, or operation of new data centers, or a defined category of new data centers, within the enacting state has become law in any U.S. state before Jan 1, 2027 (ET), then the market resolves to Yes. Enactment requires completion of all constitutional and legal requirements for the legislation to become binding law.\n\nStandard legislation requiring executive approval: final passage by all required legislative bodies, "
@@ -2919,8 +2953,8 @@
     "Dinorah Figuera": "Dinorah Figuera"
    },
    "prices": {
-    "polymarket": 87.8,
-    "kalshi": 96.8
+    "polymarket": 87.5,
+    "kalshi": 96.7
    },
    "rules": "This market will resolve to the individual who officially holds the position of the head of state of Venezuela on Dec 31, 2026 at 12 PM ET.\n\nFor the purposes of this market, \"officially holds\" refers to the individual that was formally appointed, confirmed (if confirmation is required), and sworn in as the head of state of Venezuela or otherwise confirmed by official government information as being the head of state of Venezuela. \n\nIf the Venezuelan government does not clearly state who is the head of state, the market will resolve to the individual who is listed as the Head of State by the UN",
    "other_rules": "If Edmundo González Urrutia officially holds the position of the head of state of Venezuela on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes. For the purposes of this contract, \"officially holds\" means any of the following:\n\nEdmundo González Urrutia has been formally appointed, confirmed (if confirmation is required), and sworn in as the head of state of Venezuela\nEdmundo González Urrutia is listed in official government directories, organizational charts, or equivalent authoritative sources as the head of state of Venezuela\nEdmundo González Urrutia is actively serving as the he"
@@ -3400,7 +3434,7 @@
     "0.70": null
    },
    "prices": {
-    "polymarket": 98.8,
+    "polymarket": 98.7,
     "kalshi": null
    },
    "rules": "This market will resolve to \"Yes\" if the Binance 1 minute candle for XRP/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the XRP/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/XRP_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance XRP/USDT, not according to other exchanges or tradi",
@@ -3781,7 +3815,7 @@
     "↑ 320": null
    },
    "prices": {
-    "polymarket": 26.3,
+    "polymarket": 26.4,
     "kalshi": null
    },
    "rules": "What price will Solana hit before 2027?",
@@ -3811,7 +3845,7 @@
     "↑ 3.80": null
    },
    "prices": {
-    "polymarket": 47.5,
+    "polymarket": 46.5,
     "kalshi": null
    },
    "rules": "What price will XRP hit before 2027?",
@@ -3928,7 +3962,7 @@
     "Yes": "Before 2027"
    },
    "prices": {
-    "polymarket": 2.1,
+    "polymarket": 1.8,
     "kalshi": 2.0
    },
    "rules": "This market will resolve to \"Yes\" if Donald Trump publicly and unequivocally announces that he is removing Jerome Powell as a member of the Federal Reserve Board of Governors, or takes formal action toward doing so, such as issuing a directive or formal request, by the listed date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nStatements which are contingent (e.g. “Powell must step down”), statements of intent (e.g.“I am planning to fire Powell”) or other informal statements which are not unequivocal will not qualify.\n\nIf Jerome Powell resigns or otherwise formally departs his rol",
@@ -3955,7 +3989,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 1.4,
+    "polymarket": 1.3,
     "kalshi": 6.5
    },
    "rules": "This market will resolve to “Yes” if either the United States federal government formally declares a national emergency, an extraordinary emergency, or uses another emergency authority to declare a national crisis in response to a screwworm (Cochliomyia hominivorax) outbreak in U.S. livestock by the specified date at 11:59 PM ET. Otherwise, this market will resolve to “No”. \n\nStatements, speeches, social media posts, draft orders, executive orders that do not formally declare an emergency will not qualify.\n\nRenewals or extensions of previously existing national emergencies will not qualify unl",
@@ -4110,7 +4144,7 @@
     "↑ 1.60": null
    },
    "prices": {
-    "polymarket": 67.0,
+    "polymarket": 66.0,
     "kalshi": null
    },
    "rules": "What price will XRP hit in December?",
@@ -4140,7 +4174,7 @@
     "↓ 52": null
    },
    "prices": {
-    "polymarket": 81.0,
+    "polymarket": 80.0,
     "kalshi": null
    },
    "rules": "What price will Hyperliquid hit in December?",
@@ -4202,7 +4236,7 @@
    },
    "prices": {
     "polymarket": 74.5,
-    "kalshi": 30.5
+    "kalshi": 34.5
    },
    "rules": "What will WTI Crude Oil (WTI) hit in December 2026?",
    "other_rules": "If Pyth Network’s one-minute closing price per barrel of WTI crude oil at 5 PM ET on Dec 21, 2026 is below $80, the market resolves to Yes. Use the 4:59 PM ET one-minute candle on Pyth Network’s Commodities.Index.PYTHOIL/USD feed, which closes at 5 PM ET. Round the closing price in US dollars per barrel to two decimal places. The middle range includes both endpoints. Earlier price moves do not count.\n\nUse a formal correction for a technical error issued within 24 hours of publication. If a system fault is acknowledged within 24 hours, use the delayed price if published within one week. If no p"
@@ -4486,36 +4520,6 @@
    },
    "rules": "This market will resolve to \"Yes\" if Meta's guidance for its full-year 2027 capital expenditures, as given in its official company earnings materials for the fourth fiscal quarter of 2026, is above the listed amount. Otherwise, this market will resolve to \"No\".\n\nMeta typically gives this guidance in its fourth-quarter earnings release as a range, for example: \"We anticipate 2026 capital expenditures, including principal payments on finance leases, to be in the range of $115-135 billion.\"\n\nOnly a dollar figure for Meta's total full-year 2027 capital expenditures will be used. A range will be re",
    "other_rules": "If guidance on CAPEX for Meta Platforms for fiscal 2027 is above $182.5 billion between Jan 1, 2027 and Mar 31, 2027 (ET), then the market resolves to Yes. Only guidance in U.S. dollars that Meta Platforms files or furnishes on SEC EDGAR, including in exhibits, counts. The EDGAR acceptance time (ET) determines when guidance was published. Ranges count at their unrounded midpoint. “At least” and “at most” must hold for every qualifying value. Other comparisons need only hold once. “Between” includes both endpoints. If there is no qualifying guidance by expiration, all strikes resolve to No exce"
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 70,
-   "flags": [],
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "Company earnings materials",
-     "SEC EDGAR"
-    ],
-    "void": "none"
-   },
-   "title": "Alphabet 2027 capex guidance above __?",
-   "url": "https://polymarket.com/event/alphabet-2027-capex-guidance-above",
-   "other": "Alphabet 2027 capex guidance",
-   "other_url": "https://kalshi.com/markets/kxgooglguidcapexa",
-   "map": {
-    "$275 billion": null,
-    "$300 billion": null,
-    "$325 billion": null,
-    "$350 billion": null,
-    "$375 billion": null
-   },
-   "prices": {
-    "polymarket": 81.5,
-    "kalshi": null
-   },
-   "rules": "This market will resolve to \"Yes\" if Alphabet's guidance for its full-year 2027 capital expenditures, as given in its official company earnings materials for the fourth fiscal quarter of 2026, is above the listed amount. Otherwise, this market will resolve to \"No\".\n\nAlphabet typically gives this guidance in a quote from its Chief Executive Officer in its fourth-quarter earnings release, for example: \"our 2026 CapEx investments are anticipated to be in the range of $175 to $185 billion.\"\n\nOnly a dollar figure for Alphabet's total full-year 2027 capital expenditures will be used. A range will be",
-   "other_rules": "If guidance on CAPEX for Alphabet for fiscal 2027 is above $270 billion between Jan 1, 2027 and Mar 31, 2027 (ET), then the market resolves to Yes. Only guidance in U.S. dollars that Alphabet files or furnishes on SEC EDGAR, including in exhibits, counts. The EDGAR acceptance time (ET) determines when guidance was published. Ranges count at their unrounded midpoint. “At least” and “at most” must hold for every qualifying value. Other comparisons need only hold once. “Between” includes both endpoints. If there is no qualifying guidance by expiration, all strikes resolve to No except “No data,” "
   }
  ]
 }
