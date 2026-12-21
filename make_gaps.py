@@ -118,8 +118,17 @@ def mark_checked(gaps_list):
         ver = json.load(open("verified_pairs.json")).get("pairs", {})
     except Exception:
         return
+    # Dec 21 (James): "different" covers every date/outcome of that question (the wording is the event's, not one date's), for
+    # the sites that were read. An outcome with its own entry keeps its own verdict; "only": true limits a verdict to its outcome.
+    fam = {}
+    for k, v in ver.items():
+        if v.get("result") == "different" and not v.get("only"):
+            fam.setdefault(k.rsplit("|", 1)[0], v)
     for x in gaps_list:
         v = ver.get(x["title"] + "|" + x["outcome"])
+        f = fam.get(x["title"])
+        if not v and f and {(x.get("low") or {}).get("site"), (x.get("high") or {}).get("site")} <= set(f.get("sites") or []):
+            v = f
         if v and v.get("result") == "different":
             x["rules_differ"] = v.get("note") or "rules read: different questions"
             continue
