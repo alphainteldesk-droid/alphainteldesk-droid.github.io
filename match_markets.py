@@ -821,7 +821,7 @@ SOURCES = [
     ("Marvel", "data", r"resolution source: marvel|official (?:information|announcements?) from marvel"),
     ("TIME", "news", r"time magazine|resolution source: time\b|time's official|time's (?:person|ceo|athlete) of the year"), ("FAA", "gov", r"federal aviation administration|\bfaa\b"),
     ("CDC", "gov", r"\bcdc\b|centers for disease control"), ("FDA", "gov", r"\bfda\b|food and drug administration"),
-    ("Supreme Court", "gov", r"resolution source:[^.]*supreme court"), ("Brazil STF", "gov", r"supremo tribunal federal"),
+    ("Supreme Court", "gov", r"resolution source:[^.]*supreme court|official announcements from (?:justice )?(?:alito|thomas|roberts|sotomayor|kagan|gorsuch|kavanaugh|barrett|jackson)\b"), ("Brazil STF", "gov", r"supremo tribunal federal"),
     ("Merriam-Webster", "data", r"merriam-webster"), ("TMZ", "news", r"\btmz\b"),
     ("Credible reporting", "news", r"consensus of credible (?:reporting|sources)"),
     # Nov 26 grade check (unrecognised wording in fine_watch.json):
@@ -833,7 +833,7 @@ SOURCES = [
     ("Greek Presidency", "gov", r"president of the hellenic republic"),
     ("NZ Governor-General", "gov", r"governor-general of new zealand|department of the prime minister and cabinet"),
     ("Swedish Social Democrats", "gov", r"swedish social democratic party"),
-    ("State election office", "election", r"resolution source:[^.]*\b(?:[a-z]+ )+secretary of state|board of state canvassers"),
+    ("State election office", "election", r"resolution source:[^.]*\b(?:[a-z]+ )+secretary of state|board of state canvassers|election division|lieutenant governor.s office"),
     # Nov 30 grade check (unrecognised wording in fine_watch.json; Statistics Canada held back: Polymarket names Trading Economics):
     ("The Weather Company", "data", r"the weather company"), ("Critics Choice Awards", "data", r"critics choice"),
     ("Humanity's Last Exam", "data", r"last exam leaderboard|agi\.safe\.ai|lastexam\.ai|resolution source: humanity's last exam"), ("XTracker", "data", r"xtracker"),
@@ -865,6 +865,9 @@ SOURCES = [
     # Dec 17 grade check (James approved): Hong Kong weather, Taiwan government
     ("Hong Kong Observatory", "gov", r"hong kong observatory"),
     ("Taiwan Presidential Office", "gov", r"president of the republic of china|executive yuan"),
+    # Dec 20 grade check (James approved): Bitcoin dominance, Canadian jobs, trade press
+    ("TradingView", "data", r"tradingview"), ("Statistics Canada", "gov", r"statistics canada"),
+    ("Variety / THR", "news", r"resolution source:[^.]*\b(?:variety|hollywood reporter)\b"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair)(?: market)? price"   # Dec 14: Kalshi death clause; Dec 17: "last fair market price"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
@@ -942,6 +945,7 @@ def fine_print(ra, rb):
           or set(a.values()) | set(b.values()) <= {"news", "election"}   # Nov 20: news call vs official election body
           or set(a) | set(b) <= {"Congress", "White House", "Federal Register", "National Archives"}   # Dec 3: same US law, official records
           or set(a) | set(b) <= {"INEGI", "Trading Economics"}   # Dec 17: Trading Economics republishes INEGI's figure
+          or set(a) | set(b) <= {"Company earnings materials", "SEC EDGAR"}   # Dec 20: the earnings release is filed on EDGAR
           or "Credible reporting" in a or "Credible reporting" in b):                                   # sources = similar
         src = "similar"                                  # different news outlets calling the same result; "a consensus of
                                                          # credible reporting" (Polymarket's stock wording) never counts as a different source
@@ -1086,6 +1090,9 @@ def score(a, e, alt_ok=False):
                                                        # officially announce an IPO?" sat as a SAME 100 top gap for 4 days
                                                        # (16-32c): an announcement comes first, so Kalshi is always higher.
                                                        # Capped at SIMILAR: badge shown, never in the gap math
+    for why in rule_traps(a, e):                       # Dec 20 rules check (James approved): traps in the rules text / ticker
+        flags.append(why)
+        s = min(s, 89)
     return s, flags, omap
 
 
@@ -1098,6 +1105,33 @@ STAGE_TRAPS = [
     (ANNOUNCE.search, "one site settles on an announcement, the other on the event itself"),
     (lambda t: _NOMINATED.search(t) and not _CONFIRMED.search(t), "one site settles on a nomination, the other on a confirmation"),
 ]
+# Dec 20 rules check (James approved): same titles, but the RULES differ. Huang (Kalshi "must actually leave ... rather than
+# merely announcing"), Rubio (Kalshi ticker KXRUBIOANNOUNCEOUT), Avengers ("officially announced" vs "not in wide release"),
+# shutdown (Kalshi KXGOVTSHUTLENGTH is a length ladder), Iran deal (Kalshi alone needs sanctions relief), Cabinet (Kalshi
+# alone excludes death).
+RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:he|she|they|it) will|is officially announced|"
+                           r"regardless of (?:the effective date|whether|when the specified person)")
+RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release")
+RULE_SANCTION = re.compile(r"(?i)\bsanction")
+RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|will) not count")
+
+
+def rule_traps(a, e):
+    """Reasons (flags) the two rules texts can settle differently; each caps the pair at SIMILAR."""
+    ra, rb, out = a.get("rules") or "", e.get("rules") or "", []
+    if (RULE_ANNOUNCE.search(ra) and RULE_ACTUAL.search(rb) and not RULE_ANNOUNCE.search(rb)) or \
+       (RULE_ANNOUNCE.search(rb) and RULE_ACTUAL.search(ra) and not RULE_ANNOUNCE.search(ra)):
+        out.append("rules: one site pays on an announcement, the other on the event itself")
+    tick = e["url"].rsplit("/", 1)[-1].lower() if "kalshi.com" in (e.get("url") or "") else ""
+    if "announce" in tick and not ANNOUNCE.search(a["title"]) and not RULE_ANNOUNCE.search(ra):
+        out.append("Kalshi settles on an announcement")
+    if "length" in tick and not re.search(r"(?i)how long|length|days", a["title"]):
+        out.append("Kalshi market is about how long it lasts")
+    if bool(RULE_SANCTION.search(ra)) != bool(RULE_SANCTION.search(rb)):
+        out.append("one site requires sanctions relief")
+    if bool(RULE_DEATH.search(ra)) != bool(RULE_DEATH.search(rb)):
+        out.append("one site excludes leaving through death")
+    return out
 
 
 def name_answer(a_title, e):
@@ -1244,7 +1278,7 @@ TITLE_OF_YEAR = re.compile(r"(?i)\b(person|ceo|athlete|entertainer)s? of the yea
 NOTE_ELECTION = "results: one site may settle on a media call, the other on the official count"
 NOTE_SEATS = "ties on seats are broken differently"
 NOTE_JOINT = "joint winners are counted slightly differently"
-NOTE_TIE = "ties: Polymarket pays one winner, Kalshi pays every winner"
+NOTE_TIE = "ties: Polymarket pays the first name alphabetically, Kalshi pays a separate 'Tie' market"   # Dec 20 (rules read)
 NOTE_MEET = "both need an in-person meeting where they interact; edge cases are worded differently (read both rules)"
 NOTE_IMPEACH = "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
 MEET = re.compile(r"(?i)\bmeets?\b")
