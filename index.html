@@ -1010,6 +1010,7 @@
   .hx-card { display:block; color:inherit !important; text-decoration:none !important; border:1px solid rgba(255,179,71,.5); border-radius:10px; padding:16px 18px;
     background:linear-gradient(160deg, rgba(255,179,71,.10), rgba(7,15,25,.95) 45%); box-shadow:0 0 30px rgba(255,179,71,.12); transition:box-shadow .2s; }
   .hx-card:hover { box-shadow:0 0 36px rgba(255,179,71,.3); }
+  .hx-card.hx-none .hx-px, .hx-card.hx-none .hx-net, .hx-card.hx-none .hx-real, .hx-card.hx-none .hx-more { display:none !important; }   /* Dec 21 (James): no confirmed gap = short message card */
   .hx-card > span { display:block; }
   .hx-ch { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--amber); }
   .hx-ch i { display:inline-block; width:8px; height:8px; border-radius:50%; background:#3fdbe6; box-shadow:0 0 8px #3fdbe6; margin-right:8px; animation:calpulse 1.4s infinite; }
@@ -1190,10 +1191,17 @@
   var e = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   function gkey(g) { var t = g.title + '|' + g.outcome, h = 5381; for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    var gs = d.gaps || [], g = gs[0]; if (!g) return;
-    var hg = document.getElementById('hx-t-gap'); if (hg) hg.textContent = gs.length + ' gaps live · top ' + g.net.toFixed(1) + '¢';
+    /* Dec 21 (James): only a gap whose rules we read on both sites ("top" in gaps.json); none = say so, never an unchecked pair */
+    var gs = d.gaps || [], g = gs.filter(function (x) { return d.top && x.checked && x.title + '|' + x.outcome === d.top; })[0];
+    var hg = document.getElementById('hx-t-gap'); if (hg && gs.length) hg.textContent = gs.length + (gs.length === 1 ? ' gap' : ' gaps') + ' live' + (g ? ' · top ' + g.net.toFixed(1) + '¢' : '');
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
     document.getElementById('hx-age').textContent = '· ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');
+    if (!g) {
+      document.getElementById('hx-card').classList.add('hx-none');
+      document.getElementById('hx-q').textContent = 'No confirmed gap right now';
+      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run Sun + Wed.';
+      return;
+    }
     document.getElementById('hx-q').textContent = g.title;
     document.getElementById('hx-o').textContent = g.outcome && g.outcome !== 'Yes' && g.outcome !== g.title ? 'Outcome: ' + g.outcome : '';
     document.getElementById('hx-px').innerHTML = ['polymarket', 'kalshi', 'alpha'].map(function (k) {
@@ -1210,7 +1218,7 @@
     var tko = fl && fl.usd && fl.buy && fl.sell;   /* Dec 19 (James): the top gap opens with its trade ticket open */
     document.getElementById('hx-card').href = '/gap-scanner.html#g=' + gkey(g) + (tko ? '&tk=1' : '');
     if (tko) document.querySelector('#hx-card .hx-foot').firstChild.textContent = 'Open the Trade Ticket \u2192 ';
-    document.getElementById('hx-more').innerHTML = gs.slice(1, 3).map(function (x) {
+    document.getElementById('hx-more').innerHTML = gs.filter(function (x) { return x !== g && x.checked && !(x.fill && !x.fill.usd); }).slice(0, 2).map(function (x) {
       return '<span><em>' + e(x.title) + '</em><b>' + x.net.toFixed(1) + '¢</b></span>'; }).join('');
   }).catch(function () { document.getElementById('hx-q').textContent = 'Live gaps are loading late. Open the Gap Scanner for the latest.'; });
   fetch('track.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
@@ -2387,7 +2395,8 @@ fetch('health.json?v=' + Date.now()).then(function (r) { return r.json(); }).the
     if (cs.length) { var x = cs[0], hh = Math.floor(x.ms / 3600000), mi = Math.floor(x.ms % 3600000 / 60000);
       lines.push({ t: 'Closing in ' + (hh >= 48 ? Math.floor(hh / 24) + 'd ' + hh % 24 + 'h' : hh >= 1 ? hh + 'h ' + mi + 'm' : mi + ' min') + ' (' + x.site + '): ' + String(x.m.event).replace(/\?$/, ''),
         u: '#closing-soon', c: 'SEE THE DANGER ZONE \u2193' }); }
-    if (g.length) lines.push({ t: g.length + ' price gaps after fees · largest ' + g[0].net.toFixed(1) + '¢: ' + g[0].title.replace(/\?$/, ''),
+    var gt = g.filter(function (x) { return r[0].top && x.checked && x.title + '|' + x.outcome === r[0].top; })[0];   /* Dec 21 (James): name a gap only if its rules are checked */
+    if (g.length) lines.push({ t: g.length + ' price gap' + (g.length === 1 ? '' : 's') + ' after fees' + (gt ? ' · largest confirmed ' + gt.net.toFixed(1) + '¢: ' + gt.title.replace(/\?$/, '') : ''),
                                u: '/gap-scanner.html', c: 'OPEN GAP SCANNER →' });
     if (mv.length) { var m = mv[0]; lines.push({ t: 'Biggest mover ' + (m.change > 0 ? '▲ +' : '▼ ') + m.change.toFixed(1) + '¢ in 24h (' + m.name + '): ' + m.title.replace(/\?$/, ''),
                                                   u: '/momentum-scanner.html', c: 'OPEN MOMENTUM SCANNER →' }); }

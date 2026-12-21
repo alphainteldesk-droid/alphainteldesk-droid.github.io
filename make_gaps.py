@@ -589,11 +589,14 @@ def main():
     for x in [x for x in g if x.get("rules_differ")]:   # Dec 20: a pair the rules check found to be two different questions
         print("Gaps: removed %s / %s: %s" % (x["title"][:40], x["outcome"][:20], x["rules_differ"]))
         g.remove(x)
-    if any(x.get("checked") for x in g if top_ok(x)):
-        top_pool = [x for x in g if x.get("checked")]  # Dec 20 (James): the homepage card only shows a gap whose rules were
-    else:                                              # read on both sites (verified_pairs.json); none on the board = old pick
-        top_pool = g
-        print("Gaps: no rules-checked gap on the board; top card falls back to the best unchecked gap")
+    # Dec 21 (James): the homepage card NEVER shows an unchecked gap. "top" in gaps.json names the gap it may show: rules
+    # read on both sites (verified_pairs.json "same") and $MIN_TOP_FILL+ fillable. None = the card says so. The Gap Scanner
+    # board still leads with its best gap either way (each row carries its own RULES CHECKED tag, or none).
+    confirmed = any(x.get("checked") and top_ok(x) for x in g)
+    top_pool = [x for x in g if x.get("checked")] if confirmed else g
+    if not confirmed:
+        print("Gaps: no confirmed gap for the homepage card (rules-checked on the board: %s)" % (", ".join(
+            "%s $%d fillable" % (x["title"][:40], (x.get("fill") or {}).get("usd") or 0) for x in g if x.get("checked")) or "none"))
     al = [x for x in top_pool if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
           and x.get("net", 0) >= ALPHA_RESERVED_MIN and top_ok(x)
           and n.timestamp() - (last.get(x["urls"].get("alpha"), {}).get("last") or 0) <= 24 * 3600]
@@ -636,7 +639,8 @@ def main():
                      "diff": round(max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None), 1),
                      "vol24": a.get("volume24h") or 0})
     side = sorted(side, key=lambda r: -r["vol24"])[:10]
-    json.dump({"updated": n.strftime(f), "note": NOTE, "alpha_fresh": alpha_fresh, "gaps": g, "alpha_side": side},
+    json.dump({"updated": n.strftime(f), "note": NOTE, "alpha_fresh": alpha_fresh,
+               "top": top["title"] + "|" + top["outcome"] if confirmed and top else None, "gaps": g, "alpha_side": side},
               open("gaps.json", "w"), indent=1)
     cal = calendar(mj["matches"])
     json.dump({"updated": n.strftime(f), "note": NOTE, "items": cal}, open("calendar.json", "w"), indent=1)
