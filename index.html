@@ -1215,11 +1215,11 @@
             '</b><small>' + (v == null ? 'not listed' : lo ? 'was cheapest' : hi ? 'was highest' : '') + '</small></span>'; }).join('');
         document.getElementById('hx-net').textContent = lt.net.toFixed(1) + '¢';
         document.getElementById('hx-gr').textContent = 'when last confirmed';
-        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every other day.' + (lt.check_note ? '<br><em style="font-style:normal;color:var(--amber)">' + e(lt.check_note) + '</em>' : '');
+        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every day.' + (lt.check_note ? '<br><em style="font-style:normal;color:var(--amber)">' + e(lt.check_note) + '</em>' : '');
         return;
       }
       document.getElementById('hx-q').textContent = 'No confirmed gap right now';
-      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run every other day.';
+      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run every day.';
       return;
     }
     document.getElementById('hx-q').textContent = g.title;

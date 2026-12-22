@@ -107,7 +107,7 @@ def fine_grade(row, lo, hi):
     return grade, fine
 
 
-CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the every-other-day check redoes it
+CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the daily check redoes it
 
 
 def mark_checked(gaps_list):
