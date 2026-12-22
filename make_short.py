@@ -60,6 +60,10 @@ TK_CAP = TK and "<b>Trade ticket</b><small>YES on %s at %.1f¢<br>NO on %s at %.
     _NM[TK["buy"]["site"]], TK["buy"]["yes"], _NM[TK["sell"]["site"]], TK["sell"]["no"], TK["exec"])
 
 _ex = json.load(open(os.path.join(SITE, "expiry.json")))
+from private_topics import is_private             # Dec 21 (James): no markets on a real person's pregnancy, health or death in the Short
+_page_rows = _ex.get("rows") or []
+_ex["rows"] = [r for r in _page_rows if not is_private(r["title"], r["outcome"])]
+_ex["all"] = [r for r in _ex.get("all") or [] if not is_private(r["title"], r["outcome"])]
 from short_crypto import is_crypto                # Dec 8 (James): no crypto on the Danger Zone, so none in the Short either
 _ok = lambda r: 7 <= r["days"] <= 14 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5 \
     and not is_crypto(r["title"], r.get("cat"))   # James: 5%+ only
@@ -89,7 +93,7 @@ D_DAY = datetime.strptime(d["close"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timez
 D_WHEN = D_DAY.strftime("%a %b ") + str(D_DAY.day)   # Nov 21: picks now settle in 7-14 days, so a date ("Fri Nov 28"), not a weekday
 D_TITLE = label(d["title"], d["outcome"])
 import dz_link
-D_LINK = dz_link.url(d, _ex.get("rows") or [])   # Nov 17 (James): the post opens the Danger Zone page at this contract
+D_LINK = dz_link.url(d, _page_rows)   # Nov 17 (James): the post opens the Danger Zone page at this contract
 if g:
     st["seen"][gk(g)] = now
 st["seen"][dk(d)] = now
