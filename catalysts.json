@@ -2,417 +2,6 @@
  "about": "Hand-kept list of dated events for the 2-week Catalyst Calendar. Times in UTC (8:30 AM ET = 13:30 UTC, 2:00 PM ET = 19:00 UTC in winter). allday = no set time. end = last day of a multi-day event. est = date expected, not yet confirmed. impact: 1 low, 2 medium, 3 high. cat: econ, fed, earnings, politics, world, markets, fyi. find = word-sets that pick each site's own market for the event (a title must hold every word of one set; the market settling closest to the event wins). not = words that rule a market out. settle_days = optional longer window (days) for markets that close well after the event, e.g. year-end culture markets. keys = words that link an event to prediction markets (empty = no market link). Sources: BLS, BEA, Census, federalreserve.gov, company IR pages, UNFCCC, APEC, OPEC, state election offices. Add new events monthly.",
  "events": [
   {
-   "date": "2026-12-14T21:05:00Z",
-   "cat": "earnings",
-   "name": "Oracle earnings",
-   "note": "After the close (call 5 PM ET). AI cloud spending and data-centre plans in focus. Date confirmed by Oracle.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "oracle",
-     "earnings"
-    ],
-    [
-     "oracle",
-     "revenue"
-    ],
-    [
-     "orcl",
-     "earnings"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-15T13:30:00Z",
-   "cat": "econ",
-   "name": "Producer prices, PPI (Nov)",
-   "source": "BLS",
-   "note": "Wholesale inflation.",
-   "keys": [
-    "ppi"
-   ],
-   "impact": 2,
-   "find": [
-    [
-     "ppi mom",
-     "nov"
-    ],
-    [
-     "ppi",
-     "nov"
-    ],
-    [
-     "producer price",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "core"
-   ]
-  },
-  {
-   "date": "2026-12-16T09:00:00Z",
-   "allday": true,
-   "cat": "world",
-   "name": "EU leaders' summit (European Council)",
-   "source": "European Council",
-   "note": "Cut to a one-day meeting in Brussels on Dec 16; budget talks move to an extra summit in late January (date to be set).",
-   "keys": [],
-   "impact": 2
-  },
-  {
-   "date": "2026-12-16T13:30:00Z",
-   "cat": "econ",
-   "name": "Retail sales (Nov)",
-   "source": "Census",
-   "note": "First read on holiday-season spending.",
-   "keys": [
-    "retail sales"
-   ],
-   "impact": 2,
-   "find": [
-    [
-     "us retail sales",
-     "nov"
-    ],
-    [
-     "retail sales",
-     "nov"
-    ]
-   ],
-   "not": [
-    "uk ",
-    "china",
-    "canada"
-   ]
-  },
-  {
-   "date": "2026-12-16T14:15:00Z",
-   "cat": "econ",
-   "name": "Industrial production (Nov)",
-   "source": "Federal Reserve",
-   "note": "Factory, mine and utility output, 9:15 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "industrial production",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "uk ",
-    "japan",
-    "euro",
-    "germany"
-   ]
-  },
-  {
-   "date": "2026-12-16T15:00:00Z",
-   "cat": "econ",
-   "name": "Business inventories (Oct)",
-   "source": "Census",
-   "note": "Census inventories and sales, 10 AM ET; feeds GDP estimates.",
-   "impact": 1,
-   "keys": []
-  },
-  {
-   "date": "2026-12-17T11:45:00Z",
-   "cat": "earnings",
-   "name": "Accenture earnings",
-   "note": "Before the bell (call 8 AM ET). A read on corporate IT and AI consulting spending. Date confirmed by Accenture.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "accenture",
-     "earnings"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-17T12:00:00Z",
-   "cat": "world",
-   "name": "Bank of England rate decision",
-   "source": "Bank of England",
-   "note": "BoE interest-rate announcement and minutes, noon UK time.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "bank of england",
-     "dec"
-    ],
-    [
-     "boe",
-     "dec"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-17T13:15:00Z",
-   "cat": "world",
-   "name": "ECB rate decision",
-   "source": "ECB",
-   "note": "European Central Bank decision at 14:15 CET; press conference 30 minutes later.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "ecb",
-     "dec"
-    ],
-    [
-     "european central bank",
-     "dec"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-17T13:30:00Z",
-   "cat": "econ",
-   "name": "Housing starts (Nov)",
-   "source": "Census",
-   "note": "New residential construction and building permits, 8:30 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "housing starts",
-     "nov"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk ",
-    "china"
-   ]
-  },
-  {
-   "date": "2026-12-17T13:30:00Z",
-   "cat": "econ",
-   "name": "Import and export prices (Nov)",
-   "source": "BLS",
-   "note": "BLS import/export price indexes, 8:30 AM ET; an early read on imported inflation.",
-   "impact": 1,
-   "find": [
-    [
-     "import price",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "uk ",
-    "japan"
-   ],
-   "keys": []
-  },
-  {
-   "date": "2026-12-17T13:30:00Z",
-   "cat": "econ",
-   "name": "Weekly jobless claims (week to Dec 12)",
-   "source": "Department of Labor",
-   "note": "First-time unemployment claims, 8:30 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "jobless claims",
-     "dec"
-    ],
-    [
-     "initial claims",
-     "dec"
-    ]
-   ],
-   "not": [
-    "continuing",
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-17T14:00:00Z",
-   "cat": "politics",
-   "name": "Lutnick testifies under oath to Senate Banking (Nvidia, AI chip exports)",
-   "note": "Commerce Secretary Howard Lutnick agreed to appear publicly under oath on Dec 17 after pulling out of the Dec 10 hearing; Senate Banking lists the hearing ('Oversight of U.S. Export Controls') at 9 AM ET. Markets on his testimony and on whether he leaves office react. Our Dossier: alphainteldesk.com/dossier/howard-lutnick.html",
-   "keys": [
-    "lutnick"
-   ],
-   "impact": 2,
-   "find": [
-    [
-     "lutnick",
-     "testif"
-    ],
-    [
-     "lutnick",
-     "congress"
-    ],
-    [
-     "lutnick",
-     "senate"
-    ]
-   ],
-   "not": [
-    "out as",
-    "resign",
-    "leave"
-   ]
-  },
-  {
-   "date": "2026-12-17T15:00:00Z",
-   "cat": "econ",
-   "name": "Pending home sales (Nov)",
-   "source": "NAR",
-   "note": "Contracts signed on existing homes, 10 AM ET. Points to closings a month or two out.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "pending home sales",
-     "nov"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-17T21:05:00Z",
-   "cat": "earnings",
-   "name": "Micron earnings",
-   "note": "After the close (call 4:30 PM ET). Memory prices and AI demand. Date confirmed by Micron.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "micron",
-     "earnings"
-    ],
-    [
-     "micron",
-     "revenue"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-17T21:15:00Z",
-   "cat": "earnings",
-   "name": "Nike earnings",
-   "note": "After the close (results about 4:15 PM ET, call 5 PM ET). Date confirmed by Nike.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "nike",
-     "earnings"
-    ],
-    [
-     "nike",
-     "revenue"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-18T03:00:00Z",
-   "allday": true,
-   "cat": "world",
-   "name": "Bank of Japan rate decision",
-   "source": "Bank of Japan",
-   "note": "End of the Dec 17-18 BoJ meeting; the decision usually comes around midday Tokyo time.",
-   "keys": [],
-   "impact": 2,
-   "find": [
-    [
-     "bank of japan",
-     "dec"
-    ],
-    [
-     "boj",
-     "dec"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-18T14:00:00Z",
-   "allday": true,
-   "cat": "fyi",
-   "name": "Avengers: Doomsday and Dune: Part Three open",
-   "note": "Two of the year's biggest films open the same day. 'Delayed?' and box-office markets settle around today.",
-   "keys": [
-    "avengers",
-    "dune"
-   ],
-   "impact": 1,
-   "find": [
-    [
-     "avengers",
-     "doomsday"
-    ],
-    [
-     "dune",
-     "part three"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-18T15:00:00Z",
-   "cat": "econ",
-   "name": "Consumer sentiment, final (Dec)",
-   "source": "University of Michigan",
-   "note": "University of Michigan survey, final reading, 10 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "consumer sentiment",
-     "dec"
-    ],
-    [
-     "michigan",
-     "dec"
-    ]
-   ],
-   "not": [
-    "conference board",
-    "china",
-    "canada"
-   ]
-  },
-  {
-   "date": "2026-12-18T15:00:00Z",
-   "cat": "econ",
-   "name": "Leading Economic Index (Nov)",
-   "source": "Conference Board",
-   "note": "Conference Board's recession-warning gauge, 10 AM ET.",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-12-18T20:00:00Z",
-   "allday": true,
-   "cat": "markets",
-   "name": "Quad witching",
-   "note": "Quarterly options and futures all expire at once. Often the busiest, jumpiest day of the quarter.",
-   "keys": [],
-   "impact": 2
-  },
-  {
-   "date": "2026-12-20T21:00:00Z",
-   "cat": "fyi",
-   "est": true,
-   "name": "SpaceX Starship Flight 16 (launch window opens)",
-   "note": "SpaceX targets a 4 PM ET window from Texas, backups Dec 21-22; still needs regulatory sign-off and could slip to January.",
-   "keys": [],
-   "impact": 1
-  },
-  {
    "date": "2026-12-21T20:50:00Z",
    "cat": "fyi",
    "name": "Winter solstice",
@@ -712,6 +301,15 @@
    ]
   },
   {
+   "date": "2027-01-04T15:00:00Z",
+   "cat": "econ",
+   "name": "Construction spending (Nov)",
+   "source": "Census",
+   "note": "Spending on building projects, 10 AM ET; feeds GDP tracking.",
+   "keys": [],
+   "impact": 1
+  },
+  {
    "date": "2027-01-05T15:00:00Z",
    "cat": "econ",
    "name": "ISM Manufacturing PMI (Dec)",
@@ -915,7 +513,9 @@
     "korea",
     "germany",
     "japan",
-    "australia"
+    "australia",
+    "india",
+    "indian"
    ]
   },
   {
@@ -923,7 +523,7 @@
    "cat": "econ",
    "name": "Consumer sentiment, preliminary (Jan)",
    "source": "University of Michigan",
-   "note": "University of Michigan survey, 10 AM ET, same morning as the jobs report.",
+   "note": "University of Michigan survey, 10 AM ET, same morning as the jobs report (date on the UMich 2027 schedule).",
    "keys": [],
    "impact": 1,
    "find": [
@@ -940,8 +540,7 @@
     "conference board",
     "china",
     "canada"
-   ],
-   "est": true
+   ]
   },
   {
    "date": "2027-01-10T20:00:00Z",
@@ -1028,7 +627,8 @@
     "uk ",
     "yoy",
     "annual",
-    "canada"
+    "canada",
+    "argentina"
    ]
   },
   {
@@ -1453,9 +1053,8 @@
    "cat": "econ",
    "name": "Consumer sentiment, final (Jan)",
    "source": "University of Michigan",
-   "note": "University of Michigan final January reading, 10 AM ET.",
+   "note": "University of Michigan final January reading, 10 AM ET (date on the UMich 2027 schedule).",
    "impact": 1,
-   "est": true,
    "find": [
     [
      "consumer sentiment",
@@ -1657,6 +1256,28 @@
    ]
   },
   {
+   "date": "2027-01-27T21:05:00Z",
+   "est": true,
+   "cat": "earnings",
+   "name": "Meta earnings (Q4)",
+   "note": "Expected after the close (Meta hasn't announced the date). Its 2027 AI-spending (capex) guidance settles open markets.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "meta",
+     "capex"
+    ],
+    [
+     "meta",
+     "earnings"
+    ]
+   ],
+   "not": [
+    "metaplanet"
+   ]
+  },
+  {
    "date": "2027-01-28T13:30:00Z",
    "cat": "econ",
    "name": "GDP (Q4, advance) + PCE inflation (Dec)",
@@ -1688,7 +1309,8 @@
     "brazil",
     "india",
     "korea",
-    "australia"
+    "australia",
+    "hong kong"
    ],
    "keys": []
   },
@@ -1716,6 +1338,25 @@
     "uk "
    ],
    "keys": []
+  },
+  {
+   "date": "2027-01-28T21:30:00Z",
+   "est": true,
+   "cat": "earnings",
+   "name": "Apple earnings (Q1 FY27)",
+   "note": "Holiday-quarter results, expected after the close (Apple hasn't announced the date).",
+   "keys": [],
+   "impact": 3,
+   "find": [
+    [
+     "apple",
+     "earnings"
+    ],
+    [
+     "aapl",
+     "earnings"
+    ]
+   ]
   },
   {
    "date": "2027-01-29T13:30:00Z",
@@ -1761,6 +1402,15 @@
     "euro",
     "caixin"
    ]
+  },
+  {
+   "date": "2027-02-01T15:00:00Z",
+   "cat": "econ",
+   "name": "Construction spending (Dec)",
+   "source": "Census",
+   "note": "Spending on building projects, 10 AM ET, same morning as the ISM factory survey.",
+   "keys": [],
+   "impact": 1
   },
   {
    "date": "2027-02-01T20:00:00Z",
@@ -1848,6 +1498,29 @@
     "japan",
     "euro",
     "caixin"
+   ]
+  },
+  {
+   "date": "2027-02-03T21:05:00Z",
+   "est": true,
+   "cat": "earnings",
+   "name": "Alphabet earnings (Q4)",
+   "note": "Expected after the close (Alphabet hasn't announced the date). Cloud growth and 2027 AI-spending (capex) guidance, which open markets trade on.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "alphabet",
+     "capex"
+    ],
+    [
+     "alphabet",
+     "earnings"
+    ],
+    [
+     "google",
+     "earnings"
+    ]
    ]
   },
   {
@@ -1947,6 +1620,34 @@
    ]
   },
   {
+   "date": "2027-02-04T13:30:00Z",
+   "cat": "econ",
+   "name": "Productivity and costs (Q4, preliminary)",
+   "source": "BLS",
+   "note": "Output per hour and unit labor costs, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1
+  },
+  {
+   "date": "2027-02-04T21:05:00Z",
+   "est": true,
+   "cat": "earnings",
+   "name": "Amazon earnings (Q4)",
+   "note": "Expected after the close (Amazon hasn't announced the date). AWS growth and 2027 capex guidance, which open markets trade on.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "amazon",
+     "capex"
+    ],
+    [
+     "amazon",
+     "earnings"
+    ]
+   ]
+  },
+  {
    "date": "2027-02-05T13:30:00Z",
    "cat": "econ",
    "source": "BLS",
@@ -1986,7 +1687,151 @@
     "korea",
     "germany",
     "japan",
-    "australia"
+    "australia",
+    "india",
+    "indian"
+   ]
+  },
+  {
+   "date": "2027-02-06T14:00:00Z",
+   "allday": true,
+   "cat": "fyi",
+   "name": "Lunar New Year",
+   "note": "Year of the Goat begins; mainland China and Hong Kong markets close for the holiday week.",
+   "keys": [],
+   "impact": 1
+  },
+  {
+   "date": "2027-02-07T14:00:00Z",
+   "allday": true,
+   "cat": "fyi",
+   "name": "Grammy Awards",
+   "source": "Recording Academy",
+   "note": "69th Grammys, live Sunday evening on ABC from Crypto.com Arena, Los Angeles (start time not yet posted). Winner markets settle that night.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "grammys 2027"
+    ],
+    [
+     "grammy winner"
+    ],
+    [
+     "grammy",
+     "best"
+    ]
+   ],
+   "not": [
+    "nominat",
+    "latin"
+   ]
+  },
+  {
+   "date": "2027-02-10T15:00:00Z",
+   "cat": "econ",
+   "name": "Existing home sales (Jan)",
+   "source": "NAR",
+   "note": "NAR's count of previously owned homes sold, 10 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "existing home sales",
+     "jan"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
+   ]
+  },
+  {
+   "date": "2027-02-11T13:30:00Z",
+   "cat": "econ",
+   "name": "CPI inflation report (Jan)",
+   "source": "BLS",
+   "note": "Consumer prices, 8:30 AM ET (BLS schedule). January often runs hot as firms reset prices.",
+   "keys": [],
+   "impact": 3,
+   "find": [
+    [
+     "inflation us",
+     "monthly",
+     "jan"
+    ],
+    [
+     "cpi in",
+     "jan"
+    ],
+    [
+     "cpi",
+     "jan"
+    ],
+    [
+     "inflation",
+     "jan"
+    ]
+   ],
+   "not": [
+    "core",
+    "china",
+    "uk ",
+    "yoy",
+    "annual",
+    "canada",
+    "argentina"
+   ]
+  },
+  {
+   "date": "2027-02-12T13:30:00Z",
+   "cat": "econ",
+   "name": "Producer prices, PPI (Jan)",
+   "source": "BLS",
+   "note": "Wholesale inflation, 8:30 AM ET.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "ppi mom",
+     "jan"
+    ],
+    [
+     "ppi",
+     "jan"
+    ],
+    [
+     "producer price",
+     "jan"
+    ]
+   ],
+   "not": [
+    "china",
+    "core"
+   ]
+  },
+  {
+   "date": "2027-02-12T15:00:00Z",
+   "cat": "econ",
+   "name": "Consumer sentiment, preliminary (Feb)",
+   "source": "University of Michigan",
+   "note": "University of Michigan survey, 10 AM ET (date on the UMich 2027 schedule).",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "consumer sentiment",
+     "feb"
+    ],
+    [
+     "michigan",
+     "feb"
+    ]
+   ],
+   "not": [
+    "conference board",
+    "china",
+    "canada"
    ]
   },
   {
