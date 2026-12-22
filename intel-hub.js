@@ -210,7 +210,8 @@
     var ch = (W && W.chokepoints) || {}, hm = (W && W.hormuz_markets || [])[0], sm = (W && W.ship_markets) || [], ks = Object.keys(ch);
     if (!ks.length) { SHIPHTML = ''; return; }
     var fd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-    var last = ks.map(function (k) { return ch[k].latest; }).sort().pop(), ex = ch[ks[0]];
+    var last = ks.map(function (k) { return ch[k].latest; }).sort()[0], ex = ch[ks[0]];
+    var nd = new Date(last + 'T12:00:00Z'); nd.setUTCDate(nd.getUTCDate() + 9); var nxt = fd(nd.toISOString().slice(0, 10));   /* Dec 22 (James): say when the next IMF batch is due */
     var intro = '<details class="ih-ex"><summary>WHAT YOU\'RE LOOKING AT</summary><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
       '<b>The big number</b> is the average number of ships a day over the last 7 days: ' + E(ks[0]) + ' at <b>' + ex.ma7 + ' a day</b> means about ' + Math.round(ex.ma7) + ' ship' + (Math.round(ex.ma7) === 1 ? '' : 's') + ' a day. ' +
       '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p></details>';
@@ -267,7 +268,7 @@
     var tanker = tks ? '<p class="lb">OIL TANKERS: WHAT MOVES OIL AND GAS PRICES</p><div class="tk-h"><span>SEA LANE</span><span>LAST 7 DAYS</span><span>USUAL</span><span>VS USUAL</span><span>60 DAYS</span></div>' + tks +
       '<p class="gx-n">Tankers are a slice of all ships, but they carry the oil. A drop in tankers through Hormuz or Bab el-Mandeb tends to show up in oil futures, then at the pump 1&ndash;2 weeks later (see Gas Prices). Usual = the middle of the last 60 days. Counts only include ships broadcasting their position: tankers that switch their transponder off don’t show, so a drop can look bigger than it is.</p>' : '';
     SHIPHTML = intro + '<div class="sx-c">' + cards + '</div>' + tanker + mkts +
-      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes these counts several days late, so a sudden closure shows up here a few days after the news. For Hormuz we fill the gap with live counts from hormuz.now, scaled to match PortWatch (an estimate until PortWatch publishes). Prices in cents = chance of Yes. Not financial advice.</small></div>';
+      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes once a week, usually on a Tuesday, with counts through the Sunday before: we check for new ones all day, and the next batch is due around ' + nxt + '. A sudden closure shows up here days after the news. For Hormuz we fill the gap with live counts from hormuz.now, scaled to match PortWatch (an estimate until PortWatch publishes). Prices in cents = chance of Yes. Not financial advice.</small></div>';
   }
   function fuel(g) { G = g; fuelDraw(); }
   function fuelDraw() {

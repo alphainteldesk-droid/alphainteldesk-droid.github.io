@@ -47,6 +47,19 @@ def baseline(old, name, value):
     return True, ""
 
 
+def shipping():
+    """Dec 22 (James): IMF PortWatch ship counts. The IMF publishes weekly, so 9 days old is normal just before a new batch."""
+    w = load("warroom.json")
+    ds = [c.get("latest") or "" for c in (w.get("chokepoints") or {}).values()]
+    sf = w.get("ship_feed") or {}
+    old = int(age_h(min(ds) + "T00:00:00Z") // 24) if ds and min(ds) else 99
+    ok_h = (now.timestamp() - sf["ok_at"]) / 3600 if sf.get("ok_at") else None
+    ok = len(ds) >= 4 and old <= 10 and not (ok_h is not None and ok_h > 24)
+    return (ok, "counts through %s (%d days old)%s" % (min(ds) if ds else "?", old, ", last try: " + sf["error"] if sf.get("error") else ""),
+            "Shipping counts are older than the IMF's weekly delay explains, or its server has refused us for a day. Ask Claude to "
+            "check the 'WR PortWatch' lines in the run log. If those say ok, the IMF itself is late.", None)
+
+
 def checks():
     m, desk, gaps, mk, al = load("matches.json"), load("desk.json"), load("gaps.json"), load("markets.json"), load("alpha_live.json")
     ex = load("expiry.json")
@@ -87,6 +100,7 @@ def checks():
                         % (age_h(ex.get("updated", "")), len(xr), est, dropped),
                         "The Danger Zone numbers can't be trusted right now (old prices, guessed fees or rows that don't add up). "
                         "Ask Claude to check the 'Expiry returns' and 'Kalshi fees' lines in the run log.", len(xr)),
+        "Shipping (IMF)": shipping(),
         "Gap Scanner": (age_h(gaps.get("updated", "")) <= 2, "updated %.1f h ago, %d gaps" % (age_h(gaps.get("updated", "")),
                         len(gaps.get("gaps") or [])), "The Gap Scanner stopped updating. Ask Claude to check the run log.", None),
     }

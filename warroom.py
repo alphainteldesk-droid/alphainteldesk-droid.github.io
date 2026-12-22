@@ -581,24 +581,56 @@ for h in HOTSPOTS:
 
 # ---------------------------------------------------------------- 6. chokepoints (IMF PortWatch, hourly)
 choke = prev.get("chokepoints") or {}
-if SLOW:
-    base = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?"
-    for nm in ("Strait of Hormuz", "Bab el-Mandeb Strait", "Suez Canal", "Panama Canal"):
-        d = get(base + urllib.parse.urlencode({"where": "portname='%s'" % nm, "outFields": "date,portid,portname,n_total,n_tanker",
-                                               "orderByFields": "date DESC", "resultRecordCount": 100, "f": "json"}), 60)
-        if not d or "features" not in d:
-            print("  WR PortWatch", nm, str(d)[:200])
-            continue
+# Dec 22 (James: shipping sat on Dec 13): the IMF publishes once a week (usually Tuesday, days through Sunday) and its server
+# often answers "too many requests". Now: ONE request for all four sea lanes (was four), retries inside the run, and a new try
+# every ~20 min run (not hourly) when the last try failed or a new batch is due. "ship_feed" records it for the watchdog.
+PORTS = ("Strait of Hormuz", "Bab el-Mandeb Strait", "Suez Canal", "Panama Canal")
+ship_feed = dict(prev.get("ship_feed") or {})
+
+
+def portwatch(tries=2, wait=15):          # short: the whole heat-map step is cut off at 300 s
+    """Newest ~100 days for the four chokepoints -> ({name: [{"d", "n", "tk"}, ...]}, error or None)."""
+    q = {"where": "portname IN (%s)" % ",".join("'%s'" % x for x in PORTS), "outFields": "date,portid,portname,n_total,n_tanker",
+         "orderByFields": "date DESC", "resultRecordCount": 100 * len(PORTS), "f": "json"}
+    url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?"
+    day = lambda v: v[:10].replace("/", "-") if isinstance(v, str) else time.strftime("%Y-%m-%d", time.gmtime(v / 1000))
+    err = "no answer"
+    for i in range(tries):
+        if i:
+            time.sleep(wait)
+        d = get(url + urllib.parse.urlencode(q), 20, tries=1, wait=0)
         try:
-            day = lambda v: v[:10].replace("/", "-") if isinstance(v, str) else time.strftime("%Y-%m-%d", time.gmtime(v / 1000))
-            rows = sorted(({"d": day(f["attributes"]["date"]),
-                            "n": f["attributes"]["n_total"], "tk": f["attributes"].get("n_tanker")} for f in d["features"]),
-                          key=lambda r: r["d"])
-        except Exception as e:
-            print("  WR PortWatch parse", nm, e, str(d["features"][:1])[:200])
-            continue
-        if not rows:
-            continue
+            if d and d.get("features"):
+                by = {}
+                for f in d["features"]:
+                    x = f["attributes"]
+                    if x.get("n_total") is not None:
+                        by.setdefault(x["portname"], []).append({"d": day(x["date"]), "n": x["n_total"], "tk": x.get("n_tanker")})
+                return {k: sorted(v, key=lambda r: r["d"]) for k, v in by.items()}, None
+            e = (d or {}).get("error") or {}
+            err = "%s %s" % (e.get("code", ""), e.get("message", "no answer")) if d else "no answer"
+        except Exception as x:
+            err = "could not read the answer: %s" % x
+        print("  WR PortWatch try %d: %s" % (i + 1, str(err)[:120]))
+    return {}, str(err).strip()[:120]
+
+
+def ship_age():
+    """Days since the last day of the OLDEST of the four lanes (99 = nothing yet)."""
+    ds = [(choke.get(k) or {}).get("latest") for k in PORTS]
+    if not all(ds):
+        return 99
+    return (datetime.fromtimestamp(NOW, timezone.utc).date() - datetime.strptime(min(ds), "%Y-%m-%d").date()).days
+
+
+if SLOW or ship_feed.get("error") or ship_age() >= 8:
+    got, bad = portwatch()
+    missing = [k for k in PORTS if not got.get(k)]
+    if got and missing:
+        bad = "no rows for " + ", ".join(missing)
+    for nm, rows in got.items():
+        if nm not in PORTS or rows[-1]["d"] < ((choke.get(nm) or {}).get("latest") or ""):
+            continue                                  # never step back to an older day
         ma7 = [round(sum(r["n"] for r in rows[max(0, i - 6):i + 1]) / len(rows[max(0, i - 6):i + 1]), 1) for i in range(len(rows))]
         n30 = sorted(r["n"] for r in rows[-37:-7]) or [rows[-1]["n"]]
         n90 = sorted(r["n"] for r in rows[-97:-7]) or n30
@@ -606,6 +638,8 @@ if SLOW:
         choke[nm] = {"latest": rows[-1]["d"], "day": rows[-1]["n"], "ma7": ma7[-1], "normal30": n30[len(n30) // 2],
                      "normal90": n90[len(n90) // 2], "tk7": round(sum(tk) / len(tk), 1) if tk else None,
                      "series": [[r["d"], r["n"], m, r.get("tk")] for r, m in zip(rows[-60:], ma7[-60:])]}
+    ship_feed = {"tried": NOW, "ok_at": NOW if not bad else ship_feed.get("ok_at"), "error": bad}
+    print("WR PortWatch:", "ok" if not bad else "FAILED (%s), next run tries again" % bad, "| oldest lane is %d days old" % ship_age())
     # Dec 10 (James): backup for Hormuz. straits.live republishes PortWatch's daily Hormuz transits (free, no key; cite IMF).
     # If it has a newer day than we got from PortWatch (PortWatch slow or down), add that day and redo the 7-day average.
     try:
@@ -678,7 +712,7 @@ if SLOW and KEY:
 # ~4-7 days late; hormuz.now publishes its own live AIS count next to PortWatch's for each day, so the overlap tells us how
 # its counts compare. Days PortWatch hasn't published yet are filled with live counts x that ratio = an ESTIMATE.
 hzn = prev.get("hormuz_now") or {}
-if SLOW:
+if SLOW or (choke.get("Strait of Hormuz") or {}).get("latest") != hzn.get("pw_latest"):   # Dec 22: also right after a new IMF batch
     try:
         dj, sj = get("https://hormuz.now/api/daily.json", 30), get("https://hormuz.now/status.json", 30)
         days = [d for d in (dj or {}).get("days") or [] if d.get("date")]
@@ -1161,7 +1195,7 @@ except Exception as err:
     bonds_out = prev.get("bonds")
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
-       "hotspots": hot, "chokepoints": choke, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
+       "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
        "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state, "xs_state": xs_state,
        "sources": "Military aircraft and planes on station: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
