@@ -40,15 +40,18 @@ def label(title, outcome, n=64):
 
 gaps = json.load(open(os.path.join(SITE, "gaps.json")))["gaps"]
 gk = lambda x: "gap|" + x["title"] + "|" + x["outcome"]
-pool = [x for x in gaps if gk(x) not in seen] or gaps
-g = sorted(pool, key=lambda x: (not x["all3"], -x["net"]))[0]           # all three sites first, then the biggest gap
-G_TITLE = label(g["title"], g["outcome"])
-GAP = ("Priced on all 3 sites · %.1f¢ gap after fees" if g["all3"] else "%.1f¢ gap after fees") % g["net"]
+# Dec 21 (James): never feature an unchecked gap: rules read on both sites and $100+ tradeable. None = no gap scene (g is None).
+conf = [x for x in gaps if x.get("checked") and ((x.get("fill") or {}).get("usd") or 0) >= 100]
+pool = [x for x in conf if gk(x) not in seen] or conf
+g = sorted(pool, key=lambda x: (not x["all3"], -x["net"]))[0] if pool else None   # all three sites first, then the biggest gap
+G_TITLE = label(g["title"], g["outcome"]) if g else "none"
+GAP = ("Priced on all 3 sites · %.1f¢ gap after fees" if g["all3"] else "%.1f¢ gap after fees") % g["net"] if g else ""
+G_NOTE = (g or {}).get("check_note") or ""           # wording difference between the two sites
 # Dec 20 (James): show the gap's TRADE TICKET in the video when the page shows one. Same choice as the page's tkFill()
 # (the Alpha Arcade ticket when Alpha's book can fill a paying pair, else the normal one); the recorder also checks that
 # the page really shows it (not HELD BACK) and that its STEP prices match these numbers, else the scene is skipped.
-_fa = g.get("fill_alpha") or {}
-TK = _fa if (_fa.get("usd") and _fa.get("buy") and _fa.get("sell")) else g.get("fill")
+_fa = (g or {}).get("fill_alpha") or {}
+TK = _fa if (_fa.get("usd") and _fa.get("buy") and _fa.get("sell")) else (g or {}).get("fill")
 if not (TK and TK.get("ok") is True and (TK.get("usd") or 0) >= 25 and TK.get("buy") and TK.get("sell")):
     TK = None
 SHOWN_TK = False
@@ -87,7 +90,9 @@ D_WHEN = D_DAY.strftime("%a %b ") + str(D_DAY.day)   # Nov 21: picks now settle 
 D_TITLE = label(d["title"], d["outcome"])
 import dz_link
 D_LINK = dz_link.url(d, _ex.get("rows") or [])   # Nov 17 (James): the post opens the Danger Zone page at this contract
-st["seen"][gk(g)] = st["seen"][dk(d)] = now
+if g:
+    st["seen"][gk(g)] = now
+st["seen"][dk(d)] = now
 st["seen"] = {k: t for k, t in st["seen"].items() if now - t < 14 * 86400}
 
 OVERLAY = """
@@ -173,8 +178,8 @@ async def main():
 
         # ---- 1. homepage: hook, then click Gap Scanner (0 - 3.2 s)
         await go("index.html")
-        gs = await rect(pg, 'nav a[href="/gap-scanner.html"]')
-        cap1 = "Same question.<br><b>%.1f¢ apart</b> after fees." % g["net"]
+        gs = await rect(pg, 'nav a[href="%s"]' % ("/gap-scanner.html" if g else "/expiry-returns.html"))   # no confirmed gap: straight to the Danger Zone
+        cap1 = "Same question.<br><b>%.1f¢ apart</b> after fees." % g["net"] if g else "80¢+ contracts.<br><b>One wrong call</b> can cost it all."
         def s1(t, s):
             x, y = lerp(300, gs[0], (s - 0.8) / 1.5), lerp(560, gs[1], (s - 0.8) / 1.5)
             pr = 0.85 if 2.55 <= s < 2.75 else 1
@@ -184,67 +189,68 @@ async def main():
         await shoot(3.2, s1)
 
         # ---- 2. Gap Scanner: scroll to the board, hover the top gap, click Danger Zone (3.2 - 8.6 s)
-        swooshes.append(n[0] / FPS)
-        await go("gap-scanner.html")
-        await pg.evaluate("t=>{const c=[...document.querySelectorAll('#board .gp')].find(e=>e.innerText.includes(t));"
-                          "document.querySelectorAll('#board .gp').forEach(e=>e.id='');if(c)c.id='aid-pick';else document.querySelector('#board .gp').id='aid-pick'}",
-                          g["title"][:40])
-        bd = await rect(pg, "#aid-pick")
-        dz = await rect(pg, 'nav a[href="/expiry-returns.html"]')
-        sy = max(0, bd[2] - 100)
-        bd[1] = bd[2] + 40              # point at the card's title line
-        cap2 = "<b>Gap Scanner</b><small>%s<br>%s</small>" % (G_TITLE, GAP)
-        def s2(t, s):
-            scr = lerp(0, sy, (s - 0.3) / 1.4)
-            if s < 2.2:
-                x, y = lerp(gs[0], W * 0.55, s / 2.0), lerp(gs[1], bd[1] - sy, s / 2.0)
-            else:
-                x, y = lerp(W * 0.55, dz[0], (s - 3.6) / 1.0), lerp(bd[1] - sy, dz[1], (s - 3.6) / 1.0)
-            pr = 0.85 if 4.75 <= s < 4.95 else 1
-            rp = (s - 4.8) / 0.5 if 4.8 <= s < 5.3 else 0
-            hi = "#aid-pick" if 2.0 <= s < 3.7 else None
-            return [x, y, pr, rp, dz[0], dz[1], cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, hi]
-        tk = None
-        if TK:   # the ticket's summary bar, only if the page shows a real ticket whose STEP prices match ours
-            tk = await pg.evaluate("p=>{const d=document.querySelector('#aid-pick details.tk');if(!d)return null;"
-                                   "const s=d.querySelector('.tk-s');if(!s||!p.every(x=>s.textContent.includes(x)))return null;"
-                                   "d.id='aid-tk';d.querySelector('summary').id='aid-tks';return 1}",
-                                   ["%.1f¢" % TK["buy"]["yes"], "%.1f¢" % TK["sell"]["no"], _NM[TK["buy"]["site"]], _NM[TK["sell"]["site"]]])
-            tk = tk and await rect(pg, "#aid-tks")
-        if not tk:
-            clicks.append(n[0] / FPS + 4.8)
-            await shoot(5.4, s2)
-        else:
-            # 2a. hover the card, then click TRADE TICKET (3.6 s)
-            syt = max(sy, tk[2] - 0.42 * H)   # the TRADE TICKET bar sits above the caption when it's clicked
-            def s2a(t, s):
-                scr = lerp(0, sy, (s - 0.3) / 1.4) if s < 2.2 else lerp(sy, syt, (s - 2.2) / 0.7)
+        if g:
+            swooshes.append(n[0] / FPS)
+            await go("gap-scanner.html")
+            await pg.evaluate("t=>{const c=[...document.querySelectorAll('#board .gp')].find(e=>e.innerText.includes(t));"
+                              "document.querySelectorAll('#board .gp').forEach(e=>e.id='');if(c)c.id='aid-pick';else document.querySelector('#board .gp').id='aid-pick'}",
+                              g["title"][:40] if g else "")
+            bd = await rect(pg, "#aid-pick")
+            dz = await rect(pg, 'nav a[href="/expiry-returns.html"]')
+            sy = max(0, bd[2] - 100)
+            bd[1] = bd[2] + 40              # point at the card's title line
+            cap2 = "<b>Gap Scanner</b><small>%s<br>%s%s</small>" % (G_TITLE, GAP, "<br>" + G_NOTE if G_NOTE else "")
+            def s2(t, s):
+                scr = lerp(0, sy, (s - 0.3) / 1.4)
                 if s < 2.2:
                     x, y = lerp(gs[0], W * 0.55, s / 2.0), lerp(gs[1], bd[1] - sy, s / 2.0)
                 else:
-                    x, y = lerp(W * 0.55, tk[0] - 60, (s - 2.2) / 0.8), lerp(bd[1] - sy, tk[2] - syt, (s - 2.2) / 0.8)
-                pr = 0.85 if 3.05 <= s < 3.25 else 1
-                rp = (s - 3.1) / 0.5 if 3.1 <= s < 3.6 else 0
-                return [x, y, pr, rp, tk[0] - 60, tk[2] - syt, cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, "#aid-pick" if 2.0 <= s < 3.1 else None]
-            clicks.append(n[0] / FPS + 3.1)
-            await shoot(3.6, s2a)
-            # 2b. the ticket opens: scroll to STEP 1-2 and the money picture, then click Danger Zone (4.4 s)
-            await pg.evaluate("()=>{document.getElementById('aid-tk').open=true}")
-            await pg.wait_for_timeout(300)
-            tb = await rect(pg, "#aid-tk")
-            sy2 = max(0, tb[2] - 165)   # STEP 1 just under the sticky menu
-            def s2b(t, s):
-                scr = lerp(syt, sy2, s / 0.9)
-                if s < 2.8:
-                    x, y = lerp(tk[0] - 60, W * 0.5, s / 0.9), lerp(tk[2] - syt, tb[2] - sy2 + 120, s / 0.9)
-                else:
-                    x, y = lerp(W * 0.5, dz[0], (s - 2.8) / 0.9), lerp(tb[2] - sy2 + 120, dz[1], (s - 2.8) / 0.9)
-                pr = 0.85 if 3.75 <= s < 3.95 else 1
-                rp = (s - 3.8) / 0.5 if 3.8 <= s < 4.3 else 0
-                return [x, y, pr, rp, dz[0], dz[1], TK_CAP if s > 0.5 else "", min(1, max(0, (s - 0.5) / 0.3)), scr, "#aid-tk" if 0.9 <= s < 3.0 else None]
-            clicks.append(n[0] / FPS + 3.8)
-            await shoot(4.4, s2b)
-            SHOWN_TK = True
+                    x, y = lerp(W * 0.55, dz[0], (s - 3.6) / 1.0), lerp(bd[1] - sy, dz[1], (s - 3.6) / 1.0)
+                pr = 0.85 if 4.75 <= s < 4.95 else 1
+                rp = (s - 4.8) / 0.5 if 4.8 <= s < 5.3 else 0
+                hi = "#aid-pick" if 2.0 <= s < 3.7 else None
+                return [x, y, pr, rp, dz[0], dz[1], cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, hi]
+            tk = None
+            if TK:   # the ticket's summary bar, only if the page shows a real ticket whose STEP prices match ours
+                tk = await pg.evaluate("p=>{const d=document.querySelector('#aid-pick details.tk');if(!d)return null;"
+                                       "const s=d.querySelector('.tk-s');if(!s||!p.every(x=>s.textContent.includes(x)))return null;"
+                                       "d.id='aid-tk';d.querySelector('summary').id='aid-tks';return 1}",
+                                       ["%.1f¢" % TK["buy"]["yes"], "%.1f¢" % TK["sell"]["no"], _NM[TK["buy"]["site"]], _NM[TK["sell"]["site"]]])
+                tk = tk and await rect(pg, "#aid-tks")
+            if not tk:
+                clicks.append(n[0] / FPS + 4.8)
+                await shoot(5.4, s2)
+            else:
+                # 2a. hover the card, then click TRADE TICKET (3.6 s)
+                syt = max(sy, tk[2] - 0.42 * H)   # the TRADE TICKET bar sits above the caption when it's clicked
+                def s2a(t, s):
+                    scr = lerp(0, sy, (s - 0.3) / 1.4) if s < 2.2 else lerp(sy, syt, (s - 2.2) / 0.7)
+                    if s < 2.2:
+                        x, y = lerp(gs[0], W * 0.55, s / 2.0), lerp(gs[1], bd[1] - sy, s / 2.0)
+                    else:
+                        x, y = lerp(W * 0.55, tk[0] - 60, (s - 2.2) / 0.8), lerp(bd[1] - sy, tk[2] - syt, (s - 2.2) / 0.8)
+                    pr = 0.85 if 3.05 <= s < 3.25 else 1
+                    rp = (s - 3.1) / 0.5 if 3.1 <= s < 3.6 else 0
+                    return [x, y, pr, rp, tk[0] - 60, tk[2] - syt, cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, "#aid-pick" if 2.0 <= s < 3.1 else None]
+                clicks.append(n[0] / FPS + 3.1)
+                await shoot(3.6, s2a)
+                # 2b. the ticket opens: scroll to STEP 1-2 and the money picture, then click Danger Zone (4.4 s)
+                await pg.evaluate("()=>{document.getElementById('aid-tk').open=true}")
+                await pg.wait_for_timeout(300)
+                tb = await rect(pg, "#aid-tk")
+                sy2 = max(0, tb[2] - 165)   # STEP 1 just under the sticky menu
+                def s2b(t, s):
+                    scr = lerp(syt, sy2, s / 0.9)
+                    if s < 2.8:
+                        x, y = lerp(tk[0] - 60, W * 0.5, s / 0.9), lerp(tk[2] - syt, tb[2] - sy2 + 120, s / 0.9)
+                    else:
+                        x, y = lerp(W * 0.5, dz[0], (s - 2.8) / 0.9), lerp(tb[2] - sy2 + 120, dz[1], (s - 2.8) / 0.9)
+                    pr = 0.85 if 3.75 <= s < 3.95 else 1
+                    rp = (s - 3.8) / 0.5 if 3.8 <= s < 4.3 else 0
+                    return [x, y, pr, rp, dz[0], dz[1], TK_CAP if s > 0.5 else "", min(1, max(0, (s - 0.5) / 0.3)), scr, "#aid-tk" if 0.9 <= s < 3.0 else None]
+                clicks.append(n[0] / FPS + 3.8)
+                await shoot(4.4, s2b)
+                SHOWN_TK = True
 
         # ---- 3. Danger Zone: scroll to the table, point at the return column (8.6 - 12.8 s)
         swooshes.append(n[0] / FPS)
@@ -266,7 +272,7 @@ async def main():
             x, y = lerp(dz2[0], tw[0] - 12, (s - 1.6) / 1.0), lerp(dz2[1], tw[2] + 36 - sy3, (s - 1.6) / 1.0)   # just under the return figure
             hi = "#aid-row" if s > 2.6 else None
             return [x, y, 1, 0, 0, 0, cap3 if s > 0.9 else "", min(1, max(0, (s - 0.9) / 0.3)), scr, hi]
-        await shoot(4.2, s3)
+        await shoot(4.2 if g else 7.2, s3)            # no gap scene: hold the Danger Zone longer
 
         # ---- 4. end card (12.8 - 15 s)
         swooshes.append(n[0] / FPS)
@@ -298,9 +304,11 @@ async def main():
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", OUT], check=True)
     json.dump(st, open(STATE, "w"), separators=(",", ":"))
-    title = "Your Daily Gap: %.1f¢ + a Potential +%d%% Expiring Market Alert 🚨" % (g["net"], int(d["ret"]))   # James, Nov 15
-    desc = ("Today's biggest prediction market price gap after fees: %s. Plus a Danger Zone contract that closes %s: %s, %s at %.0f¢.\n"
-            "See it on Alpha Intel Desk: %s\nNot financial advice." % (G_TITLE, D_WHEN, D_TITLE, d["side"].upper(), d["ask"], utm_tag(D_LINK, "youtube", "short")))
+    title = "Your Daily Gap: %.1f¢ + a Potential +%d%% Expiring Market Alert 🚨" % (g["net"], int(d["ret"])) if g else \
+        "A Potential +%d%% Expiring Market Alert 🚨" % int(d["ret"])   # James, Nov 15
+    lead = "Today's biggest confirmed prediction market price gap after fees: %s.%s Plus a" % (G_TITLE, " " + G_NOTE if G_NOTE else "") if g else "A"
+    desc = ("%s Danger Zone contract that closes %s: %s, %s at %.0f¢.\n"
+            "See it on Alpha Intel Desk: %s\nNot financial advice." % (lead, D_WHEN, D_TITLE, d["side"].upper(), d["ask"], utm_tag(D_LINK, "youtube", "short")))
     tags = "#predictionmarkets #polymarket #kalshi #alphaarcade #algorand #trading #markets #shorts"
     open(OUT.rsplit(".", 1)[0] + ".txt", "w").write("TITLE\n%s\n\nDESCRIPTION\n%s\n\nHASHTAGS\n%s\n\nLINK\n%s\n" % (title, desc, tags, D_LINK) +
         ("\nTICKET\n%s | %s\n" % (re.sub(r"<[^>]+>", " ", TK_CAP).replace("  ", " ").strip(), g["title"]) if SHOWN_TK else "\nTICKET\nnone\n"))   # Dec 20: for the 7:30 AM double check

@@ -904,6 +904,7 @@
   .gb-m { min-width:0; } .gb-m b { display:block; font-weight:700; font-size:1.1cqw; color:#fff;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gb-gr { font:800 .66cqw/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:.18cqw .35cqw; border-radius:3px; margin-right:.45cqw; color:#0b1420; vertical-align:.05cqw; }
+  .gb-gr.gb-ck { background:#3fdbe6; }
   .gb-gr.gr-A { background:#3ee88a; } .gb-gr.gr-B { background:#ffb347; } .gb-gr.gr-C, .gb-gr.gr-D { background:#ff8a8a; }
   .gb-m i { font-style:normal; font-size:.84cqw; color:#a9bccf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
   .gb-more { display:flex; justify-content:space-between; align-items:center; gap:.6cqw; padding:.35cqw .5cqw; margin-top:.15cqw;
@@ -1214,7 +1215,7 @@
             '</b><small>' + (v == null ? 'not listed' : lo ? 'was cheapest' : hi ? 'was highest' : '') + '</small></span>'; }).join('');
         document.getElementById('hx-net').textContent = lt.net.toFixed(1) + '¢';
         document.getElementById('hx-gr').textContent = 'when last confirmed';
-        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every other day.';
+        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every other day.' + (lt.check_note ? '<br><em style="font-style:normal;color:var(--amber)">' + e(lt.check_note) + '</em>' : '');
         return;
       }
       document.getElementById('hx-q').textContent = 'No confirmed gap right now';
@@ -2067,7 +2068,8 @@
     var txt = 'Price gap after est. fees: ' + x.net.toFixed(1) + '¢ on "' + x.title + '" (' + x.outcome + '): ' +
       x.low.name + ' ' + Math.round(x.low.price) + '¢ vs ' + x.high.name + ' ' + Math.round(x.high.price) +
       '¢. Check each site\'s rules. via @alphainteldesk';
-    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.grade ? '<em class="gb-gr gr-' + esc(x.grade) + '" title="How well the two sites\' rules match (A = same source, B = checks passed, small differences)"><span class="gb-gw">GRADED </span>' + esc(x.grade) + '</em>' : '') + esc(sub) + '</i></a>' +   /* Nov 19 (James): rule grade on the homepage rows */
+    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.grade ? '<em class="gb-gr gr-' + esc(x.grade) + '" title="How well the two sites\' rules match (A = same source, B = checks passed, small differences)"><span class="gb-gw">GRADED </span>' + esc(x.grade) + '</em>' : '') +
+      (x.checked ? '<em class="gb-gr gb-ck" title="We read both sites\' full rules and confirmed it\'s the same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '"><span class="gb-gw">RULES CHECKED </span>✓</em>' : '') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
       cell('polymarket') + cell('kalshi') + cell('alpha') +
       '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }

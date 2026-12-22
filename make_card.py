@@ -1,7 +1,7 @@
 # Alpha Intel Desk: share-preview images ("Today on the desk") for X, Telegram, iMessage etc.
 # Reads gaps.json, calendar.json, movers.json and draws:
-#   card.jpg       homepage preview: top price gap (all 3 sites first) + next calendar event + biggest mover
-#   card-gaps.jpg  Gap Scanner page preview: top 3 price gaps
+#   card.jpg       homepage preview: a confirmed price gap (rules checked, $100+ tradeable) + next calendar event + biggest mover
+#   card-gaps.jpg  Gap Scanner page preview: top confirmed price gaps (up to 3)
 # Then points og:image / twitter:image in index.html and gap-scanner.html at the new images (?v=time),
 # so X fetches the fresh picture when a link is shared. To keep the repo small it redraws at most
 # every MIN_HOURS unless the top gap or the next event changed.
@@ -150,11 +150,15 @@ def next_event(cal):
     return best[1] if best else None
 
 
+def confirmed(gl):
+    """Dec 21 (James): never feature an unchecked gap. Rules read on both sites (make_gaps.py "checked") and $100+ tradeable."""
+    return [x for x in gl if x.get("checked") and ((x.get("fill") or {}).get("usd") or 0) >= 100]
+
+
 def featured(gl):
     """Nov 10: rotate the featured gap every 3 hours among the top 6, so share previews change.
-    Skips gaps the order books showed aren't really there ($0 fillable)."""
-    real = [x for x in gl if not (x.get("fill") and not x["fill"].get("usd"))] or gl
-    pool = real[:6]
+    Dec 21: only confirmed gaps. None = the card shows its general headline, plus the next calendar event as always."""
+    pool = confirmed(gl)[:6]
     return pool[int(n.timestamp() // 10800) % len(pool)] if pool else None
 
 
@@ -173,10 +177,13 @@ def home_card(gaps, cal, mov):
         d.text((44, y2), fit(d, "Outcome: " + g["outcome"], font(SANS, 20), 700), font=font(SANS, 20), fill=MUTED)
         xe = price_boxes(d, g, 44, y2 + 36)
         gap_pill(d, g, xe + 8, y2 + 36)
+        if g.get("check_note"):                        # Dec 21: wording difference between the two sites
+            d.text((44, y2 + 121), fit(d, g["check_note"], font(SANS, 17), 1110), font=font(SANS, 17), fill=AMBER)
         y = y2 + 140
     else:
         d.text((44, y), "PRICE GAPS ACROSS POLYMARKET, KALSHI & ALPHA ARCADE", font=font(MONO_B, 17), fill=CYAN)
         d.text((44, y + 30), "Live price-gap scanner, updated every 20 minutes", font=font(SANS_B, 36), fill=TEXT)
+        d.text((44, y + 84), "Fees included · rules graded A to D · free, no sign-up", font=font(SANS, 22), fill=MUTED)
         y += 120
     # bottom row: next event (left) and biggest mover (right)
     yb = max(y + 8, 420)
@@ -206,7 +213,7 @@ def home_card(gaps, cal, mov):
 def gaps_card(gaps):
     img, d = background()
     header(d, "GAP SCANNER · SAME QUESTION, DIFFERENT PRICE")
-    gl = (gaps.get("gaps") or [])[:3]
+    gl = confirmed(gaps.get("gaps") or [])[:3]
     d.text((44, 120), "TOP PRICE GAPS AFTER FEES · POLYMARKET · KALSHI · ALPHA ARCADE", font=font(MONO_B, 16), fill=CYAN)
     y = 152
     for g in gl:
@@ -218,12 +225,23 @@ def gaps_card(gaps):
             d.text((69, y + 17), "ALL 3", font=font(MONO_B, 13), fill=(17, 17, 17))
         tx = 62 + (d.textlength("ALL 3", font=font(MONO_B, 13)) + 24 if tag else 0)
         d.text((tx, y + 12), fit(d, g["title"], font(SANS_B, 24), W - 44 - 18 - tx), font=font(SANS_B, 24), fill=TEXT)
-        d.text((62, y + 98), fit(d, g["outcome"], font(SANS, 18), 230), font=font(SANS, 18), fill=MUTED)
+        if g.get("check_note"):
+            for i, ln in enumerate(wrap(d, g["check_note"], font(SANS, 14), 226, 4)):
+                d.text((62, y + 44 + i * 18), ln, font=font(SANS, 14), fill=AMBER)
+        else:
+            d.text((62, y + 98), fit(d, g["outcome"], font(SANS, 18), 230), font=font(SANS, 18), fill=MUTED)
         price_boxes(d, g, 300, y + 46, bw=170, bh=72)
         gap_pill(d, g, W - 44 - 18 - 168, y + 46, h=72)
         y += 146
     if not gl:
-        d.text((44, 200), "Prices are lined up right now. Checked every 20 minutes.", font=font(SANS_B, 34), fill=TEXT)
+        d.text((44, 200), "No confirmed gap right now. See the live board.", font=font(SANS_B, 34), fill=TEXT)
+        y = 270
+    if len(gl) < 3:                                    # Dec 21: fill the rest with what "confirmed" means
+        d.text((62, y + 8), "TO GET ON THIS CARD, A GAP NEEDS", font=font(MONO_B, 15), fill=CYAN)
+        for i, ln in enumerate(("Its rules read on both sites", "$100+ that can really be traded")):
+            d.text((62, y + 40 + i * 36), "✓", font=font(MONO_B, 22), fill=CYAN)
+            d.text((94, y + 38 + i * 36), ln, font=font(SANS_B, 23), fill=TEXT)
+        d.text((62, y + 120), "Every gap we track is on the live board, graded A to D", font=font(SANS, 20), fill=MUTED)
     footer(d)
     return img
 
@@ -249,7 +267,7 @@ def main():
     top = featured(gl) or {}
     ev = next_event(cal) or {}
     key = hashlib.md5(json.dumps([top.get("title"), top.get("outcome"), ev.get("name"), int(n.timestamp() // 10800),
-                                  [g.get("title") for g in gl[:3]]]).encode()).hexdigest()[:10]
+                                  [g.get("title") for g in confirmed(gl)[:3]]]).encode()).hexdigest()[:10]
     st = load("card_state.json")
     age = (n.timestamp() - st.get("ts", 0)) / 3600
     if st.get("key") == key and age < MIN_HOURS and os.path.exists("card.jpg"):

@@ -635,7 +635,7 @@ def main():
     except Exception:
         last_top = None
     if confirmed and top:
-        last_top = {k: top.get(k) for k in ("title", "outcome", "prices", "low", "high", "net", "grade", "checked")}
+        last_top = {k: top.get(k) for k in ("title", "outcome", "prices", "low", "high", "net", "grade", "checked", "check_note")}
         last_top["usd"] = (top.get("fill") or {}).get("usd")
         last_top["seen"] = n.strftime(f)
     try:                                             # price change per site since the last update (shown as ▲ / ▼)

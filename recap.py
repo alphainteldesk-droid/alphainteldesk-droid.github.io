@@ -50,7 +50,19 @@ log = load("week_gaps.json", {})
 if POST and (not log or min(v["first"] for v in log.values()) > now - 5 * 86400):
     print("Weekly recap skipped: the gap log has under 5 days of data (it started Nov 22, 2026). First recap: Sun Nov 29.")
     sys.exit(0)
-week = sorted((v for v in log.values() if v["last"] >= since), key=lambda v: -v["net"])
+# Dec 21 (James): only gaps whose rules were read on both sites (verified_pairs.json "same", checked within the last 14 days)
+SITES = {"Polymarket": "polymarket", "Kalshi": "kalshi", "Alpha Arcade": "alpha"}
+
+
+def rules_ok(k, v):
+    r = (load("verified_pairs.json", {}).get("pairs") or {}).get(k) or {}
+    if r.get("result") != "same" or not {SITES.get(v["low"][0]), SITES.get(v["high"][0])} <= set(r.get("sites") or []):
+        return False
+    v["note"] = r.get("card") or ""
+    return (et(now).date() - datetime.strptime(r["date"], "%Y-%m-%d").date()).days <= 14
+
+
+week = sorted((v for k, v in log.items() if v["last"] >= since and rules_ok(k, v)), key=lambda v: -v["net"])
 top = week[:3]
 open_now = lambda v: now - v["last"] < 2 * 3600
 
@@ -102,11 +114,11 @@ def motw_moves():
 # ---------- Telegram (HTML) ----------
 tg = [f"📊 <b>THIS WEEK ON THE DESK</b> · {label}"]
 if top:
-    tg.append(f"\n🔍 <b>Biggest price gaps</b> ({len(week)} listed this week)")
+    tg.append(f"\n🔍 <b>Biggest price gaps</b> (rules checked on both sites)")
     for i, v in enumerate(top, 1):
         nm, detail = gap_line(v)
         tag = "still open" if open_now(v) else "closed"
-        tg.append(f"{i}. {escape(nm)}\n   {escape(detail)} · {tag}")
+        tg.append(f"{i}. {escape(nm)}\n   {escape(detail)} · {tag}" + (f"\n   {escape(v['note'])}" if v["note"] else ""))
 if allr:
     tg.append("\n🚨 <b>Danger Zone</b>")
     if dz_week and dz_week[0]:
@@ -144,10 +156,10 @@ def xlen(s):   # X's own counting: Latin text and basic punctuation count 1; emo
 
 xl = [f"📊 This week on the desk ({label})"]
 if top:
-    xl.append("\n🔍 Biggest price gaps after fees:")
+    xl.append("\n🔍 Biggest price gaps after fees (rules checked on both sites):")
     for i, v in enumerate(top, 1):
         nm, detail = gap_line(v)
-        xl.append(f"{i}. {nm}\n   {detail}" + ("" if open_now(v) else " (closed)"))
+        xl.append(f"{i}. {nm}\n   {detail}" + ("" if open_now(v) else " (closed)") + (f"\n   {v['note']}" if v["note"] else ""))
 if allr:
     xl.append("\n🚨 Danger Zone (80¢+ contracts):")
     if dz_week and dz_week[0]:

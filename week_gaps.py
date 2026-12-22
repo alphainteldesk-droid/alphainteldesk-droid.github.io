@@ -32,7 +32,7 @@ def main():
                "net": net, "at": now, "low": [g["low"]["name"], g["low"]["price"]],
                "high": [g["high"]["name"], g["high"]["price"]], "grade": g.get("grade"),
                "alpha": g.get("prices", {}).get("alpha") is not None}
-        if old and old["net"] >= net:   # keep the moment the gap was biggest
+        if old and old["net"] >= net and now - old["at"] < 7 * 86400:   # keep the moment the gap was biggest (Dec 21: this week only)
             for f in ("net", "at", "low", "high", "grade", "alpha"):
                 row[f] = old[f]
         log[k] = row
