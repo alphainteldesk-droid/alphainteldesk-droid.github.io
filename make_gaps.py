@@ -107,13 +107,13 @@ def fine_grade(row, lo, hi):
     return grade, fine
 
 
-CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the Sun/Wed check redoes it
+CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the every-other-day check redoes it
 
 
 def mark_checked(gaps_list):
     """Dec 20 (James): gaps whose rules a person/Claude read on both sites and found the same question get
     g["checked"] = "YYYY-MM-DD". verified_pairs.json: {"<title>|<outcome>": {"date", "sites": [..], "note"}}, written by the
-    twice-weekly Gap Scanner check. A check covers only the sites it read, and runs out after CHECK_DAYS."""
+    every-other-day Gap Scanner check. A check covers only the sites it read, and runs out after CHECK_DAYS."""
     try:
         ver = json.load(open("verified_pairs.json")).get("pairs", {})
     except Exception:
@@ -142,6 +142,8 @@ def mark_checked(gaps_list):
         if age <= CHECK_DAYS and sites <= set(v.get("sites") or []):
             x["checked"] = v["date"]
             x["checked_sites"] = sorted(v["sites"])
+            if v.get("card"):
+                x["check_note"] = v["card"]          # Dec 21 (James): a wording difference visitors should see on the card
 
 
 def fair_price(row, ps):
@@ -621,6 +623,21 @@ def main():
     if top:
         g.remove(top)
         g.insert(0, top)
+    # Dec 21 (James): never a blank card. "last_top" = the last gap the homepage card showed, frozen as it was, so the card can
+    # show it marked as past when nothing qualifies. Dropped if a later rules check finds the two questions different.
+    try:
+        last_top = json.load(open("gaps.json")).get("last_top")
+        ver = json.load(open("verified_pairs.json")).get("pairs", {})
+        if last_top and any(v.get("result") == "different" and (k == last_top["title"] + "|" + last_top["outcome"] or
+                (not v.get("only") and k.rsplit("|", 1)[0] == last_top["title"]
+                 and (ver.get(last_top["title"] + "|" + last_top["outcome"]) or {}).get("result") != "same")) for k, v in ver.items()):
+            last_top = None
+    except Exception:
+        last_top = None
+    if confirmed and top:
+        last_top = {k: top.get(k) for k in ("title", "outcome", "prices", "low", "high", "net", "grade", "checked")}
+        last_top["usd"] = (top.get("fill") or {}).get("usd")
+        last_top["seen"] = n.strftime(f)
     try:                                             # price change per site since the last update (shown as ▲ / ▼)
         old = {(o["title"], o["outcome"]): o["prices"] for o in json.load(open("gaps.json")).get("gaps", [])}
     except Exception:
@@ -649,7 +666,7 @@ def main():
                      "vol24": a.get("volume24h") or 0})
     side = sorted(side, key=lambda r: -r["vol24"])[:10]
     json.dump({"updated": n.strftime(f), "note": NOTE, "alpha_fresh": alpha_fresh,
-               "top": top["title"] + "|" + top["outcome"] if confirmed and top else None, "gaps": g, "alpha_side": side},
+               "top": top["title"] + "|" + top["outcome"] if confirmed and top else None, "last_top": last_top, "gaps": g, "alpha_side": side},
               open("gaps.json", "w"), indent=1)
     cal = calendar(mj["matches"])
     json.dump({"updated": n.strftime(f), "note": NOTE, "items": cal}, open("calendar.json", "w"), indent=1)

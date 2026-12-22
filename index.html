@@ -1010,7 +1010,9 @@
   .hx-card { display:block; color:inherit !important; text-decoration:none !important; border:1px solid rgba(255,179,71,.5); border-radius:10px; padding:16px 18px;
     background:linear-gradient(160deg, rgba(255,179,71,.10), rgba(7,15,25,.95) 45%); box-shadow:0 0 30px rgba(255,179,71,.12); transition:box-shadow .2s; }
   .hx-card:hover { box-shadow:0 0 36px rgba(255,179,71,.3); }
-  .hx-card.hx-none .hx-px, .hx-card.hx-none .hx-net, .hx-card.hx-none .hx-real, .hx-card.hx-none .hx-more { display:none !important; }   /* Dec 21 (James): no confirmed gap = short message card */
+  .hx-card.hx-none .hx-px, .hx-card.hx-none .hx-net, .hx-card.hx-none .hx-real, .hx-card.hx-none .hx-more { display:none !important; }
+  .hx-card.hx-past .hx-px { display:grid !important; opacity:.6; } .hx-card.hx-past .hx-net { display:flex !important; opacity:.6; } .hx-card.hx-past .hx-real { display:block !important; }
+  .hx-card.hx-past .hx-chart { display:none !important; }   /* Dec 21 (James): no confirmed gap = short message card */
   .hx-card > span { display:block; }
   .hx-ch { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--amber); }
   .hx-ch i { display:inline-block; width:8px; height:8px; border-radius:50%; background:#3fdbe6; box-shadow:0 0 8px #3fdbe6; margin-right:8px; animation:calpulse 1.4s infinite; }
@@ -1175,7 +1177,7 @@
     <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules graded A–D</span><span>✓ Free, no sign-up</span></p>
   </div>
   <a class="hx-card" id="hx-card" href="/gap-scanner.html" aria-label="Today's biggest price gap">
-    <span class="hx-ch"><i></i>TODAY'S BIGGEST GAP <small id="hx-age"></small></span>
+    <span class="hx-ch"><i></i><span id="hx-hd">TODAY'S BIGGEST GAP</span> <small id="hx-age"></small></span>
     <span class="hx-q" id="hx-q">Loading live prices&hellip;</span>
     <span class="hx-o" id="hx-o"></span>
     <span class="hx-px" id="hx-px"></span>
@@ -1198,8 +1200,25 @@
     document.getElementById('hx-age').textContent = '· ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');
     if (!g) {
       document.getElementById('hx-card').classList.add('hx-none');
+      var lt = d.last_top;
+      if (lt && lt.title) {   /* Dec 21 (James): nothing qualifies = the last confirmed gap, clearly marked as past */
+        var when = new Date(lt.seen).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+        document.getElementById('hx-card').classList.add('hx-past');
+        document.getElementById('hx-hd').textContent = 'LAST CONFIRMED GAP';
+        document.getElementById('hx-age').textContent = '· ' + when;
+        document.getElementById('hx-q').textContent = lt.title;
+        document.getElementById('hx-o').textContent = lt.outcome && lt.outcome !== 'Yes' && lt.outcome !== lt.title ? 'Outcome: ' + lt.outcome : '';
+        document.getElementById('hx-px').innerHTML = ['polymarket', 'kalshi', 'alpha'].map(function (k) {
+          var v = (lt.prices || {})[k], lo = lt.low && lt.low.site === k, hi = lt.high && lt.high.site === k;
+          return '<span class="' + (v == null ? 'off' : '') + '"><i style="color:' + C[k] + '">' + N[k] + '</i><b>' + (v == null ? '—' : Math.round(v * 10) / 10 + '¢') +
+            '</b><small>' + (v == null ? 'not listed' : lo ? 'was cheapest' : hi ? 'was highest' : '') + '</small></span>'; }).join('');
+        document.getElementById('hx-net').textContent = lt.net.toFixed(1) + '¢';
+        document.getElementById('hx-gr').textContent = 'when last confirmed';
+        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every other day.';
+        return;
+      }
       document.getElementById('hx-q').textContent = 'No confirmed gap right now';
-      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run Sun + Wed.';
+      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run every other day.';
       return;
     }
     document.getElementById('hx-q').textContent = g.title;
@@ -1215,6 +1234,7 @@
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
+    if (g.check_note) document.getElementById('hx-real').innerHTML += '<br><em style="font-style:normal;color:var(--amber)">' + e(g.check_note) + '</em>';   /* Dec 21 (James): wording difference */
     var tko = fl && fl.usd && fl.buy && fl.sell;   /* Dec 19 (James): the top gap opens with its trade ticket open */
     document.getElementById('hx-card').href = '/gap-scanner.html#g=' + gkey(g) + (tko ? '&tk=1' : '');
     if (tko) document.querySelector('#hx-card .hx-foot').firstChild.textContent = 'Open the Trade Ticket \u2192 ';
