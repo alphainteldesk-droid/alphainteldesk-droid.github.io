@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:12:14Z",
+ "updated": "2026-12-22T03:21:46Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "top": "New pandemic before 2028?|Yes",
@@ -26,8 +26,9 @@
   "net": 8.2,
   "grade": "A",
   "checked": "2026-12-21",
+  "check_note": "Kalshi says 'identifies', Polymarket says 'declares'. Read both rules before trading.",
   "usd": 208,
-  "seen": "2026-12-22T03:12:14Z"
+  "seen": "2026-12-22T03:21:46Z"
  },
  "gaps": [
   {
@@ -106,7 +107,7 @@
     "usd": 208,
     "shares": 218,
     "exec": 6.8,
-    "t": 1797909142,
+    "t": 1797909715,
     "buy": {
      "site": "polymarket",
      "yes": 12.0,
@@ -133,7 +134,7 @@
      "usd": 208,
      "shares": 218,
      "exec": 6.8,
-     "t": 1797909142,
+     "t": 1797909715,
      "buy": {
       "site": "polymarket",
       "yes": 12.0,
@@ -247,7 +248,7 @@
     "usd": 29,
     "shares": 30,
     "exec": 3.6,
-    "t": 1797909142,
+    "t": 1797909715,
     "buy": {
      "site": "polymarket",
      "yes": 18.0,
@@ -269,7 +270,7 @@
      "usd": 29,
      "shares": 30,
      "exec": 3.6,
-     "t": 1797909142,
+     "t": 1797909715,
      "buy": {
       "site": "polymarket",
       "yes": 18.0,
@@ -369,10 +370,10 @@
     }
    ],
    "fill": {
-    "usd": 68,
-    "shares": 69,
+    "usd": 146,
+    "shares": 149,
     "exec": 1.0,
-    "t": 1797909143,
+    "t": 1797909715,
     "buy": {
      "site": "kalshi",
      "yes": 6.2,
@@ -384,17 +385,22 @@
      "fee": 0.37
     },
     "avg": 1.0,
-    "profit": 1,
-    "ladder": [],
+    "profit": 2,
+    "ladder": [
+     [
+      100,
+      1.0
+     ]
+    ],
     "ok": true,
     "why": null
    },
    "pair_fills": {
     "kalshi>polymarket": {
-     "usd": 68,
-     "shares": 69,
+     "usd": 146,
+     "shares": 149,
      "exec": 1.0,
-     "t": 1797909143,
+     "t": 1797909715,
      "buy": {
       "site": "kalshi",
       "yes": 6.2,
@@ -406,16 +412,264 @@
       "fee": 0.37
      },
      "avg": 1.0,
-     "profit": 1,
+     "profit": 2,
+     "ladder": [
+      [
+       100,
+       1.0
+      ]
+     ],
+     "ok": true,
+     "why": null
+    }
+   },
+   "chg": {},
+   "first": 1797902533
+  },
+  {
+   "title": "Will the RSA-1024 challenge number be factored by...?",
+   "outcome": "December 31, 2028",
+   "close": "2029-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 41.5,
+    "kalshi": 48.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 41.5,
+    "url": "https://polymarket.com/event/will-rsa-1024-be-factored-by"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 48.5,
+    "url": "https://kalshi.com/markets/kxrsa1024"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/will-rsa-1024-be-factored-by",
+    "kalshi": "https://kalshi.com/markets/kxrsa1024"
+   },
+   "volumes": {
+    "polymarket": 106665,
+    "kalshi": 11796
+   },
+   "volumes24": {
+    "polymarket": 4085,
+    "kalshi": 0
+   },
+   "raw": 7.0,
+   "fees": 3.0,
+   "net": 4.0,
+   "all3": false,
+   "fee_low": 1.21,
+   "fee_high": 1.75,
+   "fair": 41.9,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "arXiv / IACR"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.05,
+   "rate_high": 0.07,
+   "category": "AI",
+   "pairs": [
+    {
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 7.0,
+     "fees": 3.0,
+     "net": 4.0,
+     "fee_low": 1.21,
+     "fee_high": 1.75,
+     "rate_low": 0.05,
+     "rate_high": 0.07,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "arXiv / IACR"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 5,
+    "shares": 5,
+    "exec": 1.0,
+    "t": 1797909716,
+    "buy": {
+     "site": "polymarket",
+     "yes": 42.0,
+     "fee": 1.22
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 54.0,
+     "fee": 1.74
+    },
+    "avg": 1.0,
+    "profit": 0,
+    "ladder": [],
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "polymarket>kalshi": {
+     "usd": 5,
+     "shares": 5,
+     "exec": 1.0,
+     "t": 1797909716,
+     "buy": {
+      "site": "polymarket",
+      "yes": 42.0,
+      "fee": 1.22
+     },
+     "sell": {
+      "site": "kalshi",
+      "no": 54.0,
+      "fee": 1.74
+     },
+     "avg": 1.0,
+     "profit": 0,
      "ladder": [],
      "ok": true,
      "why": null
     }
    },
-   "chg": {
-    "polymarket": -0.5
+   "chg": {},
+   "first": 1796095169
+  },
+  {
+   "title": "Supreme Court justice confirmed by...?",
+   "outcome": "January 20, 2029",
+   "close": "2029-01-21T04:59:00Z",
+   "prices": {
+    "polymarket": 27.5,
+    "kalshi": 22.5,
+    "alpha": null
    },
-   "first": 1797902533
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 22.5,
+    "url": "https://kalshi.com/markets/kxscotusn"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 27.5,
+    "url": "https://polymarket.com/event/supreme-court-justice-confirmed-byptptpt"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/supreme-court-justice-confirmed-byptptpt",
+    "kalshi": "https://kalshi.com/markets/kxscotusn"
+   },
+   "volumes": {
+    "polymarket": 7662,
+    "kalshi": 286010
+   },
+   "volumes24": {
+    "polymarket": 2326,
+    "kalshi": 1659
+   },
+   "raw": 5.0,
+   "fees": 1.4,
+   "net": 3.6,
+   "all3": false,
+   "fee_low": 1.22,
+   "fee_high": 0.2,
+   "fair": 23.0,
+   "grade": "B",
+   "fine": {
+    "src": "similar",
+    "srcs": [
+     "Congress",
+     "Credible reporting"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.01,
+   "category": "Courts",
+   "pairs": [
+    {
+     "buy": "kalshi",
+     "sell": "polymarket",
+     "raw": 5.0,
+     "fees": 1.4,
+     "net": 3.6,
+     "fee_low": 1.22,
+     "fee_high": 0.2,
+     "rate_low": 0.07,
+     "rate_high": 0.01,
+     "grade": "B",
+     "fine": {
+      "src": "similar",
+      "srcs": [
+       "Congress",
+       "Credible reporting"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 4,
+    "shares": 4,
+    "exec": 1.5,
+    "t": 1797909717,
+    "buy": {
+     "site": "kalshi",
+     "yes": 24.0,
+     "fee": 1.28
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 73.0,
+     "fee": 0.2
+    },
+    "avg": 1.5,
+    "profit": 0,
+    "ladder": [],
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "kalshi>polymarket": {
+     "usd": 4,
+     "shares": 4,
+     "exec": 1.5,
+     "t": 1797909717,
+     "buy": {
+      "site": "kalshi",
+      "yes": 24.0,
+      "fee": 1.28
+     },
+     "sell": {
+      "site": "polymarket",
+      "no": 73.0,
+      "fee": 0.2
+     },
+     "avg": 1.5,
+     "profit": 0,
+     "ladder": [],
+     "ok": true,
+     "why": null
+    }
+   },
+   "checked": "2026-12-20",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
+   "chg": {},
+   "first": 1797339565
   },
   {
    "title": "TIME Person of the Year 2027",
@@ -448,7 +702,7 @@
    },
    "volumes24": {
     "polymarket": 854,
-    "kalshi": 1499
+    "kalshi": 1498
    },
    "raw": 5.0,
    "fees": 0.4,
@@ -493,7 +747,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.5,
-    "t": 1797909143,
+    "t": 1797909716,
     "buy": {
      "site": "kalshi",
      "yes": 6.0,
@@ -512,7 +766,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.5,
-     "t": 1797909143,
+     "t": 1797909716,
      "buy": {
       "site": "kalshi",
       "yes": 6.0,
@@ -612,11 +866,11 @@
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": 0.3,
-    "t": 1797909144,
+    "exec": -0.7,
+    "t": 1797909716,
     "buy": {
      "site": "polymarket",
-     "yes": 29.0,
+     "yes": 30.0,
      "fee": 0.21
     },
     "sell": {
@@ -631,11 +885,11 @@
     "polymarket>kalshi": {
      "usd": 0,
      "shares": 0,
-     "exec": 0.3,
-     "t": 1797909144,
+     "exec": -0.7,
+     "t": 1797909716,
      "buy": {
       "site": "polymarket",
-      "yes": 29.0,
+      "yes": 30.0,
       "fee": 0.21
      },
      "sell": {
@@ -732,7 +986,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -2.5,
-    "t": 1797909144,
+    "t": 1797909716,
     "buy": {
      "site": "kalshi",
      "yes": 25.0,
@@ -751,7 +1005,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -2.5,
-     "t": 1797909144,
+     "t": 1797909716,
      "buy": {
       "site": "kalshi",
       "yes": 25.0,
@@ -768,119 +1022,6 @@
    },
    "chg": {},
    "first": 1797303479
-  },
-  {
-   "title": "Will the RSA-1024 challenge number be factored by...?",
-   "outcome": "December 31, 2028",
-   "close": "2029-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 41.5,
-    "kalshi": 48.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 41.5,
-    "url": "https://polymarket.com/event/will-rsa-1024-be-factored-by"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 48.5,
-    "url": "https://kalshi.com/markets/kxrsa1024"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/will-rsa-1024-be-factored-by",
-    "kalshi": "https://kalshi.com/markets/kxrsa1024"
-   },
-   "volumes": {
-    "polymarket": 106665,
-    "kalshi": 11796
-   },
-   "volumes24": {
-    "polymarket": 4085,
-    "kalshi": 0
-   },
-   "raw": 7.0,
-   "fees": 3.0,
-   "net": 4.0,
-   "all3": false,
-   "fee_low": 1.21,
-   "fee_high": 1.75,
-   "fair": 41.9,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "arXiv / IACR"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.05,
-   "rate_high": 0.07,
-   "category": "AI",
-   "pairs": [
-    {
-     "buy": "polymarket",
-     "sell": "kalshi",
-     "raw": 7.0,
-     "fees": 3.0,
-     "net": 4.0,
-     "fee_low": 1.21,
-     "fee_high": 1.75,
-     "rate_low": 0.05,
-     "rate_high": 0.07,
-     "grade": "A",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "arXiv / IACR"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": 0.0,
-    "t": 1797909144,
-    "buy": {
-     "site": "polymarket",
-     "yes": 43.0,
-     "fee": 1.23
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 54.0,
-     "fee": 1.74
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "polymarket>kalshi": {
-     "usd": 0,
-     "shares": 0,
-     "exec": 0.0,
-     "t": 1797909144,
-     "buy": {
-      "site": "polymarket",
-      "yes": 43.0,
-      "fee": 1.23
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 54.0,
-      "fee": 1.74
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "chg": {},
-   "first": 1796095169
   },
   {
    "title": "Vilnius Mayoral Election Winner",
@@ -960,7 +1101,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.5,
-    "t": 1797909145,
+    "t": 1797909717,
     "buy": {
      "site": "polymarket",
      "yes": 7.0,
@@ -979,7 +1120,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.5,
-     "t": 1797909145,
+     "t": 1797909717,
      "buy": {
       "site": "polymarket",
       "yes": 7.0,
@@ -1079,7 +1220,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.6,
-    "t": 1797909146,
+    "t": 1797909717,
     "buy": {
      "site": "kalshi",
      "yes": 6.0,
@@ -1098,7 +1239,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.6,
-     "t": 1797909146,
+     "t": 1797909717,
      "buy": {
       "site": "kalshi",
       "yes": 6.0,
@@ -1198,7 +1339,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.0,
-    "t": 1797909146,
+    "t": 1797909717,
     "buy": {
      "site": "kalshi",
      "yes": 42.0,
@@ -1217,7 +1358,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.0,
-     "t": 1797909146,
+     "t": 1797909717,
      "buy": {
       "site": "kalshi",
       "yes": 42.0,
@@ -1234,119 +1375,6 @@
    },
    "chg": {},
    "first": 1795463254
-  },
-  {
-   "title": "Which bills will become law in 2026?",
-   "outcome": "AI-chip export licensing",
-   "close": "2027-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 32.7,
-    "kalshi": 27.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 27.5,
-    "url": "https://kalshi.com/markets/kxbills"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 32.7,
-    "url": "https://polymarket.com/event/which-bills-will-become-law-in-2026"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/which-bills-will-become-law-in-2026",
-    "kalshi": "https://kalshi.com/markets/kxbills"
-   },
-   "volumes": {
-    "polymarket": 428268,
-    "kalshi": 2027666
-   },
-   "volumes24": {
-    "polymarket": 71025,
-    "kalshi": 160371
-   },
-   "raw": 5.2,
-   "fees": 1.6,
-   "net": 3.6,
-   "all3": false,
-   "fee_low": 1.4,
-   "fee_high": 0.22,
-   "fair": 29.8,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Congress"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "Ends Dec 31",
-   "pairs": [
-    {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 5.2,
-     "fees": 1.6,
-     "net": 3.6,
-     "fee_low": 1.4,
-     "fee_high": 0.22,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
-     "grade": "A",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "Congress"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": 0.1,
-    "t": 1797909146,
-    "buy": {
-     "site": "kalshi",
-     "yes": 29.0,
-     "fee": 1.44
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 69.2,
-     "fee": 0.21
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 0,
-     "shares": 0,
-     "exec": 0.1,
-     "t": 1797909146,
-     "buy": {
-      "site": "kalshi",
-      "yes": 29.0,
-      "fee": 1.44
-     },
-     "sell": {
-      "site": "polymarket",
-      "no": 69.2,
-      "fee": 0.21
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "chg": {},
-   "first": 1795350623
   }
  ],
  "alpha_side": [
@@ -1371,7 +1399,7 @@
    "outcome": "\u2191$2.25T",
    "close": "2027-01-01T12:00:00Z",
    "prices": {
-    "polymarket": 22.9,
+    "polymarket": 22.8,
     "kalshi": null,
     "alpha": 23.3
    },
@@ -1379,7 +1407,7 @@
     "alpha": "https://www.alphaarcade.com/market/will-anthropics-valuation-hit-by-december-31",
     "polymarket": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
    },
-   "diff": 0.4,
+   "diff": 0.5,
    "vol24": 3097
   },
   {
@@ -1502,7 +1530,7 @@
    "close": "2028-01-01T04:59:00Z",
    "prices": {
     "polymarket": 25.5,
-    "kalshi": 34.5,
+    "kalshi": 35.0,
     "alpha": 27.2
    },
    "urls": {
@@ -1510,7 +1538,7 @@
     "polymarket": "https://polymarket.com/event/gadi-eisenkot-announced-resignation-or-removal-as-prime-minister-of-israel-by",
     "kalshi": "https://kalshi.com/markets/kxeisenkotout"
    },
-   "diff": 7.3,
+   "diff": 7.8,
    "vol24": 429
   }
  ],
