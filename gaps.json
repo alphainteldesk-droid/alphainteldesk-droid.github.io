@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T22:17:40Z",
+ "updated": "2026-12-22T22:26:27Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
- "top": null,
+ "top": "New pandemic before 2028?|Yes",
  "last_top": {
   "title": "New pandemic before 2028?",
   "outcome": "Yes",
@@ -28,136 +28,151 @@
   "checked": "2026-12-21",
   "check_note": "Kalshi says 'identifies', Polymarket says 'declares'. Read both rules before trading.",
   "usd": 475,
-  "seen": "2026-12-22T22:07:36Z"
+  "seen": "2026-12-22T22:26:27Z"
  },
  "gaps": [
   {
-   "title": "Cho Jung-tai out as Premier of Taiwan by...?",
-   "outcome": "December 31, 2027",
+   "title": "New pandemic before 2028?",
+   "outcome": "Yes",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 84.0,
-    "kalshi": 73.0,
+    "polymarket": 12.5,
+    "kalshi": 16.5,
     "alpha": null
    },
    "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 73.0,
-    "url": "https://kalshi.com/markets/kxchoannounceout"
-   },
-   "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 84.0,
-    "url": "https://polymarket.com/event/cho-jung-tai-out-as-premier-of-taiwan-by"
+    "price": 12.5,
+    "url": "https://polymarket.com/event/new-pandemic-before-2028"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 16.5,
+    "url": "https://kalshi.com/markets/kxnewoutbreak-p"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/cho-jung-tai-out-as-premier-of-taiwan-by",
-    "kalshi": "https://kalshi.com/markets/kxchoannounceout"
+    "polymarket": "https://polymarket.com/event/new-pandemic-before-2028",
+    "kalshi": "https://kalshi.com/markets/kxnewoutbreak-p"
    },
    "volumes": {
-    "polymarket": 39417,
-    "kalshi": 1601
+    "polymarket": 54418,
+    "kalshi": 36925
    },
    "volumes24": {
-    "polymarket": 9317,
-    "kalshi": 173
+    "polymarket": 962,
+    "kalshi": 519
    },
-   "raw": 11.0,
-   "fees": 1.5,
-   "net": 9.5,
+   "raw": 4.0,
+   "fees": 1.1,
+   "net": 2.9,
    "all3": false,
-   "fee_low": 1.38,
-   "fee_high": 0.13,
-   "fair": 83.7,
-   "grade": "B",
+   "fee_low": 0.11,
+   "fee_high": 0.96,
+   "fair": 12.9,
+   "grade": "A",
    "fine": {
-    "src": "similar",
+    "src": "match",
     "srcs": [
-     "AP",
-     "BBC",
-     "Bloomberg",
-     "CNN"
+     "World Health Organization"
     ],
-    "void": "check"
+    "void": "none"
    },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "China",
+   "rate_low": 0.01,
+   "rate_high": 0.07,
+   "category": "disease",
    "pairs": [
     {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 11.0,
-     "fees": 1.5,
-     "net": 9.5,
-     "fee_low": 1.38,
-     "fee_high": 0.13,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
-     "grade": "B",
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 4.0,
+     "fees": 1.1,
+     "net": 2.9,
+     "fee_low": 0.11,
+     "fee_high": 0.96,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "A",
      "fine": {
-      "src": "similar",
+      "src": "match",
       "srcs": [
-       "AP",
-       "BBC",
-       "Bloomberg",
-       "CNN"
+       "World Health Organization"
       ],
-      "void": "check"
+      "void": "none"
      }
     }
    ],
    "fill": {
-    "usd": 6,
-    "shares": 6,
-    "exec": 1.6,
-    "t": 1797977866,
+    "usd": 475,
+    "shares": 490,
+    "exec": 1.9,
+    "t": 1797978397,
     "buy": {
-     "site": "kalshi",
-     "yes": 77.0,
-     "fee": 1.24
+     "site": "polymarket",
+     "yes": 13.0,
+     "fee": 0.11
     },
     "sell": {
-     "site": "polymarket",
-     "no": 20.0,
-     "fee": 0.16
+     "site": "kalshi",
+     "no": 84.0,
+     "fee": 0.94
     },
-    "avg": 1.6,
-    "profit": 0,
-    "ladder": [],
+    "avg": 1.9,
+    "profit": 10,
+    "ladder": [
+     [
+      100,
+      1.9
+     ],
+     [
+      250,
+      1.9
+     ]
+    ],
     "ok": true,
     "why": null
    },
    "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 6,
-     "shares": 6,
-     "exec": 1.6,
-     "t": 1797977866,
+    "polymarket>kalshi": {
+     "usd": 475,
+     "shares": 490,
+     "exec": 1.9,
+     "t": 1797978397,
      "buy": {
-      "site": "kalshi",
-      "yes": 77.0,
-      "fee": 1.24
+      "site": "polymarket",
+      "yes": 13.0,
+      "fee": 0.11
      },
      "sell": {
-      "site": "polymarket",
-      "no": 20.0,
-      "fee": 0.16
+      "site": "kalshi",
+      "no": 84.0,
+      "fee": 0.94
      },
-     "avg": 1.6,
-     "profit": 0,
-     "ladder": [],
+     "avg": 1.9,
+     "profit": 10,
+     "ladder": [
+      [
+       100,
+       1.9
+      ],
+      [
+       250,
+       1.9
+      ]
+     ],
      "ok": true,
      "why": null
     }
    },
-   "chg": {
-    "polymarket": 10.5,
-    "kalshi": 5.0
-   },
-   "first": 1797190825
+   "checked": "2026-12-21",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
+   "check_note": "Kalshi says 'identifies', Polymarket says 'declares'. Read both rules before trading.",
+   "chg": {},
+   "first": 1794263371
   },
   {
    "title": "Mike Waltz out as Press Secretary by...?",
@@ -241,7 +256,7 @@
     "usd": 9,
     "shares": 9,
     "exec": 2.7,
-    "t": 1797977867,
+    "t": 1797978394,
     "buy": {
      "site": "polymarket",
      "yes": 18.0,
@@ -263,7 +278,7 @@
      "usd": 9,
      "shares": 9,
      "exec": 2.7,
-     "t": 1797977867,
+     "t": 1797978394,
      "buy": {
       "site": "polymarket",
       "yes": 18.0,
@@ -285,18 +300,146 @@
    "first": 1797905605
   },
   {
-   "title": "Argentina Presidential Election First Round Winner",
-   "outcome": "Axel Kicillof",
-   "close": "2027-10-25T03:59:00Z",
+   "title": "TIME Person of the Year 2027",
+   "outcome": "Elon Musk",
+   "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 25.5,
-    "kalshi": 20.0,
+    "polymarket": 8.5,
+    "kalshi": 3.5,
     "alpha": null
    },
    "low": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 20.0,
+    "price": 3.5,
+    "url": "https://kalshi.com/markets/kxtime"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 8.5,
+    "url": "https://polymarket.com/event/time-person-of-the-year-2027"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/time-person-of-the-year-2027",
+    "kalshi": "https://kalshi.com/markets/kxtime"
+   },
+   "volumes": {
+    "polymarket": 20322,
+    "kalshi": 64206
+   },
+   "volumes24": {
+    "polymarket": 163,
+    "kalshi": 2479
+   },
+   "raw": 5.0,
+   "fees": 0.3,
+   "net": 4.7,
+   "all3": false,
+   "fee_low": 0.24,
+   "fee_high": 0.08,
+   "fair": 8.0,
+   "grade": "B",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "TIME"
+    ],
+    "void": "none",
+    "note": "joint winners are counted slightly differently"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.01,
+   "category": "poty",
+   "pairs": [
+    {
+     "buy": "kalshi",
+     "sell": "polymarket",
+     "raw": 5.0,
+     "fees": 0.3,
+     "net": 4.7,
+     "fee_low": 0.24,
+     "fee_high": 0.08,
+     "rate_low": 0.07,
+     "rate_high": 0.01,
+     "grade": "B",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "TIME"
+      ],
+      "void": "none",
+      "note": "joint winners are counted slightly differently"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 21,
+    "shares": 22,
+    "exec": 1.6,
+    "t": 1797978395,
+    "buy": {
+     "site": "kalshi",
+     "yes": 5.0,
+     "fee": 0.33
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 93.0,
+     "fee": 0.07
+    },
+    "avg": 1.6,
+    "profit": 0,
+    "ladder": [],
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "kalshi>polymarket": {
+     "usd": 21,
+     "shares": 22,
+     "exec": 1.6,
+     "t": 1797978395,
+     "buy": {
+      "site": "kalshi",
+      "yes": 5.0,
+      "fee": 0.33
+     },
+     "sell": {
+      "site": "polymarket",
+      "no": 93.0,
+      "fee": 0.07
+     },
+     "avg": 1.6,
+     "profit": 0,
+     "ladder": [],
+     "ok": true,
+     "why": null
+    }
+   },
+   "checked": "2026-12-21",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
+   "chg": {
+    "polymarket": 0.5
+   },
+   "first": 1797030631
+  },
+  {
+   "title": "Argentina Presidential Election First Round Winner",
+   "outcome": "Axel Kicillof",
+   "close": "2027-10-25T03:59:00Z",
+   "prices": {
+    "polymarket": 25.5,
+    "kalshi": 19.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 19.5,
     "url": "https://kalshi.com/markets/kxargentinapres1r"
    },
    "high": {
@@ -317,13 +460,13 @@
     "polymarket": 0,
     "kalshi": 0
    },
-   "raw": 5.5,
-   "fees": 2.1,
-   "net": 3.4,
+   "raw": 6.0,
+   "fees": 2.0,
+   "net": 4.0,
    "all3": false,
-   "fee_low": 1.12,
+   "fee_low": 1.1,
    "fee_high": 0.95,
-   "fair": 24.6,
+   "fair": 24.5,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -339,10 +482,10 @@
     {
      "buy": "kalshi",
      "sell": "polymarket",
-     "raw": 5.5,
-     "fees": 2.1,
-     "net": 3.4,
-     "fee_low": 1.12,
+     "raw": 6.0,
+     "fees": 2.0,
+     "net": 4.0,
+     "fee_low": 1.1,
      "fee_high": 0.95,
      "rate_low": 0.07,
      "rate_high": 0.05,
@@ -360,7 +503,7 @@
     "usd": 7,
     "shares": 7,
     "exec": 1.9,
-    "t": 1797977870,
+    "t": 1797978396,
     "buy": {
      "site": "kalshi",
      "yes": 21.0,
@@ -382,7 +525,7 @@
      "usd": 7,
      "shares": 7,
      "exec": 1.9,
-     "t": 1797977870,
+     "t": 1797978396,
      "buy": {
       "site": "kalshi",
       "yes": 21.0,
@@ -400,7 +543,9 @@
      "why": null
     }
    },
-   "chg": {},
+   "chg": {
+    "kalshi": -0.5
+   },
    "first": 1796792046
   },
   {
@@ -481,7 +626,7 @@
     "usd": 4,
     "shares": 4,
     "exec": 1.5,
-    "t": 1797977870,
+    "t": 1797978397,
     "buy": {
      "site": "kalshi",
      "yes": 24.0,
@@ -503,7 +648,7 @@
      "usd": 4,
      "shares": 4,
      "exec": 1.5,
-     "t": 1797977870,
+     "t": 1797978397,
      "buy": {
       "site": "kalshi",
       "yes": 24.0,
@@ -605,7 +750,7 @@
     "usd": 22,
     "shares": 23,
     "exec": 1.4,
-    "t": 1797977871,
+    "t": 1797978398,
     "buy": {
      "site": "polymarket",
      "yes": 52.0,
@@ -627,7 +772,7 @@
      "usd": 22,
      "shares": 23,
      "exec": 1.4,
-     "t": 1797977871,
+     "t": 1797978398,
      "buy": {
       "site": "polymarket",
       "yes": 52.0,
@@ -647,6 +792,127 @@
    },
    "chg": {},
    "first": 1796701698
+  },
+  {
+   "title": "Cho Jung-tai out as Premier of Taiwan by...?",
+   "outcome": "December 31, 2027",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 84.0,
+    "kalshi": 75.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 75.5,
+    "url": "https://kalshi.com/markets/kxchoannounceout"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 84.0,
+    "url": "https://polymarket.com/event/cho-jung-tai-out-as-premier-of-taiwan-by"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/cho-jung-tai-out-as-premier-of-taiwan-by",
+    "kalshi": "https://kalshi.com/markets/kxchoannounceout"
+   },
+   "volumes": {
+    "polymarket": 39437,
+    "kalshi": 1621
+   },
+   "volumes24": {
+    "polymarket": 9287,
+    "kalshi": 293
+   },
+   "raw": 8.5,
+   "fees": 1.4,
+   "net": 7.1,
+   "all3": false,
+   "fee_low": 1.29,
+   "fee_high": 0.13,
+   "fair": 83.7,
+   "grade": "B",
+   "fine": {
+    "src": "similar",
+    "srcs": [
+     "AP",
+     "BBC",
+     "Bloomberg",
+     "CNN"
+    ],
+    "void": "check"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.01,
+   "category": "China",
+   "pairs": [
+    {
+     "buy": "kalshi",
+     "sell": "polymarket",
+     "raw": 8.5,
+     "fees": 1.4,
+     "net": 7.1,
+     "fee_low": 1.29,
+     "fee_high": 0.13,
+     "rate_low": 0.07,
+     "rate_high": 0.01,
+     "grade": "B",
+     "fine": {
+      "src": "similar",
+      "srcs": [
+       "AP",
+       "BBC",
+       "Bloomberg",
+       "CNN"
+      ],
+      "void": "check"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": -0.3,
+    "t": 1797978395,
+    "buy": {
+     "site": "kalshi",
+     "yes": 80.0,
+     "fee": 1.12
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 19.0,
+     "fee": 0.15
+    },
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "kalshi>polymarket": {
+     "usd": 0,
+     "shares": 0,
+     "exec": -0.3,
+     "t": 1797978395,
+     "buy": {
+      "site": "kalshi",
+      "yes": 80.0,
+      "fee": 1.12
+     },
+     "sell": {
+      "site": "polymarket",
+      "no": 19.0,
+      "fee": 0.15
+     },
+     "ok": true,
+     "why": null
+    }
+   },
+   "chg": {
+    "kalshi": 2.5
+   },
+   "first": 1797190825
   },
   {
    "title": "2027 Minnesota Senate Republican Nominee",
@@ -730,7 +996,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.2,
-    "t": 1797977868,
+    "t": 1797978396,
     "buy": {
      "site": "polymarket",
      "yes": 8.1,
@@ -749,7 +1015,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.2,
-     "t": 1797977868,
+     "t": 1797978396,
      "buy": {
       "site": "polymarket",
       "yes": 8.1,
@@ -766,241 +1032,6 @@
    },
    "chg": {},
    "first": 1797809315
-  },
-  {
-   "title": "TIME Person of the Year 2027",
-   "outcome": "Elon Musk",
-   "close": "2028-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 8.0,
-    "kalshi": 3.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 3.5,
-    "url": "https://kalshi.com/markets/kxtime"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 8.0,
-    "url": "https://polymarket.com/event/time-person-of-the-year-2027"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/time-person-of-the-year-2027",
-    "kalshi": "https://kalshi.com/markets/kxtime"
-   },
-   "volumes": {
-    "polymarket": 20322,
-    "kalshi": 64206
-   },
-   "volumes24": {
-    "polymarket": 163,
-    "kalshi": 2480
-   },
-   "raw": 4.5,
-   "fees": 0.3,
-   "net": 4.2,
-   "all3": false,
-   "fee_low": 0.24,
-   "fee_high": 0.07,
-   "fair": 7.6,
-   "grade": "B",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "TIME"
-    ],
-    "void": "none",
-    "note": "joint winners are counted slightly differently"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "poty",
-   "pairs": [
-    {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 4.5,
-     "fees": 0.3,
-     "net": 4.2,
-     "fee_low": 0.24,
-     "fee_high": 0.07,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
-     "grade": "B",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "TIME"
-      ],
-      "void": "none",
-      "note": "joint winners are counted slightly differently"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": 0.6,
-    "t": 1797977868,
-    "buy": {
-     "site": "kalshi",
-     "yes": 5.0,
-     "fee": 0.33
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 94.0,
-     "fee": 0.06
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 0,
-     "shares": 0,
-     "exec": 0.6,
-     "t": 1797977868,
-     "buy": {
-      "site": "kalshi",
-      "yes": 5.0,
-      "fee": 0.33
-     },
-     "sell": {
-      "site": "polymarket",
-      "no": 94.0,
-      "fee": 0.06
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "checked": "2026-12-21",
-   "checked_sites": [
-    "kalshi",
-    "polymarket"
-   ],
-   "chg": {},
-   "first": 1797030631
-  },
-  {
-   "title": "Oscars 2027: Best Makeup and Hairstyling Winner",
-   "outcome": "The Odyssey",
-   "close": "2027-07-01T03:59:00Z",
-   "prices": {
-    "polymarket": 25.5,
-    "kalshi": 31.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 25.5,
-    "url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 31.0,
-    "url": "https://kalshi.com/markets/kxoscarmah"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000",
-    "kalshi": "https://kalshi.com/markets/kxoscarmah"
-   },
-   "volumes": {
-    "polymarket": 61798,
-    "kalshi": 40693
-   },
-   "volumes24": {
-    "polymarket": 1008,
-    "kalshi": 1645
-   },
-   "raw": 5.5,
-   "fees": 1.7,
-   "net": 3.8,
-   "all3": false,
-   "fee_low": 0.19,
-   "fee_high": 1.5,
-   "fair": 26.4,
-   "grade": "B",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Academy (AMPAS)"
-    ],
-    "void": "none",
-    "note": "ties: Polymarket pays the first name alphabetically, Kalshi pays a separate 'Tie' market"
-   },
-   "rate_low": 0.01,
-   "rate_high": 0.07,
-   "category": "Awards",
-   "pairs": [
-    {
-     "buy": "polymarket",
-     "sell": "kalshi",
-     "raw": 5.5,
-     "fees": 1.7,
-     "net": 3.8,
-     "fee_low": 0.19,
-     "fee_high": 1.5,
-     "rate_low": 0.01,
-     "rate_high": 0.07,
-     "grade": "B",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "Academy (AMPAS)"
-      ],
-      "void": "none",
-      "note": "ties: Polymarket pays the first name alphabetically, Kalshi pays a separate 'Tie' market"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": -1.6,
-    "t": 1797977869,
-    "buy": {
-     "site": "polymarket",
-     "yes": 29.0,
-     "fee": 0.21
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 71.0,
-     "fee": 1.44
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "polymarket>kalshi": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -1.6,
-     "t": 1797977869,
-     "buy": {
-      "site": "polymarket",
-      "yes": 29.0,
-      "fee": 0.21
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 71.0,
-      "fee": 1.44
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "chg": {},
-   "first": 1797273778
   },
   {
    "title": "Who will a Senate committee vote to subpoena before 2028?",
@@ -1084,7 +1115,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 2.1,
-    "t": 1797977869,
+    "t": 1797978396,
     "buy": {
      "site": "polymarket",
      "yes": 36.0,
@@ -1106,7 +1137,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 2.1,
-     "t": 1797977869,
+     "t": 1797978396,
      "buy": {
       "site": "polymarket",
       "yes": 36.0,
@@ -1209,7 +1240,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -3.5,
-    "t": 1797977869,
+    "t": 1797978397,
     "buy": {
      "site": "kalshi",
      "yes": 26.0,
@@ -1228,7 +1259,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -3.5,
-     "t": 1797977869,
+     "t": 1797978397,
      "buy": {
       "site": "kalshi",
       "yes": 26.0,
@@ -1251,14 +1282,14 @@
    "outcome": "March 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 22.5,
+    "polymarket": 23.0,
     "kalshi": 27.5,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 22.5,
+    "price": 23.0,
     "url": "https://polymarket.com/event/roman-gofman-out-as-director-of-mossad-by"
    },
    "high": {
@@ -1279,13 +1310,13 @@
     "polymarket": 373,
     "kalshi": 1
    },
-   "raw": 5.0,
+   "raw": 4.5,
    "fees": 1.6,
-   "net": 3.4,
+   "net": 2.9,
    "all3": false,
-   "fee_low": 0.17,
+   "fee_low": 0.18,
    "fee_high": 1.4,
-   "fair": 22.6,
+   "fair": 23.1,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -1304,10 +1335,10 @@
     {
      "buy": "polymarket",
      "sell": "kalshi",
-     "raw": 5.0,
+     "raw": 4.5,
      "fees": 1.6,
-     "net": 3.4,
-     "fee_low": 0.17,
+     "net": 2.9,
+     "fee_low": 0.18,
      "fee_high": 1.4,
      "rate_low": 0.01,
      "rate_high": 0.07,
@@ -1327,12 +1358,12 @@
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": -2.5,
-    "t": 1797977870,
+    "exec": -0.5,
+    "t": 1797978397,
     "buy": {
      "site": "polymarket",
-     "yes": 25.0,
-     "fee": 0.19
+     "yes": 23.0,
+     "fee": 0.18
     },
     "sell": {
      "site": "kalshi",
@@ -1346,12 +1377,12 @@
     "polymarket>kalshi": {
      "usd": 0,
      "shares": 0,
-     "exec": -2.5,
-     "t": 1797977870,
+     "exec": -0.5,
+     "t": 1797978397,
      "buy": {
       "site": "polymarket",
-      "yes": 25.0,
-      "fee": 0.19
+      "yes": 23.0,
+      "fee": 0.18
      },
      "sell": {
       "site": "kalshi",
@@ -1363,7 +1394,7 @@
     }
    },
    "chg": {
-    "polymarket": 1.5
+    "polymarket": 0.5
    },
    "first": 1797967624
   }
@@ -1374,7 +1405,7 @@
    "outcome": "\u2191$2.5T",
    "close": "2027-01-01T12:00:00Z",
    "prices": {
-    "polymarket": 2.6,
+    "polymarket": 2.5,
     "kalshi": null,
     "alpha": 7.5
    },
@@ -1382,7 +1413,7 @@
     "alpha": "https://www.alphaarcade.com/market/will-anthropics-valuation-hit-by-december-31",
     "polymarket": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
    },
-   "diff": 4.9,
+   "diff": 5.0,
    "vol24": 2721
   },
   {
@@ -1402,6 +1433,23 @@
    "vol24": 1906
   },
   {
+   "title": "Gadi Eisenkot out as Prime Minister of Israel by...?",
+   "outcome": "December 31, 2027",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 25.5,
+    "kalshi": 33.5,
+    "alpha": 27.2
+   },
+   "urls": {
+    "alpha": "https://www.alphaarcade.com/market/gadi-eisenkot-out-as-israel-prime-minister-by",
+    "polymarket": "https://polymarket.com/event/gadi-eisenkot-announced-resignation-or-removal-as-prime-minister-of-israel-by",
+    "kalshi": "https://kalshi.com/markets/kxeisenkotout"
+   },
+   "diff": 6.3,
+   "vol24": 1660
+  },
+  {
    "title": "Cuban regime falls by...?",
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
@@ -1418,36 +1466,19 @@
    "vol24": 1338
   },
   {
-   "title": "Gadi Eisenkot out as Prime Minister of Israel by...?",
-   "outcome": "December 31, 2027",
-   "close": "2028-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 25.5,
-    "kalshi": 33.5,
-    "alpha": 27.2
-   },
-   "urls": {
-    "alpha": "https://www.alphaarcade.com/market/gadi-eisenkot-out-as-israel-prime-minister-by",
-    "polymarket": "https://polymarket.com/event/gadi-eisenkot-announced-resignation-or-removal-as-prime-minister-of-israel-by",
-    "kalshi": "https://kalshi.com/markets/kxeisenkotout"
-   },
-   "diff": 6.3,
-   "vol24": 1260
-  },
-  {
    "title": "NVIDIA resumes China AI chip shipments by...?",
    "outcome": "June 30, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
     "polymarket": 25.0,
     "kalshi": null,
-    "alpha": 25.1
+    "alpha": 24.7
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/nvidia-resumes-china-ai-chip-shipments-by",
     "polymarket": "https://polymarket.com/event/nvidia-resumes-china-ai-chip-shipments-by"
    },
-   "diff": 0.1,
+   "diff": 0.3,
    "vol24": 1105
   },
   {
