@@ -97,3 +97,6 @@ footer .wrap { padding-top:0; } .social { display:flex; gap:16px; flex-wrap:wrap
 h2 small.chk { letter-spacing:0; text-transform:none; }
 @media (max-width:600px) { .pcard { flex-wrap:wrap; } .pcard .pr { text-align:left; width:100%; padding-left:3.2em; } }
 
+/* Dec 22 (James): phones: the timeline wraps three dates to a row again (the page set its own column count, so it ran off the screen); logo on its own line like every other page */
+@media (max-width:760px) { .tl { grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
+@media (max-width:640px) { .bar { flex-direction:column; align-items:flex-start; gap:10px; } .brand { white-space:nowrap; } }
