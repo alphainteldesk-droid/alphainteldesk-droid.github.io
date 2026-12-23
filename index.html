@@ -904,6 +904,9 @@
   .gb-m { min-width:0; } .gb-m b { display:block; font-weight:700; font-size:1.1cqw; color:#fff;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gb-gr { font:800 .66cqw/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:.18cqw .35cqw; border-radius:3px; margin-right:.45cqw; color:#0b1420; vertical-align:.05cqw; }
+  .gb-gr .g2 u, #hx-gr .g2 u { text-decoration:none; }
+  #hx-gr .g2 { color:inherit; }
+  @media (max-width:700px) { #hx-gr .g2 { display:block; } #hx-gr .g2 u { display:none; } }
   .gb-gr.gr-A { background:#3ee88a; } .gb-gr.gr-B { background:#ffb347; } .gb-gr.gr-C, .gb-gr.gr-D { background:#ff8a8a; }
   .gb-m i { font-style:normal; font-size:.84cqw; color:#a9bccf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
   .gb-more { display:flex; justify-content:space-between; align-items:center; gap:.6cqw; padding:.35cqw .5cqw; margin-top:.15cqw;
@@ -944,7 +947,7 @@
     .gb-cols { font-size:12px; } .gb-m b { font-size:12.5px; } .gb-m i { font-size:12px; } .gb-gr { font-size:12px; padding:2px 4px; margin-right:5px; vertical-align:1px; } .gb-gw { display:none; }
     .gb-more { font-size:13px; padding:10px; flex-wrap:wrap; gap:10px; } .gb-more span { flex:1 1 100%; box-sizing:border-box; text-align:center; font-size:13px; padding:9px 12px; }
     /* Dec 22 (James): phones: full market name, rules tag on its own line, details under it */
-    .gb-m b { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.25; } .gb-m .gb-gr { display:table; font-size:10px; margin:4px 0 3px; padding:3px 6px; }
+    .gb-m b { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.25; } .gb-m .gb-gr { display:table; font-size:10px; margin:4px 0 3px; padding:3px 6px; } .gb-gr .g2 { display:block; margin-top:3px; } .gb-gr .g2 u { display:none; }
     .gb-more .gb-tki { margin-left:0; }
     .gb-p { font-size:12px; } .gb-p.na small { font-size:12px; } .gb-ch { font-size:12px; margin-left:1px; vertical-align:2px; } .gb-3 { font-size:12px; padding:1px 3px; margin-right:4px; vertical-align:1px; } .gb-g { font-size:12px; } .gb-empty { font-size:12px; }
     .gb-f { font-size:12px; flex-direction:column; align-items:flex-start; } .gb-go { font-size:12px; padding:5px 8px; }
@@ -1187,7 +1190,7 @@
       <a class="hx-t dz" href="/expiry-returns.html"><b>DANGER ZONE</b><span>Big risk, big reward: 80¢+ contracts close to settling. One miss can cost it all.</span><em id="hx-rec">Public track record</em></a>
       <a class="hx-t" href="/intel-hub.html"><b>INTEL HUB</b><span>Live data streams: conflict heat map, Conflict Radar, gas prices, shipping traffic and GPU prices.</span><em>Live now</em></a>
     </div>
-    <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules checked daily</span><span>✓ Free, no sign-up</span></p>
+    <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules checked twice a day</span><span>✓ Free, no sign-up</span></p>
   </div>
   <a class="hx-card" id="hx-card" href="/gap-scanner.html" aria-label="Today's biggest price gap">
     <span class="hx-ch"><i></i><span id="hx-hd">TODAY'S BIGGEST GAP</span> <small id="hx-age"></small></span>
@@ -1221,7 +1224,7 @@
         '</b><small>' + (v == null ? 'not listed' : lo ? 'cheapest' : hi ? 'highest' : '') + '</small></span>'; }).join('');
     document.getElementById('hx-net').textContent = g.net.toFixed(1) + '¢';
     var md = /^(\d{4})-(\d\d)-(\d\d)$/.exec(g.checked || '');   /* Dec 20 (James): only a gap whose rules we read on both sites leads the card */
-    document.getElementById('hx-gr').textContent = (md ? '✓ Rules confirmed ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
+    document.getElementById('hx-gr').innerHTML = (md ? '✓ Rules confirmed ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) + (g.grade ? '<span class="g2"><u> · </u>Graded ' + e(g.grade) + '</span>' : '') : '');
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
@@ -2017,7 +2020,7 @@
   var TABS = {
     gaps: { file: 'gaps.json', sub: 'AFTER FEES',
       cols: '<span>MARKET</span><span>POLY</span><span>KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
-      note: "✓ Rules confirmed: both sites' rules match · Rules pending: first check passed, full check runs daily<br>Fees estimated · always check the rules before you trade",
+      note: "✓ Rules confirmed: both sites' rules match · 2nd pending: first check passed, full read runs twice a day<br>Fees estimated · always check the rules before you trade",
       go: ['/gap-scanner.html', 'OPEN GAP SCANNER &rarr;'],
       empty: 'No gaps pass our filters right now. Prices are lined up across Polymarket, Kalshi and Alpha Arcade. Checked every 20 minutes.' },
     movers: { file: 'movers.json', sub: '24H',
@@ -2063,8 +2066,8 @@
       '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }
   function rtag(x) {                                     // Dec 22 (James): every cross-site row says if we read the rules
-    return x.checked ? '<em class="gb-gr gr-A" title="We read the full rules on each site shown: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ RULES CONFIRMED</em>' :
-      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">RULES PENDING</em>';
+    return x.checked ? '<em class="gb-gr gr-A" title="We read the full rules on each site shown: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ RULES CONFIRMED' + (x.grade ? '<span class="g2"><u> · </u>GRADED ' + esc(x.grade) + '</span>' : '') + '</em>' :
+      '<em class="gb-gr gr-B" title="Passed our first rules check. The second, a full read of both sites\' rules, runs twice a day.">1ST RULES CHECK ✓<span class="g2"><u> · </u>2ND PENDING</span></em>';
   }
   function sideRow(x) {                                  // Alpha Arcade vs the others, gap or not
     var cell = function (site) { var p = x.prices[site], u = (x.urls || {})[site];

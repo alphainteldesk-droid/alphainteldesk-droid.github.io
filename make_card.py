@@ -183,7 +183,7 @@ def home_card(gaps, cal, mov):
     else:
         d.text((44, y), "PRICE GAPS ACROSS POLYMARKET, KALSHI & ALPHA ARCADE", font=font(MONO_B, 17), fill=CYAN)
         d.text((44, y + 30), "Live price-gap scanner, updated every 20 minutes", font=font(SANS_B, 36), fill=TEXT)
-        d.text((44, y + 84), "Fees included · rules checked daily · free, no sign-up", font=font(SANS, 22), fill=MUTED)
+        d.text((44, y + 84), "Fees included · rules checked twice a day · free, no sign-up", font=font(SANS, 22), fill=MUTED)
         y += 120
     # bottom row: next event (left) and biggest mover (right)
     yb = max(y + 8, 420)
