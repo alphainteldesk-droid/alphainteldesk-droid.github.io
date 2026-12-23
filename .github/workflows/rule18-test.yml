@@ -11,11 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cp mm_old.py match_markets.py && python3 match_markets.py > old.log 2>&1; cp matches.json old.json; tail -3 old.log
+          cp mm_old.py match_markets.py && cp rc_old.py rules_check.py && python3 run_cached.py > old.log 2>&1; cp matches.json old.json; tail -3 old.log
           python3 make_gaps.py > og.log 2>&1; cp gaps.json og.json; git checkout -q -- gaps.json
-          cp mm_new.py match_markets.py && python3 match_markets.py > new.log 2>&1; cp matches.json new.json; grep -c Traceback new.log || true; tail -3 new.log
+          cp mm_new.py match_markets.py && cp rc_new.py rules_check.py && python3 run_cached.py > new.log 2>&1; cp matches.json new.json; grep -c Traceback new.log || true; tail -3 new.log
           python3 make_gaps.py > ng.log 2>&1; cp gaps.json ng.json
           python3 rule18_cmp.py
+          python3 -c "import json;print('GAPS EIS',[(r['title'][:30],r['label'],r['score'],r['gap'],list(r['sites'])) for r in json.load(open('new.json'))['matches'] if 'Eisenkot' in r['title'] or 'Jensen Huang out' in r['title']])"
           python3 -c "
           import json
           for f in ('og.json','ng.json'):
