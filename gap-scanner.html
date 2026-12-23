@@ -244,7 +244,7 @@
     <div class="q1"><b>Graded <i class="gr gr-A">A</i> <i class="gr gr-B">B</i></b><span>Only confirmed gaps get a grade. A = the rules match. B = they match, with small differences to read first.</span></div>
     <div class="q1"><b>Which gaps show</b><span>Real matches with real trading and a tight bid/ask, 1¢+ after fees. All three sites first. Checked every 20 min. No sports.</span></div>
   </div>
-  <p class="note"><b class="gr gr-A">✓ CONFIRMED</b> Both sites' rules match. &nbsp; <b class="gr gr-B">PENDING</b> First check passed, full check runs daily.</p>
+  <p class="note"><b class="gr gr-A">✓ RULES CONFIRMED</b> Both sites' rules match. &nbsp; <b class="gr gr-B">RULES PENDING</b> First check passed, full check runs daily.</p>
   <p class="note">Gaps can close at any time. Not financial advice. Always check each site's rules before you trade.</p>
   <p class="note" id="gr-updated"></p>
   <div class="gs-pick" id="gs-pick" role="group" aria-label="Sites you trade on"><span>I TRADE ON</span>
@@ -291,7 +291,7 @@
   <div class="fee-tbl" role="table" aria-label="Fine-print grades">
     <div class="fr fg" role="row"><span><b class="gr gr-A">GRADED A</b></span><span>Confirmed, and both sites name the same resolution source, or they publish the same rules word for word.</span></div>
     <div class="fr fg" role="row"><span><b class="gr gr-B">GRADED B</b></span><span>Confirmed, but one site doesn't name its source, they use different news outlets, or only one says what happens if it's cancelled.</span></div>
-    <div class="fr fg" role="row"><span><b class="gr gr-A">✓ CONFIRMED</b></span><span>We read both sites' full rules and confirmed it's the same question. No grade is shown until then. Re-checked every 2 weeks. Only a checked gap can be Today's Biggest Gap on the homepage.</span></div>
+    <div class="fr fg" role="row"><span><b class="gr gr-A">✓ RULES CONFIRMED</b></span><span>We read both sites' full rules and confirmed it's the same question. No grade is shown until then. Re-checked every 2 weeks. Only a checked gap can be Today's Biggest Gap on the homepage.</span></div>
     <div class="fr fg" role="row"><span><b>Not shown</b></span><span>Different deadline, threshold, scope or resolution source, or one site pays on an announcement and the other on the event itself. That isn't a real gap.</span></div>
   </div>
   <p class="note"><a href="/rule-risk.html">Rule Risk: every matched market and what its rules agree and disagree on →</a></p>
@@ -369,7 +369,7 @@
     var why = f.note ? 'SAME QUESTION · READ BOTH RULES' : f.twin ? 'IDENTICAL RULES' : f.src === 'match' ? (f.void === 'check' ? 'CANCEL RULE ON ONE SITE' : 'SAME SOURCE')
       : f.src === 'similar' ? 'DIFFERENT OUTLETS' : 'SOURCE NOT NAMED';   // Nov 14: the reason behind the grade, same words as the Rule Risk page
     var cs = g.checked_sites || [], chk = g.checked && cs.indexOf(g.low.site) >= 0 && cs.indexOf(g.high.site) >= 0 ?   // Dec 20 (James)
-      ' <a href="#grades" class="gr gr-A" title="We read both sites\' full rules and confirmed it\'s the same question.">✓ CONFIRMED ' + esc(shortDate(g.checked)) + '</a>' : ' <a href="#grades" class="gr gr-B" title="Passed our first check. The full rules check runs daily.">PENDING</a>';
+      ' <a href="#grades" class="gr gr-A" title="We read both sites\' full rules and confirmed it\'s the same question.">✓ RULES CONFIRMED ' + esc(shortDate(g.checked)) + '</a>' : ' <a href="#grades" class="gr gr-B" title="Passed our first check. The full rules check runs daily.">RULES PENDING</a>';
     /* Dec 22 (James): no grade until the full rules are confirmed */
     return '<div class="gp-fine">' + (chk.indexOf('CONFIRMED') > 0 ? '<a href="#grades" class="gr gr-' + esc(g.grade) + '" title="How well the two sites\' rules match. Click to see what A and B mean.">GRADED ' + esc(g.grade) + ' · ' + why + '</a>' : '') + chk +
       ok + 'end date ' + ok + 'threshold ' + ok + 'US/world ' + ok + 'draw/overtime ' + src + ' ' + vd + '</div>';

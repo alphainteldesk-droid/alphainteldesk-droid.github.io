@@ -1216,7 +1216,7 @@
         '</b><small>' + (v == null ? 'not listed' : lo ? 'cheapest' : hi ? 'highest' : '') + '</small></span>'; }).join('');
     document.getElementById('hx-net').textContent = g.net.toFixed(1) + '¢';
     var md = /^(\d{4})-(\d\d)-(\d\d)$/.exec(g.checked || '');   /* Dec 20 (James): only a gap whose rules we read on both sites leads the card */
-    document.getElementById('hx-gr').textContent = (md ? '✓ Confirmed ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
+    document.getElementById('hx-gr').textContent = (md ? '✓ Rules confirmed ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
@@ -2012,7 +2012,7 @@
   var TABS = {
     gaps: { file: 'gaps.json', sub: 'AFTER FEES',
       cols: '<span>MARKET</span><span>POLY</span><span>KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
-      note: "✓ Confirmed: both sites' rules match · Pending: first check passed, full check runs daily<br>Fees estimated · always check the rules before you trade",
+      note: "✓ Rules confirmed: both sites' rules match · Rules pending: first check passed, full check runs daily<br>Fees estimated · always check the rules before you trade",
       go: ['/gap-scanner.html', 'OPEN GAP SCANNER &rarr;'],
       empty: 'No gaps pass our filters right now. Prices are lined up across Polymarket, Kalshi and Alpha Arcade. Checked every 20 minutes.' },
     movers: { file: 'movers.json', sub: '24H',
@@ -2053,8 +2053,8 @@
     var txt = 'Price gap after est. fees: ' + x.net.toFixed(1) + '¢ on "' + x.title + '" (' + x.outcome + '): ' +
       x.low.name + ' ' + Math.round(x.low.price) + '¢ vs ' + x.high.name + ' ' + Math.round(x.high.price) +
       '¢. Check each site\'s rules. via @alphainteldesk';
-    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.checked ? '<em class="gb-gr gr-A" title="We read both sites\' full rules: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ CONFIRMED</em>' :
-      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">PENDING</em>') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
+    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.checked ? '<em class="gb-gr gr-A" title="We read both sites\' full rules: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ RULES CONFIRMED</em>' :
+      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">RULES PENDING</em>') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
       cell('polymarket') + cell('kalshi') + cell('alpha') +
       '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }
