@@ -85,7 +85,7 @@
   .tt-big li { padding:5px 0; font-size:.85rem; }
   .tt-big a { color:var(--muted); } .tt-big a:hover { color:var(--cyan); text-decoration:none; }
   .tt-big b { color:#e8eef5; font-family:"Space Grotesk",system-ui,sans-serif; }
-  .more { display:block; width:100%; margin-top:10px; padding:8px; border:1px dashed var(--line); border-radius:8px; background:none; color:var(--cyan);
+  .more { display:block; width:100%; margin-top:10px; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--cyan);
     font:600 .78rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; cursor:pointer; }
   .qa { margin:10px 0; } .qa b { display:block; } .qa span { color:var(--muted); }
   .rec { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 4px; }
@@ -99,7 +99,7 @@
   .fw h3 { margin:6px 0 6px; font-size:1.08rem; } .fw h3 a { color:var(--text); }
   .fw-line { color:var(--text); margin:0 0 4px; } .fw-line b { font-family:"Space Grotesk",system-ui,sans-serif; color:var(--amber); }
   .fw-w { color:var(--muted); font-size:.85rem; margin:0; } .fw-w a { color:var(--muted); text-decoration:underline; }
-  .empty { color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:22px; text-align:center; }
+  .empty { color:var(--muted); border:1px solid var(--line); border-radius:12px; padding:22px; text-align:center; }
   .ctl { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:14px 0 6px; }
   .ctl .lbl { font:600 .72rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); margin-right:2px; }
   .ctl .chips { margin:0; }
@@ -168,8 +168,8 @@
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=7">
-<link rel="stylesheet" href="/intel-cc.css?v=9">
+<link rel="stylesheet" href="/intel-hub.css?v=8">
+<link rel="stylesheet" href="/intel-cc.css?v=10">
 <style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
   .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Shipping start level */
   .ih-col { align-self:stretch; }   /* Dec 19 (James): both columns end level: the last box in the shorter column grows to meet the other */

@@ -181,14 +181,14 @@
   .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0; }
   .tk-key .kp { color:#ffb347; font-weight:700; }
   .gp.alt .gc-row { display:none; }
-  .tk-held { margin-top:10px; padding:8px 12px; border:1px dashed var(--line); border-radius:8px; font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
+  .tk-held { margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
   .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
   .px.off span + span { display:block; font-size:.74rem; margin-top:2px; }
   @media (max-width:640px) { .tk-row { grid-template-columns:78px 1fr 48px; gap:6px; } .tk-key { margin-left:0; } }
   .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
   .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
   .tk-ifs b { color:var(--text); }
-  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px dashed rgba(62,232,138,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(62,232,138,.5); font-size:.86rem; line-height:1.5; }
   .tk-ex b { color:#3ee88a; }
   @media (max-width:640px) { .tk-ifs { grid-template-columns:1fr; } }
   .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(255,179,71,.45); border-radius:6px; background:rgba(255,179,71,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
@@ -603,7 +603,7 @@
         ' <button class="gp-sh" data-i="' + i + '">Share &#x2197;</button></div></div>';
     }).join('');
     if (SEL.indexOf('alpha') >= 0 && !d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21 (James): only when no Alpha gap is listed */
-      b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px dashed rgba(255,179,71,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
+      b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px solid rgba(255,179,71,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
     }
     render();
     b.addEventListener('click', function (e) {
