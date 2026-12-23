@@ -2045,23 +2045,26 @@
       var u = (x.urls || {})[site];
       var ch = (x.chg || {})[site], arrow = ch ? '<i class="gb-ch ' + (ch > 0 ? 'up' : 'dn') + '" title="' + (ch > 0 ? '+' : '') + ch +
         '¢ since the last update">' + (ch > 0 ? '▲' : '▼') + '</i>' : '';
-      return '<span class="' + cl + (ch ? ' moved' : '') + '">' + (p == null ? '<small>' + (u ? 'not<br>compared' : 'not<br>listed') + '</small>' : c(p) + arrow) + '</span>';
+      return '<span class="' + cl + (ch ? ' moved' : '') + '">' + (p == null ? '<small>' + (u ? 'no<br>match' : 'not<br>listed') + '</small>' : c(p) + arrow) + '</span>';
     };
     var vol = 0; Object.keys(x.volumes || {}).forEach(function (k) { vol += +x.volumes[k] || 0; });
     var sub = [x.outcome, settles(x.close), vol ? money(vol) + ' traded' : ''].filter(Boolean).join(' · ');
     var txt = 'Price gap after est. fees: ' + x.net.toFixed(1) + '¢ on "' + x.title + '" (' + x.outcome + '): ' +
       x.low.name + ' ' + Math.round(x.low.price) + '¢ vs ' + x.high.name + ' ' + Math.round(x.high.price) +
       '¢. Check each site\'s rules. via @alphainteldesk';
-    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.checked ? '<em class="gb-gr gr-A" title="We read both sites\' full rules: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ RULES CONFIRMED</em>' :
-      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">RULES PENDING</em>') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
+    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + rtag(x) + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
       cell('polymarket') + cell('kalshi') + cell('alpha') +
       '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }
+  function rtag(x) {                                     // Dec 22 (James): every cross-site row says if we read the rules
+    return x.checked ? '<em class="gb-gr gr-A" title="We read the full rules on each site shown: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ RULES CONFIRMED</em>' :
+      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">RULES PENDING</em>';
+  }
   function sideRow(x) {                                  // Alpha Arcade vs the others, gap or not
     var cell = function (site) { var p = x.prices[site], u = (x.urls || {})[site];
-      return '<span class="gb-p' + (site === 'alpha' ? ' a' : '') + (p == null ? ' na' : '') + '">' + (p == null ? '<small>' + (u ? 'not<br>compared' : 'not<br>listed') + '</small>' : c(p)) + '</span>'; };
+      return '<span class="gb-p' + (site === 'alpha' ? ' a' : '') + (p == null ? ' na' : '') + '">' + (p == null ? '<small>' + (u ? 'no<br>match' : 'not<br>listed') + '</small>' : c(p)) + '</span>'; };
     var sub = [x.outcome, settles(x.close), x.vol24 ? money(x.vol24) + ' traded on Alpha today' : ''].filter(Boolean).join(' · ');
-    return '<div class="gb-r gb-side"><a class="gb-m" href="' + esc((x.urls || {}).alpha) + '" target="_blank" rel="noopener"><b>' + esc(x.title) + '</b><i>' + esc(sub) + '</i></a>' +
+    return '<div class="gb-r gb-side"><a class="gb-m" href="' + esc((x.urls || {}).alpha) + '" target="_blank" rel="noopener"><b>' + esc(x.title) + '</b><i>' + rtag(x) + esc(sub) + '</i></a>' +
       cell('polymarket') + cell('kalshi') + cell('alpha') +
       '<span class="gb-g inl" title="Biggest difference between Alpha Arcade and the other sites, before fees">' + (x.diff < 2 ? 'IN LINE' : x.diff.toFixed(1) + '&cent;') + '</span><span></span></div>';
   }
@@ -2119,7 +2122,7 @@
       var al = g3.concat(g2).filter(function (g) { return g.prices.alpha != null; })[0];
       if (al && list.indexOf(al) < 0 && list.length) list[list.length - 1] = al;   // keep one Alpha Arcade row when there is one
       box.innerHTML = (list.length ? list.map(gapRow).join('') : '<div class="gb-empty">' + T.empty + '</div>') +
-        (side.length ? '<div class="gb-sh">ALSO ON ALPHA ARCADE &middot; TRADED TODAY, SAME QUESTION ON THE OTHER SITES</div>' + side.map(sideRow).join('') : '') +
+        (side.length ? '<div class="gb-sh">ALSO ON ALPHA ARCADE &middot; TRADED TODAY</div>' + side.map(sideRow).join('') : '') +
         '<a class="gb-more" href="/gap-scanner.html">Click here for more price gaps <i class="gb-tki">TRADE TICKET INSIDE</i><span>OPEN GAP SCANNER &rarr;</span></a>';
       return;
     }

@@ -56,7 +56,7 @@
     /* Dec 19 (James): Alpha prices that haven't moved while the same market keeps trading elsewhere */
     var NMS = { polymarket: 'Polymarket', kalshi: 'Kalshi' };
     var cu = (d.catch_up || []).slice(0, 2).map(function (r) {
-      return '<div class="sx-m"><b>' + E(r.title) + '<small>' + E(r.outcome) + ' &middot; no Alpha trade in ' + r.idle + ' days &middot; ' + NMS[r.site] + ' traded ' + usd(r.other_vol24) + ' today</small></b><span>' +
+      return '<div class="sx-m"><b>' + E(r.title) + '<small><em style="font-style:normal;font-weight:700;color:' + (r.checked ? '#3ee88a">&#10003; Rules confirmed' : '#ffb347">Rules pending') + '</em> &middot; ' + E(r.outcome) + ' &middot; no Alpha trade in ' + r.idle + ' days &middot; ' + NMS[r.site] + ' traded ' + usd(r.other_vol24) + ' today</small></b><span>' +
         '<a class="s alpha" href="' + E(r.url) + '" target="_blank" rel="noopener">ALPHA ' + Math.round(r.alpha) + '&cent;</a>' +
         '<a class="s ' + r.site + '" href="' + E(r.other_url) + '" target="_blank" rel="noopener">' + SITE[r.site] + ' ' + Math.round(r.other) + '&cent;</a></span></div>';
     }).join('');

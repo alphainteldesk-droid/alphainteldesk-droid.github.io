@@ -1,5 +1,5 @@
 {
- "about": "Dec 20, 2026 (James): pairs whose rules were read on both sites. result 'same' = the homepage 'Today's biggest gap' card may show it and the Gap Scanner tags it RULES CHECKED (for 14 days, only for the sites listed). result 'different' = removed from the board. Written by the every-other-day Gap Scanner check after a web search of both sites' rules. Key = gap title|outcome exactly as in gaps.json. Optional 'card' = one line shown to visitors on the homepage card (a wording difference).",
+ "about": "Dec 20, 2026 (James): pairs whose rules were read on both sites. result 'same' = the homepage 'Today's biggest gap' card may show it and the Gap Scanner tags it RULES CHECKED (for 14 days, only for the sites listed). result 'different' = removed from the board. Written by the every-other-day Gap Scanner check after a web search of both sites' rules. Key = gap title|outcome exactly as in gaps.json. Optional 'card' = one line shown to visitors on the homepage card (a wording difference). Optional 'odd' (Dec 22) = on a market listed on all three sites, the one site whose rules differ from the other two; every feature then compares only the other two (rules_check.py).",
  "pairs": {
   "Supreme Court justice confirmed by...?|January 20, 2029": {
    "date": "2026-12-20",
@@ -44,7 +44,8 @@
     "polymarket",
     "kalshi"
    ],
-   "note": "Both pay on an announcement, but Polymarket counts only a departure intended to take effect within 18 months, while Kalshi counts it regardless of the effective date and excludes a scheduled term expiry. Edge cases settle differently. Sources: frenzycap.com (Polymarket), probsee.com (Kalshi) rules mirrors."
+   "note": "Both pay on an announcement, but Polymarket counts only a departure intended to take effect within 18 months, while Kalshi counts it regardless of the effective date and excludes a scheduled term expiry. Edge cases settle differently. Sources: frenzycap.com (Polymarket), probsee.com (Kalshi) rules mirrors. Alpha Arcade's rules carry the same 18-month condition as Polymarket (alpha_live.json, read Dec 22).",
+   "odd": "kalshi"
   },
   "Jensen Huang out as NVIDIA CEO again by...?|December 31, 2027": {
    "date": "2026-12-20",

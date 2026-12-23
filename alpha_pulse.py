@@ -240,6 +240,8 @@ def big_fills(txns):
 def catch_up(now):
     """Dec 19 (James): Alpha markets whose price is from a trade days ago while the same market on Polymarket/Kalshi
     keeps trading at a different price. An old Alpha price = room for a limit order, or a market nobody is watching."""
+    import rules_check
+    ver = rules_check.load()
     mt, lt = load("matches.json", {}), load("alpha_trades.json", {})
     live = {"https://www.alphaarcade.com/market/" + (m.get("slug") or ""): m for m in (load("alpha_live.json", {}).get("markets") or [])}
     rows = []
@@ -271,7 +273,8 @@ def catch_up(now):
         if not best or abs(best[1] - pr["alpha"]) < 5:
             continue
         rows.append({"title": r.get("title"), "outcome": r.get("outcome"), "url": a["url"], "alpha": pr["alpha"], "idle": int(idle),
-                     "site": best[0], "other": best[1], "other_vol24": round(best[2]), "other_url": best[3], "diff": round(abs(best[1] - pr["alpha"]), 1)})
+                     "site": best[0], "other": best[1], "other_vol24": round(best[2]), "other_url": best[3], "diff": round(abs(best[1] - pr["alpha"]), 1),
+                     "checked": rules_check.confirmed(r.get("title"), r.get("outcome"), ["alpha", best[0]], ver)})
     rows.sort(key=lambda x: -x["diff"])
     return rows[:4]
 

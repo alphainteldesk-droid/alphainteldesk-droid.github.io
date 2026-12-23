@@ -13,7 +13,7 @@ NOTE = ("Matches are automatic. Always check each site's rules before you trade.
         "Fees are estimates; prices are midpoints and don't include the bid/ask spread.")
 
 # ---------- filters (tune here) ----------
-MIN_PRICE, MAX_PRICE = 3, 97          # skip near-certain outcomes: tiny prices are noisy
+MIN_PRICE, MAX_PRICE = 2, 98          # skip near-certain outcomes: tiny prices are noisy
 MAX_RAW_GAP = 35                      # bigger usually means a stale or mismatched market
 FLIP_GAP, FLIP_SUM = 20, 6            # Nov 19: a 20¢+ gap whose two prices add up to 94-106 is a Yes/No flip
 LONGSHOT = 10                         # if the lower price is under 10 cents...
@@ -229,14 +229,15 @@ def alpha_book_mid(alpha, outcome):
     b = _BOOKS[app]
     if b is None:
         return None
-    def level(orders):                              # first price with $10+ behind it (a $1 order is not a price)
+    def level(orders, bid=False):                   # first price with $10+ behind it (a $1 order is not a price)
         tot = 0.0
         for px, q in orders:
-            tot += px * q
+            # Dec 22 (James): a 7¢ bid for 100 shares is $7 to its owner but $93 to whoever trades against it: count the larger
+            tot += (max(px, 1 - px) if bid else px) * q
             if tot >= MIN_BOOK_USD:
                 return 100 * px
         return None
-    bid, ask = level(b["yes"]), level(b["ask_yes"])
+    bid, ask = level(b["yes"], True), level(b["ask_yes"])
     if bid is None or ask is None:
         return False
     if ask - bid > MAX_SPREAD or ask < bid:
@@ -495,6 +496,8 @@ def rule_risk(matches):
             continue
         sites = row["sites"]
         pairs = [("alpha", s) for s in ("polymarket", "kalshi") if s in sites] if "alpha" in sites else [("polymarket", "kalshi")]
+        if row.get("rules_note"):                    # Dec 22: from rules_check.py, only the pair that was read
+            pairs = [tuple(row["rules_sites"])]
         lined_up = brackets_ok(row) and lean_ok(row)
         for a, b in pairs:
             x = sites[b]
@@ -538,6 +541,8 @@ def rule_risk(matches):
             pa, pb = (sites[a].get("outcomes") or {}).get(o), (x.get("outcomes") or {}).get(o)
             if pa is None and len(sites[a].get("outcomes") or {}) == 1:
                 pa = next(iter(sites[a]["outcomes"].values()))
+            if row.get("rules_note") and {a, b} == set(row["rules_sites"]):   # Dec 22: read in full, found different
+                bad.insert(0, ["RULES DIFFER", row["rules_note"].split(" Sources:")[0]])
             rows.append({"title": row["title"], "outcome": o, "close": row.get("close"), "a": a, "b": b,
                          "urls": [sites[a]["url"], x["url"]], "prices": [pa, pb],
                          "level": "differ" if bad else "check" if warn else "clear",
@@ -563,7 +568,7 @@ def main():
         alpha_fresh = False
     g = gaps(mj["matches"], alpha_fresh)
     try:
-        rule_risk(mj["matches"])
+        rule_risk(mj["matches"] + (mj.get("rules_differ") or []))
     except Exception as err:
         print("Rule risk failed:", err)
     try:                                               # Nov 10: Movers page - same market's price on the other sites
@@ -649,6 +654,8 @@ def main():
     # Nov 24 (James): Alpha Arcade markets traded in the last 24 h that the other sites also price, gap or not,
     # so the Alpha column isn't empty. Only markets with real Alpha trading today (an untraded Alpha price is often a placeholder).
     shown = set(x["title"] for x in g if x["prices"].get("alpha") is not None)
+    import rules_check
+    ver_ = rules_check.load()
     side = []
     for r in mj["matches"]:
         a = r["sites"].get("alpha") or {}
@@ -656,12 +663,18 @@ def main():
         if (not a or is_sports(r.get("categories") or []) or COMBO.search(r.get("title") or "") or r["title"] in shown
                 or (a.get("volume24h") or 0) < 1 or ps.get("alpha") is None or len([v for v in ps.values() if v is not None]) < 2):
             continue
+        # Dec 22 (James): only SAME sites are compared here, and each row says RULES CONFIRMED or RULES PENDING
+        ps = {k: v for k, v in ps.items() if k == "alpha" or (v is not None and (r["sites"].get(k) or {}).get("label") == "SAME"
+                                                              and not (r["sites"].get(k) or {}).get("flags"))}
+        if len(ps) < 2:
+            continue
         diff = max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None)
         if diff > 15:
             continue                                  # a gap this big on a no-gap list = a placeholder price or a bad match
         side.append({"title": r["title"], "outcome": r.get("outcome"), "close": r.get("close"),
                      "prices": {s_: ps.get(s_) for s_ in ("polymarket", "kalshi", "alpha")},
-                     "urls": {s_: x["url"] for s_, x in r["sites"].items()},
+                     "urls": dict({s_: x["url"] for s_, x in r["sites"].items()}, **(r.get("not_compared") or {})),
+                     "checked": rules_check.confirmed(r["title"], r.get("outcome"), list(ps), ver_),
                      "diff": round(max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None), 1),
                      "vol24": a.get("volume24h") or 0})
     side = sorted(side, key=lambda r: -r["vol24"])[:10]

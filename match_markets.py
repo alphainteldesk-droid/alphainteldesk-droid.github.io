@@ -1962,7 +1962,15 @@ def main():
         print("Match review: %d pairs to read -> match_review.json" % len(rv))
     except Exception as err:
         print("Match review failed:", err)
-    json.dump({"updated": n.strftime(f), "note": NOTE, "matches": out,
+    differ = []
+    try:                                           # Dec 22 (James): pairs our rules check found DIFFERENT leave every feature at once
+        import rules_check
+        out, differ = rules_check.clean(out)
+        for r in differ:
+            print("  Rules differ, not compared: %s (%s)" % (r["title"][:60], " vs ".join(r["rules_sites"])))
+    except Exception as err:
+        print("Rules check filter failed:", err)
+    json.dump({"updated": n.strftime(f), "note": NOTE, "matches": out, "rules_differ": differ,
                "counts": {"alpha": len(alpha), "polymarket": len(sites["polymarket"]), "kalshi": len(sites["kalshi"]),
                           "matched": len(out), "poly_kalshi": len(pk)}},
               open("matches.json", "w"), indent=1)        # counts: read by watchdog.py (Nov 12)
