@@ -29,3 +29,9 @@ nav a.nav-yt:hover { background:rgba(255,60,60,.16); }
   header .brand { white-space:nowrap; flex:none; }
   header nav { gap:16px; }
 }
+/* Dec 22 (James): phones: the Tools menu hung off the right side of the screen on every page; now it opens the full width of the screen */
+nav .nt:not([open]) .nt-m { display:none; }
+@media (max-width:760px) {
+  nav .nt { position:static; }
+  nav .nt-m { left:12px; right:12px; top:100%; width:auto; min-width:0; max-width:none; margin-top:6px; }
+}
