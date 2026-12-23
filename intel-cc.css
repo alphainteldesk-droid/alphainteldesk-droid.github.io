@@ -12,7 +12,7 @@
 .cc-main { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr); gap:14px; margin-top:14px; align-items:start; }
 .cc-card { background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.4); border-radius:8px; padding:14px 16px; }
 .cc-map { position:relative; padding:0; overflow:hidden; background:radial-gradient(ellipse at 50% 40%, #0e2233 0%, #050c14 75%); }
-.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:1000 / 360; }   /* Dec 17 (James): taller map */
+.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:800 / 383; }   /* Dec 22 (James): taller map, area list sits lower */
 .cc-map .cc-land { opacity:.55; }
 .cc-grid line { stroke:rgba(63,219,230,.07); stroke-width:1; }
 .cc-dot { cursor:pointer; outline:none; }
@@ -57,11 +57,11 @@
 .cc-src { font-size:.78rem; color:#7f93a8; margin:44px auto 0; text-align:center; max-width:640px; }   /* Dec 17 (James): centred under the map + area list */
 @media (max-width:1100px) { .cc-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:900px) { .cc-main { grid-template-columns:1fr; } }
-@media (max-width:640px) { .cc-list { grid-template-columns:1fr; } .cc-tile b { font-size:1.35rem; } .cc-hint { display:none; } .cc-map svg.cc-w { aspect-ratio:1000 / 380; } .cc-dot text { font-size:18px; } }
+@media (max-width:640px) { .cc-list { grid-template-columns:1fr; } .cc-tile b { font-size:1.35rem; } .cc-hint { display:none; } .cc-dot text { font-size:18px; } }
 @media (prefers-reduced-motion:reduce) { .cc-pulse { animation:none; opacity:0; } }
 .cc-main > *, .cc-tiles > *, .cc-list > * { min-width:0; }
 .cc-brief .cc-mk b, .cc-why { overflow-wrap:anywhere; }
-@media (max-width:640px) { .cc-map svg.cc-w { aspect-ratio:1000 / 300; } .cc-row .cc-sp { display:none; } .cc-tile span { font-size:.75rem; } }
+@media (max-width:640px) { .cc-row .cc-sp { display:none; } .cc-tile span { font-size:.75rem; } }
 @media (max-width:640px) { .cc-leg { position:static; padding:8px 12px 10px; } }
 /* Dec 17 (James): tighter brief, signal bars two to a row on wide screens */
 .cc-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
