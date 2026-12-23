@@ -1133,6 +1133,10 @@
     .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
 <link rel="stylesheet" href="/intel-hub.css?v=6">
+<style>   /* Dec 22 (James): homepage heat map gets the space the three signal cards used; the signals are on /intel-hub.html and behind each dot */
+  #wr-top:has(.wr-r) { display:none; }
+  @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } }
+</style>
 <link rel="canonical" href="https://alphainteldesk.com/">
 <meta property="og:url" content="https://alphainteldesk.com/">
 <meta property="og:type" content="website">
@@ -1417,7 +1421,7 @@
     <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
-    <div class="wr-pane on" data-w="map"><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
+    <div class="wr-pane on" data-w="map"><svg class="wr-map" viewBox="270 0 660 383" preserveAspectRatio="xMaxYMin meet" role="img" aria-label="Heat map of watched regions">
       <image href="/world-land.svg" x="0" y="0" width="1000" height="383"/><image href="/world-borders.svg" x="0" y="0" width="1000" height="383" opacity=".45"/><g id="wr-dots"></g></svg>
       <div class="wr-scale" aria-label="Heat scale from 0 (calm) to 100 (major conflict under way)"><div class="wr-sc-t">HEAT SCALE</div>
         <div class="wr-sc-b" id="wr-sc-b"></div>
