@@ -89,6 +89,11 @@ def clean(rows, ver=None):
             row["not_compared"] = {s: row["sites"][s].get("url") for s in drop}
             for s in drop:
                 del row["sites"][s]
+            left = [x for s, x in row["sites"].items() if s != "alpha" and x.get("score") is not None]
+            if "alpha" in row["sites"] and left:           # Dec 23: judge the row on the sites that are still compared
+                row["score"] = min(x["score"] for x in left)
+                row["label"] = "SAME" if row["score"] >= 90 else "SIMILAR"
+                row["flags"] = list(dict.fromkeys(f for x in left for f in x.get("flags") or []))
             _reprice(row)
         if not gone:
             keep.append(row)
