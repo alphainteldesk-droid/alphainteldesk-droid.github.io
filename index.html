@@ -1131,7 +1131,7 @@
   @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; }
     .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=6">
+<link rel="stylesheet" href="/intel-hub.css?v=7">
 <style>   /* Dec 22 (James): homepage heat map gets the space the three signal cards used; the signals are on /intel-hub.html and behind each dot */
   #wr-top:has(.wr-r) { display:none; }
   @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } #warroom .wr-nm { display:none; }
@@ -1182,7 +1182,7 @@
       <a class="hx-t dz" href="/expiry-returns.html"><b>DANGER ZONE</b><span>Big risk, big reward: 80¢+ contracts close to settling. One miss can cost it all.</span><em id="hx-rec">Public track record</em></a>
       <a class="hx-t" href="/intel-hub.html"><b>INTEL HUB</b><span>Live data streams: conflict heat map, Conflict Radar, gas prices, shipping traffic and GPU prices.</span><em>Live now</em></a>
     </div>
-    <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules graded A–D</span><span>✓ Free, no sign-up</span></p>
+    <p class="hx-trust"><span>✓ Fees included</span><span>✓ Rules checked daily</span><span>✓ Free, no sign-up</span></p>
   </div>
   <a class="hx-card" id="hx-card" href="/gap-scanner.html" aria-label="Today's biggest price gap">
     <span class="hx-ch"><i></i><span id="hx-hd">TODAY'S BIGGEST GAP</span> <small id="hx-age"></small></span>
@@ -1203,7 +1203,8 @@
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
     /* Dec 21 (James): only a gap whose rules we read on both sites ("top" in gaps.json); none = no card, never an unchecked or past pair */
     var gs = d.gaps || [], g = gs.filter(function (x) { return d.top && x.checked && x.title + '|' + x.outcome === d.top; })[0];
-    var hg = document.getElementById('hx-t-gap'); if (hg && gs.length) hg.textContent = gs.length + (gs.length === 1 ? ' gap' : ' gaps') + ' live' + (g ? ' · top ' + g.net.toFixed(1) + '¢' : '');
+    var hg = document.getElementById('hx-t-gap'); var gn = gs.filter(function (x) { return x.fill && x.fill.usd >= 25; }).length;   /* Dec 22 (James): same count the Gap Scanner page shows ($25+ fillable) */
+    if (hg && gs.length) hg.textContent = !gn ? 'Checked every 20 min' : gn + (gn === 1 ? ' gap' : ' gaps') + ' live' + (g ? ' · top ' + g.net.toFixed(1) + '¢' : '');
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
     document.getElementById('hx-age').textContent = '· ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');
     if (!g) { document.querySelector('.hx').classList.add('hx-nogap'); return; }   /* Dec 22 (James): not live = not shown; the four tool boxes take the full width */
@@ -2406,7 +2407,8 @@ fetch('health.json?v=' + Date.now()).then(function (r) { return r.json(); }).the
       lines.push({ t: 'Closing in ' + (hh >= 48 ? Math.floor(hh / 24) + 'd ' + hh % 24 + 'h' : hh >= 1 ? hh + 'h ' + mi + 'm' : mi + ' min') + ' (' + x.site + '): ' + String(x.m.event).replace(/\?$/, ''),
         u: '#closing-soon', c: 'SEE THE DANGER ZONE \u2193' }); }
     var gt = g.filter(function (x) { return r[0].top && x.checked && x.title + '|' + x.outcome === r[0].top; })[0];   /* Dec 21 (James): name a gap only if its rules are checked */
-    if (g.length) lines.push({ t: g.length + ' price gap' + (g.length === 1 ? '' : 's') + ' after fees' + (gt ? ' · largest confirmed ' + gt.net.toFixed(1) + '¢: ' + gt.title.replace(/\?$/, '') : ''),
+    var gc = g.filter(function (x) { return x.fill && x.fill.usd >= 25; }).length;   /* Dec 22: same count as the Gap Scanner page */
+    if (gc) lines.push({ t: gc + ' price gap' + (gc === 1 ? '' : 's') + ' after fees' + (gt ? ' · largest confirmed ' + gt.net.toFixed(1) + '¢: ' + gt.title.replace(/\?$/, '') : ''),
                                u: '/gap-scanner.html', c: 'OPEN GAP SCANNER →' });
     if (mv.length) { var m = mv[0]; lines.push({ t: 'Biggest mover ' + (m.change > 0 ? '▲ +' : '▼ ') + m.change.toFixed(1) + '¢ in 24h (' + m.name + '): ' + m.title.replace(/\?$/, ''),
                                                   u: '/momentum-scanner.html', c: 'OPEN MOMENTUM SCANNER →' }); }

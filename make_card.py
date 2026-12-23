@@ -183,7 +183,7 @@ def home_card(gaps, cal, mov):
     else:
         d.text((44, y), "PRICE GAPS ACROSS POLYMARKET, KALSHI & ALPHA ARCADE", font=font(MONO_B, 17), fill=CYAN)
         d.text((44, y + 30), "Live price-gap scanner, updated every 20 minutes", font=font(SANS_B, 36), fill=TEXT)
-        d.text((44, y + 84), "Fees included · rules graded A to D · free, no sign-up", font=font(SANS, 22), fill=MUTED)
+        d.text((44, y + 84), "Fees included · rules checked daily · free, no sign-up", font=font(SANS, 22), fill=MUTED)
         y += 120
     # bottom row: next event (left) and biggest mover (right)
     yb = max(y + 8, 420)
@@ -241,7 +241,7 @@ def gaps_card(gaps):
         for i, ln in enumerate(("Its rules read on both sites", "$100+ that can really be traded")):
             d.text((62, y + 40 + i * 36), "✓", font=font(MONO_B, 22), fill=CYAN)
             d.text((94, y + 38 + i * 36), ln, font=font(SANS_B, 23), fill=TEXT)
-        d.text((62, y + 120), "Every gap we track is on the live board, graded A to D", font=font(SANS, 20), fill=MUTED)
+        d.text((62, y + 120), "More gaps are on the live board, marked confirmed or pending", font=font(SANS, 20), fill=MUTED)
     footer(d)
     return img
 
