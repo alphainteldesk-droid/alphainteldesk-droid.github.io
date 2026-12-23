@@ -168,3 +168,12 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #ffd28a !importan
 #brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (James): sign even with the LATEST line: same top, bottom and corners */
 #brk-side .sign { align-self:stretch; height:auto !important; border-radius:12px !important; }
 .wrp.joined { border-top:0 !important; border-top-left-radius:0 !important; border-top-right-radius:0 !important; }
+
+/* ---- Dec 22 (James): "check the rest of the site so everything looks uniform" ----
+   Every section = 2px amber border. Every button, tab and inner box = 8px corners. New boxes: use these, no one-off radii, no dashed lines. */
+.gt, .cc-card.cc-map { border: 2px solid var(--amber) !important; }
+.gt { border-radius: var(--radius) !important; }
+.cc-card.cc-brief { border-width: 2px !important; }
+.gb-tab, .alx-t button, .wr-tabs button, .wr-open, .gb-more span, .gb-go, .gs-thin, .gs-pick button, .chip.on, .c3-go a, .mw-cta a,
+.mw-p, .hx-px span, .hx-chart, .sx-card, .wr-g, .tk-ex, details.ih-ex, .cal-next, .cal-sub-m, .cc-row, .wr-map { border-radius: 8px !important; }
+.tk > summary > * { margin-right: 10px !important; } .tk > summary > :not(:first-child):not(:last-child) { white-space: normal; } .tk > summary .thin, .tk > summary b, .tk > summary em { display: inline-block; white-space: nowrap; margin-bottom: 4px; }   /* labels were touching the text next to them */
