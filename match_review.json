@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:47:05Z",
+ "updated": "2026-12-23T20:57:06Z",
  "note": "Pairs to read before they count: SIMILAR (score 70-89) and near misses (50-69). Rules texts trimmed to 600 characters.",
  "pairs": [
   {
@@ -53,7 +53,8 @@
    "kind": "alpha-kalshi similar",
    "score": 89,
    "flags": [
-    "rules: one site pays on an announcement, the other on the event itself"
+    "rules: one site pays on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {},
    "title": "Jensen Huang out as NVIDIA CEO again by...?",
@@ -94,6 +95,30 @@
    },
    "rules": "These markets will resolve to 'Yes' if the United States federal government enters a shutdown due to a lapse in appropriations by the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nA U.S. federal government shutdown is considered to have gone into effect when there is a lapse in appropriations that results in federal government agencies suspending non-excepted operations, typically including the furlough of non-excepted federal employees.\nA lapse in appropriations occurs when Congress fails to enact, or the President fails to sign into law, legislation providing fu",
    "other_rules": "If the US federal government is at least partially shut down due to a lapse of appropriations for at least 1 day between Jan 1, 2027 and Dec 31, 2027, then the market resolves to Yes. A shutdown is defined as the government's orderly suspension of agency work that is not legally excepted, typically accompanied by furloughing the employees who perform that work, when funding is unavailable.\n\nShutdown status is recorded at 10:00 AM ET each day. Partial shutdowns are included. A shutdown lasting \"at least X days\" requires the shutdown to be in effect at 10:00 AM ET on X+1 consecutive days. For ex"
+  },
+  {
+   "kind": "alpha-kalshi similar",
+   "score": 89,
+   "flags": [
+    "only one site needs the exit to take effect within 18 months"
+   ],
+   "fine": {},
+   "title": "Gadi Eisenkot out as Prime Minister of Israel by...?",
+   "url": "https://www.alphaarcade.com/market/gadi-eisenkot-out-as-israel-prime-minister-by",
+   "other": "Gadi Eisenkot out as Prime Minister of Israel?",
+   "other_url": "https://kalshi.com/markets/kxeisenkotout",
+   "map": {
+    "March 31, 2027": null,
+    "June 30, 2027": null,
+    "September 30, 2027": "Before Oct 1, 2027",
+    "December 31, 2027": "Before Jan 1, 2028"
+   },
+   "prices": {
+    "alpha": 27.2,
+    "kalshi": 37.0
+   },
+   "rules": "These markets resolve independently for each listed date. An option resolves to 'Yes' if a qualifying resignation or removal of Gadi Eisenkot as Israel's prime minister is officially announced from market creation through 11:59 PM ET on that option's date. Earlier announcements are excluded. Otherwise, the option resolves to 'No', subject to the qualifying departure provision below.\nThe announcement must be public and definitive and come from Eisenkot, the Israeli government, or an authorized representative. The announced departure must be intended to take effect within 18 months, even if it h",
+   "other_rules": "If Gadi Eisenkot leaves (or announces he will leave) as Prime Minister of Israel after Issuance and before Oct 1, 2027 (ET), then the market resolves to Yes. This market resolves based on when the departure is publicly announced or officially communicated, regardless of the effective date. An acknowledgement that the person will leave the role due solely to the scheduled expiration of a term, including the end of Gadi Eisenkot's term, does not count.\n\nA dissolution of the Knesset or a call for early elections is not, on its own, an announcement that he will leave.\n\nA report or statement that s"
   },
   {
    "kind": "alpha-kalshi similar",
@@ -324,7 +349,8 @@
    "kind": "poly-kalshi similar",
    "score": 89,
    "flags": [
-    "one site settles on an announcement, the other on the event itself"
+    "one site settles on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "similar",
@@ -455,6 +481,79 @@
    "kind": "poly-kalshi similar",
    "score": 89,
    "flags": [
+    "only one site needs the exit to take effect within 18 months"
+   ],
+   "fine": {
+    "src": "similar",
+    "srcs": [
+     "AP",
+     "Bloomberg",
+     "CBS",
+     "CNN",
+     "Credible reporting",
+     "Fox News",
+     "NBC",
+     "New York Times",
+     "Reuters"
+    ],
+    "void": "none"
+   },
+   "title": "Mike Waltz out as Press Secretary by...?",
+   "url": "https://polymarket.com/event/mike-waltz-announced-resignation-or-removal-as-press-secretary-by",
+   "other": "Mike Waltz out as White House Press Secretary?",
+   "other_url": "https://kalshi.com/markets/kxwaltzannounceout",
+   "map": {
+    "March 31, 2027": "Before Apr 1, 2027",
+    "June 30, 2027": "Before Jul 1, 2027",
+    "September 30, 2027": null,
+    "December 31, 2027": "Before Jan 1, 2028"
+   },
+   "prices": {
+    "polymarket": 30.5,
+    "kalshi": 40.0
+   },
+   "rules": "This market will resolve to “Yes” if Mike Waltz’s departure through resignation or removal as White House Press Secretary is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation will not qualify.\n\nThe departure will be considered to be announced when Mike Waltz, the White House, or their authorized representatives publicly and definitively announce that Waltz has resigned or been removed, or will resign or be removed, as White House Press Secretary. Such an announcement w",
+   "other_rules": "If Mike Waltz is announced as leaving, or not taking up, the role of White House Press Secretary after Issuance and before Feb 1, 2027 (ET), then the market resolves to Yes. A departure counts when it is announced, not when it takes effect, whether the announcement comes before or after Waltz takes office, and even if it is later reversed. The announcement must be confirmed, verified, or established as factual by at least one Source Agency. That confirmation, whether in a written report or a broadcast segment, must occur after Issuance and before the date in the rules (ET), so an announcement "
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 89,
+   "flags": [
+    "only one site needs the exit to take effect within 18 months"
+   ],
+   "fine": {
+    "src": "similar",
+    "srcs": [
+     "AP",
+     "Bloomberg",
+     "CNN",
+     "Credible reporting",
+     "Fox News",
+     "New York Times",
+     "Reuters"
+    ],
+    "void": "check"
+   },
+   "title": "Roman Gofman out as director of Mossad by...?",
+   "url": "https://polymarket.com/event/roman-gofman-out-as-director-of-mossad-by",
+   "other": "Roman Gofman out as Director of the Mossad?",
+   "other_url": "https://kalshi.com/markets/kxgofmanannounceout",
+   "map": {
+    "March 31, 2027": "Before Apr 1, 2027",
+    "June 30, 2027": "Before Jul 1, 2027",
+    "December 31, 2027": "Before Jan 1, 2028"
+   },
+   "prices": {
+    "polymarket": 50.5,
+    "kalshi": 52.5
+   },
+   "rules": "This market will resolve to “Yes” if Roman Gofman’s departure through resignation or removal as Director of the Mossad is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation will not qualify.\n\nThe departure will be considered to be announced when Roman Gofman, the Prime Minister of Israel, the Government of Israel, the Mossad, or their authorized representatives publicly and definitively announce that Gofman has resigned or been removed, or will resign or be removed, as ",
+   "other_rules": "If Roman Gofman leaves (or announces he will leave) as Director of the Mossad after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. This market resolves based on when the departure is publicly announced or officially communicated, regardless of the effective date. An acknowledgement that the person will leave the role due solely to the scheduled expiration of a term, including the end of Roman Gofman's term, does not count.\n\nA report or statement that someone intends to replace Roman Gofman is not, on its own, an announcement or official communication of his departure. T"
+  },
+  {
+   "kind": "poly-kalshi similar",
+   "score": 89,
+   "flags": [
     "rules: one site pays on an announcement, the other on the event itself",
     "one site excludes leaving through death"
    ],
@@ -509,7 +608,7 @@
    },
    "prices": {
     "polymarket": 1.8,
-    "kalshi": 2.7
+    "kalshi": 2.5
    },
    "rules": "This market will resolve to “Yes” if it is announced that that the listed individual will leave the Trump Administration, or otherwise ceases to be a member of administration by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of the listed individual's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nThe Trump administration includes individuals formally appointed by Donald Trump to roles within the U.S. federal government, such a",
    "other_rules": "If Kash Patel leaves as Director of the FBI after Issuance and before 2027 (ET), then the market resolves to Yes. Kash Patel must have an actual departure date by vacating the role within the time period. \n\nIf the person leaves the role due to death (i.e., if the person dies while holding the role), all contracts on the person may resolve to the last fair price as determined in the sole discretion of the Exchange. Temporary leaves of absence, suspensions, or recusals do not constitute leaving, resigning from, or retiring from the role unless the individual formally and permanently ceases to ho"
@@ -673,7 +772,9 @@
   {
    "kind": "poly-kalshi similar",
    "score": 88,
-   "flags": [],
+   "flags": [
+    "only one site needs the exit to take effect within 18 months"
+   ],
    "fine": {
     "src": "similar",
     "srcs": [
@@ -976,7 +1077,7 @@
     "Yes": "Before Jan 1, 2027"
    },
    "prices": {
-    "polymarket": 0.5,
+    "polymarket": 2.5,
     "kalshi": 1.1
    },
    "rules": "This market will resolve to “Yes” if Lai Ching-te ceases to be President of Taiwan for any period of time between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of Lai Ching-te's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within",
@@ -1049,7 +1150,8 @@
    "score": 83,
    "flags": [
     "end dates differ by 28h",
-    "one site settles on an announcement, the other on the event itself"
+    "one site settles on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "similar",
@@ -1185,7 +1287,7 @@
     "March 31": "Before April"
    },
    "prices": {
-    "polymarket": 28.5,
+    "polymarket": 27.5,
     "kalshi": 27.0
    },
    "rules": "This market will resolve to \"Yes\" if xAI's Grok 5 model is made available to the general public by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nGrok 5 refers to a product explicitly named Grok 5, or a model that is clearly recognized as xAI’s next flagship generation succeeding Grok 4. Models released under the Grok 4 generation, including Grok 4.6, Grok 4.7, or similar variants, will not qualify.\n\nQualifying releases of task-specialized models or cost-efficiency variants will not count unless they are explicitly branded as Grok 5 or otherwise clearly announce",
@@ -1387,7 +1489,7 @@
    },
    "prices": {
     "alpha": 17.2,
-    "polymarket": 11.0
+    "polymarket": 10.8
    },
    "rules": "This market will resolve to 'Yes' if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to 'No'.\nFor the purposes of this market, a qualifying 'strike' is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within Cuba",
    "other_rules": "This market will resolve to \"Yes\" if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by the listed date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, a qualifying \"strike\" is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within the l"
@@ -1395,7 +1497,9 @@
   {
    "kind": "alpha-kalshi similar",
    "score": 82,
-   "flags": [],
+   "flags": [
+    "only one site needs the exit to take effect within 18 months"
+   ],
    "fine": {},
    "title": "Sam Altman out as OpenAI CEO by...?",
    "url": "https://www.alphaarcade.com/market/sam-altman-out-as-openai-ceo-by",
@@ -1454,7 +1558,8 @@
    "score": 82,
    "flags": [
     "end dates differ by 28h",
-    "one site settles on an announcement, the other on the event itself"
+    "one site settles on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "similar",
@@ -2033,7 +2138,7 @@
    },
    "prices": {
     "polymarket": 82.5,
-    "kalshi": 76.5
+    "kalshi": 77.0
    },
    "rules": "Parliamentary elections are scheduled to be held in Finland on April 18, 2027. \n\nThis market will resolve to the next individual who is officially appointed and assumes office as Prime Minister of Finland following the next parliamentary election.\n\nTo count for resolution, the individual must officially assume office. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister assumes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official informati",
    "other_rules": "If Antti Lindtman becomes Prime Minister of Finland as a result of government formation following the 2027 Finnish parliamentary election and meets all constitutional requirements after Issuance and before Apr 18, 2028 (ET), then the market resolves to Yes. The market resolves to the first person who, as a result of government formation following the election, is formally appointed, sworn in, or invested as Prime Minister according to the country's constitutional procedures, commands the confidence of the parliament/legislature, and exercises the full powers of the office (not serving in a car"
@@ -2105,7 +2210,8 @@
    "kind": "poly-kalshi similar",
    "score": 80,
    "flags": [
-    "end dates differ by 28h"
+    "end dates differ by 28h",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "match",
@@ -2196,7 +2302,7 @@
    },
    "prices": {
     "polymarket": 35.5,
-    "kalshi": 35.0
+    "kalshi": 35.5
    },
    "rules": "Parliamentary elections are scheduled to be held in Estonia on March 7, 2027. \n\nThis market will resolve to the next individual who is officially appointed and assumes office as Prime Minister of Estonia following the next parliamentary election.\n\nTo count for resolution, the individual must officially assume office. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister assumes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official informatio",
    "other_rules": "If the outcome for Prime Minister of Estonia following the 2027 Estonian parliamentary election is \"Mihhail Kõlvart\" under the government formation rules after Issuance and before Mar 7, 2028 (ET), then the market resolves to Yes. The market resolves to the first person who, as a result of government formation following the election, is formally appointed, sworn in, or invested as Prime Minister according to the country's constitutional procedures, commands the confidence of the parliament/legislature, and exercises the full powers of the office (not serving in a caretaker/acting capacity from"
@@ -2232,7 +2338,8 @@
    "kind": "poly-kalshi similar",
    "score": 80,
    "flags": [
-    "one site settles on an announcement, the other on the event itself"
+    "one site settles on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "similar",
@@ -2622,7 +2729,7 @@
     "Below 4.35%": null
    },
    "prices": {
-    "polymarket": 2.4,
+    "polymarket": 2.3,
     "kalshi": 2.0
    },
    "rules": "This market will resolve to \"Yes\" if the Treasury 5-year yield is lower than the listed value for any date between September 3, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 5-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specifically the data listed u",
@@ -2651,7 +2758,7 @@
    },
    "prices": {
     "polymarket": 1.8,
-    "kalshi": 0.8
+    "kalshi": 0.7
    },
    "rules": "This market will resolve to \"Yes\" if the 90% cap on gambling loss deductions enacted in the 2025 \"Big Beautiful Bill\" is fully repealed by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nTo qualify as a repeal, the cap must be entirely remove any cap limiting gambling loss deductions to below 100%.\n\nModifications—such as increasing the limit, delaying implementation or changing how it is calculated will not qualify.\n\nThe resolution source for this market will be a consensus of credible reporting. ",
    "other_rules": "If a bill that removes/changes the gambling tax provision in the One Big Beautiful Bill Act (\"OBBB\") has become law after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. Resolution source: Library of Congress."
@@ -2776,7 +2883,7 @@
    },
    "prices": {
     "polymarket": 5.0,
-    "kalshi": 0.9
+    "kalshi": 1.0
    },
    "rules": "The U.S. Securities and Exchange Commission (SEC) may be preparing a proposal that could eliminate the requirement for publicly traded companies to file quarterly earnings reports. You can read more about that here: https://www.reuters.com/business/finance/us-sec-preparing-eliminate-quarterly-reporting-requirement-wsj-says-2026-03-16/.\n\nThis market will resolve to \"Yes\" if the U.S. Securities and Exchange Commission votes to approve a rule or otherwise formally enacts a policy that removes the requirement for publicly traded companies to file quarterly earnings reports by December 31, 2026, 11",
    "other_rules": "If the Securities and Exchange Commission (SEC) announces the publication of a final rule (with any effective date) making quarterly reporting optional for public companies after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. Resolution source: Securities and Exchange Commission."
@@ -2903,7 +3010,8 @@
    "score": 73,
    "flags": [
     "end dates differ by 28h",
-    "one site settles on an announcement, the other on the event itself"
+    "one site settles on an announcement, the other on the event itself",
+    "only one site needs the exit to take effect within 18 months"
    ],
    "fine": {
     "src": "match",
@@ -2921,7 +3029,7 @@
    },
    "prices": {
     "polymarket": 4.0,
-    "kalshi": 5.5
+    "kalshi": 4.5
    },
    "rules": "This market will resolve to “Yes” if Magdalena Andersson’s departure through resignation or removal as Leader of the Swedish Social Democratic Party is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation will not qualify.\n\nThe departure will be considered to be announced when Magdalena Andersson, the Swedish Social Democratic Party, or their authorized representatives publicly and definitively announce that Andersson has resigned or been removed, or will resign or be rem",
    "other_rules": "If the Leader of the Swedish Social Democratic Party has resigned or otherwise left their specified position after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. An announcement that the official will leave the office within the next year also resolves the market to Yes. Resolution source: Swedish Social Democratic Party."
@@ -3198,7 +3306,7 @@
     "≥3.3%": "Above 3.3%"
    },
    "prices": {
-    "polymarket": 56.5,
+    "polymarket": 57.0,
     "kalshi": null
    },
    "rules": "This market will resolve according to the unemployment rate (not seasonally adjusted, 15 years and over, total) reported by the Mexican National Institute of Statistics and Geography (INEGI) for November 2026. The seasonally adjusted rate published in the same release will not count.\n\nThe resolution source for this market is the National Survey of Occupation and Employment, published by INEGI every month at https://en.www.inegi.org.mx/programas/enoe/15ymas/\n\nThe next data release is scheduled for December 24, 2026. This market will resolve as soon as the relevant data is issued. Any revisions ",
@@ -3261,7 +3369,7 @@
     "↓ 0.75": null
    },
    "prices": {
-    "polymarket": 5.5,
+    "polymarket": 4.5,
     "kalshi": null
    },
    "rules": "What price will XRP hit on December 23?",
@@ -3389,7 +3497,7 @@
     "70+": null
    },
    "prices": {
-    "polymarket": 7.5,
+    "polymarket": 7.0,
     "kalshi": null
    },
    "rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for The Angry Birds Movie 3 is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
@@ -3419,7 +3527,7 @@
     "70+": null
    },
    "prices": {
-    "polymarket": 55.0,
+    "polymarket": 54.5,
     "kalshi": null
    },
    "rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Jumanji: Open World is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
@@ -3488,7 +3596,7 @@
    },
    "prices": {
     "polymarket": 99.4,
-    "kalshi": 98.5
+    "kalshi": 99.0
    },
    "rules": "This market will resolve to the individual who de facto holds and exercises the powers of the head of state of Venezuela on December 31, 2026 at 12:00 PM ET.\n\nFor the purposes of this market, “de facto holds” refers to the individual who exercises primary governing authority over the Venezuelan state at that time, including effective control over the armed forces, national institutions, and core executive decision-making, regardless of formal title, constitutional designation, or international recognition.\n\nFormal appointment, recognition by the United Nations, or recognition by foreign govern",
    "other_rules": "If Delcy Rodríguez de facto holds the position of head of state of Venezuela at the end of 2026, then the market resolves to Yes. For the purposes of this Contract, \"Delcy Rodríguez de facto holds head of state of Venezuela\" means that, at the end of 2026, Delcy Rodríguez is the individual who primarily exercises the governing authority and core powers customarily attached to head of state of Venezuela, regardless of Delcy Rodríguez's formal title, constitutional designation, formal appointment, domestic legal status, foreign recognition, or international recognition.\n\nThe Source Agency's dete"
@@ -3518,7 +3626,7 @@
     "Julian Assange": "Julian Assange"
    },
    "prices": {
-    "polymarket": 7.4,
+    "polymarket": 7.8,
     "kalshi": null
    },
    "rules": "This market will resolve to \"Yes\" if the listed individual receives a presidential pardon, commutation, or reprieve from Donald Trump between November 17, 2025 and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe primary resolution source for whether the individual is pardoned or not will be official information from the US government, however a consensus of credible reporting will also be used.",
@@ -3578,7 +3686,7 @@
     "↑ 320": null
    },
    "prices": {
-    "polymarket": 15.0,
+    "polymarket": 13.5,
     "kalshi": null
    },
    "rules": "What price will Solana hit before 2027?",
@@ -3608,7 +3716,7 @@
     "↑ 3.80": null
    },
    "prices": {
-    "polymarket": 30.5,
+    "polymarket": 32.0,
     "kalshi": null
    },
    "rules": "What price will XRP hit before 2027?",
@@ -3670,7 +3778,7 @@
     "↑ 1300": null
    },
    "prices": {
-    "polymarket": 3.9,
+    "polymarket": 3.8,
     "kalshi": null
    },
    "rules": "What price will BNB hit before 2027?",
@@ -3877,7 +3985,7 @@
     "Medline (MDLN)": null
    },
    "prices": {
-    "polymarket": 9.2,
+    "polymarket": 9.0,
     "kalshi": null
    },
    "rules": "The S&P 500 undergoes quarterly reconstitution on the third Friday of March, June, September, and December. The next rebalance is currently scheduled for December 18, 2026.\n\nThis market will resolve to \"Yes\" if S&P Global Inc. announces that the listed company will be added to the S&P 500 index by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nTo qualify, the listed ticker must match the announced ticker added to the index.\n\nAn announcement from S&P will qualify for a \"Yes\" resolution, regardless of whether the listed company has actually been added to the S&P 50",
@@ -3907,7 +4015,7 @@
     "↑ 1.60": null
    },
    "prices": {
-    "polymarket": 71.5,
+    "polymarket": 70.5,
     "kalshi": null
    },
    "rules": "What price will XRP hit in December?",
@@ -3937,7 +4045,7 @@
     "↓ 52": null
    },
    "prices": {
-    "polymarket": 63.0,
+    "polymarket": 61.0,
     "kalshi": null
    },
    "rules": "What price will Hyperliquid hit in December?",
@@ -3973,38 +4081,6 @@
    },
    "rules": "This market will resolve according to the value of Elon Musk's net worth on December 31, 2026.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe resolution source for this market will be the Bloomberg Billionaires Index Elon Musk Profile (https://www.bloomberg.com/billionaires/profiles/elon-r-musk/), specifically the datapoint for the specified date, once the data is finalized. If this resolution source is not available, another credible resolution source will be used.",
    "other_rules": "If Forbes reports that Elon Musk's net worth on December 31, 2026 at 5:00 PM ET is above $500 billion, then the market resolves to Yes. This market will be determined by the net worth value displayed for Elon Musk on the Forbes Real-Time Billionaires page at 5:00 PM ET on December 31, 2026.\n\nThe relevant value is the dollar-denominated net worth shown by Forbes at that time, regardless of any later updates, corrections, or revisions. Resolution source: Forbes."
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 70,
-   "flags": [
-    "end dates differ by 27h"
-   ],
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "NOAA / NWS"
-    ],
-    "void": "none"
-   },
-   "title": "Where will it snow on New Year's Eve 2026?",
-   "url": "https://polymarket.com/event/where-will-it-snow-on-new-years-eve-2026",
-   "other": "Where will it snow on New Year's Eve?",
-   "other_url": "https://kalshi.com/markets/kxsnownye",
-   "map": {
-    "New York City": "New York City",
-    "Chicago": "Chicago",
-    "Milwaukee": "Milwaukee",
-    "Cleveland": "Cleveland",
-    "Salt Lake City": null,
-    "Philadelphia": "Philadelphia"
-   },
-   "prices": {
-    "polymarket": 29.0,
-    "kalshi": null
-   },
-   "rules": "This event contains ten separate markets, one per city. Each market resolves to \"Yes\" if the National Weather Service Daily Climate Report (CLI) for that city's listed station headed \"CLIMATE SUMMARY FOR DECEMBER 31 2026\" and issued on January 1, 2027 reports a \"YESTERDAY\" value under \"SNOWFALL (IN)\" of 0.1 or more. Otherwise, that market resolves to \"No\". A trace (\"T\"), a missing value (\"MM\") or any value below 0.1 resolves \"No\". Every market in this event may resolve to \"No\".\n\nListed stations: New York City (CLINYC, Central Park, NY); Chicago (CLIORD, Chicago O'Hare International Airport); M",
-   "other_rules": "If the total new snowfall in Boston (KBOS) on December 31, 2026 is strictly greater than 0 inches, including a reported trace, then the market resolves to Yes. Counts new snowfall during New Year's Eve at the specified station, using the station's local reporting day. Snow already on the ground does not count. A reported T (trace) counts as above 0 inches and resolves Yes. Resolution source: The Weather Company, National Weather Service."
   },
   {
    "kind": "poly-kalshi similar",
@@ -4152,7 +4228,7 @@
     "70 or higher": null
    },
    "prices": {
-    "polymarket": 77.0,
+    "polymarket": 78.5,
     "kalshi": null
    },
    "rules": "This market will resolve according to the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Children of Blood and Bone at 10:00 AM ET on January 18, 2027. The bucket that contains that score will resolve to \"Yes\" and every other bucket will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. Every bucket will resolve to \"No\" if no data is available by January 22, 2027, 11:59 PM ET.",
@@ -4443,70 +4519,6 @@
    },
    "rules": "This market will resolve to the next individual who is officially appointed and sworn in as Prime Minister of Greece following the next parliamentary election. If an election is called early, this market will immediately resolve to the individual who is officially appointed and sworn in after that election.\n\nTo count for resolution, the individual must be formally sworn-in by the specified date. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister takes office by December 31, 2027, 11:59 PM ET, this market will resolve to “Othe",
    "other_rules": "If Kyriakos Mitsotakis becomes Prime Minister of Greece as a result of government formation following the next Greek general election and meets all constitutional requirements after Issuance and before Jul 25, 2028 (ET), then the market resolves to Yes. The market resolves to the first person who, as a result of government formation following the election, is formally appointed, sworn in, or invested as Prime Minister according to the country's constitutional procedures, commands the confidence of the parliament/legislature, and exercises the full powers of the office (not serving in a caretak"
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 70,
-   "flags": [],
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "Credible reporting",
-     "White House"
-    ],
-    "void": "none"
-   },
-   "title": "Haley Stevens joins Trump administration by...?",
-   "url": "https://polymarket.com/event/haley-stevens-joins-trump-administration-by",
-   "other": "Who will join the Trump administration before Jul 2027?",
-   "other_url": "https://kalshi.com/markets/kxjointrumpadmin",
-   "map": {
-    "December 31, 2026": null,
-    "March 31, 2027": null,
-    "June 30, 2027": null
-   },
-   "prices": {
-    "polymarket": 30.0,
-    "kalshi": null
-   },
-   "rules": "This market will resolve to \"Yes\" if Donald Trump officially nominates or appoints Haley Stevens to his administration between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe Trump administration includes individuals formally appointed or nominated by Donald Trump to roles within the U.S. federal government, such as Cabinet members, Executive Office staff, senior policy advisors, ambassadors, or White House staff whose appointments are publicly announced by official government channels.\n\nNominations will qualify even if the individual is n",
-   "other_rules": "If Haley Stevens joins the Presidential Administration after Issuance and before Jul 1, 2027 (ET), then the market resolves to Yes. For the purposes of this Contract, Haley Stevens \"joins\" the Presidential Administration if ANY of the following occurs after Issuance and is publicly announced before Jul 1, 2027:\n\nThe President formally submits Haley Stevens's nomination to the U.S. Senate for any position requiring Senate confirmation (PAS position);\nHaley Stevens is confirmed by the U.S. Senate to any position;\nHaley Stevens receives a direct presidential appointment to any position that does "
-  },
-  {
-   "kind": "poly-kalshi similar",
-   "score": 70,
-   "flags": [
-    "one site settles on an announcement, the other on the event itself"
-   ],
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "BBC",
-     "Bloomberg",
-     "Credible reporting",
-     "Financial Times",
-     "Kraken",
-     "New York Times",
-     "Reuters"
-    ],
-    "void": "none"
-   },
-   "title": "Kraken IPO by ___ ?",
-   "url": "https://polymarket.com/event/kraken-ipo-in-2025",
-   "other": "Which companies will official announce an IPO before 2028?",
-   "other_url": "https://kalshi.com/markets/kxipo",
-   "map": {
-    "December 31, 2027": null,
-    "June 30, 2027": null,
-    "March 31, 2027": null,
-    "December 31, 2026": null
-   },
-   "prices": {
-    "polymarket": 38.0,
-    "kalshi": null
-   },
-   "rules": "This market will resolve to \"Yes\" if Kraken (US-based cryptocurrency exchange) completes an Initial Public Offering (IPO) by December 31, 2025, 11:59 PM ET, as confirmed by official company announcements or credible news sources. The IPO refers to the first sale of stock by Kraken to the public on any recognized stock exchange.\n\nIf Kraken merges with another entity, is acquired, or ceases to exist before the market resolves, the market will also resolve to \"No\".\n\nThis market will resolve early if Kraken completes an IPO by December 31, 2025, 11:59 PM ET.\n\nThe resolution source for this market ",
-   "other_rules": "If Beast Industries confirms an IPO before Jan 1, 2028, then the market resolves to Yes. An IPO is confirmed if 1) the SEC declares the company's Form S-1 effective OR 2) the IPO is priced OR 3) a securities exchange has assigned a ticker to it. As long as any of those events occur, the market will immediately resolve to Yes, even if the company does not start trading until after Jan 1, 2028. Resolution source: ABC, CNBC, The Wall Street Journal, Bloomberg, BBC, Financial Times, Reuters, the New York Times."
   }
  ]
 }
