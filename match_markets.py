@@ -1116,6 +1116,10 @@ RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:
 RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release")
 RULE_SANCTION = re.compile(r"(?i)\bsanction")
 RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|will) not count")
+# Dec 23 (James approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
+# announcement (Polymarket: "effective within 18 months"). Eisenkot, Huang, Waltz and Gofman all failed the full read on it.
+RULE_WITHIN = re.compile(r"(?i)\b(?:effective|takes? effect)\b[^.]{0,40}?\bwithin (\d+|[a-z]+) months?\b")
+RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
 def rule_traps(a, e):
@@ -1133,6 +1137,14 @@ def rule_traps(a, e):
         out.append("one site requires sanctions relief")
     if bool(RULE_DEATH.search(ra)) != bool(RULE_DEATH.search(rb)):
         out.append("one site excludes leaving through death")
+    wa, wb = RULE_WITHIN.search(ra), RULE_WITHIN.search(rb)
+    if (wa or wb) and ra and rb:
+        if wa and wb:
+            clash = wa.group(1).lower() != wb.group(1).lower()
+        else:
+            clash = len(rb if wa else ra) < RULES_CUT
+        if clash:
+            out.append("only one site needs the exit to take effect within %s months" % (wa or wb).group(1))
     return out
 
 

@@ -1,0 +1,23 @@
+name: rule18 test
+on:
+  push:
+    branches: [rule18-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp mm_old.py match_markets.py && python3 match_markets.py > old.log 2>&1; cp matches.json old.json; tail -3 old.log
+          python3 make_gaps.py > og.log 2>&1; cp gaps.json og.json; git checkout -q -- gaps.json
+          cp mm_new.py match_markets.py && python3 match_markets.py > new.log 2>&1; cp matches.json new.json; grep -c Traceback new.log || true; tail -3 new.log
+          python3 make_gaps.py > ng.log 2>&1; cp gaps.json ng.json
+          python3 rule18_cmp.py
+          python3 -c "
+          import json
+          for f in ('og.json','ng.json'):
+              g=json.load(open(f)); print('GAPS',f,g['updated'],'TOP',g['top'])
+              for x in g['gaps']: print('GAPS  ',x['title'][:55],'|',x['outcome'],x['low']['site'],x['high']['site'],x['net'],(x.get('fill') or {}).get('usd'),x.get('checked'))"
