@@ -904,7 +904,6 @@
   .gb-m { min-width:0; } .gb-m b { display:block; font-weight:700; font-size:1.1cqw; color:#fff;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gb-gr { font:800 .66cqw/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:.18cqw .35cqw; border-radius:3px; margin-right:.45cqw; color:#0b1420; vertical-align:.05cqw; }
-  .gb-gr.gb-ck { background:#3fdbe6; }
   .gb-gr.gr-A { background:#3ee88a; } .gb-gr.gr-B { background:#ffb347; } .gb-gr.gr-C, .gb-gr.gr-D { background:#ff8a8a; }
   .gb-m i { font-style:normal; font-size:.84cqw; color:#a9bccf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
   .gb-more { display:flex; justify-content:space-between; align-items:center; gap:.6cqw; padding:.35cqw .5cqw; margin-top:.15cqw;
@@ -1011,9 +1010,10 @@
   .hx-card { display:block; color:inherit !important; text-decoration:none !important; border:1px solid rgba(255,179,71,.5); border-radius:10px; padding:16px 18px;
     background:linear-gradient(160deg, rgba(255,179,71,.10), rgba(7,15,25,.95) 45%); box-shadow:0 0 30px rgba(255,179,71,.12); transition:box-shadow .2s; }
   .hx-card:hover { box-shadow:0 0 36px rgba(255,179,71,.3); }
-  .hx-card.hx-none .hx-px, .hx-card.hx-none .hx-net, .hx-card.hx-none .hx-real, .hx-card.hx-none .hx-more { display:none !important; }
-  .hx-card.hx-past .hx-px { display:grid !important; opacity:.6; } .hx-card.hx-past .hx-net { display:flex !important; opacity:.6; } .hx-card.hx-past .hx-real { display:block !important; }
-  .hx-card.hx-past .hx-chart { display:none !important; }   /* Dec 21 (James): no confirmed gap = short message card */
+  /* Dec 22 (James): no live gap that passes both tests = no card; headline and tool boxes use the full width */
+  .hx.hx-nogap { grid-template-columns:minmax(0,1fr) !important; } .hx-nogap .hx-card { display:none; }
+  .hx-nogap .hx-l > * { max-width:none !important; }
+  @media (min-width:901px) { .hx-nogap .hx-tools { grid-template-columns:repeat(4,minmax(0,1fr)); } }
   .hx-card > span { display:block; }
   .hx-ch { font:800 .74rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--amber); }
   .hx-ch i { display:inline-block; width:8px; height:8px; border-radius:50%; background:#3fdbe6; box-shadow:0 0 8px #3fdbe6; margin-right:8px; animation:calpulse 1.4s infinite; }
@@ -1202,34 +1202,12 @@
   var e = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   function gkey(g) { var t = g.title + '|' + g.outcome, h = 5381; for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    /* Dec 21 (James): only a gap whose rules we read on both sites ("top" in gaps.json); none = say so, never an unchecked pair */
+    /* Dec 21 (James): only a gap whose rules we read on both sites ("top" in gaps.json); none = no card, never an unchecked or past pair */
     var gs = d.gaps || [], g = gs.filter(function (x) { return d.top && x.checked && x.title + '|' + x.outcome === d.top; })[0];
     var hg = document.getElementById('hx-t-gap'); if (hg && gs.length) hg.textContent = gs.length + (gs.length === 1 ? ' gap' : ' gaps') + ' live' + (g ? ' · top ' + g.net.toFixed(1) + '¢' : '');
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
     document.getElementById('hx-age').textContent = '· ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');
-    if (!g) {
-      document.getElementById('hx-card').classList.add('hx-none');
-      var lt = d.last_top;
-      if (lt && lt.title) {   /* Dec 21 (James): nothing qualifies = the last confirmed gap, clearly marked as past */
-        var when = new Date(lt.seen).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
-        document.getElementById('hx-card').classList.add('hx-past');
-        document.getElementById('hx-hd').textContent = 'LAST CONFIRMED GAP';
-        document.getElementById('hx-age').textContent = '· ' + when;
-        document.getElementById('hx-q').textContent = lt.title;
-        document.getElementById('hx-o').textContent = lt.outcome && lt.outcome !== 'Yes' && lt.outcome !== lt.title ? 'Outcome: ' + lt.outcome : '';
-        document.getElementById('hx-px').innerHTML = ['polymarket', 'kalshi', 'alpha'].map(function (k) {
-          var v = (lt.prices || {})[k], lo = lt.low && lt.low.site === k, hi = lt.high && lt.high.site === k;
-          return '<span class="' + (v == null ? 'off' : '') + '"><i style="color:' + C[k] + '">' + N[k] + '</i><b>' + (v == null ? '—' : Math.round(v * 10) / 10 + '¢') +
-            '</b><small>' + (v == null ? 'not listed' : lo ? 'was cheapest' : hi ? 'was highest' : '') + '</small></span>'; }).join('');
-        document.getElementById('hx-net').textContent = lt.net.toFixed(1) + '¢';
-        document.getElementById('hx-gr').textContent = 'when last confirmed';
-        document.getElementById('hx-real').innerHTML = '<b>Not a live gap.</b> Nothing passes both tests right now: rules read on both sites, and $100+ that can be traded. New rules checks every day.' + (lt.check_note ? '<br><em style="font-style:normal;color:var(--amber)">' + e(lt.check_note) + '</em>' : '');
-        return;
-      }
-      document.getElementById('hx-q').textContent = 'No confirmed gap right now';
-      document.getElementById('hx-o').textContent = 'A gap shows here only after we have read the rules on both sites and at least $100 of it can be traded. Rules checks run every day.';
-      return;
-    }
+    if (!g) { document.querySelector('.hx').classList.add('hx-nogap'); return; }   /* Dec 22 (James): not live = not shown; the four tool boxes take the full width */
     document.getElementById('hx-q').textContent = g.title;
     document.getElementById('hx-o').textContent = g.outcome && g.outcome !== 'Yes' && g.outcome !== g.title ? 'Outcome: ' + g.outcome : '';
     document.getElementById('hx-px').innerHTML = ['polymarket', 'kalshi', 'alpha'].map(function (k) {
@@ -1238,8 +1216,7 @@
         '</b><small>' + (v == null ? 'not listed' : lo ? 'cheapest' : hi ? 'highest' : '') + '</small></span>'; }).join('');
     document.getElementById('hx-net').textContent = g.net.toFixed(1) + '¢';
     var md = /^(\d{4})-(\d\d)-(\d\d)$/.exec(g.checked || '');   /* Dec 20 (James): only a gap whose rules we read on both sites leads the card */
-    document.getElementById('hx-gr').textContent = (g.grade ? 'Rules graded ' + g.grade : '') +
-      (md ? (g.grade ? ' · ' : '') + '✓ Rules checked ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
+    document.getElementById('hx-gr').textContent = (md ? '✓ Confirmed ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+md[2] - 1] + ' ' + (+md[3]) : '');
     var fl = g.fill;   /* Dec 1 (James): what the order books actually allow, so the headline gap never oversells */
     document.getElementById('hx-real').innerHTML = fl && fl.usd ? 'At real buy/sell prices: <b>' + (fl.avg != null ? fl.avg : fl.exec).toFixed(1) +
       '¢</b> average on <b>$' + Math.round(fl.usd).toLocaleString('en-US') + '</b> fillable' : '';
@@ -2035,7 +2012,7 @@
   var TABS = {
     gaps: { file: 'gaps.json', sub: 'AFTER FEES',
       cols: '<span>MARKET</span><span>POLY</span><span>KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
-      note: "All 3 sites first · no sports · fees estimated · check each site's rules before you trade",
+      note: "✓ Confirmed: both sites' rules match · Pending: first check passed, full check runs daily<br>Fees estimated · always check the rules before you trade",
       go: ['/gap-scanner.html', 'OPEN GAP SCANNER &rarr;'],
       empty: 'No gaps pass our filters right now. Prices are lined up across Polymarket, Kalshi and Alpha Arcade. Checked every 20 minutes.' },
     movers: { file: 'movers.json', sub: '24H',
@@ -2076,8 +2053,8 @@
     var txt = 'Price gap after est. fees: ' + x.net.toFixed(1) + '¢ on "' + x.title + '" (' + x.outcome + '): ' +
       x.low.name + ' ' + Math.round(x.low.price) + '¢ vs ' + x.high.name + ' ' + Math.round(x.high.price) +
       '¢. Check each site\'s rules. via @alphainteldesk';
-    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.grade ? '<em class="gb-gr gr-' + esc(x.grade) + '" title="How well the two sites\' rules match (A = same source, B = checks passed, small differences)"><span class="gb-gw">GRADED </span>' + esc(x.grade) + '</em>' : '') +
-      (x.checked ? '<em class="gb-gr gb-ck" title="We read both sites\' full rules and confirmed it\'s the same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '"><span class="gb-gw">RULES CHECKED </span>✓</em>' : '') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
+    return '<div class="gb-r"><a class="gb-m" href="/' + gapLink(x) + '"><b>' + esc(x.title) + '</b><i>' + (x.checked ? '<em class="gb-gr gr-A" title="We read both sites\' full rules: same question.' + (x.check_note ? ' ' + esc(x.check_note) : '') + '">✓ CONFIRMED</em>' :
+      '<em class="gb-gr gr-B" title="Passed our first check. The full rules check runs daily.">PENDING</em>') + esc(sub) + '</i></a>' +   /* Dec 21 (James): RULES CHECKED tag, same as the Gap Scanner. Nov 19 (James): rule grade on the homepage rows */
       cell('polymarket') + cell('kalshi') + cell('alpha') +
       '<span class="gb-g' + (x.fill && !x.fill.usd ? ' nofill' : '') + '" title="' + esc(x.fill ? (x.fill.usd ? 'Fillable ≈ $' + Math.round(x.fill.usd).toLocaleString('en-US') + ' at real buy and sell prices' : 'Not fillable right now at real buy and sell prices') : 'Gap after fees, at midpoint prices') + '">' + esc(x.net.toFixed(1)) + '&cent;</span>' + shareBtn(txt, SITE + gapLink(x)) + '</div>';
   }
@@ -2122,7 +2099,7 @@
     document.getElementById('gapbox').classList.toggle('tr', t === 'traders');
     document.getElementById('gb-sub').textContent = T.sub;
     document.getElementById('gb-cols').innerHTML = T.cols;
-    document.getElementById('gb-note').textContent = T.note;
+    document.getElementById('gb-note').innerHTML = T.note;
     if (t === 'gaps' && d && d.gaps && d.gaps.length && !d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21: only when no Alpha gap is listed */
       document.getElementById('gb-note').innerHTML = '<b style="color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (live order book).</b> · ' + T.note;
     var go = document.getElementById('gb-go');
@@ -2136,7 +2113,8 @@
     if (t === 'gaps') {                                    // homepage: only gaps priced on all three sites (max 3), then a link to the rest
       var g3 = (d.gaps || []).filter(function (g) { return g.all3; }), g2 = (d.gaps || []).filter(function (g) { return !g.all3; });
       var real = function (g) { return !(g.fill && !g.fill.usd); };   // Nov 12: never show a gap the order books say isn't there
-      g3 = g3.filter(real); g2 = g2.filter(real);
+      var ck = function (a, b) { return !!b.checked - !!a.checked; };   // Dec 22 (James): confirmed gaps first
+      g3 = g3.filter(real).sort(ck); g2 = g2.filter(real).sort(ck);
       var side = (d.alpha_side || []).slice(0, 5);         // Nov 24 (James): Alpha markets traded today, priced on the others too
       list = g3.concat(g2).slice(0, side.length ? 5 : 8);  // all-three-site gaps first; two-site gaps fill any empty row
       var al = g3.concat(g2).filter(function (g) { return g.prices.alpha != null; })[0];
