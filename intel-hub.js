@@ -136,13 +136,25 @@
     W = w; ALL = (w.hotspots || []).concat(w.emerging || []);
     var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });   // hottest drawn last (on top)
     var TOP3 = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (h) { return h.id; });   // the 3 cards always get a number on the map
+    /* Dec 22 (James): area names on the homepage map. [short name, side of the dot (r/l/t/b), nudge down], so the Middle East labels don't touch */
+    var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',0], gulf:['Iran & Gulf','r',14], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-3], redsea:['Red Sea & Yemen','r',3] };
+    var lab = function (h, x, y, em) {
+      var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], g = 9 + h.score * .12, s = n[1];
+      return '<text class="wr-lab" x="' + (s === 'r' ? x + g : s === 'l' ? x - g : x).toFixed(0) + '" y="' + (s === 't' ? y - g - 3 : s === 'b' ? y + g + 12 : y + 5 + n[2]).toFixed(0) + '" text-anchor="' + (s === 'r' ? 'start' : s === 'l' ? 'end' : 'middle') + '">' +
+        (em ? 'NEW ' : '') + '<tspan fill="' + (em ? '#e8eef5' : COL[h.level] || COL.CALM) + '">' + h.score + '</tspan><tspan class="wr-nm"> ' + E(n[0]) + '</tspan></text>';
+    };
+    if (!PAGE) {   /* phones: the names don't fit on the map, so they sit under it as circles */
+      var key = document.getElementById('wr-key');
+      if (!key) { key = document.createElement('div'); key.id = 'wr-key'; document.getElementById('wr-top').insertAdjacentElement('beforebegin', key); }
+      key.innerHTML = hs.slice().reverse().map(function (h) { return '<button data-h="' + E(h.id) + '"><b style="background:' + (COL[h.level] || '#e8eef5') + '">' + h.score + '</b>' + E((NM[h.id] || [h.name])[0]) + '</button>'; }).join('');
+    }
     document.getElementById('wr-dots').innerHTML = hs.map(function (h) {
       var c = COL[h.level] || COL.CALM, x = X(h.lon).toFixed(0), y = Y(h.lat).toFixed(0), em = h.level === 'EMERGING';
       return '<g class="wr-dot" data-h="' + E(h.id) + '" tabindex="0" role="button"><title>' + E(h.name + ': ' + h.score + '/100 ' + h.level + ' (click for details)') + '</title>' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + h.score * .5).toFixed(0) + '" fill="' + c + '" opacity=".22" class="wr-pulse"/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + (3.5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#071522' : c) + '"' + (em ? ' stroke="#e8eef5" stroke-width="2.5"' : '') + '/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="16" fill="transparent"/>' +
-        (h.score >= 20 || em || TOP3.indexOf(h.id) >= 0 ? '<text class="wr-lab" x="' + (+x + 9 + h.score * .12).toFixed(0) + '" y="' + (+y + 5) + '">' + (em ? 'NEW ' : '') + h.score + '</text>' : '') + '</g>';
+        lab(h, +x, +y, em) + '</g>';
     }).join('');
     var top = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
     var lastAt = [-99, -99];   // stack a label one row up when two scores sit close together

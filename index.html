@@ -1135,7 +1135,11 @@
 <link rel="stylesheet" href="/intel-hub.css?v=6">
 <style>   /* Dec 22 (James): homepage heat map gets the space the three signal cards used; the signals are on /intel-hub.html and behind each dot */
   #wr-top:has(.wr-r) { display:none; }
-  @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } }
+  @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } #warroom .wr-nm { display:none; }
+    #wr-key { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; margin-top:4px; }
+    #wr-key button { display:flex; align-items:center; gap:8px; min-width:0; background:none; border:0; padding:3px 0; color:#e8eef5; font:600 13px "Space Grotesk",system-ui,sans-serif; text-align:left; cursor:pointer; }
+    #wr-key b { flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font-size:12px; } }
+  @media (min-width:761px) { #wr-key { display:none; } #warroom .wr-lab { font-size:14px; } }
 </style>
 <link rel="canonical" href="https://alphainteldesk.com/">
 <meta property="og:url" content="https://alphainteldesk.com/">
@@ -1573,7 +1577,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=14"></script>
+<script src="/intel-hub.js?v=15"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
