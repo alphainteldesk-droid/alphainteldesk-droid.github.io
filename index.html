@@ -2103,7 +2103,7 @@
       document.getElementById('gb-note').innerHTML = '<b style="color:#ffcf8a">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (live order book).</b> · ' + T.note;
     var go = document.getElementById('gb-go');
     go.href = T.go[0]; go.innerHTML = T.go[1];
-    go.style.display = t === 'gaps' ? 'none' : '';          // the gaps tab has its own "more gaps" link row
+    go.style.display = t === 'movers' ? '' : 'none';          // the gaps tab has its own "more gaps" link row
     var box = document.getElementById('gb-rows');
     if (!d) { box.innerHTML = '<div class="gb-empty">Loading&hellip;</div>'; return; }
     document.getElementById('gb-upd').textContent = ago(d.updated);
