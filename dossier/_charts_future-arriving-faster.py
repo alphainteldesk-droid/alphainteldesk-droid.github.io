@@ -4,7 +4,7 @@ METR task-completion time horizon doubling time: ~7 months 2019-2024 (Kwa et al.
 ~3.6 months / ~110 days (METR TH1.1 + TH2 update, Nov 20, 2026)."""
 import json, sys
 
-C = {"bar": "#3fdbe6", "hot": "#ffb347", "muted": "#95a8bc"}
+C = {"bar": "#3fdbe6", "hot": "#5b8cff", "muted": "#95a8bc"}
 ROWS = [("2019–2024", "METR, March 2025", 7.0), ("Since 2023", "METR, January 2026", 4.3), ("Latest", "METR, November 2026", 3.6)]
 
 

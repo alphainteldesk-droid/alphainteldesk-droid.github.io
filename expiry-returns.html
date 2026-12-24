@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+    --cyan:#3fdbe6; --amber:#5b8cff; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.6; }
@@ -177,14 +177,14 @@
   .stale { margin:10px 0; padding:10px 14px; border:1px solid #ff6b6b; border-radius:8px; background:rgba(255,107,107,.1); color:#ffb3b3; font-weight:600; }
   .tw.old { opacity:.45; }
   .confirm { margin:8px 0 0; color:var(--text); font-size:.9rem; }
-  .howpay { max-width:760px; margin:6px 0 14px; padding:12px 16px; border:1px solid rgba(255,179,71,.35); border-left:3px solid var(--amber);
-    border-radius:6px; background:rgba(255,179,71,.06); }   /* Nov 17 (James): a real row, worked through */
+  .howpay { max-width:760px; margin:6px 0 14px; padding:12px 16px; border:1px solid rgba(91,140,255,.35); border-left:3px solid var(--amber);
+    border-radius:6px; background:rgba(91,140,255,.06); }   /* Nov 17 (James): a real row, worked through */
   .howpay > b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--amber); }
   .howpay p { margin:6px 0 0; line-height:1.55; } .howpay .hp-m { font-weight:600; } .howpay .g { color:#3ddc84; font-weight:700; }
   .howpay small { display:block; margin-top:6px; color:var(--muted); font-size:.8125rem; }
   .tagline { margin:-4px 0 14px; font:700 1rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.02em; color:#ff7a7a; }
-  .edge { margin:26px 0 8px; padding:18px 20px; border:1px solid rgba(255,179,71,.5); border-radius:12px;
-    background:linear-gradient(90deg, rgba(255,179,71,.10), var(--panel) 60%); }
+  .edge { margin:26px 0 8px; padding:18px 20px; border:1px solid rgba(91,140,255,.5); border-radius:12px;
+    background:linear-gradient(90deg, rgba(91,140,255,.10), var(--panel) 60%); }
   .edge h2 { margin:0 0 6px; } .edge p { margin:0 0 12px; color:var(--muted); }
   .edge-g { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
   .edge-g a { display:block; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:rgba(5,12,20,.6); color:var(--text); }
@@ -195,15 +195,15 @@
   .xg { display:inline-block; min-width:22px; text-align:center; padding:1px 6px; border-radius:4px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; border:1px solid; cursor:help; }   /* Nov 15: Exit grade */
   .xg.a { color:#3ddc84; border-color:rgba(61,220,132,.6); background:rgba(61,220,132,.13); }
   .xg.b { color:var(--cyan); border-color:rgba(63,219,230,.55); background:rgba(63,219,230,.1); }
-  .xg.c { color:var(--amber); border-color:rgba(255,179,71,.55); background:rgba(255,179,71,.1); }
+  .xg.c { color:var(--amber); border-color:rgba(91,140,255,.55); background:rgba(91,140,255,.1); }
   .xg.d { color:#ff8a8a; border-color:rgba(255,107,107,.55); background:rgba(255,107,107,.12); }
   .xg.s { color:var(--muted); border-color:var(--line); font-weight:500; font-size:.8125rem; }
   .dz-sh { display:inline-block; margin:6px 0 0; padding:2px 8px; border:1px solid rgba(63,219,230,.4); border-radius:4px; background:rgba(63,219,230,.06);
     color:var(--cyan); font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; cursor:pointer; }   /* Nov 15: share links back to this page */
   .dz-sh:hover { background:rgba(63,219,230,.16); }
-  .xt tr.shared > td { background:rgba(255,179,71,.09); box-shadow:inset 0 1px 0 rgba(255,179,71,.6), inset 0 -1px 0 rgba(255,179,71,.6); animation:dzhl 1.4s ease-in-out 3; }
-  @keyframes dzhl { 50% { background:rgba(255,179,71,.22); } }
-  .x-shared { margin:12px 0 0; padding:8px 12px; border:1px solid rgba(255,179,71,.5); border-radius:8px; color:var(--amber); font-size:.88rem; }
+  .xt tr.shared > td { background:rgba(91,140,255,.09); box-shadow:inset 0 1px 0 rgba(91,140,255,.6), inset 0 -1px 0 rgba(91,140,255,.6); animation:dzhl 1.4s ease-in-out 3; }
+  @keyframes dzhl { 50% { background:rgba(91,140,255,.22); } }
+  .x-shared { margin:12px 0 0; padding:8px 12px; border:1px solid rgba(91,140,255,.5); border-radius:8px; color:var(--amber); font-size:.88rem; }
   .xbtn { cursor:pointer; font-size:.95rem; padding:2px 9px; } .xbtn:hover { filter:brightness(1.3); } .xbtn[aria-expanded=true] { box-shadow:0 0 0 2px currentColor; }
   .xt tr.xd td { text-align:left; white-space:normal; font-family:inherit; background:rgba(5,12,20,.55); padding:4px 14px 12px; }
   .xdd p { margin:8px 0; font-size:.9rem; color:var(--text); } .xdd .xg { margin-right:6px; cursor:default; } .xdd .xh { color:var(--muted); font-size:.82rem; }
@@ -221,7 +221,7 @@
   .eg .eg-b i.f5 { opacity:.35; } .eg b { color:var(--text); font-weight:600; }
   .eg.a i { background:#3ddc84; } .eg.b i { background:var(--cyan); } .eg.c i { background:var(--amber); } .eg.d i { background:#ff6b6b; }
   .chp { display:inline-flex; align-items:center; gap:7px; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; color:var(--amber); cursor:help;
-         border:1px solid rgba(255,179,71,.45); background:rgba(255,179,71,.08); border-radius:4px; padding:1px 7px 1px 5px; }
+         border:1px solid rgba(91,140,255,.45); background:rgba(91,140,255,.08); border-radius:4px; padding:1px 7px 1px 5px; }
   .chp svg { display:block; } .chp small { color:var(--muted); font-weight:500; } .chp, .eg { white-space:nowrap; } .xm .dz-sh { margin:0; }
   .gkey .chp { cursor:default; margin-right:4px; }
   /* Dec 8 (James): the row key as a list, one tag per line */
@@ -260,13 +260,13 @@
   .th-sub { display:block; font-size:.85em; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.9; }   /* Nov 15 (James) */
   /* Dec 8 (James): every row tag looks the same: one font, one size, one outline, one colour (the site's amber) */
   .chp, .chp.hi, .wch, .sty, .slp, .twn, .gkl dt .tg { display:inline-flex; align-items:center; gap:5px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif !important;
-    letter-spacing:.04em; color:var(--amber) !important; background:rgba(255,179,71,.08) !important; border:1px solid rgba(255,179,71,.55) !important;
+    letter-spacing:.04em; color:var(--amber) !important; background:rgba(91,140,255,.08) !important; border:1px solid rgba(91,140,255,.55) !important;
     border-radius:6px; padding:2px 7px; white-space:nowrap; line-height:1.3; }
   .chp .fl { font-weight:700; } .chp small { font:500 .8125rem "Space Grotesk",system-ui,sans-serif; }
   /* Dec 8 (James): red = a warning sign (slipping, cheaper elsewhere, very thin cushion); amber = good to know */
-  .twn.lag { color:var(--amber) !important; background:rgba(255,179,71,.08) !important; border-color:rgba(255,179,71,.55) !important; }
+  .twn.lag { color:var(--amber) !important; background:rgba(91,140,255,.08) !important; border-color:rgba(91,140,255,.55) !important; }
   .chp.hi, .slp, .twn:not(.lag) { color:#ff6b6b !important; background:rgba(255,107,107,.08) !important; border-color:rgba(255,107,107,.6) !important; }
-  .gkl-c { margin:0 0 8px; font-size:.8125rem; color:var(--muted); } .gkl-c .r { color:#ff6b6b; font-weight:700; } .gkl-c .a { color:var(--amber); font-weight:700; }
+  .gkl-c { margin:0 0 8px; font-size:.8125rem; color:var(--muted); } .gkl-c .r { color:#ff6b6b; font-weight:700; } .gkl-c .a { color:var(--alpha,#ffb347); font-weight:700; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/expiry-returns.html">
 <meta property="og:type" content="website">

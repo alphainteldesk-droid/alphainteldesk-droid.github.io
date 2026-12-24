@@ -6,7 +6,7 @@ import json, datetime as dt
 SHARES = 13.22e9
 CLOSES = [("2026-11-19", 97.17), ("2026-11-20", 88.91), ("2026-11-23", 87.64), ("2026-11-24", 81.91),
           ("2026-11-25", 82.79), ("2026-11-27", 91.88), ("2026-11-30", 106.45)]
-C = {"line": "#3fdbe6", "amber": "#ffb347", "red": "#ff6b6b", "green": "#3ee88a", "muted": "#95a8bc"}
+C = {"line": "#3fdbe6", "amber": "#5b8cff", "red": "#ff6b6b", "green": "#3ee88a", "muted": "#95a8bc"}
 
 
 def px(t):

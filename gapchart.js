@@ -11,7 +11,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.gc{position:relative;margin:18px 0 20px;border:1px solid rgba(63,219,230,.35);border-radius:10px;overflow:hidden;' +
-    'background:radial-gradient(ellipse at 85% 0%,rgba(63,219,230,.12),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(255,179,71,.08),transparent 60%),' +
+    'background:radial-gradient(ellipse at 85% 0%,rgba(63,219,230,.12),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(63,219,230,.08),transparent 60%),' +
     'linear-gradient(rgba(63,219,230,.04) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(63,219,230,.04) 1px,transparent 1px) 0 0/28px 28px,#070f19;' +
     'box-shadow:0 0 40px rgba(63,219,230,.1),inset 0 0 50px rgba(0,0,0,.45)}' +
     '.gc-h{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 20px;padding:16px 18px 4px}' +
@@ -21,7 +21,7 @@
     '@keyframes gcp{0%{box-shadow:0 0 0 0 rgba(63,219,230,.6)}100%{box-shadow:0 0 0 9px rgba(63,219,230,0)}}' +
     '.gc-t{margin:6px 0 0;font-size:1.15rem;font-weight:800;line-height:1.25;color:#e8eef5}.gc-t span{color:#8fa3b8;font-weight:600}' +
     '.gc-n{text-align:right;flex:none;margin-left:auto}' +
-    '.gc-n b{display:block;font:800 2.1rem/1 ' + MONO + ';color:#ffb347;text-shadow:0 0 18px rgba(255,179,71,.55)}' +
+    '.gc-n b{display:block;font:800 2.1rem/1 ' + MONO + ';color:#3fdbe6;text-shadow:0 0 18px rgba(63,219,230,.55)}' +
     '.gc-n small{font:700 .8125rem ' + MONO + ';letter-spacing:.14em;color:#c9d3dc}.gc-n .gr{margin-left:6px}' +
     '.gc canvas,.gc-row canvas,.hx-chart canvas{display:block;width:100%}' +
     '.gc-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:2px 18px 14px;font:700 .8125rem ' + MONO + ';color:#a9bccf}' +
@@ -109,13 +109,13 @@
         ctx.strokeStyle = C[s]; ctx.globalAlpha = 0.25 + 0.4 * pulse; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, big ? 10 : 8, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
       });
       var top = Y(g.high.price), bot = Y(g.low.price), bx = PL + CW + (big && !small ? 28 : 16);   // the gap bracket
-      ctx.strokeStyle = '#ffb347'; ctx.lineWidth = big ? 2.5 : 2; ctx.shadowColor = '#ffb347'; ctx.shadowBlur = 16 * pulse;
+      ctx.strokeStyle = '#3fdbe6'; ctx.lineWidth = big ? 2.5 : 2; ctx.shadowColor = '#3fdbe6'; ctx.shadowBlur = 16 * pulse;
       ctx.beginPath(); ctx.moveTo(bx - 7, top); ctx.lineTo(bx, top); ctx.lineTo(bx, bot); ctx.lineTo(bx - 7, bot); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,179,71,.45)'; ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(63,219,230,.45)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(PL + CW + 6, top); ctx.lineTo(bx - 8, top); ctx.moveTo(PL + CW + 6, bot); ctx.lineTo(bx - 8, bot); ctx.stroke(); ctx.setLineDash([]);
       if (mini) { this.done = calm; return; }                      // mini: the big number sits right next to it
       var my = Math.min(Math.max((top + bot) / 2, PT + 16), PT + CH - 16);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#ffb347'; ctx.globalAlpha = 0.8 + 0.2 * pulse;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#3fdbe6'; ctx.globalAlpha = 0.8 + 0.2 * pulse;
       ctx.font = '800 ' + (big ? (small ? 15 : 20) : 14) + 'px ' + MONO; ctx.fillText(c1(g.net) + '¢', bx + 7, my - 8); ctx.globalAlpha = 1;
       ctx.font = '700 ' + (big && !small ? 10 : 8) + 'px ' + MONO; ctx.fillStyle = 'rgba(232,238,245,.85)'; ctx.fillText('AFTER FEES', bx + 7, my + 7);
       if (big && !small) { ctx.fillStyle = 'rgba(143,163,184,.8)'; ctx.fillText(c1(g.raw) + '¢ apart', bx + 7, my + 21); }

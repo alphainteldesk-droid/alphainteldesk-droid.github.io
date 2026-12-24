@@ -5,7 +5,7 @@
   --line: #2b4560;                 /* section and box borders: clearer than the old #1f3044 */
   --panel: #111d2c;
   --cyan: #3fdbe6;
-  --amber: #ffb347;
+  --amber:#5b8cff; --alpha:#ffb347;
   --muted: #95a8bc;
   --radius: 12px;
   --btn-bd: rgba(63, 219, 230, .42);
@@ -120,7 +120,7 @@ a.card:hover, .gl a.card:hover { border-color: rgba(63, 219, 230, .55) !importan
 .tabs a { font: 600 .8125rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase;
   border-radius: 8px !important; padding: 7px 12px !important; border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important;
   color: #cdeff2 !important; box-shadow: none !important; }
-.tabs a.on { border-color: var(--amber) !important; color: var(--amber) !important; background: rgba(255, 179, 71, .12) !important; }
+.tabs a.on { border-color: var(--amber) !important; color: var(--amber) !important; background: rgba(91, 140, 255, .12) !important; }
 
 /* ---- Footer lines up with the logo and content on every page ---- */
 footer .wrap { max-width: 1120px !important; }
@@ -156,15 +156,15 @@ main.wrap > .pg-head.howpay { text-align: left; }
    on the Intel Hub page each pane is its own section (the wrapper around them gets no frame) */
 .deskwrap .wrp .wr-pane { border:0 !important; }
 .ih-page .wrp { border:0 !important; box-shadow:none !important; }
-.calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(255,179,71,.10), inset 0 0 22px rgba(255,179,71,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
+.calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(91,140,255,.10), inset 0 0 22px rgba(91,140,255,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
 /* Dec 20 (James): every section box gets the same rounded corners (the scanners box was 6px, the Intel Hub panel square) */
 .calsec, .gbw, .wrp, .hx-card, .worldbar { border-radius: var(--radius) !important; }
 .wrp { overflow: hidden; }
-a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #ffd28a !important; }
+a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #a9c2ff !important; }
 /* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
 /* Dec 20 (James): the LATEST line is the Intel Hub's top row: one amber frame around both, thin divider between (still no red frame) */
-.brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(255,179,71,.3) !important; border-radius:12px 12px 0 0 !important;
-  box-shadow:0 -6px 22px rgba(255,179,71,.10) !important; }
+.brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(91,140,255,.3) !important; border-radius:12px 12px 0 0 !important;
+  box-shadow:0 -6px 22px rgba(91,140,255,.10) !important; }
 #brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (James): sign even with the LATEST line: same top, bottom and corners */
 #brk-side .sign { align-self:stretch; height:auto !important; border-radius:12px !important; }
 .wrp.joined { border-top:0 !important; border-top-left-radius:0 !important; border-top-right-radius:0 !important; }

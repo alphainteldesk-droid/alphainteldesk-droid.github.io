@@ -42,7 +42,7 @@
 </script>
 <style>
   :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+    --cyan:#3fdbe6; --amber:#5b8cff; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.65; }
@@ -109,7 +109,7 @@
     color:var(--navy); font-family:"Space Grotesk",system-ui,sans-serif; }
   .step h3 { margin:8px 0 4px; } .step p { margin:0 0 10px; color:var(--muted); font-size:.92rem; line-height:1.45; }
   .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--amber);
-    border:1px solid rgba(255,179,71,.45); border-radius:6px; padding:3px 7px; }
+    border:1px solid rgba(91,140,255,.45); border-radius:6px; padding:3px 7px; }
   .step:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:44%; color:var(--cyan); font-size:1.1rem; }
   .pay { width:100%; max-width:480px; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 4px; }
   @media (max-width:760px) {
@@ -177,7 +177,7 @@
   <svg class="pay" viewBox="0 0 420 252" role="img" aria-label="Payout example: you pay $3; you get $10 back if the answer is Yes, $0 if No">
     <g font-family="Space Grotesk, sans-serif">
       <text x="16" y="28" fill="#8fa3b8" font-size="15">You pay</text>
-      <rect x="16" y="38" width="78" height="26" rx="5" fill="#ffb347"/>
+      <rect x="16" y="38" width="78" height="26" rx="5" fill="#5b8cff"/>
       <text x="104" y="57" fill="#e8eef5" font-size="17" font-weight="700">$3.00</text>
       <text x="16" y="110" fill="#8fa3b8" font-size="15">If the answer is <tspan fill="#3ee88a" font-weight="700">Yes</tspan></text>
       <rect x="16" y="120" width="260" height="26" rx="5" fill="#3ee88a"/>
