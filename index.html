@@ -1141,6 +1141,17 @@
   .hub-r .st.alpha { color:var(--alpha); } .hub-r .st.polymarket { color:#8fa8ff; } .hub-r .st.kalshi { color:#3ddc84; }
   .mwrow .mw-px .off { display:none; } .mwrow .mw-px .mw-row { display:flex; gap:8px; align-items:baseline; margin:2px 0; }
   .mwrow .mw-dates li.done { display:none; } .alx-r:nth-child(n+4) { display:none; } .mwrow .dos-prev a small { display:none; }
+  @media (max-width:760px) {   /* Dec 23: bigger text without clipped tags or overlapping labels on phones */
+    #gapbox .gb-m .gb-gr { font-size:12px; letter-spacing:0; padding:3px 5px; white-space:normal; line-height:1.3; } #gapbox .gb-p.na small { font-size:12px; text-transform:none; letter-spacing:0; }
+    #gapbox .gb-cols { font-size:12px; letter-spacing:0; } .glb-c .ck, .glb-c .ck * { letter-spacing:0 !important; } .glb-c .ck { font-size:12px; }
+    /* the name gets the full width, prices sit on the line under it */
+    #gapbox:not(.mv):not(.tr) .gb-cols, #gapbox:not(.mv):not(.tr) .gb-r { grid-template-columns:repeat(4,minmax(0,1fr)) 34px; gap:4px 6px; }
+    #gapbox:not(.mv):not(.tr) .gb-cols span:first-child { display:none; } #gapbox:not(.mv):not(.tr) .gb-r .gb-m { grid-column:1 / -1; }
+    #gapbox:not(.mv):not(.tr) .gb-m b { font-size:15px; } #gapbox:not(.mv):not(.tr) .gb-m .gb-gr { display:inline-block; margin:3px 6px 0 0; white-space:nowrap; } #gapbox:not(.mv):not(.tr) .gb-gr .g2 { display:inline; } #gapbox:not(.mv):not(.tr) .gb-gr .g2 u { display:inline; }
+    #gapbox:not(.mv):not(.tr) .gb-p { font-size:15px; } #gapbox .gb-p.na small { display:inline; } #gapbox .gb-g.inl { white-space:nowrap; }
+    #closing-soon .hub-cols, #closing-soon .hub-r { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 6px; } #closing-soon .hub-cols span:first-child { display:none; } #closing-soon .hub-r .hub-m { grid-column:1 / -1; text-align:left; }
+    .hx-px span { letter-spacing:0 !important; }
+  }
   @media (max-width:640px) { .mwrow .dos-prev a:nth-of-type(n+3), .mwrow .mw-g .mw-p:nth-child(2) { display:none; } #gb-rows .gb-side ~ .gb-side { display:none; } #gapbox:not(.mv):not(.tr) .gb-r:nth-child(n+4):not(.gb-side) { display:none; } }
   .mwrow .mw-px { grid-template-columns:repeat(2,minmax(0,1fr)); } .mwrow .mw-px .off { grid-column:1 / -1; }
   .mwrow .mw-g { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .mwrow .mw-g > .mw-p:last-child { grid-column:1 / -1; }
