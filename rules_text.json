@@ -417,6 +417,32 @@
 }
 }
 },
+"CISA issues emergency directive by...?|Yes": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "55288d4cc8",
+"outcome": "Before Jan 1, 2027",
+"rules": "If CISA announces the issuance of a new Emergency Directive after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nAn Emergency Directive counts once CISA has published it on its Cybersecurity Directives page at https://www.cisa.gov/news-events/directives.\n\nIt counts whatever its subject, but it must be a newly issued Emergency Directive that carries its own Emergency Directive number.\n\nThe following do NOT count:\nA new version of an existing Emergency Directive, such as V1 of ED 26-03\nA supplemental direction to an existing Emergency Directive\nA Binding Operational Directive\nAn addition to the Known Exploited Vulnerabilities catalog, and any remediation deadline that follows from one\nA CISA alert, advisory or other guidance urging agencies or the public to act\nA statement that an Emergency Directive is under consideration or forthcoming",
+"since": "2026-12-24",
+"title": "When will CISA issue a new Emergency Directive?",
+"url": "https://kalshi.com/markets/kxcisaed"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "cec37db3a8",
+"outcome": "Yes",
+"rules": "This market will resolve to “Yes” if the US Cybersecurity and Infrastructure Security Agency (CISA) issues and publicly confirms the issuance of a new Emergency Directive between market creation and the listed date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA qualifying Emergency Directive is any new directive formally designated by CISA as an “Emergency Directive”, regardless of its subject matter.\n\nBinding Operational Directives, additions to the Known Exploited Vulnerabilities (KEV) Catalog, alerts, advisories, and other guidance will not qualify. Supplemental direction, revised versions, or other updates to any existing Emergency Directive will also not qualify.\n\nThe date of issuance shown by CISA will be used to determine whether the directive was issued within this market's timeframe. Where an issuance time is available, it will be converted to ET. If CISA provides only an issuance date and that date is the market’s creation date in ET, the directive will qualify only if official information or a consensus of credible reporting establishes that issuance occurred after market creation. A directive issued before market creation will not qualify merely because it is publicly announced during the market period. Both the issuance and its public confirmation must occur by the listed date, 11:59 PM ET.\n\nThe primary resolution source for this market will be CISA's directives page (https://www.cisa.gov/directives); however, official CISA announcements and a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "CISA issues emergency directive by...?",
+"url": "https://polymarket.com/event/cisa-issues-emergency-directive-byptptpt"
+}
+}
+},
 "Cloudflare CEO's encryption warning: what was found?|Elliptic-curve weakness": {
 "sites": {
 "alpha": {
@@ -2864,6 +2890,32 @@
 }
 }
 },
+"What price will XRP hit in December?|↓ 0.60": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "4addb3d81d",
+"outcome": "Below $0.60",
+"rules": "If the price of XRP after issuance and through 11:59 PM ET on Dec 31, 2026 is ever below $0.60, then the market resolves to Yes.\n\nAt each minute throughout the market duration, a settlement value is calculated using every minute-by-minute CF XRPUSD_RTI price for XRP. For each of these individual minute-by-minute checks, the top 20% and bottom 20% of the cumulative dataset are removed before calculating the average of the remaining values. If the trimmed mean associated with any single minute during the period is below the threshold, the market resolves to Yes. This methodology reduces the impact of extreme price spikes or drops. The measurement period runs from when the market is issued until the specified end time. If CF Benchmarks data is unavailable or incomplete at the expiration time, affected strikes resolve to No. For cryptocurrencies with multiple versions, the Exchange will specify which version or ticker is being tracked.",
+"since": "2026-12-24",
+"title": "How low will XRP get in December?",
+"url": "https://kalshi.com/markets/kxxrpminmon"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "359f532d3d",
+"outcome": "↓ 0.60",
+"rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT Low prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+"since": "2026-12-24",
+"title": "What price will XRP hit in December?",
+"url": "https://polymarket.com/event/what-price-will-xrp-hit-in-december-2026"
+}
+}
+},
 "Where will it snow on New Year's Eve 2026?|Cleveland": {
 "sites": {
 "kalshi": {
@@ -3630,5 +3682,5 @@
 }
 }
 },
-"updated": "2026-12-24T21:24:24Z"
+"updated": "2026-12-24T21:32:19Z"
 }
