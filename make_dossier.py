@@ -64,8 +64,8 @@ def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png", st
             '<meta property="og:image" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:type" content="%s">\n'
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@alphainteldesk">\n'
             % (html.escape(seo_title(stitle or title)), html.escape(sdesc or fit(desc)), url, html.escape(title), html.escape(desc), img, url, og_type))
-    tail = head_tail.replace('href="/site.css', 'href="/site.css')
-    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=1">\n</head>\n<body>\n\n'
+    tail = head_tail.replace('href="/site.css?v=11', 'href="/site.css?v=11')
+    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=2">\n</head>\n<body>\n\n'
             + header.replace('src="logo.svg"', 'src="/logo.svg"') + '\n\n<main class="wrap">\n' + body + '\n' + FOLLOW + COMMENTS + '</main>\n' + COMMENTS_JS + '\n' + footer)
 
 
@@ -119,7 +119,7 @@ def build_index():
             % (won, lost, sum(x["status"] == "pending" for x in allc)) + rows + '</tbody></table></div>\n'
             '<p class="note" style="margin-top:24px">The Dossier is opinion, not financial advice. The author may hold positions in markets discussed. '
             'Read our <a href="/disclosures.html">disclosures</a>.</p>')
-    css = '<style>.gl .card{display:block;color:inherit;text-decoration:none}.gl .card h3{color:var(--text);margin:6px 0}.gl .kind{font-size:.74rem;letter-spacing:.06em;color:var(--amber)}.gl .go{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700;font-size:.9rem}</style>'
+    css = '<style>.gl .card{display:block;color:inherit;text-decoration:none}.gl .card h3{color:var(--text);margin:6px 0}.gl .kind{font-size:.8125rem;letter-spacing:.06em;color:var(--amber)}.gl .go{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700;font-size:.9rem}</style>'
     out = page("The Dossier: our calls on the stories moving prediction markets",
                "Opinion reports from Alpha Intel Desk: the facts, live prices on Polymarket, Kalshi and Alpha Arcade, our view and a dated call, with every call tracked in Receipts.",
                SITE + "/dossier/", body, og_type="website", stitle="The Dossier: Our Prediction Market Calls",

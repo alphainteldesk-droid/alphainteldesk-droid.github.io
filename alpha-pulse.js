@@ -13,7 +13,7 @@
   var small = function (t) { return '<small class="ap-s">' + t + '</small>'; };
   var row = function (lab, t) { t = t.filter(Boolean); return t.length ? '<p class="lb">' + lab + '</p><div class="sx-c ap-g' + (t.length === 3 ? ' ap-g3' : '') + '">' + t.join('') + '</div>' : ''; };
   function chart(pts, kind, aria, f) {   /* pts = [[label, value]] */
-    var W = 640, H = 170, v = pts.map(function (p) { return p[1]; }), mx = Math.max.apply(null, v), mn = kind === 'line' ? Math.min.apply(null, v) : 0, pad = (mx - mn) * 0.12 || mx * 0.1;
+    var ph = innerWidth <= 760, W = ph ? 380 : 640, H = 170, v = pts.map(function (p) { return p[1]; }), mx = Math.max.apply(null, v), mn = kind === 'line' ? Math.min.apply(null, v) : 0, pad = (mx - mn) * 0.12 || mx * 0.1;
     mx += pad; if (kind === 'line') mn = Math.max(0, mn - pad);
     var X = function (i) { return 6 + (i + (kind === 'line' ? 0 : 0.5)) * (W - 12) / (kind === 'line' ? pts.length - 1 : pts.length); }, Y = function (x) { return 8 + (mx - x) / (mx - mn) * (H - 32); }, w = (W - 12) / pts.length * 0.7;
     return '<svg class="gp-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '">' + (kind === 'line' ? '<polyline fill="none" stroke="#3fdbe6" stroke-width="2.2" points="' + pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>' :

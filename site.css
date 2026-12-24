@@ -20,8 +20,8 @@ main h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.15; font-weight:
 main h2 { font-size: 1.3rem; line-height: 1.3; font-weight: 700; letter-spacing: .01em; }
 main h3 { font-size: 1.05rem; font-weight: 700; }
 main p, main li { font-size: 1rem; }
-small { font-size: .8rem; }
-th { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+small { font-size: .8125rem; }
+th { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
 /* ---- Links: one colour everywhere, underline on hover ---- */
 main p a:not([class]), main li a:not([class]), footer a:not([class]), .qa a, .note a { color: var(--cyan); text-decoration: none; }
@@ -36,7 +36,7 @@ main section + section, main .card + .card { margin-top: 16px; }
 /* ---- Buttons: one family. Secondary = cyan outline; on/selected = filled tint ---- */
 .chip, .dz-sh, .gp-sh, .gb-sh, .sh, .x-more button, .tk summary, .cal-f button, .cal-sub summary, .gb-more a, .how-link,
 .phmore, button.more, a.more {
-  font: 600 .8rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important;
+  font: 600 .8125rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important;
   text-transform: uppercase; border-radius: 8px !important; padding: 7px 12px !important;
   border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important; color: #cdeff2 !important;
   cursor: pointer; transition: background .15s, border-color .15s, color .15s; box-shadow: none !important; }
@@ -46,7 +46,7 @@ main section + section, main .card + .card { margin-top: 16px; }
 .chip.on, .cal-f button.on {
   border-color: var(--c, var(--cyan)) !important; color: var(--c, var(--cyan)) !important;
   background: color-mix(in srgb, var(--c, #3fdbe6) 16%, transparent) !important; }
-.dz-sh, .gp-sh, .sh { padding: 4px 10px !important; font-size: .74rem !important; }
+.dz-sh, .gp-sh, .sh { padding: 4px 10px !important; font-size: .8125rem !important; }
 nav a.nav-tg { border-radius: 8px; }
 .tk summary { display: block; border: 0 !important; background: none !important; padding: 9px 12px !important; color: #3ee88a !important; }
 .tk summary span { text-transform: none; font-weight: 500; }
@@ -61,15 +61,15 @@ footer { border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
   main h1 { font-size: 1.8rem; }
   main h2 { font-size: 1.15rem; }
-  .chip, .cal-f button { padding: 6px 10px !important; font-size: .74rem !important; }
+  .chip, .cal-f button { padding: 6px 10px !important; font-size: .8125rem !important; }
 }
 
 /* ---- Danger Zone: "How it works" box, compact (James Nov 22) ---- */
 .howpay { max-width: 760px; padding: 10px 14px !important; margin: 12px 0 !important; font-size: .88rem !important;
   border-radius: var(--radius) !important; border: 1px solid var(--line) !important; border-left: 3px solid var(--amber) !important; background: var(--panel) !important; }
-.howpay b { font-size: .74rem; letter-spacing: .06em; color: var(--amber); }
+.howpay b { font-size: .8125rem; letter-spacing: .06em; color: var(--amber); }
 .howpay p { margin: 4px 0 0 !important; line-height: 1.45 !important; }
-.howpay small { display: block; margin-top: 4px; font-size: .74rem; }
+.howpay small { display: block; margin-top: 4px; font-size: .8125rem; }
 
 /* ---- Catalyst Calendar: every day is its own solid box, date as the header (James Nov 22) ---- */
 .split .cal-d { border: 2px solid rgba(63, 219, 230, .55) !important; border-radius: 10px !important; padding: 0 0 10px !important;
@@ -93,7 +93,7 @@ footer { border-top: 1px solid var(--line); }
 .cal-h h2 { font: 700 1.2rem "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important;
   color: #eef4f9 !important; text-shadow: none !important; }
 .cal-h p, .cal-h .cal-sub-t { color: var(--muted); }
-.cal-foot { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
+.cal-foot { color: var(--muted); font-size: .8125rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
 .hx-card { border: 1px solid var(--line) !important; background: var(--panel) !important; border-radius: var(--radius) !important; }
 .hx-card:hover { border-color: rgba(63, 219, 230, .55) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .3) !important; }
 .split { gap: 18px !important; }
@@ -105,8 +105,8 @@ main.wrap, main.wrap.motw, body > main { max-width: 1120px !important; }
 main p, main li { max-width: 80ch; }
 main .card p, main .card li, main .gp p, main td p, main .xdd p { max-width: none; }
 @media (max-width: 640px) {   /* homepage gap box on phones: compact column labels */
-  .gapbox .gb-cols, .gapbox .gb-cols * { font-size: 10.5px !important; letter-spacing: .02em !important; }
-  .gapbox .gb-r small, .gapbox .gb-r i, .gapbox .gb-r em { font-size: 10px !important; letter-spacing: 0 !important; }
+  .gapbox .gb-cols, .gapbox .gb-cols * { font-size: 13px !important; letter-spacing: .02em !important; }
+  .gapbox .gb-r small, .gapbox .gb-r i, .gapbox .gb-r em { font-size: 13px !important; letter-spacing: 0 !important; }
 }
 
 /* ---- Callouts: one style (panel + 3px left accent). Cyan = info, amber = worked example / warning ---- */
@@ -117,7 +117,7 @@ a.card { transition: border-color .15s, box-shadow .15s; }
 a.card:hover, .gl a.card:hover { border-color: rgba(63, 219, 230, .55) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .3) !important; }
 
 /* ---- Market of the Week tabs: same button family as everywhere else ---- */
-.tabs a { font: 600 .8rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase;
+.tabs a { font: 600 .8125rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase;
   border-radius: 8px !important; padding: 7px 12px !important; border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important;
   color: #cdeff2 !important; box-shadow: none !important; }
 .tabs a.on { border-color: var(--amber) !important; color: var(--amber) !important; background: rgba(255, 179, 71, .12) !important; }

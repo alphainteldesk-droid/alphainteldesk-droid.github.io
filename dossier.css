@@ -1,12 +1,12 @@
 /* The Dossier (Nov 22, 2026): opinion reports with a dated call. Uses site.css for everything shared. */
 .dos { max-width: 860px; }
-.dos-eb { font-size: .76rem; font-weight: 600; letter-spacing: .06em; color: var(--amber); text-transform: uppercase; margin: 18px 0 6px; }
+.dos-eb { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--amber); text-transform: uppercase; margin: 18px 0 6px; }
 .dos-eb a { color: var(--amber) !important; }
 .dos h1 { margin: 0 0 8px; }
 .dos-dek { font-size: 1.15rem; color: #c9d6e3; line-height: 1.5; margin: 0 0 18px; }
 .dos h2 { margin: 34px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .dos .card { padding: 16px 18px; margin: 14px 0; }
-.dos .card > b:first-child, .dos-call > b { display: block; font-size: .74rem; letter-spacing: .06em; color: var(--cyan); margin-bottom: 6px; }
+.dos .card > b:first-child, .dos-call > b { display: block; font-size: .8125rem; letter-spacing: .06em; color: var(--cyan); margin-bottom: 6px; }
 .dos-quick { border-left: 3px solid var(--cyan) !important; }
 .dos-quick p, .dos-911 p { margin: 6px 0; }
 .dos-facts li, .dos-case li, .dos-watch li { margin: 7px 0; line-height: 1.55; }
@@ -14,7 +14,7 @@
 .dos-tl li { position: relative; padding: 0 0 14px 22px; }
 .dos-tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--panel); border: 2px solid var(--cyan); }
 .dos-tl li.next::before { border-color: var(--amber); background: rgba(255, 179, 71, .25); }
-.dos-tl span { display: block; font-size: .8rem; font-weight: 700; color: var(--cyan); letter-spacing: .03em; }
+.dos-tl span { display: block; font-size: .8125rem; font-weight: 700; color: var(--cyan); letter-spacing: .03em; }
 .dos-tl li.next span { color: var(--amber); }
 .dos-tl p { margin: 2px 0 0; }
 .dos-tbl { width: 100%; border-collapse: collapse; }
@@ -25,12 +25,12 @@
 .dos-fig figcaption { color: var(--muted); font-size: .82rem; margin-top: 6px; }
 .chart { width: 100%; height: auto; display: block; }
 .chart .g { stroke: rgba(149, 168, 188, .16); }
-.chart .ax { fill: #95a8bc; font: 500 12px "Space Grotesk", system-ui, sans-serif; }
-.chart .lab { font: 700 12.5px "Space Grotesk", system-ui, sans-serif; }
+.chart .ax { fill: #95a8bc; font: 500 13px "Space Grotesk", system-ui, sans-serif; }
+.chart .lab { font: 700 13px "Space Grotesk", system-ui, sans-serif; }
 .chart .ev { stroke: rgba(149, 168, 188, .55); stroke-dasharray: 3 4; }
-.chart .evt { fill: #c9d6e3; font: 500 11.5px "Space Grotesk", system-ui, sans-serif; }
+.chart .evt { fill: #c9d6e3; font: 500 13px "Space Grotesk", system-ui, sans-serif; }
 .chart .call { stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 5 4; }
-.chart .callt { fill: var(--amber); font: 700 12px "Space Grotesk", system-ui, sans-serif; }
+.chart .callt { fill: var(--amber); font: 700 13px "Space Grotesk", system-ui, sans-serif; }
 .chart .leg text { fill: #c9d6e3; font: 500 12px "Space Grotesk", system-ui, sans-serif; }
 .dos-note { border-left: 3px solid var(--amber) !important; }
 .dos-note > b:first-child { color: var(--amber) !important; }
@@ -40,12 +40,12 @@
 .dos-take-h { color: var(--amber); }
 .dos-take { border: 1px solid rgba(255, 179, 71, .55) !important; background: linear-gradient(180deg, rgba(255, 179, 71, .07), var(--panel)) !important; }
 .dos-take p { font-size: 1.04rem; line-height: 1.65; }
-.dos-op { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: #111; background: var(--amber); border-radius: 4px; padding: 2px 8px; }
+.dos-op { display: inline-block; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; color: #111; background: var(--amber); border-radius: 4px; padding: 2px 8px; }
 .dos-call { border: 2px solid var(--cyan) !important; }
 .dos-call-p { font-size: 1.3rem; font-weight: 700; margin: 4px 0 12px; }
 .dos-call-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .dos-call-g div { background: rgba(63, 219, 230, .06); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-.dos-call-g small { display: block; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
+.dos-call-g small { display: block; color: var(--muted); font-size: .8125rem; text-transform: uppercase; letter-spacing: .05em; }
 .dos-call-g span { font-weight: 600; }
 .dos-call-g .pend { color: var(--amber); }
 .dos-call-n { color: var(--muted); font-size: .86rem; margin: 10px 0 0; }
@@ -68,8 +68,8 @@
 .dos-grid .dos { max-width: none; }
 .dos-side { position: sticky; top: 84px; margin-top: 96px; }
 .dos-side .card { padding: 16px; }
-.dos-side .card > b:first-child { display: block; font-size: .74rem; letter-spacing: .06em; color: var(--cyan); margin-bottom: 10px; }
-.dos-side small { display: block; color: var(--muted); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.dos-side .card > b:first-child { display: block; font-size: .8125rem; letter-spacing: .06em; color: var(--cyan); margin-bottom: 10px; }
+.dos-side small { display: block; color: var(--muted); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
 .sd-call { border: 1px solid rgba(63, 219, 230, .55); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
 .sd-call span { display: block; font-weight: 700; font-size: 1rem; }
 .sd-call em { font-style: normal; color: var(--amber); font-size: .84rem; font-weight: 600; }
