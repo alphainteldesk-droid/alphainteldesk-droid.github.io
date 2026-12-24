@@ -17,7 +17,7 @@ def find(events, x, lab):
     return next((e for e in c if lab in (e.get("outcomes") or {})), c[0] if c else None)
 
 
-def build(rows, alpha, sites, now=None, path="rules_text.json"):
+def build(rows, alpha, sites, now=None, path="rules_text.json", board="gaps.json"):
     now = now or datetime.now(timezone.utc)
     day = now.strftime("%Y-%m-%d")
     try:
@@ -32,6 +32,21 @@ def build(rows, alpha, sites, now=None, path="rules_text.json"):
         if r.get("label") == "SAME" and ("alpha" in r["sites"] or diff >= MIN_DIFF):
             pick.append((diff, r))
     pick.sort(key=lambda t: -t[0])
+    # the board itself first (gaps.json from the last run): the Gap Scanner can list another date or name of the same question
+    try:
+        b = json.load(open(board, encoding="utf-8"))
+        rows_now = (b.get("gaps") or []) + (b.get("alpha_side") or [])
+    except Exception:
+        rows_now = []
+    by = {}
+    for r in rows:
+        by.setdefault(r["title"], r)
+    first, seen = [], {"%s|%s" % (r["title"], r.get("outcome")) for _, r in pick}
+    for g in rows_now:
+        r = by.get(g.get("title"))
+        if r and "%s|%s" % (g["title"], g.get("outcome")) not in seen:
+            first.append((99, dict(r, outcome=g.get("outcome"), sites={s: dict(x, matched_outcome=g.get("outcome")) for s, x in r["sites"].items()})))
+    pick = first + pick
     out, miss = {}, 0
     for diff, r in pick[:MAX_ROWS]:
         key, st = "%s|%s" % (r["title"], r.get("outcome")), {}
