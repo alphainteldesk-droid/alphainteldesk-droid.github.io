@@ -454,7 +454,7 @@
     .wire-tag .wt { white-space:normal; } .wire-tag .wt2 { display:block; }
   }
   .glb-key2 { position:absolute; right:22px; bottom:8px; }   /* the clocks' green-dot key, now in the corner */
-  .wi b.p { background:var(--cyan); color:#04121c; } .wi u { text-decoration:none; color:var(--cyan); font-weight:700; }   /* desk pulse facts in the wire */
+  .wi b.p { background:var(--amber); color:#04121c; } .wi u { text-decoration:none; color:var(--amber); font-weight:700; }   /* desk pulse facts in the wire */
   .wire-tag i { width:7px; height:7px; border-radius:50%; background:var(--navy); animation:blink 1.4s infinite; }
   @keyframes blink { 50% { opacity:.25; } }
   .wire-view { flex:1; overflow:hidden; white-space:nowrap; padding:9px 0;
@@ -466,10 +466,9 @@
   .wire:hover .wire-track { animation-play-state:paused; }
   @keyframes slide { to { transform:translateX(-50%); } }
   .wi { margin-right:34px; font-size:.88rem; color:var(--text); }
-  a.wi:hover { color:var(--cyan); text-decoration:none; }
-  .wi b { font-family:"Space Grotesk",system-ui,sans-serif; font-weight:500; font-size:.8125rem;
-    letter-spacing:.06em; color:var(--cyan); margin-right:8px; }
-  .wi b.a { color:var(--amber); }
+  a.wi:hover { color:#fff; text-decoration:none; }
+  .wi b { font-family:"Space Grotesk",system-ui,sans-serif; font-weight:700; font-size:.8125rem;
+    letter-spacing:.06em; color:var(--amber); margin-right:8px; }   /* Dec 24 (James): every label and link in the wire is the one site blue */
 
   /* Phones: screens move below the photo and swipe */
   .strip { display:none; }
@@ -1859,11 +1858,11 @@
       var l = [];
       ((d.closing_soon || {})[site] || []).forEach(function (m) {
         l.push('<a class="wi" href="' + esc(m.url) + '" target="_blank" rel="noopener"><b class="a">CLOSING</b>' +
-          names[site] + ' · ' + esc(m.event) + ' · ' + odds(site, m) + ' · closes ' + esc(day(m.closes)) + '</a>');
+          '<span class="vc vc-' + (site === 'polymarket' ? 'poly' : site) + '">' + names[site] + '</span> · ' + esc(m.event) + ' · ' + odds(site, m) + ' · closes ' + esc(day(m.closes)) + '</a>');
       });
       ((d.new_markets || {})[site] || []).forEach(function (m) {
         l.push('<a class="wi" href="' + esc(m.url) + '" target="_blank" rel="noopener"><b>NEW</b>' +
-          names[site] + ' · ' + esc(m.event) + ' · ' + odds(site, m) + '</a>');
+          '<span class="vc vc-' + (site === 'polymarket' ? 'poly' : site) + '">' + names[site] + '</span> · ' + esc(m.event) + ' · ' + odds(site, m) + '</a>');
       });
       return l;
     });
