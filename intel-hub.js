@@ -303,7 +303,7 @@
   }
   /* Nov 28 (James): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
      Alpha Arcade, Kalshi and Polymarket (gpu.py -> gpu.json). Market-implied, NOT the Ornn index (Ornn's terms don't allow republishing it). */
-  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ee88a', polymarket: '#8fa8ff' },
+  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ddc84', polymarket: '#7d9bff' },
       GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
   var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
   var usd = function (v) { return '$' + (+v).toFixed(2); };

@@ -4,7 +4,7 @@
             #hx-chart       mini chart in the homepage first-screen "Today's biggest gap" card
    Same look as the X card: glowing lines, scan beam, radar, pulsing end dots, amber gap bracket. */
 (function () {
-  var C = { polymarket: '#5b8cff', kalshi: '#2fe0a0', alpha: '#ffb347' };
+  var C = { polymarket: '#7d9bff', kalshi: '#3ddc84', alpha: '#ffb347' };
   var N = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' };
   var TAU = Math.PI * 2, MONO = '"Space Grotesk",system-ui,sans-serif';
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

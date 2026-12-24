@@ -3,7 +3,7 @@
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var SITES = ['alpha', 'polymarket', 'kalshi'], NAME = { alpha: 'ALPHA ARCADE', polymarket: 'POLYMARKET', kalshi: 'KALSHI' };
-  var COL = { alpha: '#3fdbe6', polymarket: '#8fa8ff', kalshi: '#3ddc84' }, LONG = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' };
+  var COL = { alpha: '#ffb347', polymarket: '#7d9bff', kalshi: '#3ddc84' }, LONG = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' };
   var MAIN = '/market-of-the-week.html';
   function c(p) { return p == null ? '—' : (Math.round(p * 10) / 10) + '¢'; }
   function day(t, y) { return new Date(t * 1000).toLocaleDateString('en-US', y ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }); }

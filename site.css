@@ -177,3 +177,12 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #a9c2ff !importan
 .gb-tab, .alx-t button, .wr-tabs button, .wr-open, .gb-more span, .gb-go, .gs-thin, .gs-pick button, .chip.on, .c3-go a, .mw-cta a,
 .mw-p, .hx-px span, .hx-chart, .sx-card, .wr-g, .tk-ex, details.ih-ex, .cal-next, .cal-sub-m, .cc-row, .wr-map { border-radius: 8px !important; }
 .tk > summary > * { margin-right: 10px !important; } .tk > summary > :not(:first-child):not(:last-child) { white-space: normal; } .tk > summary .thin, .tk > summary b, .tk > summary em { display: inline-block; white-space: nowrap; margin-bottom: 4px; }   /* labels were touching the text next to them */
+
+/* Dec 24 (James): one color per site, everywhere (classes set by sites.js) */
+:root { --s-alpha:#ffb347; --s-poly:#7d9bff; --s-kalshi:#3ddc84; }
+.vc-alpha { --vc:var(--s-alpha); } .vc-poly { --vc:var(--s-poly); } .vc-kalshi { --vc:var(--s-kalshi); }
+.vc { color:var(--vc) !important; } .px.vc, .cal-odds.vc { color:inherit !important; }
+.px.vc:not(.none):not(.off) > span:first-of-type, .px.vc:not(.off) > b, .mv-o.vc, .mv-site.vc, .mv-site.vc strong, .cal-odds.vc > b { color:var(--vc) !important; }
+.px.vc { border-color:var(--line) !important; background:transparent !important; } .px.vc.lo { border-color:var(--vc) !important; }
+.px .ch.up, .px .ch.dn, .gb-p .gb-ch.up, .gb-p .gb-ch.dn { color:#a9bccf !important; }
+button.vc.on, button.vc[aria-pressed="true"] { color:#071522 !important; background:var(--vc) !important; border-color:var(--vc) !important; }

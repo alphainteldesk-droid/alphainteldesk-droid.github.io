@@ -207,7 +207,7 @@
     .introband.top .stat span { font-size:.8125rem; }
     .ib-sites .site { padding:5px 10px; font-size:.9rem; }
   }
-  .s-poly { color:#5b8cff; } .s-kal { color:#2fe0a0; } .s-alpha { color:var(--alpha,#ffb347); }
+  .s-poly { color:#7d9bff; } .s-kal { color:#3ddc84; } .s-alpha { color:var(--alpha,#ffb347); }
   /* Stats strip */
   /* Intro band: slim "what is this" strip between the live desk and the calendar */
   .introband { max-width:1400px; margin:0 auto; padding:22px 20px 6px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 32px; }
@@ -957,8 +957,10 @@
     .gb-tabs { flex-wrap:wrap; } .gb-tabs .gb-tab { font-size:13px; padding:5px 7px; }
   }
   @media (max-width:385px) { .gb-m .gb-gr { white-space:normal; letter-spacing:0; padding:3px 4px; } #gapbox:not(.mv):not(.tr) .gb-cols, #gapbox:not(.mv):not(.tr) .gb-r { gap:3px; } }
-  .gb-tab.on, .alx-t button.on { color:#071522 !important; background:#4274f5 !important; border-color:#4274f5 !important; text-shadow:none !important; } .gb-tab.on .ldot { background:#071522; box-shadow:none; }
-  .gb-cols .sp, .gb-p.sp:not(.na) { color:#8fa8ff; } .gb-cols .sk, .gb-p.sk:not(.na) { color:#3ddc84; }   /* Dec 23 (James): each site's numbers in its own color in "Also on Alpha Arcade" */
+  .gb-tab.on, .alx-t button.on:not(.vc) { color:#071522 !important; background:#4274f5 !important; border-color:#4274f5 !important; text-shadow:none !important; } .gb-tab.on .ldot { background:#071522; box-shadow:none; }
+  .sc-alpha .alx-r span { color:var(--s-alpha); } .sc-polymarket .alx-r span { color:var(--s-poly); } .sc-kalshi .alx-r span { color:var(--s-kalshi); }
+  .gb-p.buy { border:1px solid currentColor; border-radius:4px; }
+  .gb-cols .sp, .gb-p.sp:not(.na) { color:#7d9bff; } .gb-cols .sk, .gb-p.sk:not(.na) { color:#3ddc84; }   /* Dec 23 (James): each site's numbers in its own color in "Also on Alpha Arcade" */
   @media (min-width:761px) {   /* Dec 23 (James): no tiny text: the gap board uses the site's 13px small size */
     .gb-gr, .gb-more .gb-tki, .gb-3, .gb-p.na small { font-size:max(12px,.8cqw); } .gb-cols, .gb-f, .gb-why, .gb-d, .gb-ch, .gb-go { font-size:max(13px,.86cqw); }
     .gb-m i, .gb-more, .gb-more span, .gb-tabs .gb-tab, .gb-empty, .gb-s { font-size:max(13px,.9cqw); } .gb-p.na small { text-transform:none; letter-spacing:0; } .gb-gr { letter-spacing:.02em; }
@@ -1140,7 +1142,7 @@
   /* Dec 23 (James): shorter front page. Full detail stays on each page */
   .mwrow .mw-hook { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; } .mwrow .mw-t { font-size:1.15rem; line-height:1.3; }
   #guides { padding:16px 0; } #guides h2 { margin:0; font-size:1rem; line-height:1.7; } #guides h2 a { font-weight:600; } #guides h2 i { font-style:normal; color:var(--muted); }
-  .hub-r .st.alpha { color:var(--alpha); } .hub-r .st.polymarket { color:#8fa8ff; } .hub-r .st.kalshi { color:#3ddc84; }
+  .hub-r .st.alpha { color:var(--alpha); } .hub-r .st.polymarket { color:#7d9bff; } .hub-r .st.kalshi { color:#3ddc84; }
   .mwrow .mw-px .off { display:none; } .mwrow .mw-px .mw-row { display:flex; gap:8px; align-items:baseline; margin:2px 0; }
   .mwrow .mw-dates li.done { display:none; } .alx-r:nth-child(n+4) { display:none; } .mwrow .dos-prev a small { display:none; }
   @media (max-width:760px) {   /* Dec 23: bigger text without clipped tags or overlapping labels on phones */
@@ -1168,7 +1170,7 @@
   @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; }
     .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=15">
+<link rel="stylesheet" href="/intel-hub.css?v=16">
 <style>   /* Dec 22 (James): homepage heat map gets the space the three signal cards used; the signals are on /intel-hub.html and behind each dot */
   #wr-top:has(.wr-r) { display:none; }
   @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } #warroom .wr-nm { display:none; }
@@ -1183,8 +1185,9 @@
 <meta property="og:site_name" content="Alpha Intel Desk">
 <link rel="stylesheet" href="/nav.css?v=7">
 <script src="/nav.js" defer></script>
-<script src="/gapchart.js?v=3" defer></script>
-<link rel="stylesheet" href="/site.css?v=13">
+<script src="/gapchart.js?v=4" defer></script>
+<link rel="stylesheet" href="/site.css?v=14">
+<script src="/sites.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1234,7 +1237,7 @@
 </section>
 <script>   /* Nov 21: live proof card from gaps.json + track record line */
 (function () {
-  var N = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' }, C = { polymarket: '#8fa8ff', kalshi: '#3ddc84', alpha: '#ffb347' };
+  var N = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' }, C = { polymarket: '#7d9bff', kalshi: '#3ddc84', alpha: '#ffb347' };
   var e = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   function gkey(g) { var t = g.title + '|' + g.outcome, h = 5381; for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }
   fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
@@ -1548,7 +1551,7 @@
 (function () {
   var e = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var S = ['alpha', 'polymarket', 'kalshi'], N = { alpha: 'ALPHA ARCADE', polymarket: 'POLYMARKET', kalshi: 'KALSHI' },
-      C = { alpha: '#ffb347', polymarket: '#8fa8ff', kalshi: '#3ddc84' }, L = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' };
+      C = { alpha: '#ffb347', polymarket: '#7d9bff', kalshi: '#3ddc84' }, L = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' };
   fetch('motw.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
     var c = d.current; if (!c) return;
     var p = c.confirmed || c.prices || {}, p0 = c.picked_prices || {}, st = c.story || {}, link = c.slug ? '/motw/' + c.slug + '.html' : '/market-of-the-week.html';
@@ -1590,7 +1593,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=20"></script>
+<script src="/intel-hub.js?v=21"></script>
 <script src="/alpha-pulse.js?v=8"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
@@ -1609,7 +1612,7 @@
     document.getElementById('alx-mo').innerHTML = mo ? '<div class="alx-mh">' + mn + ' SO FAR' + since + '</div><div class="alx-mc">' +   /* Dec 3 (James): this month, per site */
       (mo.title ? '<a href="' + E(mo.url) + '" target="_blank" rel="noopener"><small>MOST TRADED MARKET</small><b>' + cnt(mo.vol) + '</b><span>' + E(mo.title) + '</span></a>' : '') +
       '</div>' : '';
-    document.getElementById('alx-rows').innerHTML = rows.length ? rows.map(function (r) {
+    document.getElementById('alx-rows').className = 'sc-' + cur; document.getElementById('alx-rows').innerHTML = rows.length ? rows.map(function (r) {
       return '<a class="alx-r" href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + E(r.title) + '</b><span>' + (r.lead ? E(short(r.lead)) + ' ' : '') + Math.round(r.price) +
         '&cent;</span><em>' + (cur === 'kalshi' ? big(r.vol24) + ' contracts' : '$' + big(r.vol24)) + '</em></a>'; }).join('') : '<div class="alx-f">Loading&hellip;</div>';
   }
@@ -2038,7 +2041,7 @@
   var TABS = {
     gaps: { file: 'gaps.json', sub: 'AFTER FEES',
       cols: '<span>MARKET</span><span class="sp">POLY</span><span class="sk">KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
-      note: "✓ Rules confirmed: both sites' rules match · 2nd pending: first check passed, full read runs twice a day<br>Fees estimated · always check the rules before you trade",
+      note: "✓ Rules confirmed: both sites' rules match · 2nd pending: first check passed, full read runs twice a day<br>Boxed price = the cheaper side · fees estimated · always check the rules",
       go: ['/gap-scanner.html', 'OPEN GAP SCANNER &rarr;'],
       empty: 'No gaps pass our filters right now. Prices are lined up across Polymarket, Kalshi and Alpha Arcade. Checked every 20 minutes.' },
     movers: { file: 'movers.json', sub: '24H',
@@ -2067,8 +2070,8 @@
   }
   function gapRow(x) {
     var cell = function (site) {
-      var p = x.prices[site], cl = 'gb-p' + (site === 'alpha' ? ' a' : '') +
-        (site === x.low.site ? ' lo' : site === x.high.site ? ' hi' : '') + (p == null ? ' na' : '');
+      var p = x.prices[site], cl = 'gb-p' + ({ alpha: ' a', polymarket: ' sp', kalshi: ' sk' }[site] || '') +
+        (site === x.low.site ? ' buy' : '') + (p == null ? ' na' : '');   // Dec 24 (James): each site's price in its own color; the cheaper one is boxed
       var u = (x.urls || {})[site];
       var ch = (x.chg || {})[site], arrow = ch ? '<i class="gb-ch ' + (ch > 0 ? 'up' : 'dn') + '" title="' + (ch > 0 ? '+' : '') + ch +
         '¢ since the last update">' + (ch > 0 ? '▲' : '▼') + '</i>' : '';
