@@ -42,7 +42,7 @@
 </script>
 <style>
   :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#5b8cff; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+    --cyan:#3fdbe6; --amber:#4274f5; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.65; }
@@ -105,11 +105,11 @@
   .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0; counter-reset:s; }
   .step { position:relative; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--cyan);
     border-radius:12px; padding:14px 14px 12px; }
-  .step b { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#5b8cff;
+  .step b { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#4274f5;
     color:var(--navy); font-family:"Space Grotesk",system-ui,sans-serif; }
   .step h3 { margin:8px 0 4px; } .step p { margin:0 0 10px; color:var(--muted); font-size:.92rem; line-height:1.45; }
   .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--amber);
-    border:1px solid rgba(91,140,255,.45); border-radius:6px; padding:3px 7px; }
+    border:1px solid rgba(66,116,245,.45); border-radius:6px; padding:3px 7px; }
   .step:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:44%; color:var(--cyan); font-size:1.1rem; }
   .pay { width:100%; max-width:480px; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 4px; }
   @media (max-width:760px) {
@@ -120,9 +120,9 @@
 <meta property="og:url" content="https://alphainteldesk.com/what-are-prediction-markets.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=6">
+<link rel="stylesheet" href="/nav.css?v=7">
 <script src="/nav.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 <style>/* Dec 6 (James): one site border */ .cta { border:2px solid var(--amber) !important; }</style>
 </head>
 <body>
@@ -177,7 +177,7 @@
   <svg class="pay" viewBox="0 0 420 252" role="img" aria-label="Payout example: you pay $3; you get $10 back if the answer is Yes, $0 if No">
     <g font-family="Space Grotesk, sans-serif">
       <text x="16" y="28" fill="#8fa3b8" font-size="15">You pay</text>
-      <rect x="16" y="38" width="78" height="26" rx="5" fill="#5b8cff"/>
+      <rect x="16" y="38" width="78" height="26" rx="5" fill="#4274f5"/>
       <text x="104" y="57" fill="#e8eef5" font-size="17" font-weight="700">$3.00</text>
       <text x="16" y="110" fill="#8fa3b8" font-size="15">If the answer is <tspan fill="#3ee88a" font-weight="700">Yes</tspan></text>
       <rect x="16" y="120" width="260" height="26" rx="5" fill="#3ee88a"/>

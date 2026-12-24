@@ -2,7 +2,7 @@
 (function () {   /* Nov 24 (James): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff3b3b', ELEVATED: '#b18cff', ACTIVE: '#5b8cff', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
+  var COL = { HOT: '#ff3b3b', ELEVATED: '#b18cff', ACTIVE: '#4274f5', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
@@ -199,7 +199,7 @@
     document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     var cal = (w.hotspots || []).some(function (h) { return (h.calibrating || []).length; }),
         bd = Math.min.apply(null, (w.hotspots || []).map(function (h) { return h.baseline_days == null ? 99 : h.baseline_days; }).concat([99]));   // Nov 27 (James)
-    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#5b8cff">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
+    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#4274f5">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
       'ELEVATED needs 2 signals well above normal, HOT needs 3. ' +
       'Click a dot for its evidence and markets. White dots = new places where 2+ signals agree.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
   }
@@ -275,12 +275,12 @@
       var v = all.map(function (p) { return p[1]; }), lo2 = Math.floor(Math.min.apply(null, v) * 4) / 4, hi2 = Math.ceil(Math.max.apply(null, v) * 4) / 4;
       var CW = innerWidth <= 760 ? 380 : 640, CH = 200, cL = 52, cR = 10, cT = 10, cB = 24, X2 = function (d) { return cL + (T(d) - x0) / Math.max(1, x1 - x0) * (CW - cL - cR); }, Y2 = function (p) { return cT + (hi2 - p) / (hi2 - lo2) * (CH - cT - cB); };
       var ln = function (pts, col, w, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.map(function (p) { return X2(p[0]).toFixed(1) + ',' + Y2(p[1]).toFixed(1); }).join(' ') + '"/>'; };
-      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#5b8cff"></i>Pump price, US average (EIA, weekly)</span>' +
+      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#4274f5"></i>Pump price, US average (EIA, weekly)</span>' +
         (ahw.length ? '<span><i style="background:#ff8a8a"></i>AAA (daily)</span>' : '') + '<span><i style="background:#3fdbe6"></i>Gasoline futures (wholesale)</span></div>' +
         '<svg class="gp-ch" viewBox="0 0 ' + CW + ' ' + CH + '" role="img" aria-label="Pump prices and gasoline futures, last 3 months">';
       for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
       [0, 0.5, 1].forEach(function (f) { var dd = new Date(x0 + f * (x1 - x0)); chart += '<text x="' + (cL + f * (CW - cL - cR)).toFixed(1) + '" y="' + (CH - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '">' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</text>'; });
-      chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#5b8cff', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
+      chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#4274f5', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
         '<p class="gx-n">Pump prices follow futures, usually 1&ndash;2 weeks later.</p>';
     }
     document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
@@ -383,7 +383,7 @@
     var el = document.getElementById('wr-bond'); if (!el) return; var b = BD, n = (b && b.now) || {}, h = [], hr = (b && b.hist) || {};
     if (hr.start && hr.v) { var cy = +hr.start.slice(0, 4), cm = +hr.start.slice(5); hr.v.forEach(function (x) { if (x != null) h.push([cy + '-' + (cm < 10 ? '0' : '') + cm, x]); cm++; if (cm > 12) { cm = 1; cy++; } }); }
     if (!b || n.y10 == null) { el.innerHTML = '<div class="wr-li"><small>Bond readings arrive with the next update (within 20 minutes).</small></div>'; return; }
-    var ZC = { CALM: '#3ee88a', WATCH: '#5b8cff', STRESS: '#ff6b6b' }, zc = ZC[b.zone] || '#3fdbe6', LC = ['#3ee88a', '#5b8cff', '#ff6b6b'];
+    var ZC = { CALM: '#3ee88a', WATCH: '#4274f5', STRESS: '#ff6b6b' }, zc = ZC[b.zone] || '#3fdbe6', LC = ['#3ee88a', '#4274f5', '#ff6b6b'];
     var head = '<div class="bd-z" style="border-color:' + zc + '"><small>BOND MARKET MOOD</small><b style="color:' + zc + '">' + b.zone + '</b>' +
       '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' ' + E(n.chg30_note || 'in 30 days') : '') + '</span></div>' +
       '<div class="bd-w">' + (b.why || []).map(function (w) { return '<div><i style="background:' + LC[w.lv] + '"></i>' + E(w.t.charAt(0).toUpperCase() + w.t.slice(1)) + '</div>'; }).join('') + '</div>';

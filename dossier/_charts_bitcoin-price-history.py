@@ -8,7 +8,7 @@ Series is kept next to this script as _data_bitcoin-price-history.json.
 """
 import json, math, sys, os, datetime as D
 
-C = {"line": "#3fdbe6", "hot": "#5b8cff", "red": "#ff6b6b", "green": "#4ade80", "muted": "#95a8bc", "text": "#e8eef5"}
+C = {"line": "#3fdbe6", "hot": "#4274f5", "red": "#ff6b6b", "green": "#4ade80", "muted": "#95a8bc", "text": "#e8eef5"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 SER = json.load(open(os.path.join(HERE, "_data_bitcoin-price-history.json")))
 

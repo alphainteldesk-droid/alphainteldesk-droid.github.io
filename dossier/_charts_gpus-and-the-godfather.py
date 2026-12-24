@@ -28,8 +28,8 @@ def chart():
         o.append('<rect x="%d" y="%d" width="%.1f" height="%d" rx="3" fill="#3fdbe6" opacity=".85"/>' % (L, y, X(poly) - L, bh))
         o.append('<text x="%.1f" y="%.1f" class="lab" style="fill:#e8eef5">$%.2f</text>' % (X(poly) + 8, y + 22, poly))
         if alpha is not None:
-            o.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="#5b8cff" stroke-width="3"/>' % (X(alpha), X(alpha), y - 6, y + bh + 6))
-            o.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle" style="fill:#5b8cff">Alpha $%.2f</text>' % (X(alpha), y - 10, alpha))
+            o.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="#4274f5" stroke-width="3"/>' % (X(alpha), X(alpha), y - 6, y + bh + 6))
+            o.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle" style="fill:#4274f5">Alpha $%.2f</text>' % (X(alpha), y - 10, alpha))
     o.append('</svg>')
     return "".join(o)
 

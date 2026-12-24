@@ -13,14 +13,14 @@
 .dos-tl { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
 .dos-tl li { position: relative; padding: 0 0 14px 22px; }
 .dos-tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--panel); border: 2px solid var(--cyan); }
-.dos-tl li.next::before { border-color: var(--amber); background: rgba(91, 140, 255, .25); }
+.dos-tl li.next::before { border-color: var(--amber); background: rgba(66, 116, 245, .25); }
 .dos-tl span { display: block; font-size: .8125rem; font-weight: 700; color: var(--cyan); letter-spacing: .03em; }
 .dos-tl li.next span { color: var(--amber); }
 .dos-tl p { margin: 2px 0 0; }
 .dos-tbl { width: 100%; border-collapse: collapse; }
 .dos-tbl th, .dos-tbl td { padding: 9px 14px; border-bottom: 1px solid var(--line); text-align: right; }
 .dos-tbl th:first-child, .dos-tbl td:first-child { text-align: left; }
-.dos-tbl tr.hl td { background: rgba(91, 140, 255, .1); color: #b9ccff; font-weight: 700; }
+.dos-tbl tr.hl td { background: rgba(66, 116, 245, .1); color: #b9ccff; font-weight: 700; }
 .dos-fig { margin: 14px 0; }
 .dos-fig figcaption { color: var(--muted); font-size: .82rem; margin-top: 6px; }
 .chart { width: 100%; height: auto; display: block; }
@@ -38,7 +38,7 @@
 .dos-case.out li::marker { color: #ff8a8a; }
 .dos-case.in li::marker { color: #3ee88a; }
 .dos-take-h { color: var(--amber); }
-.dos-take { border: 1px solid rgba(91, 140, 255, .55) !important; background: linear-gradient(180deg, rgba(91, 140, 255, .07), var(--panel)) !important; }
+.dos-take { border: 1px solid rgba(66, 116, 245, .55) !important; background: linear-gradient(180deg, rgba(66, 116, 245, .07), var(--panel)) !important; }
 .dos-take p { font-size: 1.04rem; line-height: 1.65; }
 .dos-op { display: inline-block; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; color: #111; background: var(--amber); border-radius: 4px; padding: 2px 8px; }
 .dos-call { border: 2px solid var(--cyan) !important; }

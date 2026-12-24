@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#5b8cff; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+    --cyan:#3fdbe6; --amber:#4274f5; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.65; }
@@ -95,7 +95,7 @@
     color:var(--navy); font-family:"Space Grotesk",system-ui,sans-serif; }
   .step h3 { margin:8px 0 4px; } .step p { margin:0 0 10px; color:var(--muted); font-size:.92rem; line-height:1.45; }
   .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--amber);
-    border:1px solid rgba(91,140,255,.45); border-radius:6px; padding:3px 7px; }
+    border:1px solid rgba(66,116,245,.45); border-radius:6px; padding:3px 7px; }
   .step:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:44%; color:var(--cyan); font-size:1.1rem; }
   .pay { width:100%; max-width:480px; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 4px; }
   @media (max-width:760px) {
@@ -109,10 +109,10 @@
   .gl .kind { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:var(--amber); }
 </style>
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=6">
+<link rel="stylesheet" href="/nav.css?v=7">
 <script src="/nav.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=12">
-<link rel="stylesheet" href="/dossier.css?v=3">
+<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/dossier.css?v=4">
 </head>
 <body>
 
@@ -162,7 +162,7 @@
 
   <h2>What an hour costs</h2>
   <p>Most AI companies rent these chips by the hour instead of buying them, and that hourly rate is the cleanest price signal in tech. You can bet on it: Alpha Arcade, Kalshi and Polymarket all list markets on each chip's average monthly rental price, settled on the Ornn compute price index. Here is what the odds say an hour will cost in December:</p>
-  <figure class="dos-fig card"><svg viewBox="0 0 760 250" class="chart" role="img" aria-label="Expected December 2026 average rental price per GPU-hour: H100 about $3.08, H200 about $6.62, B200 about $9.44 (Polymarket) and $9.38 (Alpha Arcade)"><line x1="190.0" x2="190.0" y1="24" y2="220" class="g"/><text x="190.0" y="238" text-anchor="middle" class="ax">$0</text><line x1="281.4" x2="281.4" y1="24" y2="220" class="g"/><text x="281.4" y="238" text-anchor="middle" class="ax">$2</text><line x1="372.9" x2="372.9" y1="24" y2="220" class="g"/><text x="372.9" y="238" text-anchor="middle" class="ax">$4</text><line x1="464.3" x2="464.3" y1="24" y2="220" class="g"/><text x="464.3" y="238" text-anchor="middle" class="ax">$6</text><line x1="555.7" x2="555.7" y1="24" y2="220" class="g"/><text x="555.7" y="238" text-anchor="middle" class="ax">$8</text><line x1="647.1" x2="647.1" y1="24" y2="220" class="g"/><text x="647.1" y="238" text-anchor="middle" class="ax">$10</text><text x="176" y="45.0" class="lab" style="fill:#e8eef5" text-anchor="end">H100</text><text x="176" y="61.0" class="ax" text-anchor="end">Hopper, 2022 · 80 GB</text><rect x="190" y="30" width="140.8" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="338.8" y="52.0" class="lab" style="fill:#e8eef5">$3.08</text><text x="176" y="109.0" class="lab" style="fill:#e8eef5" text-anchor="end">H200</text><text x="176" y="125.0" class="ax" text-anchor="end">Hopper, 2024 · 141 GB</text><rect x="190" y="94" width="302.6" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="500.6" y="116.0" class="lab" style="fill:#e8eef5">$6.62</text><text x="176" y="173.0" class="lab" style="fill:#e8eef5" text-anchor="end">B200</text><text x="176" y="189.0" class="ax" text-anchor="end">Blackwell, 2024 · 192 GB</text><rect x="190" y="158" width="431.5" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="629.5" y="180.0" class="lab" style="fill:#e8eef5">$9.44</text><line x1="618.8" x2="618.8" y1="152" y2="198" stroke="#5b8cff" stroke-width="3"/><text x="618.8" y="148" class="ax" text-anchor="middle" style="fill:#5b8cff">Alpha $9.38</text></svg><figcaption>Expected average rental price per GPU-hour for December 2026, read from where each market's "Above $X" odds cross 50% (Polymarket bars; Alpha Arcade's B200 market in amber). Read Nov 28, 2026. Live version: the <a href="/#gpu-prices">GPU PRICES</a> tab in our Intel Hub.</figcaption></figure>
+  <figure class="dos-fig card"><svg viewBox="0 0 760 250" class="chart" role="img" aria-label="Expected December 2026 average rental price per GPU-hour: H100 about $3.08, H200 about $6.62, B200 about $9.44 (Polymarket) and $9.38 (Alpha Arcade)"><line x1="190.0" x2="190.0" y1="24" y2="220" class="g"/><text x="190.0" y="238" text-anchor="middle" class="ax">$0</text><line x1="281.4" x2="281.4" y1="24" y2="220" class="g"/><text x="281.4" y="238" text-anchor="middle" class="ax">$2</text><line x1="372.9" x2="372.9" y1="24" y2="220" class="g"/><text x="372.9" y="238" text-anchor="middle" class="ax">$4</text><line x1="464.3" x2="464.3" y1="24" y2="220" class="g"/><text x="464.3" y="238" text-anchor="middle" class="ax">$6</text><line x1="555.7" x2="555.7" y1="24" y2="220" class="g"/><text x="555.7" y="238" text-anchor="middle" class="ax">$8</text><line x1="647.1" x2="647.1" y1="24" y2="220" class="g"/><text x="647.1" y="238" text-anchor="middle" class="ax">$10</text><text x="176" y="45.0" class="lab" style="fill:#e8eef5" text-anchor="end">H100</text><text x="176" y="61.0" class="ax" text-anchor="end">Hopper, 2022 · 80 GB</text><rect x="190" y="30" width="140.8" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="338.8" y="52.0" class="lab" style="fill:#e8eef5">$3.08</text><text x="176" y="109.0" class="lab" style="fill:#e8eef5" text-anchor="end">H200</text><text x="176" y="125.0" class="ax" text-anchor="end">Hopper, 2024 · 141 GB</text><rect x="190" y="94" width="302.6" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="500.6" y="116.0" class="lab" style="fill:#e8eef5">$6.62</text><text x="176" y="173.0" class="lab" style="fill:#e8eef5" text-anchor="end">B200</text><text x="176" y="189.0" class="ax" text-anchor="end">Blackwell, 2024 · 192 GB</text><rect x="190" y="158" width="431.5" height="34" rx="3" fill="#3fdbe6" opacity=".85"/><text x="629.5" y="180.0" class="lab" style="fill:#e8eef5">$9.44</text><line x1="618.8" x2="618.8" y1="152" y2="198" stroke="#4274f5" stroke-width="3"/><text x="618.8" y="148" class="ax" text-anchor="middle" style="fill:#4274f5">Alpha $9.38</text></svg><figcaption>Expected average rental price per GPU-hour for December 2026, read from where each market's "Above $X" odds cross 50% (Polymarket bars; Alpha Arcade's B200 market in amber). Read Nov 28, 2026. Live version: the <a href="/#gpu-prices">GPU PRICES</a> tab in our Intel Hub.</figcaption></figure>
   <p>An hour on a B200 is expected to cost about three times an hour on an H100, because one B200 can do the work of two or more H100s. That is the pattern to remember: each generation does more work per hour, so the price of the work keeps falling, and sooner or later the price of the hour follows.</p>
 
   <h2>The scandal that proved the point</h2>
