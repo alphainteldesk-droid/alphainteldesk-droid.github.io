@@ -64,8 +64,8 @@ def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png", st
             '<meta property="og:image" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:type" content="%s">\n'
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@alphainteldesk">\n'
             % (html.escape(seo_title(stitle or title)), html.escape(sdesc or fit(desc)), url, html.escape(title), html.escape(desc), img, url, og_type))
-    tail = head_tail.replace('href="/site.css?v=11', 'href="/site.css?v=11')
-    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=2">\n</head>\n<body>\n\n'
+    tail = head_tail.replace('href="/site.css?v=12', 'href="/site.css?v=12')
+    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=3">\n</head>\n<body>\n\n'
             + header.replace('src="logo.svg"', 'src="/logo.svg"') + '\n\n<main class="wrap">\n' + body + '\n' + FOLLOW + COMMENTS + '</main>\n' + COMMENTS_JS + '\n' + footer)
 
 

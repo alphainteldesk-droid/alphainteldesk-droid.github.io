@@ -277,10 +277,10 @@
   .mk a { color: var(--text); font-weight: 500; }
   /* Upcoming expirations: alarm beacons beside the heading (Nov 14) */
   .exp-h { display:flex; align-items:center; gap:14px; }
-  .beacon { flex:none; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #dbe6ff, var(--amber) 55%, #1f3a80);
-    box-shadow:0 0 0 0 rgba(255,176,32,.7); animation:beacon 1.6s ease-out infinite; }
+  .beacon { flex:none; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffc9c9, #ff5a5a 55%, #7a0000);
+    box-shadow:0 0 0 0 rgba(255,90,90,.7); animation:beacon 1.6s ease-out infinite; }
   .beacon.b2 { animation-delay:.8s; }
-  @keyframes beacon { 0% { opacity:1; box-shadow:0 0 6px 2px rgba(255,176,32,.9), 0 0 0 0 rgba(255,176,32,.6); } 55% { opacity:.35; box-shadow:0 0 2px 0 rgba(255,176,32,.2), 0 0 0 14px rgba(255,176,32,0); } 100% { opacity:1; box-shadow:0 0 6px 2px rgba(255,176,32,.9), 0 0 0 0 rgba(255,176,32,0); } }
+  @keyframes beacon { 0% { opacity:1; box-shadow:0 0 6px 2px rgba(255,90,90,.9), 0 0 0 0 rgba(255,90,90,.6); } 55% { opacity:.35; box-shadow:0 0 2px 0 rgba(255,90,90,.2), 0 0 0 14px rgba(255,90,90,0); } 100% { opacity:1; box-shadow:0 0 6px 2px rgba(255,90,90,.9), 0 0 0 0 rgba(255,90,90,0); } }
   .urgent .beacon { background:radial-gradient(circle at 35% 30%, #ffc9c9, #ff3b3b 55%, #7a0000); animation:beaconR .8s ease-out infinite; }
   .urgent .beacon.b2 { animation-delay:.4s; }
   @keyframes beaconR { 0% { opacity:1; box-shadow:0 0 8px 3px rgba(255,59,59,.95), 0 0 0 0 rgba(255,59,59,.7); } 55% { opacity:.3; box-shadow:0 0 2px 0 rgba(255,59,59,.2), 0 0 0 16px rgba(255,59,59,0); } 100% { opacity:1; box-shadow:0 0 8px 3px rgba(255,59,59,.95), 0 0 0 0 rgba(255,59,59,0); } }
@@ -1138,8 +1138,10 @@
   /* Dec 23 (James): shorter front page. Full detail stays on each page */
   .mwrow .mw-hook { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; } .mwrow .mw-t { font-size:1.15rem; line-height:1.3; }
   #guides { padding:16px 0; } #guides h2 { margin:0; font-size:1rem; line-height:1.7; } #guides h2 a { font-weight:600; } #guides h2 i { font-style:normal; color:var(--muted); }
+  .hub-r .st.alpha { color:var(--alpha); } .hub-r .st.polymarket { color:#8fa8ff; } .hub-r .st.kalshi { color:#3ddc84; }
   .mwrow .mw-px .off { display:none; } .mwrow .mw-px .mw-row { display:flex; gap:8px; align-items:baseline; margin:2px 0; }
-  .mwrow .mw-dates li.done { display:none; } .alx-r:nth-child(n+4) { display:none; } .mwrow .dos-prev a small { display:none; } .dos-prev a:nth-of-type(n+5) { display:none; }
+  .mwrow .mw-dates li.done { display:none; } .alx-r:nth-child(n+4) { display:none; } .mwrow .dos-prev a small { display:none; }
+  @media (max-width:640px) { .mwrow .dos-prev a:nth-of-type(n+3), .mwrow .mw-g .mw-p:nth-child(2) { display:none; } #gb-rows .gb-side ~ .gb-side { display:none; } #gapbox:not(.mv):not(.tr) .gb-r:nth-child(n+4):not(.gb-side) { display:none; } }
   .mwrow .mw-px { grid-template-columns:repeat(2,minmax(0,1fr)); } .mwrow .mw-px .off { grid-column:1 / -1; }
   .mwrow .mw-g { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .mwrow .mw-g > .mw-p:last-child { grid-column:1 / -1; }
   .dos .cal-h h2 { color:var(--cyan); } .dos-p { margin-bottom:12px; }
@@ -1152,7 +1154,7 @@
   @media (max-width: 900px) { .mwrow { grid-template-columns:1fr; } .mwrow .mw-g { grid-template-columns:1fr; }
     .dos-prev { flex:none; overflow:visible; } .dos-prev a:nth-of-type(n+5) { display:none; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=12">
+<link rel="stylesheet" href="/intel-hub.css?v=13">
 <style>   /* Dec 22 (James): homepage heat map gets the space the three signal cards used; the signals are on /intel-hub.html and behind each dot */
   #wr-top:has(.wr-r) { display:none; }
   @media (max-width:760px) { #warroom .wr-map { height:205px; } #warroom .wr-lab { font-size:22px; } #warroom .wr-nm { display:none; }
@@ -1165,10 +1167,10 @@
 <meta property="og:url" content="https://alphainteldesk.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=5">
+<link rel="stylesheet" href="/nav.css?v=6">
 <script src="/nav.js" defer></script>
-<script src="/gapchart.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=11">
+<script src="/gapchart.js?v=2" defer></script>
+<link rel="stylesheet" href="/site.css?v=12">
 </head>
 <body>
 
@@ -1574,8 +1576,8 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=18"></script>
-<script src="/alpha-pulse.js?v=6"></script>
+<script src="/intel-hub.js?v=19"></script>
+<script src="/alpha-pulse.js?v=7"></script>
 <script>
 (function () {   /* Nov 24 (James): most traded today, no sports: 10 each on Alpha Arcade (alpha_live.json), Polymarket and Kalshi (most_traded.json) */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
@@ -1735,7 +1737,7 @@
     function expRow(x) {   // Nov 15 (James): just the side, the price now, the return if right, and the close date
       var cd = new Date(x.close), y = cd.getFullYear() !== new Date().getFullYear();
       return '<a class="hub-r" href="/expiry-returns.html#c=' + ckey(x) + '" title="Open on the Danger Zone page. Return after a ' + x.fee.toFixed(2) + '¢ fee, if it resolves this way">' +
-        '<span class="hub-m"><b>' + esc(x.title) + '</b><i><span class="st' + (x.site === 'alpha' ? ' a' : '') + '">' + SH[x.site] + '</span>' +
+        '<span class="hub-m"><b>' + esc(x.title) + '</b><i><span class="st' + ' ' + x.site + '">' + SH[x.site] + '</span>' +
         (x.outcome && x.outcome.toLowerCase() !== 'yes' && x.outcome !== x.title ? ' · ' + esc(x.outcome) : '') + '</i></span>' +
         '<span class="sd ' + (x.side === 'Yes' ? 'y' : 'n') + '">' + x.side.toUpperCase() + '</span>' +
         '<span>' + x.ask.toFixed(1) + '¢' + (x.est ? '*' : '') + '</span><span class="g">+' + x.ret.toFixed(1) + '%</span>' + dzg(x) +

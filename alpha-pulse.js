@@ -17,7 +17,7 @@
     mx += pad; if (kind === 'line') mn = Math.max(0, mn - pad);
     var X = function (i) { return 6 + (i + (kind === 'line' ? 0 : 0.5)) * (W - 12) / (kind === 'line' ? pts.length - 1 : pts.length); }, Y = function (x) { return 8 + (mx - x) / (mx - mn) * (H - 32); }, w = (W - 12) / pts.length * 0.7;
     return '<svg class="gp-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '">' + (kind === 'line' ? '<polyline fill="none" stroke="#3fdbe6" stroke-width="2.2" points="' + pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>' :
-      pts.map(function (p, i) { return '<rect x="' + (X(i) - w / 2).toFixed(1) + '" y="' + Y(p[1]).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - 24 - Y(p[1])).toFixed(1) + '" fill="' + (i === pts.length - 1 ? '#5b8cff' : '#3fdbe6') + '"/>'; }).join('')) +
+      pts.map(function (p, i) { return '<rect x="' + (X(i) - w / 2).toFixed(1) + '" y="' + Y(p[1]).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - 24 - Y(p[1])).toFixed(1) + '" fill="' + '#ffb347' + '"/>'; }).join('')) +
       (f ? '<text class="gp-v" x="8" y="' + (Y(v[0]) + (v[0] >= v[v.length - 1] ? 18 : -8)).toFixed(1) + '">' + f(v[0]) + '</text><text class="gp-v" x="' + (W - 8) + '" y="' + (Y(v[v.length - 1]) - 8).toFixed(1) + '" text-anchor="end">' + f(v[v.length - 1]) + '</text>' : '') +
       '<text x="6" y="' + (H - 6) + '">' + pts[0][0] + '</text><text x="' + (W - 6) + '" y="' + (H - 6) + '" text-anchor="end">' + pts[pts.length - 1][0] + '</text></svg>';
   }
