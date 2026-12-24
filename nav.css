@@ -1,21 +1,21 @@
 /* Nov 21, 2026 (James): shared top-menu extras on every page: Tools dropdown + Telegram button */
 nav { align-items:center; }
 nav .nt { position:relative; }
-nav .nt > summary { list-style:none; cursor:pointer; color:var(--muted, #8fa3b8); }
+nav .nt > summary { list-style:none; cursor:pointer; color:var(--muted, #a3acba); }
 nav .nt > summary::-webkit-details-marker { display:none; }
 nav .nt > summary::after { content:" ▾"; font-size:.8em; }
-nav .nt[open] > summary, nav .nt > summary:hover, nav .nt.on > summary { color:var(--text, #e8eef5); }
+nav .nt[open] > summary, nav .nt > summary:hover, nav .nt.on > summary { color:var(--text, #e7eaf0); }
 nav .nt-m { position:absolute; top:calc(100% + 10px); left:-12px; z-index:50; min-width:230px; padding:6px;
-  background:#0b1420; border:1px solid rgba(63,219,230,.4); border-radius:8px; box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 14px rgba(63,219,230,.12); }
-nav .nt-m a { display:block; padding:8px 10px; border-radius:5px; color:var(--text, #e8eef5) !important; white-space:nowrap; text-decoration:none !important; }
-nav .nt-m a small { display:block; color:var(--muted, #8fa3b8); font-size:.8125rem; }
-nav .nt-m a:hover { background:rgba(63,219,230,.1); }
+  background:#0f1217; border:1px solid rgba(163,172,186,.4); border-radius:8px; box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 14px rgba(163,172,186,.12); }
+nav .nt-m a { display:block; padding:8px 10px; border-radius:5px; color:var(--text, #e7eaf0) !important; white-space:nowrap; text-decoration:none !important; }
+nav .nt-m a small { display:block; color:var(--muted, #a3acba); font-size:.8125rem; }
+nav .nt-m a:hover { background:rgba(163,172,186,.1); }
 /* Dec 12, 2026 (James): Telegram button replaced by X Follow + YouTube Subscribe buttons */
-nav a.nav-so { display:inline-flex; align-items:center; gap:6px; color:#3fdbe6 !important; border:1px solid rgba(63,219,230,.5); border-radius:8px; padding:4px 10px; background:rgba(63,219,230,.06); white-space:nowrap; }
-nav a.nav-so:hover { background:rgba(63,219,230,.14); text-decoration:none; }
+nav a.nav-so { display:inline-flex; align-items:center; gap:6px; color:#c5ccd8 !important; border:1px solid rgba(163,172,186,.5); border-radius:8px; padding:4px 10px; background:rgba(163,172,186,.06); white-space:nowrap; }
+nav a.nav-so:hover { background:rgba(163,172,186,.14); text-decoration:none; }
 nav a.nav-so svg { width:14px; height:14px; flex:none; }
-nav a.nav-yt { color:#ff6b6b !important; border-color:rgba(255,80,80,.55); background:rgba(255,60,60,.07); }
-nav a.nav-yt:hover { background:rgba(255,60,60,.16); }
+nav a.nav-yt { color:#f0616d !important; border-color:rgba(240,97,109,.55); background:rgba(240,97,109,.07); }
+nav a.nav-yt:hover { background:rgba(240,97,109,.16); }
 @media (max-width:640px) {
   nav a.nav-home { display:none; }               /* the logo already goes home */
   nav a.nav-so { font-size:0; gap:0; padding:6px 9px; }   /* phones: icon-only X / YouTube buttons */

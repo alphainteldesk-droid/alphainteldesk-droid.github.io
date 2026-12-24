@@ -2,14 +2,14 @@
    Loaded last on every page, so it settles the shared basics; each page keeps its own layout.
    1 font (Space Grotesk, the top menu's font) · 1 size scale · 1 panel/border look · 1 button family · 1 link colour. */
 :root {
-  --line: #2b4560;                 /* section and box borders: clearer than the old #1f3044 */
-  --panel: #111d2c;
-  --cyan: #3fdbe6;
-  --amber:#4274f5; --alpha:#ffb347;
-  --muted: #95a8bc;
+  --line: #2b323e;                 /* section and box borders: clearer than the old #2b323e */
+  --panel: #171b22;
+  --cyan: #c5ccd8;
+  --amber:#2f66ee; --alpha:#c5ccd8;
+  --muted: #a3acba;
   --radius: 12px;
-  --btn-bd: rgba(63, 219, 230, .42);
-  --btn-bg: rgba(63, 219, 230, .06);
+  --btn-bd: rgba(163,172,186,.42);
+  --btn-bg: rgba(163,172,186,.06);
 }
 body { font-family: "Space Grotesk", system-ui, sans-serif; font-variant-numeric: tabular-nums; line-height: 1.55;
        -webkit-font-smoothing: antialiased; }
@@ -38,17 +38,17 @@ main section + section, main .card + .card { margin-top: 16px; }
 .phmore, button.more, a.more {
   font: 600 .8125rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important;
   text-transform: uppercase; border-radius: 8px !important; padding: 7px 12px !important;
-  border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important; color: #cdeff2 !important;
+  border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important; color: #e7eaf0 !important;
   cursor: pointer; transition: background .15s, border-color .15s, color .15s; box-shadow: none !important; }
 .chip:hover, .dz-sh:hover, .gp-sh:hover, .gb-sh:hover, .sh:hover, .x-more button:hover, .cal-f button:hover, .cal-sub summary:hover,
 .gb-more a:hover, .how-link:hover, .phmore:hover {
-  border-color: var(--cyan) !important; background: rgba(63, 219, 230, .14) !important; color: #fff !important; text-decoration: none !important; }
+  border-color: var(--cyan) !important; background: rgba(163,172,186,.14) !important; color: #fff !important; text-decoration: none !important; }
 .chip.on, .cal-f button.on {
   border-color: var(--c, var(--cyan)) !important; color: var(--c, var(--cyan)) !important;
-  background: color-mix(in srgb, var(--c, #3fdbe6) 16%, transparent) !important; }
+  background: color-mix(in srgb, var(--c, #c5ccd8) 16%, transparent) !important; }
 .dz-sh, .gp-sh, .sh { padding: 4px 10px !important; font-size: .8125rem !important; }
 nav a.nav-tg { border-radius: 8px; }
-.tk summary { display: block; border: 0 !important; background: none !important; padding: 9px 12px !important; color: #3ee88a !important; }
+.tk summary { display: block; border: 0 !important; background: none !important; padding: 9px 12px !important; color: #2fbf83 !important; }
 .tk summary span { text-transform: none; font-weight: 500; }
 
 /* ---- Q&A blocks: separated like rows, not floating text ---- */
@@ -67,18 +67,18 @@ footer { border-top: 1px solid var(--line); }
 /* ---- Danger Zone: "How it works" box, compact (James Nov 22) ---- */
 .howpay { max-width: 760px; padding: 10px 14px !important; margin: 12px 0 !important; font-size: .88rem !important;
   border-radius: var(--radius) !important; border: 1px solid var(--line) !important; border-left: 3px solid var(--amber) !important; background: var(--panel) !important; }
-.howpay b { font-size: .8125rem; letter-spacing: .06em; color: var(--amber); }
+.howpay b { font-size: .8125rem; letter-spacing: .06em; color:#7ea4ff; }
 .howpay p { margin: 4px 0 0 !important; line-height: 1.45 !important; }
 .howpay small { display: block; margin-top: 4px; font-size: .8125rem; }
 
 /* ---- Catalyst Calendar: every day is its own solid box, date as the header (James Nov 22) ---- */
-.split .cal-d { border: 2px solid rgba(63, 219, 230, .55) !important; border-radius: 10px !important; padding: 0 0 10px !important;
-  background: rgba(14, 30, 46, .92) !important; min-height: max-content !important; }
+.split .cal-d { border: 2px solid rgba(163,172,186,.55) !important; border-radius: 10px !important; padding: 0 0 10px !important;
+  background: rgba(30,35,44,.92) !important; min-height: max-content !important; }
 .split .cal-d > :not(.cal-dn) { margin-left: 12px; margin-right: 12px; }
-.split .cal-dn { margin: 0 0 4px !important; padding: 8px 12px !important; background: rgba(63, 219, 230, .13);
-  border-bottom: 2px solid rgba(63, 219, 230, .55) !important; border-radius: 8px 8px 0 0; font-weight: 700; color: #eef6fb !important; }
+.split .cal-dn { margin: 0 0 4px !important; padding: 8px 12px !important; background: rgba(163,172,186,.13);
+  border-bottom: 2px solid rgba(163,172,186,.55) !important; border-radius: 8px 8px 0 0; font-weight: 700; color: #e7eaf0 !important; }
 .split .cal-d.today { border-color: var(--cyan) !important; }
-.split .cal-d.today .cal-dn { background: rgba(63, 219, 230, .3); border-bottom-color: var(--cyan) !important; }
+.split .cal-d.today .cal-dn { background: rgba(163,172,186,.3); border-bottom-color: var(--cyan) !important; }
 
 /* ---- Calendar day list: stacked, each day sized to its events (fixes overlap) ---- */
 .split .cal-g { display: flex !important; flex-direction: column; gap: 10px !important; }
@@ -87,15 +87,15 @@ footer { border-top: 1px solid var(--line); }
    Same panel, border, corner radius, padding and header style for Calendar, Danger Zone and Market of the Week.
    No corner brackets, scan lines, grid patterns or blinking cursors. */
 .calsec { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25) !important; padding: 22px 22px 16px !important; }
+  box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25) !important; padding: 22px 22px 16px !important; }
 .calsec::before, .calsec::after, .cal-br, .cal-h h2 .cur { display: none !important; }
 .cal-h { padding-bottom: 12px; margin-bottom: 14px !important; border-bottom: 1px solid var(--line); }
 .cal-h h2 { font: 700 1.2rem "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important;
-  color: #eef4f9 !important; text-shadow: none !important; }
+  color: #e7eaf0 !important; text-shadow:none; }
 .cal-h p, .cal-h .cal-sub-t { color: var(--muted); }
 .cal-foot { color: var(--muted); font-size: .8125rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
 .hx-card { border: 1px solid var(--line) !important; background: var(--panel) !important; border-radius: var(--radius) !important; }
-.hx-card:hover { border-color: rgba(63, 219, 230, .55) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .3) !important; }
+.hx-card:hover { border-color: rgba(163,172,186,.55) !important; box-shadow: 0 8px 24px rgba(0,0,0,.3) !important; }
 .split { gap: 18px !important; }
 .split .cal-d::after, .split .cal-now { margin-left: 12px; margin-right: 12px; }
 @media (max-width: 1440px) and (min-width: 641px) { .split { padding: 0 16px; } body > .calsec, main > .calsec { margin-left: 16px !important; margin-right: 16px !important; } }
@@ -114,19 +114,19 @@ main .card p, main .card li, main .gp p, main td p, main .xdd p { max-width: non
   border-left: 3px solid var(--cyan) !important; border-radius: var(--radius) !important; }
 .step { border-top: 1px solid var(--line) !important; }
 a.card { transition: border-color .15s, box-shadow .15s; }
-a.card:hover, .gl a.card:hover { border-color: rgba(63, 219, 230, .55) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .3) !important; }
+a.card:hover, .gl a.card:hover { border-color: rgba(163,172,186,.55) !important; box-shadow: 0 8px 24px rgba(0,0,0,.3) !important; }
 
 /* ---- Market of the Week tabs: same button family as everywhere else ---- */
 .tabs a { font: 600 .8125rem/1.2 "Space Grotesk", system-ui, sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase;
   border-radius: 8px !important; padding: 7px 12px !important; border: 1px solid var(--btn-bd) !important; background: var(--btn-bg) !important;
-  color: #cdeff2 !important; box-shadow: none !important; }
-.tabs a.on { border-color: var(--amber) !important; color: var(--amber) !important; background: rgba(66, 116, 245, .12) !important; }
+  color: #e7eaf0 !important; box-shadow: none !important; }
+.tabs a.on { border-color: var(--amber) !important; color:#7ea4ff !important; background: rgba(47,102,238,.12) !important; }
 
 /* ---- Footer lines up with the logo and content on every page ---- */
 footer .wrap { max-width: 1120px !important; }
 
 /* Follow box at the end of tool pages (Nov 22) */
-.follow{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:36px 0 8px;padding:18px 20px;background:var(--panel,#0f1b29);border:1px solid var(--line);border-left:3px solid var(--cyan,#22d3ee);border-radius:12px}
+.follow{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:36px 0 8px;padding:18px 20px;background:var(--panel,#1e232c);border:1px solid var(--line);border-left:3px solid var(--cyan,#c5ccd8);border-radius:12px}
 .follow h3{margin:0 0 4px}
 .follow p{margin:0;color:var(--muted);max-width:60ch}
 .follow-b{display:flex;gap:10px;flex-wrap:wrap}
@@ -135,7 +135,7 @@ footer .wrap { max-width: 1120px !important; }
 :is(.grid, .gl, .pick, .cols) > .card { margin-top: 0 !important; }
 
 /* Comments box (Cusdis) on Market of the Week + Dossier, Nov 24, 2026 */
-.cmt{margin:18px 0 8px;padding:18px 20px;background:var(--panel,#0f1b29);border:1px solid var(--line);border-radius:12px}
+.cmt{margin:18px 0 8px;padding:18px 20px;background:var(--panel,#1e232c);border:1px solid var(--line);border-radius:12px}
 .cmt h3{margin:0 0 4px}
 .cmt p{margin:0 0 12px;color:var(--muted);max-width:70ch}
 .cmt-w{max-width:1120px !important;padding-top:0 !important}
@@ -145,7 +145,7 @@ footer .wrap { max-width: 1120px !important; }
 main.wrap > .pg-head { text-align: center; margin-left: auto !important; margin-right: auto !important; }
 main.wrap > .pg-tags > .tag { margin-left: 4px; margin-right: 4px; }
 main.wrap > .pg-head.howpay { text-align: left; }
-.calsec { box-shadow: 0 0 22px rgba(63,219,230,.10), inset 0 0 22px rgba(63,219,230,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
+.calsec { box-shadow: 0 0 22px rgba(163,172,186,.10), inset 0 0 22px rgba(163,172,186,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
 /* ---- Dec 6 (James): ONE border for every section box on the site: solid amber, 2px (James: the yellow-orange, not cyan) (the width of the "THE DESK IS OPEN" sign).
    Inner panels inside a section keep their light lines; accent stripes (amber/cyan left edges) are folded into the one border. ---- */
 .calsec, .gbw, .card, .gp, .trk, .gkey, .tw, .fee-tbl, .hp-box, .x-how, #x-how, .howpay, .hx-card,
@@ -156,15 +156,15 @@ main.wrap > .pg-head.howpay { text-align: left; }
    on the Intel Hub page each pane is its own section (the wrapper around them gets no frame) */
 .deskwrap .wrp .wr-pane { border:0 !important; }
 .ih-page .wrp { border:0 !important; box-shadow:none !important; }
-.calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(66,116,245,.10), inset 0 0 22px rgba(66,116,245,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
+.calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(47,102,238,.10), inset 0 0 22px rgba(47,102,238,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
 /* Dec 20 (James): every section box gets the same rounded corners (the scanners box was 6px, the Intel Hub panel square) */
 .calsec, .gbw, .wrp, .hx-card, .worldbar { border-radius: var(--radius) !important; }
 .wrp { overflow: hidden; }
-a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #a9c2ff !important; }
+a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #7ea4ff !important; }
 /* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
 /* Dec 20 (James): the LATEST line is the Intel Hub's top row: one amber frame around both, thin divider between (still no red frame) */
-.brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(66,116,245,.3) !important; border-radius:12px 12px 0 0 !important;
-  box-shadow:0 -6px 22px rgba(66,116,245,.10) !important; }
+.brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(47,102,238,.3) !important; border-radius:12px 12px 0 0 !important;
+  box-shadow:0 -6px 22px rgba(47,102,238,.10) !important; }
 #brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (James): sign even with the LATEST line: same top, bottom and corners */
 #brk-side .sign { align-self:stretch; height:auto !important; border-radius:12px !important; }
 .wrp.joined { border-top:0 !important; border-top-left-radius:0 !important; border-top-right-radius:0 !important; }
@@ -179,13 +179,36 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #a9c2ff !importan
 .tk > summary > * { margin-right: 10px !important; } .tk > summary > :not(:first-child):not(:last-child) { white-space: normal; } .tk > summary .thin, .tk > summary b, .tk > summary em { display: inline-block; white-space: nowrap; margin-bottom: 4px; }   /* labels were touching the text next to them */
 
 /* Dec 24 (James): one color per site, everywhere (classes set by sites.js) */
-:root { --s-alpha:#ffb347; --s-poly:#7d9bff; --s-kalshi:#3ddc84; }
+:root { --s-alpha:#e7eaf0; --s-poly:#e7eaf0; --s-kalshi:#e7eaf0; }
 .vc-alpha { --vc:var(--s-alpha); } .vc-poly { --vc:var(--s-poly); } .vc-kalshi { --vc:var(--s-kalshi); }
 .vc { color:var(--vc) !important; } .px.vc, .cal-odds.vc { color:inherit !important; }
 .px.vc:not(.none):not(.off) > span:first-of-type, .px.vc:not(.off) > b, .mv-o.vc, .mv-site.vc, .mv-site.vc strong, .cal-odds.vc > b { color:var(--vc) !important; }
 .px.vc { border-color:var(--line) !important; background:transparent !important; } .px.vc.lo { border-color:var(--vc) !important; }
-.px .ch.up, .px .ch.dn, .gb-p .gb-ch.up, .gb-p .gb-ch.dn { color:#a9bccf !important; }
-button.vc.on, button.vc[aria-pressed="true"] { color:#071522 !important; background:var(--vc) !important; border-color:var(--vc) !important; }
+.px .ch.up, .px .ch.dn, .gb-p .gb-ch.up, .gb-p .gb-ch.dn { color:#c5ccd8 !important; }
+button.vc.on, button.vc[aria-pressed="true"] { color:#e7eaf0 !important; background:var(--vc) !important; border-color:var(--vc) !important; }
 
 /* Dec 24 (James): slim dark scroll bars everywhere, instead of the bright white default. Never set color-scheme:dark on the page: browsers then paint the TradingView ticker white */
-* { scrollbar-width:thin; scrollbar-color:#35507a transparent; }
+* { scrollbar-width:thin; scrollbar-color:#2f66ee transparent; }
+
+/* ---- ONE COLOR SCHEME, whole site (Dec 24, James picked "Option A") ----
+   Gray surfaces, thin gray borders, white and gray text. Blue = buttons, the selected tab, highlights, links. Green = up / YES / confirmed / live.
+   Red = down / NO / Danger Zone / breaking. Site names (Polymarket, Kalshi, Alpha Arcade) are plain white; their colors appear on chart lines only.
+   Heat map = gray to red. No glows, no cyan, amber, purple or pink. New things use these variables, never a new color. */
+:root{--navy:#0f1217;--panel:#171b22;--line:#2b323e;--cyan:#c5ccd8;--amber:#2f66ee;--alpha:#e7eaf0;--text:#e7eaf0;--muted:#a3acba;--yes:#2fbf83;--no:#f0616d;--link:#7ea4ff}
+body{background:#0f1217 !important;color:var(--text)}
+*{text-shadow:none !important}
+.calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,#x-how,.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,#edge,.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,.worldbar,.brk.hubw,#brk-side .sign{border:1px solid var(--line) !important;box-shadow:none !important;background-color:var(--panel) !important}
+.calsec,.gbw,.wrp,.hx-card,.worldbar{background-image:none !important}
+.wrp.joined{border-top:0 !important}
+.ih-page .wrp{background:none !important}
+.wr-open,.gb-go,.hx-go,.dz-go,.btn,.gb-tab,.wr-tabs button{box-shadow:none !important}
+.wr-t,.ih-h2,.ih-c h3,main h2,.mw .cal-h h2{color:var(--text) !important}
+.dz-hero h2,main h2 .r{color:var(--no) !important}
+.wr-tabs button.on,.gb-tab.on,.gb-tab[aria-selected="true"],button.vc.on,button.vc[aria-pressed="true"],.hub-t button.on,.cal-f button.on{color:#fff !important;background:var(--amber) !important;border-color:var(--amber) !important}
+main p a:not([class]),main li a:not([class]),a.hx-tt{color:var(--link)}
+.hx h1 em{color:var(--link) !important}
+.sx-st.c,.rg.c{background:#2b323e !important;color:var(--text) !important}
+[style*="--c:"]{--c:#c5ccd8 !important}   /* calendar categories: all the same gray, the words tell them apart */
+.fx{color:var(--muted) !important}
+.cal-rad{background:none !important;border:2px solid var(--link) !important;box-shadow:none !important}.cal-rad::after{background:conic-gradient(from 0deg,rgba(126,164,255,.65),rgba(126,164,255,0) 32%) !important}
+b[style*="background:#f5a3a3"],b[style*="background:#9aa5b5"]{color:#0f1217 !important}   /* dark numbers on the light heat colors */

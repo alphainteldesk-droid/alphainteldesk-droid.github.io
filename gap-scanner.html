@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#4274f5; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+  :root { --navy:#0f1217; --panel:#171b22; --line:#2b323e;
+    --cyan:#c5ccd8; --amber:#2f66ee; --alpha:#c5ccd8; --text:#e7eaf0; --muted:#a3acba; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.6; }
@@ -35,7 +35,7 @@
   a:hover { text-decoration:underline; }
   .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0;
-    background:rgba(11,20,32,.92); backdrop-filter:blur(8px); z-index:10; }
+    background:rgba(15,18,23,.92); backdrop-filter:blur(8px); z-index:10; }
   .bar { display:flex; align-items:center; justify-content:space-between;
     gap:16px; padding:12px 16px; max-width:1120px; margin:0 auto; }
   .brand { display:flex; align-items:center; gap:10px; color:var(--text);
@@ -45,7 +45,7 @@
   nav a { color:var(--muted); }
   nav a:hover, nav a.on { color:var(--text); text-decoration:none; }
   .tag { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem;
-    letter-spacing:.06em; color:var(--amber); text-transform:uppercase; }
+    letter-spacing:.06em; color:#7ea4ff; text-transform:uppercase; }
   h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:8px 0 12px; line-height:1.2; }
   h2 { font-size:1.25rem; margin:36px 0 10px; }
   .lead { color:var(--muted); font-size:1.08rem; }
@@ -53,19 +53,19 @@
     border-radius:12px; padding:18px 20px; margin:12px 0; }
   .card h3 { margin:0 0 4px; font-size:1.02rem; }
   .card p { margin:0; color:var(--muted); }
-  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--amber);
+  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#7ea4ff;
     letter-spacing:.06em; margin-left:6px; }
   .board { margin:22px 0 8px; }
   .gp { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
   .gp-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
   .gp-t { font-weight:700; color:var(--text); }
   .gp-o { color:var(--muted); font-size:.92rem; }
-  .gp-age { display:inline-block; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.05em; color:var(--muted); border:1px solid rgba(143,163,184,.4); border-radius:5px; padding:1px 6px; margin-left:6px; vertical-align:1px; text-transform:uppercase; cursor:help; }
-  .gp-age.new { color:#3ee88a; border-color:rgba(62,232,138,.5); } .gp-age.stuck { color:#4274f5; border-color:rgba(66,116,245,.55); }
-  .gt { background:var(--panel, #0f1a27); border:1px solid var(--line, #1e2c3e); border-radius:12px; padding:16px 20px; margin:26px 0; } .gt:empty { display:none; }
+  .gp-age { display:inline-block; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.05em; color:var(--muted); border:1px solid rgba(163,172,186,.4); border-radius:5px; padding:1px 6px; margin-left:6px; vertical-align:1px; text-transform:uppercase; cursor:help; }
+  .gp-age.new { color:#2fbf83; border-color:rgba(47,191,131,.5); } .gp-age.stuck { color:#7ea4ff; border-color:rgba(47,102,238,.55); }
+  .gt { background:var(--panel, #1e232c); border:1px solid var(--line, #1e232c); border-radius:12px; padding:16px 20px; margin:26px 0; } .gt:empty { display:none; }
   .gt h2 { margin:0 0 6px; } .gt-big { display:flex; flex-wrap:wrap; gap:12px 30px; margin:12px 0 6px; } .gt-big div { min-width:120px; max-width:170px; }
-  .gt-big b { display:block; font:700 1.6rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan, #3fdbe6); } .gt-big b.neg { color:#4274f5; } .gt-big span { color:var(--muted); font-size:.8125rem; }
-  .gp-net { flex:none; text-align:right; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--amber);
+  .gt-big b { display:block; font:700 1.6rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan, #c5ccd8); } .gt-big b.neg { color:#7ea4ff; } .gt-big span { color:var(--muted); font-size:.8125rem; }
+  .gp-net { flex:none; text-align:right; font-family:"Space Grotesk",system-ui,sans-serif; color:#7ea4ff;
     font-size:1.35rem; font-weight:500; line-height:1.1; }
   .gp-net small { display:block; font-size:.8125rem; letter-spacing:.06em; color:var(--muted); }
   .gp-px { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
@@ -73,15 +73,15 @@
   .px b { display:block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:var(--muted); font-weight:500; }
   .px span { font-size:1.1rem; font-weight:700; }
   /* .px.aa: Alpha Arcade box now styled like the others (James, Nov 10) */
-  .px.lo span { color:#3ee88a; } .px.hi span { color:#ff7a7a; }
+  .px.lo span { color:#2fbf83; } .px.hi span { color:#f0616d; }
   .px.none span { color:var(--muted); font-weight:500; font-size:.9rem; }
   .gp-sec { display:flex; align-items:center; gap:10px; margin:22px 0 10px; font-size:1.15rem; }
-  .gp-sec span { background:var(--amber); color:#111; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:3px 7px; border-radius:3px; }
-  .gp.g3 { border-color:rgba(66,116,245,.55); box-shadow:0 0 16px rgba(66,116,245,.1); }
+  .gp-sec span { background:var(--amber); color:#e7eaf0; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:3px 7px; border-radius:3px; }
+  .gp.g3 { border-color:rgba(47,102,238,.55); box-shadow:0 0 16px rgba(47,102,238,.1); }
   .px .ch { font-style:normal; font-size:.8125rem; font-family:"Space Grotesk",system-ui,sans-serif; }
-  .px .ch.up { color:#3ee88a; } .px .ch.dn { color:#ff7a7a; }
+  .px .ch.up { color:#2fbf83; } .px .ch.dn { color:#f0616d; }
   .px small { display:block; margin-top:2px; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.35; }
-  .px small i { font-style:normal; color:#c4d2e0; }
+  .px small i { font-style:normal; color:#e7eaf0; }
   a.px:hover { text-decoration:none; border-color:var(--cyan); }
   .gp-math { margin-top:8px; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--muted); }
   .note { color:var(--muted); font-size:.86rem; }
@@ -97,35 +97,35 @@
     nav { gap:14px; font-size:.9rem; }
     .bar { flex-direction:column; align-items:flex-start; }
   }
-  .gp-sh { margin-left:8px; background:none; border:1px solid rgba(63,219,230,.45); color:#3fdbe6;
+  .gp-sh { margin-left:8px; background:none; border:1px solid rgba(163,172,186,.45); color:#c5ccd8;
     font:700 .8125rem "Space Grotesk",system-ui,sans-serif; border-radius:3px; padding:3px 8px; cursor:pointer; }
-  .gp.shared { border-color:rgba(66,116,245,.8); box-shadow:0 0 0 1px rgba(66,116,245,.6), 0 0 22px rgba(66,116,245,.25); animation:gphl 1.4s ease-in-out 3; }
-  @keyframes gphl { 50% { background:rgba(66,116,245,.12); } }
-  .g-shared { margin:10px 0; padding:8px 12px; border:1px solid rgba(66,116,245,.5); border-radius:8px; color:var(--amber); font-size:.88rem; }
-  .gp-sh:hover { background:rgba(63,219,230,.15); }
-  .fx { font-family:"Space Grotesk",system-ui,sans-serif; font-size:1.05rem; color:var(--amber,#4274f5); background:var(--panel);
+  .gp.shared { border-color:rgba(47,102,238,.8); box-shadow:0 0 0 1px rgba(47,102,238,.6), 0 0 22px rgba(47,102,238,.25); animation:gphl 1.4s ease-in-out 3; }
+  @keyframes gphl { 50% { background:rgba(47,102,238,.12); } }
+  .g-shared { margin:10px 0; padding:8px 12px; border:1px solid rgba(47,102,238,.5); border-radius:8px; color:#7ea4ff; font-size:.88rem; }
+  .gp-sh:hover { background:rgba(163,172,186,.15); }
+  .fx { font-family:"Space Grotesk",system-ui,sans-serif; font-size:1.05rem; color:var(--amber,#2f66ee); background:var(--panel);
     border:1px solid var(--line); border-radius:10px; padding:12px 16px; display:inline-block; }
   .fee-tbl { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:12px 0; }
   .fr { display:grid; grid-template-columns:2fr 1fr 1.3fr; gap:8px; padding:9px 14px; border-top:1px solid var(--line); font-size:.92rem; }
   .fr:first-child { border-top:0; } .fh { background:var(--panel); color:var(--muted); font-size:.8125rem; text-transform:uppercase; letter-spacing:.06em; }
   .sub { font-size:1.02rem; margin:22px 0 6px; }
   .steps { padding-left:22px; } .steps li { margin:4px 0; }
-  .amber { color:#4274f5; } .gp-how { font-size:.8125rem; margin-left:4px; }
+  .amber { color:#7ea4ff; } .gp-how { font-size:.8125rem; margin-left:4px; }
   @media (max-width:640px) { .fr { grid-template-columns:1.6fr .8fr 1fr; font-size:.82rem; padding:8px 10px; } }
-  .how-link { display:inline-block; vertical-align:middle; margin-left:12px; padding:5px 12px; border:1px solid var(--cyan,#3fdbe6);
-    border-radius:999px; font:600 .82rem/1.2 "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--cyan,#3fdbe6); }
-  .how-link:hover { background:rgba(63,219,230,.12); }
+  .how-link { display:inline-block; vertical-align:middle; margin-left:12px; padding:5px 12px; border:1px solid var(--cyan,#c5ccd8);
+    border-radius:999px; font:600 .82rem/1.2 "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--cyan,#c5ccd8); }
+  .how-link:hover { background:rgba(163,172,186,.12); }
   html { scroll-behavior:smooth; } #fees, #board { scroll-margin-top:80px; }
   .gp-fine { margin-top:8px; font:500 .8125rem/1.6 "Space Grotesk",system-ui,sans-serif; color:var(--muted); }
-  .gp-fine i { font-style:normal; font-weight:800; margin:0 3px 0 8px; } .gp-fine .ok { color:#3ee88a; } .gp-fine .q { color:#4274f5; }
+  .gp-fine i { font-style:normal; font-weight:800; margin:0 3px 0 8px; } .gp-fine .ok { color:#2fbf83; } .gp-fine .q { color:#7ea4ff; }
   .gr { display:inline-block; font:800 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; padding:4px 7px; border-radius:4px; text-decoration:none; }
-  .gr-A { color:#fff; background:#178a4c; } .gr-B { color:#0b1420; background:#4274f5; } .gr-C { color:#0b1420; background:#3fdbe6; }
+  .gr-A { color:#2fbf83; background:rgba(47,191,131,.12); } .gr-B { color:#e7eaf0; background:#2f66ee; } .gr-C { color:#e7eaf0; background:#c5ccd8; }
   .fr.fg { grid-template-columns:150px 1fr; align-items:center; }
   #grades { scroll-margin-top:80px; }
   .vf { display:block; font:600 .8125rem/1.3 "Space Grotesk",system-ui,sans-serif; font-style:normal; color:var(--muted); margin-top:2px; }
-  .gp-fair { display:block; margin-top:6px; font:700 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan,#3fdbe6); }
+  .gp-fair { display:block; margin-top:6px; font:700 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan,#c5ccd8); }
   #fair { scroll-margin-top:80px; }
-  .bl { background:rgba(63,219,230,.07); border-left:3px solid var(--cyan,#3fdbe6); padding:10px 14px; border-radius:6px; }
+  .bl { background:rgba(163,172,186,.07); border-left:3px solid var(--cyan,#c5ccd8); padding:10px 14px; border-radius:6px; }
   .quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
   .q1 { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:12px 14px; }
   .q1 b { display:block; color:var(--cyan); font-size:1rem; margin-bottom:2px; } .q1 span { color:var(--text); font-size:.92rem; line-height:1.45; }
@@ -139,34 +139,34 @@
   #details { scroll-margin-top:80px; }
   .gp-fill { margin-top:8px; font:800 .8125rem/1.5 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; }
   .gp-fill span { font-weight:500; letter-spacing:0; color:var(--muted); margin-left:6px; }
-  .gp-fill.ok { color:#3ee88a; } .gp-fill.no { color:#ff7a7a; } .gp-fill.na { color:var(--muted); font-weight:600; }
+  .gp-fill.ok { color:#2fbf83; } .gp-fill.no { color:#f0616d; } .gp-fill.na { color:var(--muted); font-weight:600; }
   .gp.unfill { opacity:.6; }
   /* Nov 22 (James): TRADE TICKET = which side on which site, cost, payout either way, and how far the gap holds as size grows */
-  .tk { margin-top:8px; border:1px solid rgba(62,232,138,.35); border-radius:8px; background:rgba(62,232,138,.05); }
-  .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ee88a; }
+  .tk { margin-top:8px; border:1px solid rgba(47,191,131,.35); border-radius:8px; background:rgba(47,191,131,.05); }
+  .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#2fbf83; }
   .tk summary::-webkit-details-marker { display:none; } .tk summary span { color:var(--muted); font-weight:500; letter-spacing:0; margin-left:6px; }
   .tk summary:after { content:" ▾"; } .tk[open] summary:after { content:" ▴"; }
   /* Dec 19 (James): easier to find: a full-width green bar right under the prices */
-  .tk { margin-top:10px; border-color:rgba(62,232,138,.6); background:rgba(62,232,138,.08); }
+  .tk { margin-top:10px; border-color:rgba(47,191,131,.6); background:rgba(47,191,131,.08); }
   .tk summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; padding:9px 12px; }
-  .tk summary b { font-weight:800; color:#fff; background:#178a4c; padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
+  .tk summary b { font-weight:800; color:#2fbf83; background:rgba(47,191,131,.12); padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
   .tk summary span { margin-left:0; }
-  .tk summary:hover { background:rgba(62,232,138,.12); }
+  .tk summary:hover { background:rgba(47,191,131,.12); }
   .tk-sh { margin-top:10px; }
   .gp-on { color:var(--muted); font-size:.8125rem; margin-left:4px; }
   /* Dec 19 (James): "I trade on" picker + the ticket's money picture */
   .gs-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:6px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
   .gs-pick > span { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--cyan); }
-  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(143,163,184,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (James): bolder border */
-  .gs-pick button[aria-pressed="true"] { color:#071522; background:#4274f5; border-color:#4274f5; }
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(163,172,186,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (James): bolder border */
+  .gs-pick button[aria-pressed="true"] { color:#e7eaf0; background:#2f66ee; border-color:#2f66ee; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
-  .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#3fdbe6; }
+  .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c5ccd8; }
   .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.8125rem; }
   .gs-pick .gs-thin { margin-left:6px; }
-  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#3fdbe6; }   /* Dec 19 (James): same blue as the site buttons when on */
+  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c5ccd8; }   /* Dec 19 (James): same blue as the site buttons when on */
   .gp-liq { display:block; margin-top:4px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; padding:2px 6px; border-radius:3px; text-align:center; }
-  .gp-liq.ok { color:#fff; background:#178a4c; } .gp-liq.mid { color:#071522; background:#4274f5; } .gp-liq.thin { color:#ff8a8a; border:1px solid rgba(255,138,138,.5); }
-  .tk-thin { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#071522; background:#4274f5; padding:2px 6px; border-radius:3px; }
+  .gp-liq.ok { color:#2fbf83; background:rgba(47,191,131,.12); } .gp-liq.mid { color:#e7eaf0; background:#2f66ee; } .gp-liq.thin { color:#f0616d; border:1px solid rgba(240,97,109,.5); }
+  .tk-thin { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#e7eaf0; background:#2f66ee; padding:2px 6px; border-radius:3px; }
   .px.off { opacity:.45; } .px.off span { font-size:.8125rem; color:var(--muted); }
   .tk-pic { margin:10px 0 4px; }
   .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
@@ -174,12 +174,12 @@
   .tk-row > span small { display:block; font-weight:500; font-size:.8125rem; color:var(--muted); }
   .tk-row > em { font:800 .9rem "Space Grotesk",system-ui,sans-serif; font-style:normal; text-align:right; color:var(--text); }
   .tk-bar { display:flex; height:24px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.04); }
-  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#071522; white-space:nowrap; overflow:hidden; }
-  .tk-bar i.y, .tk-key i.y { background:#178a4c; } .tk-bar i.n, .tk-key i.n { background:#ff8a8a; } .tk-bar i.f, .tk-key i.f { background:#8fa3b8; }
-  .tk-bar i.b { background:rgba(63,219,230,.3); color:var(--text); } .tk-bar i.k, .tk-key i.k { background:#4274f5; }
+  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#e7eaf0; white-space:nowrap; overflow:hidden; }
+  .tk-bar i.y, .tk-key i.y { background:#1f7f58; } .tk-bar i.n, .tk-key i.n { background:#c93c48; } .tk-bar i.f, .tk-key i.f { background:#a3acba; }
+  .tk-bar i.b { background:rgba(163,172,186,.3); color:var(--text); } .tk-bar i.k, .tk-key i.k { background:#2f66ee; }
   .tk-key { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 2px 120px; font-size:.8125rem; color:var(--muted); }
   .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0; }
-  .tk-key .kp { color:#4274f5; font-weight:700; }
+  .tk-key .kp { color:#7ea4ff; font-weight:700; }
   .gp.alt .gc-row { display:none; }
   .tk-held { margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
   .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
@@ -188,30 +188,30 @@
   .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
   .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
   .tk-ifs b { color:var(--text); }
-  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(62,232,138,.5); font-size:.86rem; line-height:1.5; }
-  .tk-ex b { color:#3ee88a; }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(47,191,131,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex b { color:#2fbf83; }
   @media (max-width:640px) { .tk-ifs { grid-template-columns:1fr; } }
-  .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(66,116,245,.45); border-radius:6px; background:rgba(66,116,245,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
-  .tk-al b { color:#4274f5; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; margin-right:6px; }
+  .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(47,102,238,.45); border-radius:6px; background:rgba(47,102,238,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
+  .tk-al b { color:#7ea4ff; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; margin-right:6px; }
   .tk-b { padding:2px 12px 12px; font-size:.88rem; }
   .tk-s { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; margin:4px 0 10px; }
   .tk-s b.n { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; color:var(--muted); letter-spacing:.06em; }
-  .tk-s .y { color:#3ee88a; font-weight:700; } .tk-s .no { color:#ff8a8a; font-weight:700; } .tk-s a { color:var(--cyan); }
+  .tk-s .y { color:#2fbf83; font-weight:700; } .tk-s .no { color:#f0616d; font-weight:700; } .tk-s a { color:var(--cyan); }
   .tk-eq { font:600 .84rem/1.5 "Space Grotesk",system-ui,sans-serif; color:var(--text); padding:8px 10px; border-radius:6px; background:rgba(255,255,255,.04); }
-  .tk-eq b { color:#4274f5; }
+  .tk-eq b { color:#7ea4ff; }
   .tk-l { width:100%; border-collapse:collapse; margin:10px 0 4px; font:500 .8125rem "Space Grotesk",system-ui,sans-serif; }
   .tk-l th { text-align:left; color:var(--muted); font-weight:600; font-size:.8125rem; letter-spacing:.06em; padding:3px 8px 3px 0; }
-  .tk-l td { padding:3px 8px 3px 0; border-top:1px solid var(--line); } .tk-l td.g { color:#3ee88a; font-weight:700; } .tk-l td.x { color:#ff8a8a; }
-  .tk-l i { display:inline-block; height:6px; border-radius:3px; background:#178a4c; vertical-align:middle; opacity:.7; }
+  .tk-l td { padding:3px 8px 3px 0; border-top:1px solid var(--line); } .tk-l td.g { color:#2fbf83; font-weight:700; } .tk-l td.x { color:#f0616d; }
+  .tk-l i { display:inline-block; height:6px; border-radius:3px; background:#1f7f58; vertical-align:middle; opacity:.7; }
   .tk-n { color:var(--muted); font-size:.8125rem; line-height:1.5; margin-top:8px; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/gap-scanner.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=7">
+<link rel="stylesheet" href="/nav.css?v=8">
 <script src="/nav.js" defer></script>
-<script src="/gapchart.js?v=4" defer></script>
-<link rel="stylesheet" href="/site.css?v=16">
+<script src="/gapchart.js?v=5" defer></script>
+<link rel="stylesheet" href="/site.css?v=17">
 <script src="/sites.js?v=1" defer></script>
 </head>
 <body>
@@ -253,8 +253,8 @@
     <button type="button" class="gs-thin" data-thin="1" aria-pressed="false">Hide gaps under $100 fillable</button>
     <small>Tap the sites you trade on (they turn blue) to see only gaps you can trade, with tickets for your best pair. None picked = all sites. Saved in this browser.</small></div>
   <div class="board" id="board"><p class="note">Loading the scanner&hellip;</p></div>
-  <p class="note">How to read it: <span style="color:#3ee88a">green</span> is the lowest price for that outcome,
-    <span style="color:#ff7a7a">red</span> the highest. The gap is the difference in cents per $1 share, minus
+  <p class="note">How to read it: <span style="color:#2fbf83">green</span> is the lowest price for that outcome,
+    <span style="color:#f0616d">red</span> the highest. The gap is the difference in cents per $1 share, minus
     each site's trading fee, shown site by site under every gap (<a href="#fees">see the fee table</a>). Prices are midpoints, so the bid/ask spread can shrink a gap further.
     Vol is the total traded on each site's market, 24h the last day (Polymarket and Alpha Arcade in dollars,
     Kalshi in contracts). Low volume can mean a price is hard to trade at.
@@ -474,7 +474,7 @@
     if (g.fee_low == null) return esc(g.raw.toFixed(1)) + '¢ price gap − ' + esc(g.fees.toFixed(1)) + '¢ est. fees';
     var f = function (v, n, r) { return r ? ' − ' + esc(v.toFixed(1)) + '¢ ' + esc(n) + ' fee' : ' − no ' + esc(n) + ' fee (world events)'; };
     return esc(g.raw.toFixed(1)) + '¢ gap' + f(g.fee_low, g.low.name, g.rate_low) + f(g.fee_high, g.high.name, g.rate_high) +
-      ' = <b style="color:#4274f5">' + esc(g.net.toFixed(1)) + '¢ after fees</b> <a href="#fees" class="gp-how">how?</a>';
+      ' = <b style="color:#7ea4ff">' + esc(g.net.toFixed(1)) + '¢ after fees</b> <a href="#fees" class="gp-how">how?</a>';
   }
   var when = function (s) { return new Date(s).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   var SITES = [['polymarket', 'POLYMARKET'], ['kalshi', 'KALSHI'], ['alpha', 'ALPHA ARCADE']];
@@ -604,7 +604,7 @@
         ' <button class="gp-sh" data-i="' + i + '">Share &#x2197;</button></div></div>';
     }).join('');
     if (SEL.indexOf('alpha') >= 0 && !d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21 (James): only when no Alpha gap is listed */
-      b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px solid rgba(66,116,245,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#b9ccff">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
+      b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px solid rgba(47,102,238,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#7ea4ff">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
     }
     render();
     b.addEventListener('click', function (e) {
@@ -652,13 +652,13 @@
 <script>
 (function () {   // Share menu: direct buttons for X, Telegram, WhatsApp, Facebook, Reddit, LinkedIn, copy link, device share
   var css = document.createElement('style');
-  css.textContent = '.shm{position:fixed;z-index:9999;min-width:210px;background:#0b1420;border:1px solid rgba(63,219,230,.45);' +
-    'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(63,219,230,.15);padding:6px;font:600 14px "Space Grotesk",sans-serif}' +
+  css.textContent = '.shm{position:fixed;z-index:9999;min-width:210px;background:#0f1217;border:1px solid rgba(163,172,186,.45);' +
+    'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(163,172,186,.15);padding:6px;font:600 14px "Space Grotesk",sans-serif}' +
     '.shm a,.shm button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:5px;background:none;' +
-    'color:#e8eef5;font:inherit;text-align:left;cursor:pointer;text-decoration:none}' +
-    '.shm a:hover,.shm button:hover{background:rgba(63,219,230,.12);text-decoration:none}' +
-    '.shm i{font-style:normal;width:22px;text-align:center;font:800 13px "Space Grotesk",system-ui,sans-serif;color:#3fdbe6}' +
-    '.shm .t{font:700 12px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;color:#8fa3b8;padding:4px 10px 6px}';
+    'color:#e7eaf0;font:inherit;text-align:left;cursor:pointer;text-decoration:none}' +
+    '.shm a:hover,.shm button:hover{background:rgba(163,172,186,.12);text-decoration:none}' +
+    '.shm i{font-style:normal;width:22px;text-align:center;font:800 13px "Space Grotesk",system-ui,sans-serif;color:#c5ccd8}' +
+    '.shm .t{font:700 12px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;color:#a3acba;padding:4px 10px 6px}';
   document.head.appendChild(css);
   var menu = null;
   function close() { if (menu) { menu.remove(); menu = null; } }

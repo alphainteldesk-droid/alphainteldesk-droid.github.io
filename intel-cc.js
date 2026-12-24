@@ -3,7 +3,7 @@
 (function () {
   var root = document.getElementById('heat-map'); if (!root) return;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff3b3b', ELEVATED: '#ff5fae', ACTIVE: '#d08bff', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
+  var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#9aa5b5', EMERGING: '#e7eaf0' };
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
@@ -43,7 +43,7 @@
       return '<g class="cc-dot' + (h.id === SEL ? ' sel' : '') + '" data-cc="' + E(h.id) + '" tabindex="0" role="button" aria-label="' + E(h.name + ', ' + h.score + ' out of 100, ' + h.level) + '">' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#cc-g-' + h.level + ')"/>' +
         (live ? '<circle class="cc-pulse" cx="' + x + '" cy="' + y + '" r="6" fill="none" stroke="' + c + '"/>' : '') +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (h.id === SEL ? 7 : 5.5) + '" fill="' + c + '" stroke="#04101a" stroke-width="2"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (h.id === SEL ? 7 : 5.5) + '" fill="' + c + '" stroke="#0f1217" stroke-width="2"/>' +
         '<text x="' + (+x + 9) + '" y="' + (+y + 4) + '" fill="' + c + '">' + h.score + '</text></g>'; }).join('');
   }
   function list() {

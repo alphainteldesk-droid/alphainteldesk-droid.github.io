@@ -2,7 +2,7 @@
 (function () {   /* Nov 24 (James): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff3b3b', ELEVATED: '#ff5fae', ACTIVE: '#d08bff', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
+  var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#9aa5b5', EMERGING: '#e7eaf0' };
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
@@ -110,9 +110,9 @@
     var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };
     var bars = Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) {
       return '<div class="wr-bar"><span>' + SIG[k] + (RAW[k] ? '<small>' + RAW[k] + '</small>' : '') + '</span><i><b style="width:' + p[k] + '%"></b></i><em>' + p[k] + '<small>/100</small></em></div>' + ex(k); }).join('') +
-      (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#ff8a8a"></b></i><em>+' + L.fear + '</em></div>' +
+      (L.fear ? '<div class="wr-bar"><span>Fear gauge lift</span><i><b style="width:' + L.fear * 8 + '%;background:#c93c48"></b></i><em>+' + L.fear + '</em></div>' +
         '<div class="wr-bx">World-wide market nerves: the VIX stock-market fear index, gold and gasoline prices. It adds a few points only to areas already showing activity; it never creates heat on its own.</div>' : '') +
-      (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#d4b06a"></b></i><em>+' + L.date + '</em></div>' +
+      (L.date ? '<div class="wr-bar"><span>Key date lift</span><i><b style="width:' + L.date * 10 + '%;background:#c5ccd8"></b></i><em>+' + L.date + '</em></div>' +
         '<div class="wr-bx">An anniversary or scheduled event tied to this area within the next week. Like the fear gauge, it only adds to areas already showing activity.</div>' : '');
     var ev = (h.why || []).map(function (w) { return '<li>' + lk(w.u, E(w.t)) + '</li>'; }).join('');
     var m = h.markets || {}, rows = Array.isArray(m) ? m : (m.alpha || []).concat(m.other || []);
@@ -147,18 +147,18 @@
     var lab = function (h, x, y, em) {
       var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], g = 9 + h.score * .12, s = n[1];
       return '<text class="wr-lab" x="' + (s === 'r' ? x + g : s === 'l' ? x - g : x).toFixed(0) + '" y="' + (s === 't' ? y - g - 3 : s === 'b' ? y + g + 12 : y + 5 + n[2]).toFixed(0) + '" text-anchor="' + (s === 'r' ? 'start' : s === 'l' ? 'end' : 'middle') + '">' +
-        (em ? 'NEW ' : '') + '<tspan fill="' + (em ? '#e8eef5' : COL[h.level] || COL.CALM) + '">' + h.score + '</tspan><tspan class="wr-nm"> ' + E(n[0]) + '</tspan></text>';
+        (em ? 'NEW ' : '') + '<tspan fill="' + (em ? '#e7eaf0' : COL[h.level] || COL.CALM) + '">' + h.score + '</tspan><tspan class="wr-nm"> ' + E(n[0]) + '</tspan></text>';
     };
     if (!PAGE) {   /* phones: the names don't fit on the map, so they sit under it as circles */
       var key = document.getElementById('wr-key');
       if (!key) { key = document.createElement('div'); key.id = 'wr-key'; document.getElementById('wr-top').insertAdjacentElement('beforebegin', key); }
-      key.innerHTML = hs.slice().reverse().map(function (h) { return '<button data-h="' + E(h.id) + '"><b style="background:' + (COL[h.level] || '#e8eef5') + '">' + h.score + '</b>' + E((NM[h.id] || [h.name])[0]) + '</button>'; }).join('');
+      key.innerHTML = hs.slice().reverse().map(function (h) { return '<button data-h="' + E(h.id) + '"><b style="background:' + (COL[h.level] || '#e7eaf0') + '">' + h.score + '</b>' + E((NM[h.id] || [h.name])[0]) + '</button>'; }).join('');
     }
     document.getElementById('wr-dots').innerHTML = hs.map(function (h) {
       var c = COL[h.level] || COL.CALM, x = X(h.lon).toFixed(0), y = Y(h.lat).toFixed(0), em = h.level === 'EMERGING';
       return '<g class="wr-dot" data-h="' + E(h.id) + '" tabindex="0" role="button"><title>' + E(h.name + ': ' + h.score + '/100 ' + h.level + ' (click for details)') + '</title>' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + h.score * .5).toFixed(0) + '" fill="' + c + '" opacity=".34" class="wr-pulse"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#071522' : c) + '" stroke="' + (em ? '#e8eef5' : '#04101a') + '" stroke-width="2.5" paint-order="stroke"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#ffffff' : c) + '" stroke="' + (em ? '#e7eaf0' : '#0f1217') + '" stroke-width="2.5" paint-order="stroke"/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="16" fill="transparent"/>' +
         lab(h, +x, +y, em) + '</g>';
     }).join('');
@@ -188,7 +188,7 @@
       '<i style="width:' + m.fear + '%"></i></div>');
     if (ch) { var tgt = (hm && hm.target) || 60;
       g.push('<div class="wr-g"><span>STRAIT OF HORMUZ SHIPPING</span>' + lk(hm && hm.url, ch.ma7 + ' ships/day (7-day avg) vs ' + tgt + ' the Alpha market needs') +
-        '<i style="width:' + Math.min(100, ch.ma7 / tgt * 100).toFixed(1) + '%;background:#ff5c5c"></i></div>'); }
+        '<i style="width:' + Math.min(100, ch.ma7 / tgt * 100).toFixed(1) + '%;background:#c93c48"></i></div>'); }
     var near = [];
     (w.hotspots || []).forEach(function (h) { (h.dates || []).forEach(function (d) { if (d.kind !== 'scheduled') near.push({ days: d.days, what: d.what }); }); });
     tw.forEach(function (x) { if (!x.hotspot) near.push({ days: x.days, what: x.what + ' (' + x.year + ')' }); });
@@ -205,7 +205,7 @@
     document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     var cal = (w.hotspots || []).some(function (h) { return (h.calibrating || []).length; }),
         bd = Math.min.apply(null, (w.hotspots || []).map(function (h) { return h.baseline_days == null ? 99 : h.baseline_days; }).concat([99]));   // Nov 27 (James)
-    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#4274f5">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
+    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#7ea4ff">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
       '<span class="wr-ft-x">ELEVATED needs 2 signals well above normal, HOT needs 3. </span>' +
       'Click a dot for its evidence<span class="wr-ft-x"> and markets. White dots = new places where 2+ signals agree</span>.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
   }
@@ -227,10 +227,10 @@
     var g = G || {}, e = g.eia || {}, now = e.now || {}, wk = e.week_ago || {}, ks = Object.keys(RN).filter(function (k) { return now[k] != null; });
     if (!ks.length || !REG) return;
     var lo = Math.min.apply(null, ks.map(function (k) { return now[k]; })), hi = Math.max.apply(null, ks.map(function (k) { return now[k]; }));
-    var col = function (v) { var t = hi > lo ? (v - lo) / (hi - lo) : 0; return 'hsl(' + (130 - 130 * t).toFixed(0) + ',70%,' + (34 + 8 * t).toFixed(0) + '%)'; };
+    var col = function (v) { var t = hi > lo ? (v - lo) / (hi - lo) : 0; return 'hsl(355,' + (8 + 52 * t).toFixed(0) + '%,' + (30 + 16 * t).toFixed(0) + '%)'; };
     var dl = function (a, b) { if (a == null || b == null) return ''; var c = (a - b) * 100; return '<small class="' + (c > 0 ? 'up' : 'dn') + '">' + (c > 0 ? '+' : '') + c.toFixed(1) + '&cent; wk</small>'; };
     var svg = '<svg class="wr-us" viewBox="0 0 660 360" role="img" aria-label="Average gas price by US region">' + ks.map(function (k) {
-      return '<path d="' + REG[k] + '" fill="' + col(now[k]) + '" stroke="#071522" stroke-width="2"><title>' + RN[k] + ': $' + now[k].toFixed(2) + '</title></path>'; }).join('') +
+      return '<path d="' + REG[k] + '" fill="' + col(now[k]) + '" stroke="#0f1217" stroke-width="2"><title>' + RN[k] + ': $' + now[k].toFixed(2) + '</title></path>'; }).join('') +
       ks.map(function (k) { return '<text class="wr-ul" x="' + LAB[k][0] + '" y="' + LAB[k][1] + '">' + RN[k].toUpperCase() + '</text><text class="wr-up" x="' + LAB[k][0] + '" y="' + (LAB[k][1] + 26) + '">$' + now[k].toFixed(2) + '</text>'; }).join('') + '</svg>';
     var p = g.pressure || {}, r = g.rbob || {}, arrow = p.dir === 'up' ? '&#9650;' : p.dir === 'down' ? '&#9660;' : '&#9654;';
     var pr = p.dir ? '<div class="wr-g wr-pp ' + p.dir + '"><span>PUMP PRESSURE</span><b>' + arrow + '</b> Gasoline futures ' + (r.chg5d > 0 ? '+' : '') + r.chg5d + '&cent; in 5 days: pump prices likely ' +
@@ -281,12 +281,12 @@
       var v = all.map(function (p) { return p[1]; }), lo2 = Math.floor(Math.min.apply(null, v) * 4) / 4, hi2 = Math.ceil(Math.max.apply(null, v) * 4) / 4;
       var CW = innerWidth <= 760 ? 380 : 640, CH = 200, cL = 52, cR = 10, cT = 10, cB = 24, X2 = function (d) { return cL + (T(d) - x0) / Math.max(1, x1 - x0) * (CW - cL - cR); }, Y2 = function (p) { return cT + (hi2 - p) / (hi2 - lo2) * (CH - cT - cB); };
       var ln = function (pts, col, w, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.map(function (p) { return X2(p[0]).toFixed(1) + ',' + Y2(p[1]).toFixed(1); }).join(' ') + '"/>'; };
-      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#4274f5"></i>Pump price, US average (EIA, weekly)</span>' +
-        (ahw.length ? '<span><i style="background:#ff8a8a"></i>AAA (daily)</span>' : '') + '<span><i style="background:#3fdbe6"></i>Gasoline futures (wholesale)</span></div>' +
+      chart = '<p class="lb">PUMP PRICES VS GASOLINE FUTURES ($ PER GALLON, LAST 3 MONTHS)</p><div class="gp-k"><span><i style="background:#2f66ee"></i>Pump price, US average (EIA, weekly)</span>' +
+        (ahw.length ? '<span><i style="background:#c93c48"></i>AAA (daily)</span>' : '') + '<span><i style="background:#c5ccd8"></i>Gasoline futures (wholesale)</span></div>' +
         '<svg class="gp-ch" viewBox="0 0 ' + CW + ' ' + CH + '" role="img" aria-label="Pump prices and gasoline futures, last 3 months">';
-      for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
+      for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(163,172,186,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
       [0, 0.5, 1].forEach(function (f) { var dd = new Date(x0 + f * (x1 - x0)); chart += '<text x="' + (cL + f * (CW - cL - cR)).toFixed(1) + '" y="' + (CH - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '">' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</text>'; });
-      chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#4274f5', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
+      chart += ln(rb, '#c5ccd8', 2) + ln(usw, '#2f66ee', 2.4) + (ahw.length > 1 ? ln(ahw, '#f0616d', 1.6, true) : '') + '</svg>' +
         '<p class="gx-n">Pump prices follow futures, usually 1&ndash;2 weeks later.</p>';
     }
     document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
@@ -309,7 +309,7 @@
   }
   /* Nov 28 (James): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
      Alpha Arcade, Kalshi and Polymarket (gpu.py -> gpu.json). Market-implied, NOT the Ornn index (Ornn's terms don't allow republishing it). */
-  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#ffb347', kalshi: '#3ddc84', polymarket: '#7d9bff' },
+  var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#c5ccd8', kalshi: '#2fbf83', polymarket: '#7ea4ff' },
       GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
   var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
   var usd = function (v) { return '$' + (+v).toFixed(2); };
@@ -329,7 +329,7 @@
     var ph = innerWidth <= 760, Wd = ph ? 380 : 640, Ht = ph ? 230 : 210, L = 46, R = 14, T = 14, B = 30, xw = (Wd - L - R) / months.length;
     var Xm = function (i, s) { return L + xw * (i + 0.5) + (GORD.indexOf(s) - 1) * Math.min(22, xw / 5); }, Yv = function (v) { return T + (hi - v) / (hi - lo) * (Ht - T - B); };
     var tick = (hi - lo) > 4 ? 1 : (hi - lo) > 1.6 ? 0.5 : 0.25, svg = '<svg class="gp-ch" viewBox="0 0 ' + Wd + ' ' + Ht + '" role="img" aria-label="' + GSEL + ' expected monthly average rental price by site">';
-    for (var v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) svg += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + usd(v) + '</text>';
+    for (var v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) svg += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '" stroke="rgba(163,172,186,.15)"/><text x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + usd(v) + '</text>';
     months.forEach(function (m, i) { svg += '<text x="' + (L + xw * (i + 0.5)).toFixed(1) + '" y="' + (Ht - 9) + '" text-anchor="middle">' + mlab(m).toUpperCase() + '</text>'; });
     GORD.forEach(function (s) {
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
@@ -337,7 +337,7 @@
       pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
         var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + rough(r);
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
-          '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#071522' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
+          '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#ffffff' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
           '<circle class="gp-hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="transparent" data-c="' + GCOL[s] + '" data-t="' + tip + '"/>'; });
     });
     svg += '</svg>';
@@ -389,7 +389,7 @@
     var el = document.getElementById('wr-bond'); if (!el) return; var b = BD, n = (b && b.now) || {}, h = [], hr = (b && b.hist) || {};
     if (hr.start && hr.v) { var cy = +hr.start.slice(0, 4), cm = +hr.start.slice(5); hr.v.forEach(function (x) { if (x != null) h.push([cy + '-' + (cm < 10 ? '0' : '') + cm, x]); cm++; if (cm > 12) { cm = 1; cy++; } }); }
     if (!b || n.y10 == null) { el.innerHTML = '<div class="wr-li"><small>Bond readings arrive with the next update (within 20 minutes).</small></div>'; return; }
-    var ZC = { CALM: '#3ee88a', WATCH: '#4274f5', STRESS: '#ff6b6b' }, zc = ZC[b.zone] || '#3fdbe6', LC = ['#3ee88a', '#4274f5', '#ff6b6b'];
+    var ZC = { CALM: '#2fbf83', WATCH: '#2f66ee', STRESS: '#f0616d' }, zc = ZC[b.zone] || '#c5ccd8', LC = ['#2fbf83', '#2f66ee', '#f0616d'];
     var head = '<div class="bd-z" style="border-color:' + zc + '"><small>BOND MARKET MOOD</small><b style="color:' + zc + '">' + b.zone + '</b>' +
       '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' ' + E(n.chg30_note || 'in 30 days') : '') + '</span></div>' +
       '<div class="bd-w">' + (b.why || []).map(function (w) { return '<div><i style="background:' + LC[w.lv] + '"></i>' + E(w.t.charAt(0).toUpperCase() + w.t.slice(1)) + '</div>'; }).join('') + '</div>';
@@ -406,17 +406,17 @@
       var hi = Math.ceil(Math.max.apply(null, h.map(function (x) { return x[1]; }))), Y = function (v) { return T + (hi - v) / hi * (Ht - T - B); };
       var sv = '<svg class="gp-ch bd-ch" viewBox="0 0 ' + Wd + ' ' + Ht + '" role="img" aria-label="US long-term Treasury yield every month since 1925, with recessions shaded, past crashes and booms marked, and today\'s level">';
       var sp = hr.rec || [];
-      sp.forEach(function (r) { sv += '<rect x="' + X(r[0]).toFixed(1) + '" y="' + T + '" width="' + Math.max(1.5, X(r[1]) - X(r[0])).toFixed(1) + '" height="' + (Ht - T - B) + '" fill="rgba(143,163,184,.13)"/>'; });
-      for (var v = 0; v <= hi; v += (hi > 10 ? 4 : 2)) sv += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '%</text>';
+      sp.forEach(function (r) { sv += '<rect x="' + X(r[0]).toFixed(1) + '" y="' + T + '" width="' + Math.max(1.5, X(r[1]) - X(r[0])).toFixed(1) + '" height="' + (Ht - T - B) + '" fill="rgba(163,172,186,.13)"/>'; });
+      for (var v = 0; v <= hi; v += (hi > 10 ? 4 : 2)) sv += '<line x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="rgba(163,172,186,.15)"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '%</text>';
       [1930, 1950, 1970, 1990, 2010].forEach(function (yr) { sv += '<text x="' + X(yr + '-01').toFixed(1) + '" y="' + (Ht - 8) + '" text-anchor="middle">' + yr + '</text>'; });
       var bnd = (b.analogs && b.analogs.band) || 0.25;
-      sv += '<rect x="' + L + '" y="' + Y(n.y10 + bnd).toFixed(1) + '" width="' + (Wd - L - R) + '" height="' + (Y(n.y10 - bnd) - Y(n.y10 + bnd)).toFixed(1) + '" fill="rgba(63,219,230,.16)"/>';
-      sv += '<polyline fill="none" stroke="#3fdbe6" stroke-width="1.4" points="' + h.map(function (x) { return X(x[0]).toFixed(1) + ',' + Y(x[1]).toFixed(1); }).join(' ') + '"/>';
-      (b.events || []).forEach(function (e) { var c = e.kind === 'boom' ? '#3ee88a' : '#ff6b6b';
+      sv += '<rect x="' + L + '" y="' + Y(n.y10 + bnd).toFixed(1) + '" width="' + (Wd - L - R) + '" height="' + (Y(n.y10 - bnd) - Y(n.y10 + bnd)).toFixed(1) + '" fill="rgba(163,172,186,.16)"/>';
+      sv += '<polyline fill="none" stroke="#c5ccd8" stroke-width="1.4" points="' + h.map(function (x) { return X(x[0]).toFixed(1) + ',' + Y(x[1]).toFixed(1); }).join(' ') + '"/>';
+      (b.events || []).forEach(function (e) { var c = e.kind === 'boom' ? '#2fbf83' : '#f0616d';
         sv += '<circle cx="' + X(e.m).toFixed(1) + '" cy="' + Y(e.y).toFixed(1) + '" r="4" fill="' + c + '"/><circle class="gp-hit" cx="' + X(e.m).toFixed(1) + '" cy="' + Y(e.y).toFixed(1) + '" r="11" fill="transparent" data-c="' + c + '" data-t="' + E(e.label) + '|' + pc(e.y) + '|' + ym(e.m) + '"/>'; });
       var lx = X(h[h.length - 1][0]);
-      sv += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(n.y10).toFixed(1) + '" r="5.5" fill="#fff" stroke="#3fdbe6" stroke-width="2"/><text x="' + (lx - 8).toFixed(1) + '" y="' + (Y(n.y10) - 9).toFixed(1) + '" text-anchor="end" fill="#fff" style="font-weight:700">TODAY ' + pc(n.y10) + '</text></svg>';
-      chart = '<p class="lb">100 YEARS OF US BOND YIELDS: WHERE WE ARE NOW</p><div class="gp-k"><span><i style="background:#3fdbe6"></i>Long-term Treasury yield</span><span><i style="background:rgba(63,219,230,.35)"></i>Today&rsquo;s range</span><span><i style="background:#ff6b6b"></i>Crash</span><span><i style="background:#3ee88a"></i>Boom</span><span><i style="background:rgba(143,163,184,.4)"></i>Recession</span><span class="gp-h">Hover or tap a dot</span></div>' +
+      sv += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(n.y10).toFixed(1) + '" r="5.5" fill="#fff" stroke="#c5ccd8" stroke-width="2"/><text x="' + (lx - 8).toFixed(1) + '" y="' + (Y(n.y10) - 9).toFixed(1) + '" text-anchor="end" fill="#fff" style="font-weight:700">TODAY ' + pc(n.y10) + '</text></svg>';
+      chart = '<p class="lb">100 YEARS OF US BOND YIELDS: WHERE WE ARE NOW</p><div class="gp-k"><span><i style="background:#c5ccd8"></i>Long-term Treasury yield</span><span><i style="background:rgba(163,172,186,.35)"></i>Today&rsquo;s range</span><span><i style="background:#c93c48"></i>Crash</span><span><i style="background:#2fbf83"></i>Boom</span><span><i style="background:rgba(163,172,186,.4)"></i>Recession</span><span class="gp-h">Hover or tap a dot</span></div>' +
         '<div class="gp-cw">' + sv + '<div class="gp-tip" hidden></div></div>';
     }
     var a = b.analogs, an = '';

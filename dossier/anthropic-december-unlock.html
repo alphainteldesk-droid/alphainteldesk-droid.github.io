@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0b1420; --panel:#111d2c; --line:#1f3044;
-    --cyan:#3fdbe6; --amber:#4274f5; --alpha:#ffb347; --text:#e8eef5; --muted:#8fa3b8; }
+  :root { --navy:#0f1217; --panel:#171b22; --line:#2b323e;
+    --cyan:#c5ccd8; --amber:#2f66ee; --alpha:#c5ccd8; --text:#e7eaf0; --muted:#a3acba; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.65; }
@@ -36,7 +36,7 @@
   a:hover { text-decoration:underline; }
   .wrap { max-width:800px; margin:0 auto; padding:0 16px; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0;
-    background:rgba(11,20,32,.92); backdrop-filter:blur(8px); z-index:10; }
+    background:rgba(15,18,23,.92); backdrop-filter:blur(8px); z-index:10; }
   .bar { display:flex; align-items:center; justify-content:space-between;
     gap:16px; padding:12px 16px; max-width:1120px; margin:0 auto; }
   .brand { display:flex; align-items:center; gap:10px; color:var(--text);
@@ -46,7 +46,7 @@
   nav a { color:var(--muted); }
   nav a:hover, nav a.on { color:var(--text); text-decoration:none; }
   .tag { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem;
-    letter-spacing:.06em; color:var(--amber); text-transform:uppercase; }
+    letter-spacing:.06em; color:#7ea4ff; text-transform:uppercase; }
   h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:8px 0 12px; line-height:1.2; }
   h2 { font-size:1.35rem; margin:44px 0 10px; }
   h3 { font-size:1.05rem; margin:22px 0 6px; }
@@ -92,10 +92,10 @@
   .step { position:relative; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--cyan);
     border-radius:12px; padding:14px 14px 12px; }
   .step b { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--cyan);
-    color:var(--navy); font-family:"Space Grotesk",system-ui,sans-serif; }
+    color:#ffffff; font-family:"Space Grotesk",system-ui,sans-serif; }
   .step h3 { margin:8px 0 4px; } .step p { margin:0 0 10px; color:var(--muted); font-size:.92rem; line-height:1.45; }
-  .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--amber);
-    border:1px solid rgba(66,116,245,.45); border-radius:6px; padding:3px 7px; }
+  .step .eg { display:inline-block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#7ea4ff;
+    border:1px solid rgba(47,102,238,.45); border-radius:6px; padding:3px 7px; }
   .step:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:44%; color:var(--cyan); font-size:1.1rem; }
   .pay { width:100%; max-width:480px; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 4px; }
   @media (max-width:760px) {
@@ -104,15 +104,15 @@
   }
   .gl { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:16px 0; }
   .gl a.card { display:block; color:inherit; text-decoration:none; transition:border-color .15s, box-shadow .15s; }
-  .gl a.card:hover { border-color:var(--cyan); box-shadow:0 0 16px rgba(63,219,230,.15); }
+  .gl a.card:hover { border-color:var(--cyan); box-shadow:0 0 16px rgba(163,172,186,.15); }
   .gl .card h3 { color:var(--text); } .gl .go { display:inline-block; margin-top:10px; color:var(--cyan); font-weight:700; font-size:.9rem; }
-  .gl .kind { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:var(--amber); }
+  .gl .kind { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:#7ea4ff; }
 </style>
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=7">
+<link rel="stylesheet" href="/nav.css?v=8">
 <script src="/nav.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=16">
-<link rel="stylesheet" href="/dossier.css?v=4">
+<link rel="stylesheet" href="/site.css?v=17">
+<link rel="stylesheet" href="/dossier.css?v=5">
 </head>
 <body>
 
@@ -153,7 +153,7 @@
   <p>Anthropic has all three. The research doesn't say an unlock crashes a stock. It says a hot, thinly traded stock with big paper gains is where an unlock bites.</p>
 
   <h2>What happened to the others</h2>
-  <figure class="dos-fig card"><svg viewBox="0 0 760 250" class="chart" role="img" aria-label="Share price move on lockup expiry day: Facebook, Uber, Rivian, Arm and the study average"><line x1="552.6" x2="552.6" y1="10" y2="244" class="g"/><text x="160" y="40.6" text-anchor="end" class="ax">Facebook, Aug 2012</text><rect x="432.1" y="23.0" width="120.5" height="27.1" rx="3" fill="#ff6b6b"/><text x="560.6" y="40.6" class="lab" fill="#ff6b6b">−6.3%</text><text x="612.6" y="40.6" class="evt">close</text><text x="160" y="85.8" text-anchor="end" class="ax">Uber, Nov 2019</text><rect x="479.9" y="68.2" width="72.7" height="27.1" rx="3" fill="#ff6b6b"/><text x="560.6" y="85.8" class="lab" fill="#ff6b6b">−3.8%</text><text x="612.6" y="85.8" class="evt">close</text><text x="160" y="131.0" text-anchor="end" class="ax">Rivian, May 2022</text><rect x="170.0" y="113.4" width="382.6" height="27.1" rx="3" fill="#ff6b6b"/><text x="560.6" y="131.0" class="lab" fill="#ff6b6b">−20.0%</text><text x="612.6" y="131.0" class="evt">intraday, Ford selling</text><text x="160" y="176.2" text-anchor="end" class="ax">Arm, Mar 2024</text><rect x="552.6" y="158.6" width="40.2" height="27.1" rx="3" fill="#3ee88a"/><text x="600.8" y="176.2" class="lab" fill="#3ee88a">+2.1%</text><text x="652.8" y="176.2" class="evt">close</text><text x="160" y="221.4" text-anchor="end" class="ax">Typical (studies)</text><rect x="514.3" y="203.8" width="38.3" height="27.1" rx="3" fill="#4274f5"/><text x="560.6" y="221.4" class="lab" fill="#4274f5">−2.0%</text><text x="612.6" y="221.4" class="evt">1% to 3% drop</text></svg><figcaption>Share price move on the day early holders could first sell. Facebook, Uber and Arm are closing moves; Rivian is the intraday low on the day Ford sold 8 million shares. "Typical" is the 1% to 3% drop found in academic studies.</figcaption></figure>
+  <figure class="dos-fig card"><svg viewBox="0 0 760 250" class="chart" role="img" aria-label="Share price move on lockup expiry day: Facebook, Uber, Rivian, Arm and the study average"><line x1="552.6" x2="552.6" y1="10" y2="244" class="g"/><text x="160" y="40.6" text-anchor="end" class="ax">Facebook, Aug 2012</text><rect x="432.1" y="23.0" width="120.5" height="27.1" rx="3" fill="#f0616d"/><text x="560.6" y="40.6" class="lab" fill="#f0616d">−6.3%</text><text x="612.6" y="40.6" class="evt">close</text><text x="160" y="85.8" text-anchor="end" class="ax">Uber, Nov 2019</text><rect x="479.9" y="68.2" width="72.7" height="27.1" rx="3" fill="#f0616d"/><text x="560.6" y="85.8" class="lab" fill="#f0616d">−3.8%</text><text x="612.6" y="85.8" class="evt">close</text><text x="160" y="131.0" text-anchor="end" class="ax">Rivian, May 2022</text><rect x="170.0" y="113.4" width="382.6" height="27.1" rx="3" fill="#f0616d"/><text x="560.6" y="131.0" class="lab" fill="#f0616d">−20.0%</text><text x="612.6" y="131.0" class="evt">intraday, Ford selling</text><text x="160" y="176.2" text-anchor="end" class="ax">Arm, Mar 2024</text><rect x="552.6" y="158.6" width="40.2" height="27.1" rx="3" fill="#2fbf83"/><text x="600.8" y="176.2" class="lab" fill="#2fbf83">+2.1%</text><text x="652.8" y="176.2" class="evt">close</text><text x="160" y="221.4" text-anchor="end" class="ax">Typical (studies)</text><rect x="514.3" y="203.8" width="38.3" height="27.1" rx="3" fill="#2f66ee"/><text x="560.6" y="221.4" class="lab" fill="#2f66ee">−2.0%</text><text x="612.6" y="221.4" class="evt">1% to 3% drop</text></svg><figcaption>Share price move on the day early holders could first sell. Facebook, Uber and Arm are closing moves; Rivian is the intraday low on the day Ford sold 8 million shares. "Typical" is the 1% to 3% drop found in academic studies.</figcaption></figure>
   <ul class="dos-facts">
     <li><b>Facebook, August 2012.</b> About 271 million shares unlocked and the stock closed down about 6% at a record low. It was already falling, and the unlock pushed it further.</li>
     <li><b>Uber, November 2019.</b> It fell as much as 8.7% during the day, to an all-time low, and closed down about 4%. Bank of America noted its basket of internet IPOs fell about 2% on average on unlock day.</li>
@@ -191,7 +191,7 @@
       <tr><td>↓$800B</td><td>$60.51</td><td>−43.2%</td></tr>
     </tbody>
   </table></div>
-  <figure class="dos-fig card"><svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Anthropic daily closes since the Nov 19 IPO, with the December unlock, index and deadline dates and the $2 trillion share price"><line x1="52" x2="742" y1="258.6" y2="258.6" class="g"/><text x="44" y="262.6" text-anchor="end" class="ax">$80</text><line x1="52" x2="742" y1="207.8" y2="207.8" class="g"/><text x="44" y="211.8" text-anchor="end" class="ax">$100</text><line x1="52" x2="742" y1="157.0" y2="157.0" class="g"/><text x="44" y="161.0" text-anchor="end" class="ax">$120</text><line x1="52" x2="742" y1="106.2" y2="106.2" class="g"/><text x="44" y="110.2" text-anchor="end" class="ax">$140</text><line x1="52" x2="742" y1="55.4" y2="55.4" class="g"/><text x="44" y="59.4" text-anchor="end" class="ax">$160</text><text x="67.7" y="308" text-anchor="middle" class="ax">Nov 19</text><text x="255.9" y="308" text-anchor="middle" class="ax">Dec 1</text><text x="475.4" y="308" text-anchor="middle" class="ax">Dec 15</text><text x="726.3" y="308" text-anchor="middle" class="ax">Dec 31</text><line x1="475.4" x2="475.4" y1="30" y2="284" class="ev"/><text x="470.4" y="276" text-anchor="end" class="evt">Unlock</text><line x1="569.5" x2="569.5" y1="30" y2="284" class="ev"/><text x="564.5" y="276" text-anchor="end" class="evt">Nasdaq-100</text><line x1="726.3" x2="726.3" y1="30" y2="284" class="ev"/><text x="721.3" y="276" text-anchor="end" class="evt">Deadline</text><line x1="52" x2="742" y1="77.5" y2="77.5" class="call"/><text x="58" y="70.5" class="callt">Our call: stays under $2T (about $151 a share)</text><line x1="52" x2="742" y1="251.0" y2="251.0" stroke="#95a8bc" stroke-dasharray="2 4"/><text x="58" y="266.0" class="evt">IPO price $83</text><polyline points="67.7,215.0 83.4,236.0 130.4,239.2 146.1,253.7 161.8,251.5 193.1,228.4 240.2,191.4" fill="none" stroke="#3fdbe6" stroke-width="2.6" stroke-linejoin="round"/><circle cx="67.7" cy="215.0" r="3.8" fill="#3fdbe6"><title>2026-11-19: $97.17</title></circle><circle cx="83.4" cy="236.0" r="3.8" fill="#3fdbe6"><title>2026-11-20: $88.91</title></circle><circle cx="130.4" cy="239.2" r="3.8" fill="#3fdbe6"><title>2026-11-23: $87.64</title></circle><circle cx="146.1" cy="253.7" r="3.8" fill="#3fdbe6"><title>2026-11-24: $81.91</title></circle><circle cx="161.8" cy="251.5" r="3.8" fill="#3fdbe6"><title>2026-11-25: $82.79</title></circle><circle cx="193.1" cy="228.4" r="3.8" fill="#3fdbe6"><title>2026-11-27: $91.88</title></circle><circle cx="240.2" cy="191.4" r="3.8" fill="#3fdbe6"><title>2026-11-30: $106.45</title></circle><text x="248.2" y="195.4" class="lab" fill="#3fdbe6">$106.45</text></svg><figcaption>ANT daily closes since the Nov 19 debut (Thanksgiving, Nov 26, closed), with the dates that decide December. Share prices use about 13.22 billion shares outstanding.</figcaption></figure>
+  <figure class="dos-fig card"><svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Anthropic daily closes since the Nov 19 IPO, with the December unlock, index and deadline dates and the $2 trillion share price"><line x1="52" x2="742" y1="258.6" y2="258.6" class="g"/><text x="44" y="262.6" text-anchor="end" class="ax">$80</text><line x1="52" x2="742" y1="207.8" y2="207.8" class="g"/><text x="44" y="211.8" text-anchor="end" class="ax">$100</text><line x1="52" x2="742" y1="157.0" y2="157.0" class="g"/><text x="44" y="161.0" text-anchor="end" class="ax">$120</text><line x1="52" x2="742" y1="106.2" y2="106.2" class="g"/><text x="44" y="110.2" text-anchor="end" class="ax">$140</text><line x1="52" x2="742" y1="55.4" y2="55.4" class="g"/><text x="44" y="59.4" text-anchor="end" class="ax">$160</text><text x="67.7" y="308" text-anchor="middle" class="ax">Nov 19</text><text x="255.9" y="308" text-anchor="middle" class="ax">Dec 1</text><text x="475.4" y="308" text-anchor="middle" class="ax">Dec 15</text><text x="726.3" y="308" text-anchor="middle" class="ax">Dec 31</text><line x1="475.4" x2="475.4" y1="30" y2="284" class="ev"/><text x="470.4" y="276" text-anchor="end" class="evt">Unlock</text><line x1="569.5" x2="569.5" y1="30" y2="284" class="ev"/><text x="564.5" y="276" text-anchor="end" class="evt">Nasdaq-100</text><line x1="726.3" x2="726.3" y1="30" y2="284" class="ev"/><text x="721.3" y="276" text-anchor="end" class="evt">Deadline</text><line x1="52" x2="742" y1="77.5" y2="77.5" class="call"/><text x="58" y="70.5" class="callt">Our call: stays under $2T (about $151 a share)</text><line x1="52" x2="742" y1="251.0" y2="251.0" stroke="#a3acba" stroke-dasharray="2 4"/><text x="58" y="266.0" class="evt">IPO price $83</text><polyline points="67.7,215.0 83.4,236.0 130.4,239.2 146.1,253.7 161.8,251.5 193.1,228.4 240.2,191.4" fill="none" stroke="#c5ccd8" stroke-width="2.6" stroke-linejoin="round"/><circle cx="67.7" cy="215.0" r="3.8" fill="#c5ccd8"><title>2026-11-19: $97.17</title></circle><circle cx="83.4" cy="236.0" r="3.8" fill="#c5ccd8"><title>2026-11-20: $88.91</title></circle><circle cx="130.4" cy="239.2" r="3.8" fill="#c5ccd8"><title>2026-11-23: $87.64</title></circle><circle cx="146.1" cy="253.7" r="3.8" fill="#c5ccd8"><title>2026-11-24: $81.91</title></circle><circle cx="161.8" cy="251.5" r="3.8" fill="#c5ccd8"><title>2026-11-25: $82.79</title></circle><circle cx="193.1" cy="228.4" r="3.8" fill="#c5ccd8"><title>2026-11-27: $91.88</title></circle><circle cx="240.2" cy="191.4" r="3.8" fill="#c5ccd8"><title>2026-11-30: $106.45</title></circle><text x="248.2" y="195.4" class="lab" fill="#c5ccd8">$106.45</text></svg><figcaption>ANT daily closes since the Nov 19 debut (Thanksgiving, Nov 26, closed), with the dates that decide December. Share prices use about 13.22 billion shares outstanding.</figcaption></figure>
   <p>Put that way, the ladder splits in two. The rungs just above today's price need one strong week from a stock that gained 30% in three days last week. The rungs at $2 trillion and above need gains of 40% or more in a month that also holds the first unlock. That isn't impossible for this stock, but it would take a new catalyst, not just momentum.</p>
 
   <h2>What the market says</h2>

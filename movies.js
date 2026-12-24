@@ -5,7 +5,7 @@
   if (!mb) return;
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ORD = ['alpha', 'kalshi', 'polymarket'], NAME = { alpha: 'ALPHA', kalshi: 'KALSHI', polymarket: 'POLY' }, FULL = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' },
-      COL = { alpha: '#ffb347', kalshi: '#3ddc84', polymarket: '#7d9bff' };
+      COL = { alpha: '#c5ccd8', kalshi: '#2fbf83', polymarket: '#7ea4ff' };
   var D = null, ALL = false, HOME = !document.body.classList.contains('ih-page');   // Dec 24 (James): also a tab on the front page: shorter there, the rest is on the Intel Hub
   var day = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : ''; };
   var fday = function (d) { return day(d + 'T17:00:00Z'); }, ref = function (f) { return (f.sites.kalshi || f.sites[Object.keys(f.sites)[0]]).mid; };
