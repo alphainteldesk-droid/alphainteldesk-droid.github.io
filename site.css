@@ -187,5 +187,5 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #a9c2ff !importan
 .px .ch.up, .px .ch.dn, .gb-p .gb-ch.up, .gb-p .gb-ch.dn { color:#a9bccf !important; }
 button.vc.on, button.vc[aria-pressed="true"] { color:#071522 !important; background:var(--vc) !important; border-color:var(--vc) !important; }
 
-/* Dec 24 (James): slim dark scroll bars everywhere, instead of the bright white default */
-html { color-scheme:dark; } * { scrollbar-width:thin; scrollbar-color:#35507a transparent; }
+/* Dec 24 (James): slim dark scroll bars everywhere, instead of the bright white default. Never set color-scheme:dark on the page: browsers then paint the TradingView ticker white */
+* { scrollbar-width:thin; scrollbar-color:#35507a transparent; }
