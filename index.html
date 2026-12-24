@@ -1154,7 +1154,8 @@
     .hx-px span { letter-spacing:0 !important; }
   }
   @media (max-width:640px) { .mwrow .dos-prev a:nth-of-type(n+3), .mwrow .mw-g .mw-p:nth-child(2) { display:none; } #gb-rows .gb-side ~ .gb-side { display:none; } #gapbox:not(.mv):not(.tr) .gb-r:nth-child(n+4):not(.gb-side) { display:none; } }
-  .mwrow .mw-px { grid-template-columns:repeat(2,minmax(0,1fr)); } .mwrow .mw-px .off { grid-column:1 / -1; }
+  .mwrow .mw-px { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (min-width:641px) and (max-width:1330px) { .mwrow .mw-px { grid-template-columns:1fr; } } .mwrow .mw-px .off { grid-column:1 / -1; }
   .mwrow .mw-g { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .mwrow .mw-g > .mw-p:last-child { grid-column:1 / -1; }
   .dos .cal-h h2 { color:var(--cyan); } .dos-p { margin-bottom:12px; }
   .dos-call { font:700 .82rem "Space Grotesk",system-ui,sans-serif; color:var(--amber); letter-spacing:.03em; margin:0; }
