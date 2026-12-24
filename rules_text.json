@@ -1,6 +1,32 @@
 {
 "about": "Full rules from each site's own public feed, for our rules check. cut = Alpha's feed stops at 2,000 characters.",
 "pairs": {
+"\"Werwulf\" Rotten Tomatoes Score?|70+": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fba877ed50",
+"outcome": "Above 69",
+"rules": "If Werwulf has a Tomatometer score of above 69 on Dec 28, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nThe \"Fresh!\" and \"Certified Fresh!\" subtitles are meant for illustrative purposes only. The Tomatometer score must be above the strike value to resolve as YES (for example, a score of 75 would resolve \"Above 75\" as No.) The market will be determined the Monday after wide release at 10:00 AM ET.\n\nThis market and these products have not been endorsed by Rotten Tomatoes. Any references to Rotten Tomatoes or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Rotten Tomatoes and Kalshi.",
+"since": "2026-12-24",
+"title": "Werwulf · Rotten Tomatoes score",
+"url": "https://kalshi.com/markets/kxrt"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "d8d1b2fa93",
+"outcome": "70+",
+"rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Werwulf is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
+"since": "2026-12-24",
+"title": "\"Werwulf\" Rotten Tomatoes Score?",
+"url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228"
+}
+}
+},
 "10.0 or above earthquake before 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -76,32 +102,6 @@
 "since": "2026-12-24",
 "title": "2027 Chicago Mayoral Election",
 "url": "https://polymarket.com/event/2027-chicago-mayoral-election"
-}
-}
-},
-"2027 Minnesota Senate Republican Nominee|Pete Stauber": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "fa160e5d81",
-"outcome": "Pete Stauber",
-"rules": "If Pete Stauber wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
-"since": "2026-12-24",
-"title": "Minnesota Republican Senate nominee? (2027)",
-"url": "https://kalshi.com/markets/kxsenatenom"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8ba3f7a903",
-"outcome": "Pete Stauber",
-"rules": "This market will resolve according to the winner of the Republican nomination to contest the 2027 special election for United States Senator from Minnesota, held to fill the remainder of Amy Klobuchar's term (Class I). The Republican primary is scheduled to take place on August 10, 2027.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Republican Party of Minnesota; however, an overwhelming consensus of credible reporting may suffice.",
-"since": "2026-12-24",
-"title": "2027 Minnesota Senate Republican Nominee",
-"url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
 }
 }
 },
@@ -365,6 +365,32 @@
 }
 }
 },
+"CISA issues emergency directive by...?|Yes": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "55288d4cc8",
+"outcome": "Before Jan 1, 2027",
+"rules": "If CISA announces the issuance of a new Emergency Directive after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nAn Emergency Directive counts once CISA has published it on its Cybersecurity Directives page at https://www.cisa.gov/news-events/directives.\n\nIt counts whatever its subject, but it must be a newly issued Emergency Directive that carries its own Emergency Directive number.\n\nThe following do NOT count:\nA new version of an existing Emergency Directive, such as V1 of ED 26-03\nA supplemental direction to an existing Emergency Directive\nA Binding Operational Directive\nAn addition to the Known Exploited Vulnerabilities catalog, and any remediation deadline that follows from one\nA CISA alert, advisory or other guidance urging agencies or the public to act\nA statement that an Emergency Directive is under consideration or forthcoming",
+"since": "2026-12-24",
+"title": "When will CISA issue a new Emergency Directive?",
+"url": "https://kalshi.com/markets/kxcisaed"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "cec37db3a8",
+"outcome": "Yes",
+"rules": "This market will resolve to “Yes” if the US Cybersecurity and Infrastructure Security Agency (CISA) issues and publicly confirms the issuance of a new Emergency Directive between market creation and the listed date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA qualifying Emergency Directive is any new directive formally designated by CISA as an “Emergency Directive”, regardless of its subject matter.\n\nBinding Operational Directives, additions to the Known Exploited Vulnerabilities (KEV) Catalog, alerts, advisories, and other guidance will not qualify. Supplemental direction, revised versions, or other updates to any existing Emergency Directive will also not qualify.\n\nThe date of issuance shown by CISA will be used to determine whether the directive was issued within this market's timeframe. Where an issuance time is available, it will be converted to ET. If CISA provides only an issuance date and that date is the market’s creation date in ET, the directive will qualify only if official information or a consensus of credible reporting establishes that issuance occurred after market creation. A directive issued before market creation will not qualify merely because it is publicly announced during the market period. Both the issuance and its public confirmation must occur by the listed date, 11:59 PM ET.\n\nThe primary resolution source for this market will be CISA's directives page (https://www.cisa.gov/directives); however, official CISA announcements and a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "CISA issues emergency directive by...?",
+"url": "https://polymarket.com/event/cisa-issues-emergency-directive-byptptpt"
+}
+}
+},
 "Cho Jung-tai out as Premier of Taiwan by...?|December 31, 2027": {
 "sites": {
 "kalshi": {
@@ -466,6 +492,32 @@
 "since": "2026-12-24",
 "title": "Critics Choice Awards 2027: Best Actress Winner",
 "url": "https://polymarket.com/event/critics-choice-awards-2027-best-actress-winner"
+}
+}
+},
+"Critics Choice Awards 2027: Best Supporting Actor Winner|Paul Giamatti": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "25a7bee474",
+"outcome": "Paul Giamatti",
+"rules": "If Paul Giamatti has won Best Supporting Actor at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
+"since": "2026-12-24",
+"title": "Critics Choice Awards: Best Supporting Actor",
+"url": "https://kalshi.com/markets/kxcriticssupacto"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "24968d80b7",
+"outcome": "Paul Giamatti",
+"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Supporting Actor at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Critics Choice Awards 2027: Best Supporting Actor Winner",
+"url": "https://polymarket.com/event/critics-choice-awards-2027-best-supporting-actor-winner"
 }
 }
 },
@@ -674,6 +726,32 @@
 "since": "2026-12-24",
 "title": "FDA approves skin cancer vaccine by...?",
 "url": "https://polymarket.com/event/skin-cancer-vaccine-fda-approved-by-december-31-2027"
+}
+}
+},
+"FY2027 NDAA becomes law by...?|February 28, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "98881b9c43",
+"outcome": "February 28, 2027",
+"rules": "If legislation designated as, or substantively serving as, the National Defense Authorization Act for Fiscal Year 2027 by authorizing national defense programs or defense policy for that fiscal year has become law after Issuance and before Dec 25, 2026 (ET), then the market resolves to Yes. Resolution source: White House, Library of Congress.",
+"since": "2026-12-24",
+"title": "When will the FY2027 NDAA become law?",
+"url": "https://kalshi.com/markets/kxndaa"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "c6289c87cd",
+"outcome": "February 28, 2027",
+"rules": "This market will resolve to \"Yes\" if legislation becomes law by the specified date, 11:59 PM ET, that authorizes appropriations for fiscal year 2027 for the military activities of the Department of Defense and for military construction (the annual national defense authorization). Otherwise, this market will resolve to \"No\".\n\nAny legislative vehicle containing such an authorization will qualify, regardless of its title or bill number. This includes H.R.8800 and S.4784 (each titled the \"National Defense Authorization Act for Fiscal Year 2027\"), any successor or substitute bill, and enactment as a division or title of a larger legislative package. Legislation that only extends specific expiring authorities, or that appropriates funds without authorizing fiscal year 2027 Department of Defense military activities, will not qualify.\n\nThe legislation must become law by the specified date, 11:59 PM ET, whether by the President's signature, by becoming law without the President's signature pursuant to Article I, Section 7 of the U.S. Constitution, or by a veto override by both chambers. The date the legislation becomes law will govern, regardless of when it is reflected on official trackers.\n\nThe primary resolution source is Congress.gov and other official information from the government of the United States; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "FY2027 NDAA becomes law by...?",
+"url": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026"
 }
 }
 },
@@ -1334,6 +1412,32 @@
 }
 }
 },
+"Livvy Dunne and Paul Skenes engaged in 2026?|Yes": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "0819b5326e",
+"outcome": "Before 2027",
+"rules": "If Olivia Dunne and Paul Skenes are reported to be engaged to be married before Jan 1, 2027, then the market resolves to Yes.",
+"since": "2026-12-24",
+"title": "Livvy Dunne and Paul Skenes: Engaged this year?",
+"url": "https://kalshi.com/markets/kxengagementdunske"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "2ffd8be4ab",
+"outcome": "Yes",
+"rules": "This market will resolve to \"Yes\" if it is announced that Livvy Dunne is engaged to be married to Paul Skenes by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nIf it is announced that Livvy Dunne and Paul Skenes have married, it will qualify for a \"Yes\" resolution.  \n\nThe primary resolution source for this market will be information from Livvy Dunne and/or Paul Skenes or one of their representatives, however a consensus of credible reporting will also be used.",
+"since": "2026-12-24",
+"title": "Livvy Dunne and Paul Skenes engaged in 2026?",
+"url": "https://polymarket.com/event/livvy-dunne-and-paul-skenes-engaged-in-2026"
+}
+}
+},
 "Major volcano eruption (VEI ≥6) in 2026?|Yes": {
 "sites": {
 "alpha": {
@@ -1802,55 +1906,29 @@
 }
 }
 },
-"Oscars 2027: Best Makeup and Hairstyling Winner|The Odyssey": {
+"Oscars 2027: Best Original Screenplay Winner|Obsession": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "6f700c6445",
-"outcome": "The Odyssey",
-"rules": "If The Odyssey has won Best Makeup and Hairstyling at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"hash": "2036c97ca4",
+"outcome": "Obsession",
+"rules": "If Obsession has won Best Original Screenplay at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
 "since": "2026-12-24",
-"title": "Oscar Winner: Best Makeup and Hairstyling",
-"url": "https://kalshi.com/markets/kxoscarmah"
+"title": "Oscar Winner: Best Original Screenplay",
+"url": "https://kalshi.com/markets/kxoscarsplay"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "74efa4a2a7",
-"outcome": "The Odyssey",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Makeup and Hairstyling.\n\nIf a film is not officially nominated for the Academy Award for Best Makeup and Hairstyling when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"hash": "723dd33469",
+"outcome": "Obsession",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Original Screenplay.\n\nIf a film is not officially nominated for the Academy Award for Best Original Screenplay when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
-"title": "Oscars 2027: Best Makeup and Hairstyling Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
-}
-}
-},
-"Oscars 2027: Best Makeup and Hairstyling Winner|Wicker": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "7943ecab96",
-"outcome": "Wicker",
-"rules": "If Wicker has won Best Makeup and Hairstyling at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-24",
-"title": "Oscar Winner: Best Makeup and Hairstyling",
-"url": "https://kalshi.com/markets/kxoscarmah"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "74efa4a2a7",
-"outcome": "Wicker",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Makeup and Hairstyling.\n\nIf a film is not officially nominated for the Academy Award for Best Makeup and Hairstyling when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Oscars 2027: Best Makeup and Hairstyling Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
+"title": "Oscars 2027: Best Original Screenplay Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
 }
 }
 },
@@ -2226,6 +2304,32 @@
 "since": "2026-12-24",
 "title": "Republican Presidential Nominee 2028",
 "url": "https://polymarket.com/event/republican-presidential-nominee-2028"
+}
+}
+},
+"Reserve Bank of Australia Decision in February?|No Change": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f367c70caa",
+"outcome": "Maintain current rate",
+"rules": "If the Reserve Bank of Australia takes the action of maintain current rate at its February Monetary Policy Board meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"since": "2026-12-24",
+"title": "Reserve Bank of Australia rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionaustralia"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "58c336e5b1",
+"outcome": "No Change",
+"rules": "This market will resolve according to the change in basis points in the cash rate target resulting from the February 2027 meeting of the Reserve Bank of Australia (RBA) Monetary Policy Board, relative to the level it was prior to this meeting. \n\nThe resolution source will be official information from the Reserve Bank of Australia, including the statement or release from its February 2027 meeting, scheduled for February 8 and February 9, 2027, as listed on the official RBA calendar (https://www.rba.gov.au/schedules-events/calendar/?topics=monetary-policy-board). This market may resolve as soon as the statement or release of the Reserve Bank of Australia Monetary Policy Board resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-24",
+"title": "Reserve Bank of Australia Decision in February?",
+"url": "https://polymarket.com/event/reserve-bank-of-australia-decision-in-february-2027"
 }
 }
 },
@@ -2742,32 +2846,6 @@
 "since": "2026-12-24",
 "title": "US-Iran effective ceasefire continues through...?",
 "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130"
-}
-}
-},
-"Vilnius Mayoral Election Winner|Valdas Benkunskas": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "78fa789033",
-"outcome": "Valdas Benkunskas",
-"rules": "If Valdas Benkunskas wins the 2027 Vilnius mayoral election, then the market resolves to Yes.\n\nThe winner is the candidate the Central Electoral Commission of Lithuania declares elected after any runoff.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
-"since": "2026-12-24",
-"title": "Vilnius mayoral election winner?",
-"url": "https://kalshi.com/markets/kxvilniusmayor"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "e71def46a4",
-"outcome": "Valdas Benkunskas",
-"rules": "The next Vilnius mayoral election is scheduled to be held on March 7, 2027, to elect the mayor of Vilnius, Lithuania (Vilniaus miesto savivaldybės meras). A runoff election is scheduled for March 21, 2027, if no candidate receives more than half of the valid votes in the first round.\n\nThis market will resolve according to the listed candidate who wins the 2027 Vilnius mayoral election.\n\nThis market includes any potential second round.\n\nIf the result of this election isn't known by September 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election, as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as declared by the Central Electoral Commission of the Republic of Lithuania (https://www.vrk.lt/).",
-"since": "2026-12-24",
-"title": "Vilnius Mayoral Election Winner",
-"url": "https://polymarket.com/event/vilnius-mayoral-election-winner-2027"
 }
 }
 },
@@ -3615,5 +3693,5 @@
 }
 }
 },
-"updated": "2026-12-24T12:11:33Z"
+"updated": "2026-12-24T12:32:32Z"
 }
