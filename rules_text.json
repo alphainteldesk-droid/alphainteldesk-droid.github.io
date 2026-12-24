@@ -1,6 +1,32 @@
 {
 "about": "Full rules from each site's own public feed, for our rules check. cut = Alpha's feed stops at 2,000 characters.",
 "pairs": {
+"\"Werwulf\" Rotten Tomatoes Score?|70+": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fba877ed50",
+"outcome": "Above 69",
+"rules": "If Werwulf has a Tomatometer score of above 69 on Dec 28, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nThe \"Fresh!\" and \"Certified Fresh!\" subtitles are meant for illustrative purposes only. The Tomatometer score must be above the strike value to resolve as YES (for example, a score of 75 would resolve \"Above 75\" as No.) The market will be determined the Monday after wide release at 10:00 AM ET.\n\nThis market and these products have not been endorsed by Rotten Tomatoes. Any references to Rotten Tomatoes or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Rotten Tomatoes and Kalshi.",
+"since": "2026-12-24",
+"title": "Werwulf · Rotten Tomatoes score",
+"url": "https://kalshi.com/markets/kxrt"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "d8d1b2fa93",
+"outcome": "70+",
+"rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Werwulf is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
+"since": "2026-12-24",
+"title": "\"Werwulf\" Rotten Tomatoes Score?",
+"url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228"
+}
+}
+},
 "10.0 or above earthquake before 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -313,32 +339,6 @@
 }
 }
 },
-"Bitcoin's cryptography broken by...?|December 31, 2028": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": true,
-"exact": false,
-"hash": "7f804c65b1",
-"outcome": "December 31, 2028",
-"rules": "These markets will resolve to 'Yes' if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or r",
-"since": "2026-12-24",
-"title": "Bitcoin's cryptography broken by...?",
-"url": "https://www.alphaarcade.com/market/bitcoin-cryptography-broken-by"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "17647da156",
-"outcome": "December 31, 2028",
-"rules": "This market will resolve to \"Yes\" if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\n\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or restores the funds on the blockchain recognized as Bitcoin (BTC).\n\nThe transfer or mining must occur by the specified date, 11:59 PM ET. The occurrence and attribution of a potentially qualifying transfer or mining incident will be primarily determined based on a consensus of credible reporting, which may rely on onchain forensic analysis; an announcement or admission by the person or group responsible is not required. Reporting that only speculates about the cause, or only relays the claims of the person or group responsible, will not count toward attribution. Where credible reporting is unclear or conflicts regarding the occurrence or attribution of a potentially qualifying incident, this market will remain open with respect to that incident until the earlier of: i) the confirmation of the occurrence and attribution of the incident based on a consensus of credible reporting or ii) 30 full calendar days (ET) from the date of the first credible reporting of the transfer or mining as a potential break. If this period would extend past the specified date, this market will remain open to allow for 30 full calendar days to pass. At the end of the 30th calendar day, if the incident remains unclear or conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information. A transfer or mining first credibly reported as a potential break after the specified date will not count.\n\nThe resolution source for this market will be credible reporting.",
-"since": "2026-12-24",
-"title": "Bitcoin's cryptography broken by...?",
-"url": "https://polymarket.com/event/bitcoin-cryptography-broken-by"
-}
-}
-},
 "Bitcoin's cryptography broken by...?|June 30, 2027": {
 "sites": {
 "alpha": {
@@ -547,15 +547,15 @@
 }
 }
 },
-"Critics Choice Awards 2027: Best Supporting Actress Winner|Sophie Okonedo": {
+"Critics Choice Awards 2027: Best Supporting Actress Winner|Anne Hathaway": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "c7f97f7716",
-"outcome": "Sophie Okonedo",
-"rules": "If Sophie Okonedo has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
+"hash": "c2d62e251a",
+"outcome": "Anne Hathaway",
+"rules": "If Anne Hathaway has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
 "since": "2026-12-24",
 "title": "Critics Choice Awards: Best Supporting Actress",
 "url": "https://kalshi.com/markets/kxcriticssupactr"
@@ -565,7 +565,7 @@
 "cut": false,
 "exact": true,
 "hash": "a3c69e5c3c",
-"outcome": "Sophie Okonedo",
+"outcome": "Anne Hathaway",
 "rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Supporting Actress at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
 "title": "Critics Choice Awards 2027: Best Supporting Actress Winner",
@@ -677,32 +677,6 @@
 }
 }
 },
-"Democratic VP Nominee 2028|Gretchen Whitmer": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "1547011c61",
-"outcome": "Gretchen Whitmer",
-"rules": "If Gretchen Whitmer accepts the nomination for the Vice Presidency for the Democratic party in 2028, then the market resolves to Yes.",
-"since": "2026-12-24",
-"title": "2028 Democratic VP nominee",
-"url": "https://kalshi.com/markets/kxvpresnomd"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "6b2f878d1b",
-"outcome": "Gretchen Whitmer",
-"rules": "This market will resolve according to the first individual to be formally nominated by the Democratic Party for Vice President of the United States in the 2028 Presidential election cycle who accepts the nomination. \n\nThe resolution source for this market will be a consensus of official Democratic Party sources, including https://democrats.org/.\n\nAny replacement of the nominee before election day will not change the resolution of the market.",
-"since": "2026-12-24",
-"title": "Democratic VP Nominee 2028",
-"url": "https://polymarket.com/event/democratic-vp-nominee-2028"
-}
-}
-},
 "EPL: 2027 Champion|Arsenal": {
 "sites": {
 "alpha": {
@@ -804,6 +778,32 @@
 "since": "2026-12-24",
 "title": "FDA approves skin cancer vaccine by...?",
 "url": "https://polymarket.com/event/skin-cancer-vaccine-fda-approved-by-december-31-2027"
+}
+}
+},
+"FY2027 NDAA becomes law by...?|March 31, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fdb2f53ed0",
+"outcome": "Before Apr 1, 2027",
+"rules": "If legislation designated as, or substantively serving as, the National Defense Authorization Act for Fiscal Year 2027 by authorizing national defense programs or defense policy for that fiscal year has become law after Issuance and before Apr 1, 2027 (ET), then the market resolves to Yes.",
+"since": "2026-12-24",
+"title": "When will the FY2027 NDAA become law?",
+"url": "https://kalshi.com/markets/kxndaa"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "c6289c87cd",
+"outcome": "March 31, 2027",
+"rules": "This market will resolve to \"Yes\" if legislation becomes law by the specified date, 11:59 PM ET, that authorizes appropriations for fiscal year 2027 for the military activities of the Department of Defense and for military construction (the annual national defense authorization). Otherwise, this market will resolve to \"No\".\n\nAny legislative vehicle containing such an authorization will qualify, regardless of its title or bill number. This includes H.R.8800 and S.4784 (each titled the \"National Defense Authorization Act for Fiscal Year 2027\"), any successor or substitute bill, and enactment as a division or title of a larger legislative package. Legislation that only extends specific expiring authorities, or that appropriates funds without authorizing fiscal year 2027 Department of Defense military activities, will not qualify.\n\nThe legislation must become law by the specified date, 11:59 PM ET, whether by the President's signature, by becoming law without the President's signature pursuant to Article I, Section 7 of the U.S. Constitution, or by a veto override by both chambers. The date the legislation becomes law will govern, regardless of when it is reflected on official trackers.\n\nThe primary resolution source is Congress.gov and other official information from the government of the United States; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "FY2027 NDAA becomes law by...?",
+"url": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026"
 }
 }
 },
@@ -1542,6 +1542,43 @@
 }
 }
 },
+"Marco Rubio out as Secretary of State by...?|June 30, 2027": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "4bb49970aa",
+"outcome": "June 30, 2027",
+"rules": "These markets will resolve to 'Yes' if Marco Rubio ceases to be U.S. Secretary of State for any period of time between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nAn announcement of Marco Rubio's resignation/removal by these markets's end date will immediately resolve these markets to 'Yes', regardless of when the announced resignation/removal goes into effect.\nThe resolution source for these markets will be official information from Marco Rubio and the U.S. government; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Marco Rubio out as Secretary of State by...?",
+"url": "https://www.alphaarcade.com/market/marco-rubio-out-as-secretary-of-state-by"
+},
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "d3722955fa",
+"outcome": "June 30, 2027",
+"rules": "If Marco Rubio leaves (or announces he will leave) as Secretary of State after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes. This market resolves based on when the departure is publicly announced or officially communicated, regardless of the effective date.\n\nLeaving only another role, such as National Security Advisor, does not count. Being considered for or named to another position, or announcing a campaign for office, does not count unless the announcement states or clearly communicates that Marco Rubio will cease to be Secretary of State. A departure that takes effect at the end of the current presidential term on Jan 20, 2029 does not count, including a statement that he will serve until then, that he will not serve in the next administration, or that he will take another office beginning then.\n\nIf the person leaves the role due to death (i.e., if the person dies while holding the role), all contracts on the person may resolve to the last fair price as determined in the sole discretion of the Exchange. Temporary leaves of absence, suspensions, or recusals do not constitute leaving, resigning from, or retiring from the role unless the individual formally and permanently ceases to hold the position. If the person vacates the role and then re-occupies the role, the contract may settle on the initial vacation of the role.\n\nFor \"leave,\" cessation of holding the role qualifies, including resignation, retirement, removal, expulsion, expiration of term without renewal, recall, or other means by which the individual no longer occupies the role. Resolution source: Marco Rubio, The Wall Street Journal, Bloomberg News, The Washington Post, the Associated Press, Fox News, Reuters, United States Department of State, the White House, CNN, the New York Times, Politico, Financial Times, MSNBC, NBC, ABC, CBS, CNBC, ABC News Australia, Deutsche Welle, BBC.",
+"since": "2026-12-24",
+"title": "Marco Rubio out as Secretary of State?",
+"url": "https://kalshi.com/markets/kxrubioannounceout"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "cc00e47d76",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to “Yes” if Marco Rubio ceases to be U.S. Secretary of State for any period of time between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement of Marco Rubio's resignation/removal by this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nThe resolution source for this market will be official information from Marco Rubio and the U.S. government; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Marco Rubio out as Secretary of State by...?",
+"url": "https://polymarket.com/event/marco-rubio-out-as-secretary-of-state-byptptpt"
+}
+}
+},
 "Mitch McConnell steps down from Senate before his term ends?|Yes": {
 "sites": {
 "alpha": {
@@ -1932,32 +1969,6 @@
 }
 }
 },
-"OpenAI or Anthropic announces recursive self-improvement by...?|Yes": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "6fb70fdac5",
-"outcome": "Before Jan 1, 2027",
-"rules": "If OpenAI or Anthropic announces it has achieved recursive self-improvement before Jan 1, 2027, then the market resolves to Yes.\n\nThe statement must describe an achieved capability in which the company's AI autonomously conducts the research and development needed to materially improve the general capabilities of its most capable or near-frontier AI systems, or produce a more capable successor, with the improved system able to drive further such improvements.\n\nToy, narrow, sandboxed, proof-of-concept, prompt, skill, or benchmark-only improvements do not qualify. Humans may provide high-level goals, resources, oversight, and approval, but must not supply the substantive research choices or technical solution.\n\nThe capability must be affirmatively described as currently achieved in an official company communication or by an executive or research leader speaking about the company's capabilities. Future plans, speculation, offhand remarks, interviewer characterizations, leaks, model outputs, and third-party claims do not qualify.\n\nA public release, named model, technical demonstration, or independent verification is not required.",
-"since": "2026-12-24",
-"title": "Will OpenAI or Anthropic announce recursive self-improvement?",
-"url": "https://kalshi.com/markets/kxrsiannounce"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "5433b07ca9",
-"outcome": "Yes",
-"rules": "This market will resolve to \"Yes\" if OpenAI or Anthropic, or an official representative of either company, announces that the company has achieved recursive self-improvement by 11:59 PM ET on the specified date. Otherwise, this market will resolve to \"No\".\n\nRecursive self-improvement means a capability, as described in the company's announcement, in which the company's AI autonomously conducts the research and development needed to materially improve the general capabilities of its most capable or near-frontier AI systems, or to produce a more capable successor, with the improved system able to drive further such improvements. Humans may set high-level goals and provide resources, oversight, and approval, but must not supply the substantive research choices or the technical solution. Improvements that are toy, narrow, sandboxed, proof-of-concept, or limited to prompts, skills, or benchmark scores will not qualify.\n\nA qualifying announcement must describe the capability as currently achieved in an official capacity. Statements that AI is assisting, accelerating, or writing code for the company's research, statements of future plans or expectations, speculation, interviewer characterizations, leaks, model outputs, and third-party claims will not qualify. A public release, a named model, a technical demonstration, and independent verification are not required.\n\nThe primary resolution source for this market will be official information from OpenAI and Anthropic or their official representatives; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "OpenAI or Anthropic announces recursive self-improvement by...?",
-"url": "https://polymarket.com/event/openai-or-anthropic-announces-recursive-self-improvement-by"
-}
-}
-},
 "Oscars 2027: Best Actress Winner|Julianne Moore": {
 "sites": {
 "kalshi": {
@@ -2163,6 +2174,32 @@
 "since": "2026-12-24",
 "title": "P vs NP proven equal or unequal by end of 2027?",
 "url": "https://polymarket.com/event/p-vs-np-proven-equal-or-unequal-by-end-of-2027"
+}
+}
+},
+"People's Sexiest Man Alive 2027|Michael B. Jordan": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fc2117a03f",
+"outcome": "Michael B. Jordan",
+"rules": "If Michael B. Jordan is People's Sexiest Man Alive in 2027, then the market resolves to Yes.",
+"since": "2026-12-24",
+"title": "People’s Sexiest Man Alive for 2027",
+"url": "https://kalshi.com/markets/kxsexyman"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f0a3899f92",
+"outcome": "Michael B. Jordan",
+"rules": "This market will resolve according to the name of the person who is named People Magazine's Sexiest Man Alive for 2027.\n\nIf more than one person is named Sexiest Man Alive by People Magazine, this market will resolve in favor of the person whose name comes first in alphabetical order.\n\nIf a listed name is a stage name, professional name, or the name of a character, the person who uses that name or portrays that character will qualify for that option, regardless of the name People Magazine uses (for example, Benito Antonio Martínez Ocasio for \"Bad Bunny\").\n\nIf no Sexiest Man Alive is announced for 2027 by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be People (https://people.com/) or a consensus of credible reporting.",
+"since": "2026-12-24",
+"title": "People's Sexiest Man Alive 2027",
+"url": "https://polymarket.com/event/peoples-sexiest-man-alive-2027"
 }
 }
 },
@@ -2515,6 +2552,32 @@
 }
 }
 },
+"SpaceX Starship Florida Launch by…?|February 28, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f9ace1d27c",
+"outcome": "Before Mar 1, 2027",
+"rules": "If the SpaceX Starship has launched from Florida before Mar 1, 2027, then the market resolves to Yes.",
+"since": "2026-12-24",
+"title": "When will SpaceX's Starship launch from Florida?",
+"url": "https://kalshi.com/markets/kxstarshipfl"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "9b1203fd20",
+"outcome": "February 28, 2027",
+"rules": "If the SpaceX Starship successfully launches from a launch pad in Florida by the listed date, 11:59 PM ET, this market will resolve to “Yes”. Otherwise, this market will resolve to “No.”\n\nThe outcome of any launch will be corroborated by examining official video provided by SpaceX (https://www.youtube.com/c/SpaceX), as well as secondary video feeds and/or written reports if necessary.\n\nAny subsequent anomaly (e.g., an explosion) after the launch will have no bearing on the outcome. Any renaming of the Starship vehicle will have no bearing on the outcome.\n\nThe resolution source for this market will be official information from SpaceX, however, a consensus of credible reporting will also be used.",
+"since": "2026-12-24",
+"title": "SpaceX Starship Florida Launch by…?",
+"url": "https://polymarket.com/event/spacex-starship-florida-launch-by-20260617154757803"
+}
+}
+},
 "Strait of Hormuz traffic returns to normal by...?|Yes": {
 "sites": {
 "alpha": {
@@ -2604,32 +2667,6 @@
 }
 }
 },
-"Taylor Swift pregnant by...?|June 30, 2027": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "f0028e1209",
-"outcome": "June 30, 2027",
-"rules": "These markets will resolve to 'Yes' if Taylor Swift announces that she is pregnant between market creation and the listed date ET. Otherwise, these markets will resolve to 'No'.\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered.",
-"since": "2026-12-24",
-"title": "Taylor Swift pregnant by...?",
-"url": "https://www.alphaarcade.com/market/taylor-swift-pregnant-by"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "24313bf8bd",
-"outcome": "June 30, 2027",
-"rules": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered.",
-"since": "2026-12-24",
-"title": "Taylor Swift pregnant by...?",
-"url": "https://polymarket.com/event/taylor-swift-pregnant-in-2025"
-}
-}
-},
 "Tesla Roadster delivered by...?|December 31, 2027": {
 "sites": {
 "kalshi": {
@@ -2679,43 +2716,6 @@
 "since": "2026-12-24",
 "title": "Trump declares election interference national emergency by...?",
 "url": "https://polymarket.com/event/trump-declares-election-interference-national-emergency"
-}
-}
-},
-"Trump impeached and removed by...?|December 31, 2027": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "97bcf572e1",
-"outcome": "December 31, 2027",
-"rules": "These markets will resolve to 'Yes' if Donald Trump is impeached and removed from the office of President of the United States by the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nImpeachment means the U.S. House of Representatives approves one or more articles of impeachment against Donald Trump. Removal means the U.S. Senate votes to convict Donald Trump on one or more articles of impeachment by the two-thirds vote required under the U.S. Constitution, as announced by the presiding officer of the Senate. The conviction will be considered to occur at the time of that announcement. Whip counts, statements of intended votes, and partial vote tallies will not qualify.\nThese markets will resolve to 'Yes' upon a qualifying conviction, regardless of when the Senate pronounces judgment, whether it votes on disqualification from future office, whether Donald Trump vacates the office, or any legal challenge to the conviction.\nImpeachment without a Senate conviction will not qualify. An acquittal or dismissal of articles of impeachment will not, on its own, resolve these markets. A transfer of presidential powers to the Vice President under the 25th Amendment will not qualify and will not count as leaving office.\nIf Donald Trump formally leaves the office of President of the United States for any reason before a qualifying conviction, these markets will immediately resolve to 'No'. An announcement of a future resignation does not count as leaving office.\nThe primary resolution source for these markets will be official information from the U.S. Congress, including Senate roll call votes; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Trump impeached and removed by...?",
-"url": "https://www.alphaarcade.com/market/trump-impeached-and-removed-before-2028"
-},
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "3724c6306b",
-"outcome": "December 31, 2027",
-"rules": "If the President of the United States has been impeached and convicted by the U.S. Senate after Issuance and before Jul 1, 2027 (ET), then the market resolves to Yes. The President must be sitting as President of the United States the day the Senate votes to be encompassed within the Payout Criterion. Resolution source: U.S. Senate.",
-"since": "2026-12-24",
-"title": "Will Trump be impeached and removed from office?",
-"url": "https://kalshi.com/markets/kxtrumpremove"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b7a8fe9455",
-"outcome": "December 31, 2027",
-"rules": "This market will resolve to “Yes” if Donald Trump is impeached and removed from the office of President of the United States by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nImpeachment means the U.S. House of Representatives approves one or more articles of impeachment against Donald Trump. Removal means the U.S. Senate votes to convict Donald Trump on one or more articles of impeachment by the two-thirds vote required under the U.S. Constitution, as announced by the presiding officer of the Senate. The conviction will be considered to occur at the time of that announcement. Whip counts, statements of intended votes, and partial vote tallies will not qualify.\n\nThis market will resolve to “Yes” upon a qualifying conviction, regardless of when the Senate pronounces judgment, whether it votes on disqualification from future office, whether Donald Trump vacates the office, or any legal challenge to the conviction.\n\nImpeachment without a Senate conviction will not qualify. An acquittal or dismissal of articles of impeachment will not, on its own, resolve this market. A transfer of presidential powers to the Vice President under the 25th Amendment will not qualify and will not count as leaving office.\n\nIf Donald Trump formally leaves the office of President of the United States for any reason before a qualifying conviction, this market will immediately resolve to “No”. An announcement of a future resignation does not count as leaving office.\n\nThe primary resolution source for this market will be official information from the U.S. Congress, including Senate roll call votes; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Trump impeached and removed by...?",
-"url": "https://polymarket.com/event/trump-impeached-and-removed-before-2028"
 }
 }
 },
@@ -2938,32 +2938,6 @@
 }
 }
 },
-"US takes a stake in NVIDIA by...?|March 31, 2027": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "0b4b6cb41e",
-"outcome": "March 31, 2027",
-"rules": "These markets will resolve to 'Yes' if the U.S. federal government takes a stake in NVIDIA Corporation between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in NVIDIA Corporation or of a legal vehicle that primarily owns NVIDIA Corporation. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within these markets’s timeframe will be sufficient to resolve these markets to 'Yes'. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\nThe resolution source for these markets will be official information from the US federal government and a consensus of credible reporting.",
-"since": "2026-12-24",
-"title": "US takes a stake in NVIDIA by...?",
-"url": "https://www.alphaarcade.com/market/us-takes-a-stake-in-nvidia-by"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "ac96ec49e6",
-"outcome": "March 31, 2027",
-"rules": "This market will resolve to “Yes” if the U.S. federal government takes a stake in NVIDIA Corporation between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in NVIDIA Corporation or of a legal vehicle that primarily owns NVIDIA Corporation. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\n\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within this market’s timeframe will be sufficient to resolve this market to “Yes”. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\n\nThe resolution source for this market will be official information from the US federal government and a consensus of credible reporting.",
-"since": "2026-12-24",
-"title": "US takes a stake in NVIDIA by...?",
-"url": "https://polymarket.com/event/us-takes-a-stake-in-nvidia-byptptpt"
-}
-}
-},
 "US x China agree to pace the AI frontier in 2026?|Yes": {
 "sites": {
 "alpha": {
@@ -3094,6 +3068,32 @@
 }
 }
 },
+"Where will it snow on New Year's Eve 2026?|Cleveland": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fa55794cb4",
+"outcome": "Cleveland",
+"rules": "If the total new snowfall in Cleveland (KCLE) on December 31, 2026 is strictly greater than 0 inches, including a reported trace, then the market resolves to Yes.\n\nCounts new snowfall during New Year's Eve at the specified station, using the station's local reporting day. Snow already on the ground does not count. A reported T (trace) counts as above 0 inches and resolves Yes.",
+"since": "2026-12-24",
+"title": "Where will it snow on New Year's Eve?",
+"url": "https://kalshi.com/markets/kxsnownye"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "37b1359367",
+"outcome": "Cleveland",
+"rules": "This market will resolve to \"Yes\" if the National Weather Service Daily Climate Report (CLI) for Cleveland Hopkins International Airport headed \"CLIMATE SUMMARY FOR DECEMBER 31 2026\" and issued on January 1, 2027 reports a \"YESTERDAY\" value under \"SNOWFALL (IN)\" of 0.1 or more. Otherwise, this market will resolve to \"No\". A trace (\"T\") or a missing value (\"MM\") counts as less than 0.1.\n\nThat report covers the full day of December 31, 2026. CLI reports issued on December 31, 2026, which cover only part of the day and label it \"TODAY\", will not be considered, nor will any CLI headed with another date.\n\nThis market will resolve after 11:59 PM ET on January 1, 2027, based on the reports the National Weather Service has published by that time. If no such report is available by that time, this market will resolve to \"No\". Missing data is not treated as a clearly erroneous report under the following paragraph.\n\nIf the Resolution Source publishes a clearly erroneous report because of a technical or operational error or unauthorized interference, this market may remain open for up to seven (7) calendar days ET awaiting a correction. A correction published in that window is eligible. Otherwise, Polymarket will issue a Clarification.\n\nChanges to the December 31, 2026 snowfall value, including a corrected CLI, will be considered until 11:59 PM ET on January 1, 2027, after which any alterations will not be considered. The only exception is a correction of a clearly erroneous report under the preceding paragraph, which will be used even if published after that point.\n\nResolution Source: National Weather Service Daily Climate Report for Cleveland Hopkins International Airport (CLICLE): https://forecast.weather.gov/product.php?site=NWS&issuedby=CLE&product=CLI&format=CI&version=1&glossary=0. Archive of past CLICLE reports: https://mesonet.agron.iastate.edu/wx/afos/list.phtml?by=pil&pil=CLICLE",
+"since": "2026-12-24",
+"title": "Where will it snow on New Year's Eve 2026?",
+"url": "https://polymarket.com/event/where-will-it-snow-on-new-years-eve-2026"
+}
+}
+},
 "Which AI companies get a credit downgrade before 2028?|Oracle": {
 "sites": {
 "alpha": {
@@ -3198,32 +3198,6 @@
 }
 }
 },
-"Who will a Senate committee vote to subpoena before 2028?|Jensen Huang": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "6617cc7f4f",
-"outcome": "Jensen Huang",
-"rules": "If Jensen Huang is subpoenaed by a vote of a committee or subcommittee of the U.S. Senate after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nThis must be confirmed, verified, or established as factual by at least one Source Agency before Jan 1, 2028.\n\nA person is subpoenaed by a committee vote only if a committee or subcommittee of the U.S. Senate, including a select committee, takes a recorded or voice vote, or agrees by unanimous consent, that approves a subpoena to that person or authorizes the chair to issue one to that person. Unanimous consent counts as a committee vote for this market. A subpoena for documents, testimony, or both qualifies. The vote counts when it is taken, even if the subpoena is signed, served, or complied with later or never. A single vote covering several people counts for each of them.\n\nThe following do NOT count:\nA subpoena issued by a chair or other member without a committee or subcommittee vote\nA motion to subpoena that fails, is tabled, or is not put to a vote\nA vote held before Issuance\nA vote by a House committee\nA subpoena addressed only to a company, agency, or office without naming the person\nA court or grand jury subpoena\nA vote that delegates subpoena authority generally without naming the person\nA letter, request, or threat to subpoena, or a voluntary interview or deposition",
-"since": "2026-12-24",
-"title": "Who will a Senate committee vote to subpoena before 2028?",
-"url": "https://kalshi.com/markets/kxsenatesubpoena"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "659ea6b9a9",
-"outcome": "Jensen Huang",
-"rules": "This market will resolve to \"Yes\" if a committee or subcommittee of the US Senate votes to subpoena the listed individual between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA vote to subpoena means a committee or subcommittee of the US Senate, including a select committee, approves by recorded vote, voice vote, or unanimous consent a subpoena naming the listed individual, or authorizes its chair to issue a subpoena naming the listed individual. A subpoena for documents, testimony, or both will qualify. The vote will count when it is taken, regardless of whether the subpoena is later signed, served, or complied with. A single vote that covers several individuals will count for each individual it names.\n\nThe following will not qualify: a subpoena issued by a chair or other member without a committee or subcommittee vote; a motion to subpoena that fails, is tabled, or is not put to a vote; a vote taken before market creation; a vote by a House committee; a subpoena addressed only to a company, agency, or office that does not name the listed individual; a court or grand jury subpoena; a vote that delegates subpoena authority generally without naming the listed individual; and a letter, request, or threat to subpoena, or a voluntary interview or deposition.\n\nThe primary resolution source for this market will be official information from the US Senate, including committee records and announcements; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Who will a Senate committee vote to subpoena before 2028?",
-"url": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028"
-}
-}
-},
 "Who will a Senate committee vote to subpoena before 2028?|Pete Hegseth": {
 "sites": {
 "kalshi": {
@@ -3243,6 +3217,32 @@
 "exact": true,
 "hash": "659ea6b9a9",
 "outcome": "Pete Hegseth",
+"rules": "This market will resolve to \"Yes\" if a committee or subcommittee of the US Senate votes to subpoena the listed individual between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA vote to subpoena means a committee or subcommittee of the US Senate, including a select committee, approves by recorded vote, voice vote, or unanimous consent a subpoena naming the listed individual, or authorizes its chair to issue a subpoena naming the listed individual. A subpoena for documents, testimony, or both will qualify. The vote will count when it is taken, regardless of whether the subpoena is later signed, served, or complied with. A single vote that covers several individuals will count for each individual it names.\n\nThe following will not qualify: a subpoena issued by a chair or other member without a committee or subcommittee vote; a motion to subpoena that fails, is tabled, or is not put to a vote; a vote taken before market creation; a vote by a House committee; a subpoena addressed only to a company, agency, or office that does not name the listed individual; a court or grand jury subpoena; a vote that delegates subpoena authority generally without naming the listed individual; and a letter, request, or threat to subpoena, or a voluntary interview or deposition.\n\nThe primary resolution source for this market will be official information from the US Senate, including committee records and announcements; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Who will a Senate committee vote to subpoena before 2028?",
+"url": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028"
+}
+}
+},
+"Who will a Senate committee vote to subpoena before 2028?|Steve Witkoff": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "ff8e8b7f90",
+"outcome": "Steve Witkoff",
+"rules": "If Steve Witkoff is subpoenaed by a vote of a committee or subcommittee of the U.S. Senate after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nThis must be confirmed, verified, or established as factual by at least one Source Agency before Jan 1, 2028.\n\nA person is subpoenaed by a committee vote only if a committee or subcommittee of the U.S. Senate, including a select committee, takes a recorded or voice vote, or agrees by unanimous consent, that approves a subpoena to that person or authorizes the chair to issue one to that person. Unanimous consent counts as a committee vote for this market. A subpoena for documents, testimony, or both qualifies. The vote counts when it is taken, even if the subpoena is signed, served, or complied with later or never. A single vote covering several people counts for each of them.\n\nThe following do NOT count:\nA subpoena issued by a chair or other member without a committee or subcommittee vote\nA motion to subpoena that fails, is tabled, or is not put to a vote\nA vote held before Issuance\nA vote by a House committee\nA subpoena addressed only to a company, agency, or office without naming the person\nA court or grand jury subpoena\nA vote that delegates subpoena authority generally without naming the person\nA letter, request, or threat to subpoena, or a voluntary interview or deposition",
+"since": "2026-12-24",
+"title": "Who will a Senate committee vote to subpoena before 2028?",
+"url": "https://kalshi.com/markets/kxsenatesubpoena"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "659ea6b9a9",
+"outcome": "Steve Witkoff",
 "rules": "This market will resolve to \"Yes\" if a committee or subcommittee of the US Senate votes to subpoena the listed individual between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA vote to subpoena means a committee or subcommittee of the US Senate, including a select committee, approves by recorded vote, voice vote, or unanimous consent a subpoena naming the listed individual, or authorizes its chair to issue a subpoena naming the listed individual. A subpoena for documents, testimony, or both will qualify. The vote will count when it is taken, regardless of whether the subpoena is later signed, served, or complied with. A single vote that covers several individuals will count for each individual it names.\n\nThe following will not qualify: a subpoena issued by a chair or other member without a committee or subcommittee vote; a motion to subpoena that fails, is tabled, or is not put to a vote; a vote taken before market creation; a vote by a House committee; a subpoena addressed only to a company, agency, or office that does not name the listed individual; a court or grand jury subpoena; a vote that delegates subpoena authority generally without naming the listed individual; and a letter, request, or threat to subpoena, or a voluntary interview or deposition.\n\nThe primary resolution source for this market will be official information from the US Senate, including committee records and announcements; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
 "title": "Who will a Senate committee vote to subpoena before 2028?",
@@ -3990,5 +3990,5 @@
 }
 }
 },
-"updated": "2026-12-24T08:51:17Z"
+"updated": "2026-12-24T08:58:48Z"
 }
