@@ -127,7 +127,9 @@ def mark_checked(gaps_list):
     for x in gaps_list:
         v = ver.get(x["title"] + "|" + x["outcome"])
         f = fam.get(x["title"])
-        if not v and f and {(x.get("low") or {}).get("site"), (x.get("high") or {}).get("site")} <= set(f.get("sites") or []):
+        pair = {(x.get("low") or {}).get("site"), (x.get("high") or {}).get("site")}
+        own = v and (v.get("result") != "same" or pair <= set(v.get("sites") or []))   # Dec 23: a "same" for two sites says nothing about the third
+        if not own and f and (pair <= set(f.get("sites") or []) or f.get("odd") in pair):
             v = f
         if v and v.get("result") == "different":
             x["rules_differ"] = v.get("note") or "rules read: different questions"

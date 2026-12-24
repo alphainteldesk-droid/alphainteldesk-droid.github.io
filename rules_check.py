@@ -74,7 +74,7 @@ def clean(rows, ver=None):
             if v.get("only") or ok:                        # only some outcomes differ: take those prices out, keep the rest
                 for s in (drop if len(drop) < len(row["sites"]) else sorted(drop)[:1]):
                     outs = row["sites"][s].get("outcomes") or {}
-                    for x in [x for x in outs if (x == o if v.get("only") else x not in ok)]:
+                    for x in [x for x in outs if (x == o if v.get("only") else (x not in ok or s == v.get("odd")))]:
                         del outs[x]
                     if (row.get("prices") or {}).get(s) is not None and row.get("outcome") not in outs:
                         row["prices"].pop(s)
