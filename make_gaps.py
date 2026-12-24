@@ -692,6 +692,9 @@ def main():
                      "checked": rules_check.confirmed(r["title"], r.get("outcome"), list(ps), ver_),
                      "diff": round(max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None), 1),
                      "vol24": a.get("volume24h") or 0})
+        # Dec 23 (James): these rows get the same A/B grade as the gaps (the weaker one when Alpha is compared with two sites)
+        gr = [fine_grade(r, "alpha", k)[0] for k in ps if k != "alpha"]
+        side[-1]["grade"] = max(gr) if gr and all(gr) else None
     side = sorted(side, key=lambda r: -r["vol24"])[:10]
     json.dump({"updated": n.strftime(f), "note": NOTE, "alpha_fresh": alpha_fresh,
                "top": top["title"] + "|" + top["outcome"] if confirmed and top else None, "last_top": last_top, "gaps": g, "alpha_side": side},
