@@ -136,6 +136,7 @@
   main.wrap.ihw { max-width:1400px !important; }   /* same width as the homepage hub and scanners (site.css caps text pages at 1120) */
   .ih-page main .wr-pane p, .ih-page main .wr-det p { max-width:none; }
   .ih-page .wrp { position:static; width:auto; height:auto; container-type:normal; background:none; border:none; box-shadow:none; padding:0; margin-top:14px; }
+  .ih-page .wrp { overflow:visible; }   /* Dec 23: with overflow hidden the tab bar sat 66px too low, over the first box titles */
   .ih-page .wr-hd { position:sticky; top:61px; z-index:6; background:rgba(11,20,32,.96); padding:10px 0; border-bottom:1px solid var(--line); }
   .ih-page .wr-t, .ih-page .wr-upd { display:none; }
   .ih-page .wr-tabs { gap:8px; flex-wrap:wrap; } .ih-page .wr-tabs button { font-size:12px; padding:7px 12px; flex:1 1 auto; }
@@ -164,12 +165,13 @@
   @media (max-width: 640px) { .ih-g { grid-template-columns:1fr; } .ih-how { padding:16px; } }
   @media (max-width: 900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"], .ih-page .wr-pane[data-w="bond"] { grid-column:auto; grid-row:auto; }
     .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:none; max-height:420px; } }
+  @media (max-width: 1180px) { .ih-page .wr-hd { position:static; } }   /* the site menu is taller here and would cover the tabs */
   @media (max-width: 760px) { .ih-page .wr-hd { position:static; } .ih-page .wr-tabs { overflow-x:auto; flex-wrap:nowrap; } .ih-page .wr-tabs button { flex:none; font-size:11px; padding:5px 8px; }
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
 <link rel="stylesheet" href="/intel-hub.css?v=11">
-<link rel="stylesheet" href="/intel-cc.css?v=10">
+<link rel="stylesheet" href="/intel-cc.css?v=11">
 <style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
   .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Alpha Pulse start level */
   .ih-col { align-self:stretch; }   /* Dec 19 (James): both columns end level: the last box in the shorter column grows to meet the other */

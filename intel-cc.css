@@ -72,3 +72,15 @@
 .cc-row { padding:6px 10px; }
 .cc-row > span { flex:1 1 auto; } .cc-row .cc-sp { margin-left:auto; width:120px; } .cc-row .cc-ch { width:5.5em; text-align:right; }
 @media (max-width:640px) { .cc-row .cc-sp { display:none; } }
+/* Dec 23 (James): bigger numbers on the heat map, list and brief; the brief is as tall as the map column (no gap under it) */
+.cc-tile b { font-size:2.3rem; line-height:1.1; } .cc-tile b small { font-size:.95rem; }
+.cc-dot text { font-size:19px; stroke-width:4px; }
+.cc-row > b { font-size:1.55rem; line-height:1; width:1.75em; } .cc-row .cc-ch { font-size:1.05rem; }
+.cc-sc > b { font-size:3.4rem; } .cc-sc > small { font-size:1rem; } .cc-sc .cc-ch { font-size:1rem; }
+.cc-bar em { font-size:1.2rem; line-height:1; } .cc-bar { align-items:end; } .cc-mk em { font-size:1.1rem; }
+@media (min-width:901px) { .cc-main { align-items:stretch; } .cc-brief { display:flex; flex-direction:column; } .cc-brief > .cc-more { margin-top:auto; } .cc-main > div:first-child { display:flex; flex-direction:column; } .cc-src { margin:auto; padding:14px 0; } }
+@media (max-width:640px) { .cc-tile b { font-size:1.8rem; } .cc-dot text { font-size:27px; } .cc-row > b { font-size:1.45rem; } .cc-sc > b { font-size:3rem; } }
+.cc-row > b, .cc-row > i { flex:none; }
+.cc-brief > .cc-why:last-of-type { margin-bottom:14px; }
+@media (max-width:640px) { .cc-tile b small { display:block; font-size:.85rem; margin:2px 0 0; overflow:hidden; text-overflow:ellipsis; } }
+@media (max-width:640px) { .cc-row > span em { display:none; } }   /* the colour already says it; leaves room for the full name */
