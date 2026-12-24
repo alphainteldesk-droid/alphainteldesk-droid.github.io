@@ -958,6 +958,7 @@
   }
   @media (max-width:385px) { .gb-m .gb-gr { white-space:normal; letter-spacing:0; padding:3px 4px; } #gapbox:not(.mv):not(.tr) .gb-cols, #gapbox:not(.mv):not(.tr) .gb-r { gap:3px; } }
   .gb-tab.on, .alx-t button.on { color:#071522 !important; background:#4274f5 !important; border-color:#4274f5 !important; text-shadow:none !important; } .gb-tab.on .ldot { background:#071522; box-shadow:none; }
+  .gb-cols .sp, .gb-p.sp:not(.na) { color:#8fa8ff; } .gb-cols .sk, .gb-p.sk:not(.na) { color:#3ddc84; }   /* Dec 23 (James): each site's numbers in its own color in "Also on Alpha Arcade" */
   @media (min-width:761px) {   /* Dec 23 (James): no tiny text: the gap board uses the site's 13px small size */
     .gb-gr, .gb-more .gb-tki, .gb-3, .gb-p.na small { font-size:max(12px,.8cqw); } .gb-cols, .gb-f, .gb-why, .gb-d, .gb-ch, .gb-go { font-size:max(13px,.86cqw); }
     .gb-m i, .gb-more, .gb-more span, .gb-tabs .gb-tab, .gb-empty, .gb-s { font-size:max(13px,.9cqw); } .gb-p.na small { text-transform:none; letter-spacing:0; } .gb-gr { letter-spacing:.02em; }
@@ -2036,7 +2037,7 @@
   var data = {}, shares = [];
   var TABS = {
     gaps: { file: 'gaps.json', sub: 'AFTER FEES',
-      cols: '<span>MARKET</span><span>POLY</span><span>KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
+      cols: '<span>MARKET</span><span class="sp">POLY</span><span class="sk">KALSHI</span><span class="a">ALPHA</span><span>GAP</span><span></span>',
       note: "✓ Rules confirmed: both sites' rules match · 2nd pending: first check passed, full read runs twice a day<br>Fees estimated · always check the rules before you trade",
       go: ['/gap-scanner.html', 'OPEN GAP SCANNER &rarr;'],
       empty: 'No gaps pass our filters right now. Prices are lined up across Polymarket, Kalshi and Alpha Arcade. Checked every 20 minutes.' },
@@ -2088,7 +2089,7 @@
   }
   function sideRow(x) {                                  // Alpha Arcade vs the others, gap or not
     var cell = function (site) { var p = x.prices[site], u = (x.urls || {})[site];
-      return '<span class="gb-p' + (site === 'alpha' ? ' a' : '') + (p == null ? ' na' : '') + '">' + (p == null ? '<small>' + (u ? 'no<br>match' : 'not<br>listed') + '</small>' : c(p)) + '</span>'; };
+      return '<span class="gb-p' + ({ alpha: ' a', polymarket: ' sp', kalshi: ' sk' }[site] || '') + (p == null ? ' na' : '') + '">' + (p == null ? '<small>' + (u ? 'no<br>match' : 'not<br>listed') + '</small>' : c(p)) + '</span>'; };
     var sub = [x.outcome, settles(x.close), x.vol24 ? money(x.vol24) + ' traded on Alpha today' : ''].filter(Boolean).join(' · ');
     return '<div class="gb-r gb-side"><a class="gb-m" href="' + esc((x.urls || {}).alpha) + '" target="_blank" rel="noopener"><b>' + esc(x.title) + '</b><i>' + rtag(x) + esc(sub) + '</i></a>' +
       cell('polymarket') + cell('kalshi') + cell('alpha') +
