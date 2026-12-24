@@ -961,6 +961,10 @@
   .sc-alpha .alx-r span { color:var(--s-alpha); } .sc-polymarket .alx-r span { color:var(--s-poly); } .sc-kalshi .alx-r span { color:var(--s-kalshi); }
   .gb-p.buy { border:1px solid currentColor; border-radius:4px; }
   .gb-cols .sp, .gb-p.sp:not(.na) { color:#7d9bff; } .gb-cols .sk, .gb-p.sk:not(.na) { color:#3ddc84; }   /* Dec 23 (James): each site's numbers in its own color in "Also on Alpha Arcade" */
+  @media (min-width:761px) {   /* Dec 24: every tab fits inside the Intel Hub box; two rows on narrow screens */
+    #warroom .wr-tabs { flex-wrap:wrap; gap:6px; min-width:0; } #warroom .wr-tabs button { font-size:13px; padding:4px 6px; letter-spacing:.01em; white-space:nowrap; }
+    #warroom { overflow:clip; }
+  }
   @media (min-width:761px) {   /* Dec 23 (James): no tiny text: the gap board uses the site's 13px small size */
     .gb-gr, .gb-more .gb-tki, .gb-3, .gb-p.na small { font-size:max(12px,.8cqw); } .gb-cols, .gb-f, .gb-why, .gb-d, .gb-ch, .gb-go { font-size:max(13px,.86cqw); }
     .gb-m i, .gb-more, .gb-more span, .gb-tabs .gb-tab, .gb-empty, .gb-s { font-size:max(13px,.9cqw); } .gb-p.na small { text-transform:none; letter-spacing:0; } .gb-gr { letter-spacing:.02em; }
@@ -1439,7 +1443,7 @@
 </div>
 <section class="wrp" id="warroom" aria-label="Intel Hub: where conflict signals are adding up">   <!-- Nov 24 (James) -->
   <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span><a class="wr-open" href="/intel-hub.html" data-goatcounter-click="hub-open-full">OPEN FULL INTEL HUB &rarr;</a>
-    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="alpha">ALPHA</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button></span>
+    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR</button><button data-w="trend">TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button><button data-w="alpha">ALPHA</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
     <div class="wr-pane on" data-w="map"><svg class="wr-map" viewBox="270 0 660 383" preserveAspectRatio="xMaxYMin meet" role="img" aria-label="Heat map of watched regions">
