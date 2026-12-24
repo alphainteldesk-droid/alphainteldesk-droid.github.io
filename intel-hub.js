@@ -43,8 +43,8 @@
     }
     [].forEach.call(box.querySelectorAll('.wr-pane'), function (x) { x.classList.toggle('on', x.getAttribute('data-w') === b.getAttribute('data-w')); });
   });
-  var HASH = { 'gpu-prices': 'gpu', 'gpu': 'gpu', 'gas-prices': 'fuel', 'gas': 'fuel', 'shipping-traffic': 'ship', 'shipping': 'ship', 'war-room': 'map', 'situation-room': 'map', 'intel-hub': 'map',
-              'heat-map': 'map', 'conflict-radar': 'news', 'trending': PAGE ? 'news' : 'trend', 'week-in-history': PAGE ? 'map' : 'hist', 'bonds': 'bond', 'bond-market': 'bond' };
+  var HASH = { 'gpu-prices': 'gpu', 'gpu': 'gpu', 'gas-prices': 'fuel', 'gas': 'fuel', 'alpha-pulse': 'alpha', 'alpha': 'alpha', 'shipping-traffic': 'map', 'shipping': 'map', 'war-room': 'map', 'situation-room': 'map', 'intel-hub': 'map',
+              'heat-map': 'map', 'conflict-radar': 'news', 'trending': PAGE ? 'news' : 'trend', 'week-in-history': PAGE ? 'map' : 'hist', 'bonds': 'bond', 'bond-market': 'bond', 'movies': 'movie' };
   function fromHash() {
     var w = HASH[(location.hash || '').slice(1).toLowerCase()]; if (!w) return;
     var b = box.querySelector('.wr-tabs button[data-w="' + w + '"]'); if (b) b.click();
@@ -188,7 +188,7 @@
     tw.forEach(function (x) { if (!x.hotspot) near.push({ days: x.days, what: x.what + ' (' + x.year + ')' }); });
     near.sort(function (a, b) { return Math.abs(a.days) - Math.abs(b.days); });
     if (near.length) g.push('<div class="wr-g"><span>THIS WEEK IN HISTORY</span>' + near.slice(0, PAGE ? 2 : 3).map(function (x) { return E(x.what.replace(/^Anniversary: /, '')) + ', ' + when(x.days); }).join(' &middot; ') + '</div>');
-    SHIP(); fuelDraw();
+    fuelDraw();
     var hist = near.map(function (x) { return '<div class="wr-li"><span class="rg h">' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</span>' + E(x.what) + '</div>'; });
     var tq = document.getElementById('wr-twh');   /* Dec 3 (James): homepage heat map shows this week in history (BONDS took its tab) */
     if (tq) tq.innerHTML = near.length ? '<b>THIS WEEK IN HISTORY</b>' + near.slice(0, 3).map(function (x) {
@@ -204,7 +204,7 @@
       'Click a dot for its evidence and markets. White dots = new places where 2+ signals agree.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
   }
   function feeds(d) {
-    var cf = (d.conflict || []).slice(0, 10), tr = (d.trends || []).slice(0, 10);
+    var cf = (d.conflict || []).slice(0, 8), tr = (d.trends || []).slice(0, 10);
     document.getElementById('wr-news').innerHTML = cf.length ? cf.map(function (x) {
       return '<a class="wr-li" href="' + E(x.url) + '" target="_blank" rel="noopener"><span class="rg">' + E((x.region || 'WORLD').replace(/[^A-Z]/g, '')) + '</span>' + E(x.title) + '<small>' + E(x.source || '') + '</small></a>'; }).join('')
       + '<a class="wr-li" href="/conflict-radar.html"><small>OPEN CONFLICT RADAR &rarr;</small></a>' : '<div class="wr-li"><small>Loading headlines&hellip;</small></div>';
@@ -215,77 +215,10 @@
   }
   var REG = null, RN = { east: 'East Coast', midwest: 'Midwest', gulf: 'Gulf Coast', rockies: 'Rockies', west: 'West Coast' };
   var LAB = { east: [560, 175], midwest: [440, 120], gulf: [395, 285], rockies: [220, 120], west: [85, 170] };
-  var G = null, SHIPHTML = '';
-  var WHY = { 'Strait of Hormuz': 'About a fifth of the world\'s oil', 'Bab el-Mandeb Strait': 'Red Sea gateway to Suez',
-             'Suez Canal': 'Europe&ndash;Asia shortcut', 'Panama Canal': 'Atlantic&ndash;Pacific link' };
-  function SHIP() {   // Nov 24 (James): shipping chokepoints. Nov 28 (James): explainer on top, cleaner cards, markets on all three sites
-    var ch = (W && W.chokepoints) || {}, hm = (W && W.hormuz_markets || [])[0], sm = (W && W.ship_markets) || [], ks = Object.keys(ch);
-    if (!ks.length) { SHIPHTML = ''; return; }
-    var fd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-    var last = ks.map(function (k) { return ch[k].latest; }).sort()[0], ex = ch[ks[0]];
-    var nd = new Date(last + 'T12:00:00Z'); nd.setUTCDate(nd.getUTCDate() + 9); var nxt = fd(nd.toISOString().slice(0, 10));   /* Dec 22 (James): say when the next IMF batch is due */
-    var intro = '<details class="ih-ex"><summary>WHAT YOU\'RE LOOKING AT</summary><p class="gp-x">Ships passing through the four sea lanes that matter most for oil and world trade, counted by the IMF from ship-tracking signals (PortWatch). ' +
-      '<b>The big number</b> is the average number of ships a day over the last 7 days: ' + E(ks[0]) + ' at <b>' + ex.ma7 + ' a day</b> means about ' + Math.round(ex.ma7) + ' ship' + (Math.round(ex.ma7) === 1 ? '' : 's') + ' a day. ' +
-      '<b>The % and the label</b> compare that with the usual level over the past 90 days (the dashed line on each chart). A sharp drop usually means danger, a blockade or ships taking the long way round, and it tends to move oil prices and the markets at the bottom of this tab.</p></details>';
-    var cards = ks.map(function (k) {
-      var c = ch[k], ser = c.series || [], pts = ser.map(function (x) { return x[2]; }).filter(function (v) { return v != null; }),
-          nm = c.normal90 || c.normal30, pct = nm ? Math.round((c.ma7 / nm - 1) * 100) : null;
-      var st = pct == null ? ['', ''] : pct <= -25 ? ['FAR BELOW NORMAL', 'r'] : pct <= -10 ? ['BELOW NORMAL', 'a'] : pct >= 15 ? ['ABOVE NORMAL', 'c'] : ['NORMAL', 'g'];
-      var mx = Math.max.apply(null, pts.concat([nm || 1])) * 1.1, mn = 0, yy = function (v) { return (40 - (v - mn) / (mx - mn) * 36).toFixed(1); };
-      var sp = pts.length > 1 ? '<svg class="sx-sp" viewBox="0 0 100 42" preserveAspectRatio="none">' + (nm ? '<line x1="0" x2="100" y1="' + yy(nm) + '" y2="' + yy(nm) + '" stroke="#7f93a8" stroke-dasharray="2 2" stroke-width=".8" vector-effect="non-scaling-stroke"/>' : '') +
-        '<polyline fill="none" stroke="' + (st[1] === 'r' ? '#ff7a7a' : st[1] === 'a' ? '#ffb347' : '#3fdbe6') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' +
-        pts.map(function (v, i) { return (i / (pts.length - 1) * 100).toFixed(1) + ',' + yy(v); }).join(' ') + '"/></svg>' +
-        '<div class="sx-ax"><span>' + fd(ser[0][0]) + '</span><span>' + fd(ser[ser.length - 1][0]) + '</span></div>' : '';
-      var hz = k === 'Strait of Hormuz' && W.hormuz_now && W.hormuz_now.waiting ? W.hormuz_now : null, lv = '';
-      if (hz) {   /* Dec 3 (James): live Hormuz from hormuz.now fills PortWatch's missing days (estimate) + ships waiting */
-        var wh = hz.wait_hist || [], wy = wh.length > 1 ? wh[wh.length - 2] : null, wd = function (now, was) { if (was == null || now == null) return ''; var d = now - was; return d ? ' <small class="' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d + ' vs yesterday</small>' : ''; };
-        var l24 = hz.last24 || {};
-        lv = '<div class="sx-lv"><small>LIVE, SINCE PORTWATCH&rsquo;S LAST DAY</small>' +
-          (hz.ma7_est != null ? '<div>7-day average now: <b>~' + hz.ma7_est + '/day</b> <i>(PortWatch through ' + fd(hz.pw_latest) + ', then live counts scaled to PortWatch: an estimate)</i></div>' : '') +
-          ((hz.est || []).length ? '<div>Since then: ' + hz.est.map(function (x) { return fd(x[0]) + ' <b>~' + x[1] + '</b>'; }).join(' &middot; ') + '</div>' : '') +
-          '<div>Ships waiting to cross: <b>' + hz.waiting.gulf + '</b> in the Gulf' + (wy ? wd(hz.waiting.gulf, wy[1]) : '') + ' &middot; <b>' + hz.waiting.oman + '</b> in the Gulf of Oman' + (wy ? wd(hz.waiting.oman, wy[2]) : '') + '</div>' +
-          (l24.total != null ? '<div>Last 24 h: <b>' + l24.total + '</b> crossings (' + l24.in + ' in, ' + l24.out + ' out), ' + l24.tankers + ' tanker' + (l24.tankers === 1 ? '' : 's') + '</div>' : '') +
-          '<div class="src">Live data: <a href="https://hormuz.now/" target="_blank" rel="noopener">hormuz.now</a> (CC BY 4.0)</div></div>';
-      }
-      var mk = k === 'Strait of Hormuz' && hm && hm.target ? '<a class="sx-q" href="' + E(hm.url) + '" target="_blank" rel="noopener">Markets ask: back to <b>' + hm.target + ' a day</b>?' +
-        (hz && hz.ma7_est != null ? ' Now ~' + hz.ma7_est + '/day.' : '') + ' Alpha Arcade Yes ' + Math.round((hm.options || {}).Yes || 0) + '&cent; &rarr;</a>' : '';
-      return '<div class="sx-card"><div class="sx-h"><b>' + E(k) + '<small>' + (WHY[k] || '') + '</small></b>' + (st[0] ? '<i class="sx-st ' + st[1] + '">' + st[0] + '</i>' : '') + '</div>' +
-        '<div class="sx-n"><b>' + c.ma7 + '</b><span>ships a day<small>7-day average</small></span>' + (pct == null ? '' : '<em class="' + (pct <= -10 ? 'dn' : pct >= 15 ? 'up' : '') + '">' + (pct > 0 ? '+' : '') + pct + '%<small>vs usual</small></em>') + '</div>' +
-        sp + '<div class="sx-l">' + (nm ? '<span>Usual <b>' + nm + '/day</b></span>' : '') + '<span>' + fd(c.latest) + ': <b>' + c.day + '</b> ship' + (c.day === 1 ? '' : 's') + '</span>' +
-        (c.tk7 != null ? '<span>Oil tankers <b>' + c.tk7 + '/day</b></span>' : '') + '</div>' + lv + mk + '</div>';
-    }).join('');
-    var rows = (hm ? [{ title: hm.title, outcome: hm.target ? 'Back to ' + hm.target + ' ships a day' : 'Yes', prices: { alpha: (hm.options || {}).Yes }, urls: { alpha: hm.url } }] : [])
-      .concat(sm.filter(function (r) { return r.label === 'SAME'; }));
-    var mkts = rows.length ? '<p class="lb">SHIPPING MARKETS ON THE THREE SITES</p>' + rows.map(function (r) {
-      var cl = r.close ? new Date(r.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-      return '<div class="sx-m"><b>' + E(r.title) + '<small>' + E(r.outcome || '') + (r.label === 'SIMILAR' ? ' &middot; similar, not identical: check each site\'s rules' : '') + '</small></b><span>' +
-        ['alpha', 'kalshi', 'polymarket'].filter(function (x) { return r.urls && r.urls[x]; }).map(function (x) {
-          var p = (r.prices || {})[x];
-          return '<a class="s ' + x + '" href="' + E(r.urls[x]) + '" target="_blank" rel="noopener">' + SITE[x] + ' ' + (p == null ? '&ndash;' : Math.round(p) + '&cent;') + '</a>'; }).join('') + '</span></div>'; }).join('') : '';
-    /* Nov 29 (James): OIL TANKERS. All ships is the headline, but tankers are what move oil and gas prices. Per sea lane: tankers a day
-       (7-day average) against the usual (median of the 60 days we hold), the change, and a 60-day line */
-    var tks = ks.map(function (k) {
-      var ser = (ch[k].series || []).filter(function (x) { return x.length > 3 && x[3] != null; }), v = ser.map(function (x) { return x[3]; });
-      if (v.length < 14) return '';
-      var srt = v.slice().sort(function (a, b) { return a - b; }), med = srt[Math.floor(srt.length / 2)];
-      var r7 = v.slice(-7), a7 = r7.reduce(function (a, b) { return a + b; }, 0) / r7.length, pc = med ? Math.round((a7 / med - 1) * 100) : null;
-      var ma = v.map(function (x, i) { var w = v.slice(Math.max(0, i - 6), i + 1); return w.reduce(function (a, b) { return a + b; }, 0) / w.length; });
-      var mx = Math.max.apply(null, ma.concat([med, 1])) * 1.1, yy = function (x) { return (22 - x / mx * 20).toFixed(1); };
-      var line = '<svg class="tk-sp" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="' + yy(med) + '" y2="' + yy(med) + '" stroke="#7f93a8" stroke-dasharray="2 2" stroke-width=".8" vector-effect="non-scaling-stroke"/>' +
-        '<polyline fill="none" stroke="' + (pc != null && pc <= -25 ? '#ff7a7a' : pc != null && pc <= -10 ? '#ffb347' : '#3fdbe6') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' +
-        ma.map(function (x, i) { return (i / (ma.length - 1) * 100).toFixed(1) + ',' + yy(x); }).join(' ') + '"/></svg>';
-      return '<div class="tk-r"><b>' + E(k.replace(' Strait', '').replace('Strait of ', '')) + '</b><span>' + a7.toFixed(1) + '<small>/day</small></span><span class="u">' + med + '<small>/day</small></span>' +
-        '<em class="' + (pc == null ? '' : pc <= -10 ? 'dn' : pc >= 15 ? 'up' : '') + '">' + (pc == null ? '&ndash;' : (pc > 0 ? '+' : '') + pc + '%') + '</em>' + line + '</div>';
-    }).join('');
-    var tanker = tks ? '<p class="lb">OIL TANKERS: WHAT MOVES OIL AND GAS PRICES</p><div class="tk-h"><span>SEA LANE</span><span>LAST 7 DAYS</span><span>USUAL</span><span>VS USUAL</span><span>60 DAYS</span></div>' + tks +
-      '<p class="gx-n">Tankers are a slice of all ships, but they carry the oil. A drop in tankers through Hormuz or Bab el-Mandeb tends to show up in oil futures, then at the pump 1&ndash;2 weeks later (see Gas Prices). Usual = the middle of the last 60 days. Counts only include ships broadcasting their position: tankers that switch their transponder off don’t show, so a drop can look bigger than it is.</p>' : '';
-    SHIPHTML = intro + '<div class="sx-c">' + cards + '</div>' + tanker + mkts +
-      '<div class="wr-li"><small>Data through ' + fd(last) + '. The IMF publishes once a week, usually on a Tuesday, with counts through the Sunday before: we check for new ones all day, and the next batch is due around ' + nxt + '. A sudden closure shows up here days after the news. For Hormuz we fill the gap with live counts from hormuz.now, scaled to match PortWatch (an estimate until PortWatch publishes). Prices in cents = chance of Yes. Not financial advice.</small></div>';
-  }
+  var G = null;
   function fuel(g) { G = g; fuelDraw(); }
   function fuelDraw() {
     var g = G || {}, e = g.eia || {}, now = e.now || {}, wk = e.week_ago || {}, ks = Object.keys(RN).filter(function (k) { return now[k] != null; });
-    if (SHIPHTML) document.getElementById('wr-ship').innerHTML = SHIPHTML;
     if (!ks.length || !REG) return;
     var lo = Math.min.apply(null, ks.map(function (k) { return now[k]; })), hi = Math.max.apply(null, ks.map(function (k) { return now[k]; }));
     var col = function (v) { var t = hi > lo ? (v - lo) / (hi - lo) : 0; return 'hsl(' + (130 - 130 * t).toFixed(0) + ',70%,' + (34 + 8 * t).toFixed(0) + '%)'; };
@@ -307,8 +240,8 @@
     var lvc = function (l) { return l === 'HOT' ? 'r' : l === 'ELEVATED' ? 'a' : l === 'ACTIVE' ? 'y' : 'g'; };
     var rp = [['gulf', 'Iran &amp; the Gulf'], ['redsea', 'Red Sea']].filter(function (x) { return hs[x[0]]; }).map(function (x) {
       var h = hs[x[0]]; return '<a href="#war-room" class="gx-r ' + lvc(h.level) + '">' + x[1] + ' <b>' + h.score + '</b> ' + E(h.level) + '</a>'; });
-    if (hzp != null) rp.push('<a href="#shipping-traffic" class="gx-r ' + (hzp <= -25 ? 'r' : hzp <= -10 ? 'a' : 'g') + '">Hormuz ships <b>' + (hzp > 0 ? '+' : '') + hzp + '%</b> vs usual</a>');
-    var risk = rp.length ? '<div class="wr-g gx-risk"><span>OIL SUPPLY RISK</span>' + rp.join('') + '<small>Context from the Intel Hub. Futures already price in war risk, so this is not part of Pump Pressure.</small></div>' : '';
+    if (hzp != null) rp.push('<a href="#war-room" class="gx-r ' + (hzp <= -25 ? 'r' : hzp <= -10 ? 'a' : 'g') + '">Hormuz ships <b>' + (hzp > 0 ? '+' : '') + hzp + '%</b> vs usual</a>');
+    var risk = rp.length ? '<div class="wr-g gx-risk"><span>OIL SUPPLY RISK</span>' + rp.join('') + '</div>' : '';
     var fc = (g.forecast || []).filter(function (x) { return !x.close || new Date(x.close) > Date.now(); }), aaaNow = g.aaa ? g.aaa.price : null;
     /* Nov 29 (James): PACE CHECK. How fast traders expect the AAA average to move (per day, to the furthest forecast date) next
        to how fast pump prices have actually moved (EIA weekly, last 4 weeks) and Pump Pressure (futures, 1-2 weeks ahead). Facts side
@@ -324,7 +257,7 @@
           : (act < 0) === (exp < 0) || Math.abs(exp) < 0.3 ? (Math.abs(exp) < Math.abs(act) / 2 ? 'Traders expect the move to slow down a lot from its recent pace.' : Math.abs(exp) > Math.abs(act) * 1.5 ? 'Traders expect a faster move than the recent pace.' : 'Traders expect about the recent pace to continue.')
           : 'Traders expect prices to turn the other way.';
         pace = '<div class="wr-g gx-pace"><span>PACE CHECK</span>Last 4 weeks (EIA): <b>' + cd(act) + ' a day</b> (' + cd(act * 7) + ' a week). Traders, to ' + E(far.name.toLowerCase()) + ': <b>' + cd(exp) + ' a day</b>.' +
-          (p.cents != null ? ' Pump Pressure (futures): <b>' + cd(p.cents) + '</b> ' + E(p.dir || '') + '.' : '') + ' ' + cmp + '<small>Facts side by side, not a forecast of our own. A gap between the recent pace and what the market expects is where to look closer.</small></div>';
+          (p.cents != null ? ' Pump Pressure (futures): <b>' + cd(p.cents) + '</b> ' + E(p.dir || '') + '.' : '') + ' ' + cmp + '</div>';
       }
     } catch (err) { pace = ''; }
     var fcast = fc.length ? '<p class="lb">WHAT TRADERS EXPECT THE AAA AVERAGE TO BE</p>' + pace + '<div class="gx-fc">' + fc.map(function (x) {
@@ -332,7 +265,7 @@
       return '<a href="' + E(x.url) + '" target="_blank" rel="noopener"><span>' + E(x.name).toUpperCase() + '</span><b>' + (x.edge === 'above' ? 'over ' : x.edge === 'below' ? 'under ' : '') + '$' + x.mid.toFixed(2) + '</b>' +
         (d != null ? '<em class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d > 0 ? '&#9650; +' : d < 0 ? '&#9660; ' : '') + d + '&cent; vs today</em>' : '') +
         '<small>likely $' + x.lo.toFixed(2) + '&ndash;$' + x.hi.toFixed(2) + ' &middot; Kalshi &rarr;</small></a>'; }).join('') + '</div>' +
-      '<p class="gx-n">Read from Kalshi\'s gas price markets, which settle on the AAA national average. Where the odds cross 50% is the best guess; 75% and 25% give the likely range.</p>' : '';
+      '<p class="gx-n">From Kalshi\'s odds. Kalshi settles on the AAA average.</p>' : '';
     var us = (e.series && e.series.us) || [], rb = (g.rbob && g.rbob.series) || [], ah = g.aaa_hist || [];
     var t0 = rb.length ? rb[0][0] : null, usw = us.filter(function (x) { return !t0 || x[0] >= t0; }), ahw = ah.filter(function (x) { return !t0 || x[0] >= t0; });
     var chart = '';
@@ -348,7 +281,7 @@
       for (var q = lo2; q <= hi2 + 1e-9; q += 0.25) chart += '<line x1="' + cL + '" x2="' + (CW - cR) + '" y1="' + Y2(q).toFixed(1) + '" y2="' + Y2(q).toFixed(1) + '" stroke="rgba(143,163,184,.15)"/><text x="' + (cL - 6) + '" y="' + (Y2(q) + 4).toFixed(1) + '" text-anchor="end">$' + q.toFixed(2) + '</text>';
       [0, 0.5, 1].forEach(function (f) { var dd = new Date(x0 + f * (x1 - x0)); chart += '<text x="' + (cL + f * (CW - cL - cR)).toFixed(1) + '" y="' + (CH - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '">' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + '</text>'; });
       chart += ln(rb, '#3fdbe6', 2) + ln(usw, '#ffb347', 2.4) + (ahw.length > 1 ? ln(ahw, '#ff8a8a', 1.6, true) : '') + '</svg>' +
-        '<p class="gx-n">Pump prices sit about $1 above futures (taxes, shipping, station margins) but follow the futures line up and down, usually 1&ndash;2 weeks later. That lag is what Pump Pressure reads.</p>';
+        '<p class="gx-n">Pump prices follow futures, usually 1&ndash;2 weeks later.</p>';
     }
     document.getElementById('wr-fuel').innerHTML = '<div class="wr-fl">' + svg + '<div class="wr-fr">' +
       (g.aaa ? '<div class="wr-big"><span>AAA NATIONAL AVERAGE (WHAT KALSHI SETTLES ON) &middot; ' +   /* Dec 6: show the day it's for */
@@ -415,7 +348,7 @@
         '<table class="gp-t"><tr><th>MEDIAN ASKING PRICE</th><th>CHEAPEST OFFER</th><th>OFFERS LISTED</th><th>MEDIAN 30 DAYS AGO</th></tr><tr>' +
         '<td><b>' + usd(vx.median) + '</b></td><td>' + (vx.min != null ? usd(vx.min) : '&mdash;') + '</td><td>' + (vx.offers != null ? vx.offers : '&mdash;') + '</td>' +
         '<td>' + (vx.median_ago ? usd(vx.median_ago) + '<small>' + (ch >= 0 ? '+' : '&minus;') + Math.abs(ch).toFixed(1) + '% since</small>' : '&mdash;') + '</td></tr></table>' +
-        '<p class="gp-x">What renters are <b>asking</b> right now on one GPU marketplace. Useful as a live temperature check, but it is <b>not the Ornn index</b> these markets settle on, so the numbers won\'t match.</p>' +
+        '<p class="gp-x">Asking prices on one marketplace, <b>not the Ornn index</b> the markets settle on.</p>' +
         '<div class="wr-li"><small>Source: <a href="' + E(vx.url || 'https://vast.ai/pricing') + '" target="_blank" rel="noopener">Vast.ai</a> public pricing feed' +
         (GP.vast.updated ? ', updated ' + new Date(GP.vast.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '.</small></div>';
     }
@@ -455,10 +388,10 @@
       '<span>10-year Treasury <b>' + pc(n.y10) + '</b>' + (n.chg30 != null ? ' &middot; ' + (n.chg30 >= 0 ? '+' : '&minus;') + Math.abs(n.chg30).toFixed(2) + ' ' + E(n.chg30_note || 'in 30 days') : '') + '</span></div>' +
       '<div class="bd-w">' + (b.why || []).map(function (w) { return '<div><i style="background:' + LC[w.lv] + '"></i>' + E(w.t.charAt(0).toUpperCase() + w.t.slice(1)) + '</div>'; }).join('') + '</div>';
     var rd = '<table class="gp-t"><tr><th>READING</th><th>NOW</th><th>WHAT IT MEANS</th></tr>' +
-      '<tr><td><b>10-year yield</b></td><td>' + pc(n.y10) + '</td><td>What the US government pays to borrow for 10 years. Mortgages and company loans follow it.</td></tr>' +
-      (n.y2 != null ? '<tr><td><b>2-year yield</b></td><td>' + pc(n.y2) + '</td><td>Follows where traders think the Fed is taking rates.</td></tr>' : '') +
-      (n.curve != null ? '<tr><td><b>Curve (10y minus 2y)</b></td><td>' + (n.curve >= 0 ? '+' : '&minus;') + Math.abs(n.curve).toFixed(2) + '</td><td>Below zero = upside down, the classic early recession warning.</td></tr>' : '') +
-      (n.move != null ? '<tr><td><b>Bond fear gauge (MOVE)</b></td><td>' + Math.round(n.move) + '</td><td>How jumpy bond prices are. Our scale: under 100 calm, 100&ndash;130 jumpy, 130+ stressed.</td></tr>' : '') + '</table>';
+      '<tr><td><b>10-year yield</b></td><td>' + pc(n.y10) + '</td><td>What the US pays to borrow for 10 years. Mortgages follow it.</td></tr>' +
+      (n.y2 != null ? '<tr><td><b>2-year yield</b></td><td>' + pc(n.y2) + '</td><td>Where traders think the Fed is going.</td></tr>' : '') +
+      (n.curve != null ? '<tr><td><b>Curve (10y minus 2y)</b></td><td>' + (n.curve >= 0 ? '+' : '&minus;') + Math.abs(n.curve).toFixed(2) + '</td><td>Below zero = early recession warning.</td></tr>' : '') +
+      (n.move != null ? '<tr><td><b>Bond fear gauge (MOVE)</b></td><td>' + Math.round(n.move) + '</td><td>Under 100 calm, 100&ndash;130 jumpy, 130+ stressed.</td></tr>' : '') + '</table>';
     var chart = '';
     if (h.length > 24) {
       var ph = innerWidth <= 760, Wd = ph ? 380 : 700, Ht = ph ? 260 : 270, L = 34, R = 10, T = 14, B = 26;
@@ -483,22 +416,20 @@
     var a = b.analogs, an = '';
     if (a && a.episodes && a.episodes.length) {
       an = '<p class="lb">TIMES WE WERE HERE (WITHIN ' + a.band.toFixed(2) + ' OF TODAY&rsquo;S ' + pc(n.y10) + ')</p>' +
-        '<p class="gp-x">' + a.n_episodes + ' stretches since 1925. In the months the yield sat in this range, a recession was under way or started within a year <b>' + a.month_rate + '% of the time</b>, against ' + a.base_rate + '% for all months since 1925. ' +
-        (a.month_rate > a.base_rate + 5 ? 'That&rsquo;s more often than usual.' : a.month_rate < a.base_rate - 5 ? 'That&rsquo;s less often than usual: this level on its own hasn&rsquo;t been a danger sign.' : 'About the same as usual: the level on its own doesn&rsquo;t say much. Watch the speed and the curve.') + '</p>' +
-        '<table class="gp-t"><tr><th>WHEN</th><th>WHAT CAME NEXT (WITHIN A YEAR)</th></tr>' + a.episodes.slice().reverse().map(function (e) {
+        '<p class="gp-x">' + a.n_episodes + ' times since 1925. A recession was on or came within a year <b>' + a.month_rate + '% of the time</b> (normal: ' + a.base_rate + '%). ' +
+        (a.month_rate > a.base_rate + 5 ? 'More often than normal.' : a.month_rate < a.base_rate - 5 ? 'Less often than normal.' : 'About normal.') + '</p>' +
+        '<details class="ih-ex"><summary>SEE ALL ' + a.episodes.length + ' TIMES</summary><table class="gp-t"><tr><th>WHEN</th><th>WHAT CAME NEXT (WITHIN A YEAR)</th></tr>' + a.episodes.slice().reverse().map(function (e) {
           var nx = [].concat(e.events || []); if (e.rec) nx.push('recession from ' + ym(e.rec)); if (!nx.length) nx.push('no recession');
-          return '<tr><td><b>' + ym(e.from) + (e.to !== e.from ? ' &ndash; ' + ym(e.to) : '') + '</b></td><td>' + nx.map(E).join(' &middot; ') + '</td></tr>'; }).join('') + '</table>';
+          return '<tr><td><b>' + ym(e.from) + (e.to !== e.from ? ' &ndash; ' + ym(e.to) : '') + '</b></td><td>' + nx.map(E).join(' &middot; ') + '</td></tr>'; }).join('') + '</table></details>';
     }
-    var GN = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' }, mk = (b.markets || []).map(function (m) {
+    var GN = { alpha: 'Alpha Arcade', polymarket: 'Polymarket', kalshi: 'Kalshi' }, mk = (b.markets || []).slice(0, 3).map(function (m) {
       return '<div class="wr-li"><span class="rg c">' + E(m.kind.toUpperCase()) + '</span>' + E(m.title) + '<small>' + ['alpha', 'kalshi', 'polymarket'].filter(function (s) { return m.sites[s]; }).map(function (s) {
         var x = m.sites[s]; return lk(x.url, GN[s]) + ': ' + E(x.top) + ' <b>' + Math.round(x.p) + '&cent;</b>'; }).join(' &middot; ') + '</small></div>'; }).join('');
     el.innerHTML = head + rd + chart + an +
-      '<p class="lb">HOW TO READ BONDS</p>' +
-      '<p class="gp-x"><b>Yields up = bond prices down.</b> Usually the economy is running hot or traders expect inflation, so lenders want more. It can also mean worry about government debt. Higher yields make mortgages and business loans dearer, which can slow the economy <i>later</i>. A fast jump often rattles stocks.</p>' +
-      '<p class="gp-x"><b>Yields down = bond prices up.</b> Money is running to safety, or traders expect a slowdown and rate cuts. Big drops have come with fear, like 2008 and the 2020 Covid crash.</p>' +
-      '<p class="gp-x"><b>Speed and the curve matter more than the level.</b> The same 4% has come with booms and with recessions. A fast move or an upside-down curve is the real warning.</p>' +
+      '<details class="ih-ex"><summary>HOW TO READ BONDS</summary><p class="gp-x"><b>Yields up:</b> a hot economy, inflation or debt worry. Loans cost more.</p>' +
+      '<p class="gp-x"><b>Yields down:</b> money running to safety, or rate cuts coming.</p><p class="gp-x"><b>A fast move</b> or a curve below zero is the real warning.</p></details>' +
       (mk ? '<p class="lb">MARKETS THAT MOVE WITH BONDS</p>' + mk : '') +
-      '<div class="wr-li"><small>' + E(b.sources || '') + (b.updated ? ' &middot; updated ' + new Date(b.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Not financial advice.</small></div>';
+      '<div class="wr-li"><small>' + 'Sources: Shiller (Yale), NBER, Federal Reserve, CNBC, Yahoo' + (b.updated ? ' &middot; updated ' + new Date(b.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') + '. Not financial advice.</small></div>';
     var cw = el.querySelector('.gp-cw'), tp = cw && cw.querySelector('.gp-tip');
     if (cw) {
       var show = function (c) { var t = c.getAttribute('data-t').split('|'), bx = cw.getBoundingClientRect(), cb = c.getBoundingClientRect();

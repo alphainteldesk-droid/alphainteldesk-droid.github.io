@@ -104,6 +104,7 @@ jobs:
           [ -f warroom.json ] && git add warroom.json warroom_hist.json
           [ -f gas.json ] && git add gas.json
           [ -f gpu.json ] && git add gpu.json          # Nov 28: Intel Hub GPU PRICES (gpu.py, run by match_markets.py)
+          [ -f movies.json ] && git add movies.json    # Dec 23: Intel Hub MOVIES (movies.py, run by match_markets.py)
           [ -f most_traded.json ] && git add most_traded.json
           [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
           [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json index.html gap-scanner.html

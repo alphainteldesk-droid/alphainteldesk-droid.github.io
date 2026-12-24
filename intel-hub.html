@@ -13,8 +13,8 @@
 <script data-goatcounter="https://alphainteldesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intel Hub: Conflict, Gas, Shipping and GPU Data | Alpha Intel Desk</title>
-<meta name="description" content="Free live data that moves prediction markets: a conflict heat map, US gas price odds, Hormuz, Suez and Panama shipping, and GPU rental prices.">
+<title>Intel Hub: Conflict, Gas, Alpha Arcade and GPU Data | Alpha Intel Desk</title>
+<meta name="description" content="Free live data that moves prediction markets: a conflict heat map, US gas price odds, Alpha Arcade trading activity, and GPU rental prices.">
 <link rel="canonical" href="https://alphainteldesk.com/intel-hub.html">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta property="og:title" content="Intel Hub by Alpha Intel Desk">
@@ -142,7 +142,7 @@
   .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:14px; position:static; }
   .ih-page .wr-pane { display:flex; flex-direction:column; position:relative; inset:auto; container-type:inline-size; scroll-margin-top:130px;
     background:rgba(5,12,20,.93); border:1px solid rgba(255,92,92,.4); border-radius:8px; padding:14px 16px; color:#e8eef5; font:500 13px/1.3 "Space Grotesk",system-ui,sans-serif; gap:0.9cqw; }
-  .ih-page .wr-list { height:auto; overflow:visible; padding-right:0; }
+  .ih-page .wr-list { height:auto; max-height:none; overflow:visible; padding-right:0; }   /* Dec 23: no 360px cap on phones (boxes spilled over each other) */
   .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:1 1 0; min-height:0; overflow-y:auto; padding-right:6px; }   /* fill the card beside them, scroll inside */
   .ih-page .wr-body { grid-auto-flow:row dense; }
   .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { grid-column:1; }   /* Dec 3 (James): GPU, Trending, Week in History */
@@ -168,10 +168,10 @@
     .ih-page .wr-pane { padding:12px; gap:8px; } .ih-h { font-size:15px; } .ih-use { font-size:13px; } .ih-page .wr-map { height:190px; aspect-ratio:auto; }
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
-<link rel="stylesheet" href="/intel-hub.css?v=9">
+<link rel="stylesheet" href="/intel-hub.css?v=11">
 <link rel="stylesheet" href="/intel-cc.css?v=10">
 <style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
-  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Shipping start level */
+  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Alpha Pulse start level */
   .ih-col { align-self:stretch; }   /* Dec 19 (James): both columns end level: the last box in the shorter column grows to meet the other */
   .ih-page .ih-col > .wr-pane:last-child { flex:1 1 auto; }
   .ih-page .wr-pane > * { zoom:1.07; }   /* Dec 19 (James): text in every box a little bigger (cqw sizes follow the box, so the inside is zoomed) */
@@ -190,6 +190,11 @@
   details.ih-ex[open] { padding-bottom:4px; }
   @media (max-width:900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-h2 { font-size:15px; } }
 </style>
+<style>   /* Dec 23 (James): six boxes, all the same size, three rows of two. A box that's opened (+ show) only stretches its own row */
+  .ih-page .wr-body > .wr-pane { grid-column:auto !important; grid-row:auto !important; }
+  @media (min-width:901px) { .ih-page .wr-body > .wr-pane { min-height:calc((min(100vw,1512px) - 54px) * .654); }
+    .ih-page .wr-body > .wr-pane:not([data-w="news"]) > .wr-list { flex:1; display:flex; flex-direction:column; justify-content:space-between; } .ih-page .wr-list > .gp-more { align-self:flex-start; } }
+</style>
 <style>   /* Dec 17 (James): the command center above replaces the heat-map card; the old pane stays (hidden) for the full evidence pop-up */
   .ih-page .wr-pane[data-w="map"] { display:none; }
 </style>
@@ -197,26 +202,6 @@
   body.ih-page > main, body.ih-page > footer { zoom:1.08; }
 </style>
 
-<style>   /* Dec 19 (James): ALPHA ARCADE PULSE box, under Bonds. Same card look as Shipping Traffic */
-  #wr-alpha .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
-  #wr-alpha .sx-n em.up { color:#3ee88a; } #wr-alpha .sx-n em.dn { color:#ff7a7a; }
-  #wr-alpha .sx-l a { color:var(--amber); text-decoration:none; } #wr-alpha .sx-l a:hover { text-decoration:underline; }
-  #wr-alpha .ap-df { font:800 1.08cqw "Space Grotesk",sans-serif; font-style:normal; letter-spacing:.06em; color:#071522; background:#ffb347; padding:0.15cqw 0.6cqw; border-radius:2px; }
-  #wr-alpha .ap-id { background:#8fa3b8; }
-  #wr-alpha .ap-g { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.05cqw; }
-  #wr-alpha .ap-t { padding:0.9cqw 1.05cqw; gap:0.3cqw; }
-  #wr-alpha .ap-l { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#8fa3b8; }
-  #wr-alpha .ap-b { font:800 3.3cqw "Space Grotesk",sans-serif; color:#fff; line-height:1.05; }
-  #wr-alpha .ap-c { font:800 1.35cqw "Space Grotesk",sans-serif; font-style:normal; color:#a9bccf; } #wr-alpha .ap-c small { font:500 1.17cqw system-ui,sans-serif; color:#8fa3b8; }
-  #wr-alpha .ap-c.up { color:#3ee88a; } #wr-alpha .ap-c.dn { color:#ff7a7a; }
-  #wr-alpha .ap-s { font-size:1.2cqw; color:#8fa3b8; } #wr-alpha .ap-s a { color:var(--amber); text-decoration:none; }
-  #wr-alpha .ap-t .sx-sp { height:3.2cqw; }
-  #wr-alpha .ap-q { display:block; margin-top:0.9cqw; }
-  #wr-alpha .ih-use { margin-bottom:0.2cqw; }
-  @media (max-width:760px) { #wr-alpha .ap-g { grid-template-columns:1fr 1fr; gap:8px; } #wr-alpha .ap-t { padding:8px 10px; } #wr-alpha .ap-l { font-size:10px; } #wr-alpha .ap-b { font-size:22px; }
-    #wr-alpha .ap-c, #wr-alpha .ap-c small, #wr-alpha .ap-s { font-size:11px; } #wr-alpha .ap-t .sx-sp { height:26px; } }
-  @media (max-width:760px) { #wr-alpha .lb { font-size:11px; margin:10px 0 4px; } #wr-alpha .ap-df { font-size:9px; padding:1px 4px; } }
-</style>
 <meta property="og:url" content="https://alphainteldesk.com/intel-hub.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
@@ -247,7 +232,7 @@
   <span class="tag live"><i></i>Live · updated every 20 minutes</span>
   <h1>Intel Hub</h1>
   <p class="lead">Free live data that moves prediction markets, each next to the Polymarket, Kalshi and Alpha Arcade markets it moves:
-    where conflict signals are adding up, what traders expect gas prices to do, ships through the world’s chokepoints, GPU rental prices and what the bond market is signalling.</p>
+    where conflict signals are adding up, what traders expect gas prices to do, what’s trading on Alpha Arcade, GPU rental prices and what the bond market is signalling.</p>
 
 <section class="cc" id="heat-map" aria-label="Conflict heat map">
   <div class="cc-hd"><h2 class="ih-h">HEAT MAP</h2><span class="cc-upd" id="cc-upd"></span></div>
@@ -267,20 +252,16 @@
 
 <section class="wrp" id="warroom" aria-label="Intel Hub">
   <div class="wr-hd"><span class="wr-t">INTEL HUB <i class="wr-live">&#9679; LIVE</i></span>
-    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR &amp; TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="ship">SHIPPING TRAFFIC</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button><button data-w="alpha">ALPHA PULSE</button></span>
+    <span class="wr-tabs" role="tablist"><button class="on" data-w="map">HEAT MAP</button><button data-w="news">CONFLICT RADAR &amp; TRENDING</button><button data-w="fuel">GAS PRICES</button><button data-w="alpha">ALPHA</button><button data-w="gpu">GPU PRICES</button><button data-w="bond">BONDS</button><button data-w="movie">MOVIES</button></span>
     <span class="wr-upd" id="wr-upd"></span></div>
   <div class="wr-body" id="wr-body">
-    <div class="wr-pane" data-w="news" id="conflict-radar"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">The latest world-conflict headlines from free-to-read sources. A breaking story here often moves the markets on the heat map before their prices catch up.</p><div class="wr-list" id="wr-news"></div>
-      <div class="ih-sub" id="trending"><h3 class="ih-h2">WHAT PEOPLE ARE SEARCHING RIGHT NOW</h3><p class="ih-use">What the US and UK are searching for right now (Google Trends). Searches often spike before a market moves.</p><div class="wr-list" id="wr-trend"></div></div></div>
-    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">US pump prices by region, what traders expect the AAA average to be, and how fast prices are really moving. Kalshi and Polymarket settle their gas markets on these numbers.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
-    <div class="ih-col">
-    <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What the bond market is saying about the economy right now, and every time in the last 100 years we were at today’s level, from the 1929 crash to the 2021 boom.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="alpha" id="alpha-pulse"><h2 class="ih-h">ALPHA ARCADE PULSE</h2><p class="ih-use">Alpha Arcade, the prediction market on Algorand: what traded, the biggest fills and the prices that haven&rsquo;t caught up.</p><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div>
-    </div>
-    <div class="ih-col">
-    <div class="wr-pane" data-w="ship" id="shipping-traffic"><h2 class="ih-h">SHIPPING TRAFFIC</h2><p class="ih-use">Ships a day through Hormuz, Bab el-Mandeb, Suez and Panama against their usual level. A sharp drop usually means danger or ships taking the long way round, and it tends to move oil and the markets below.</p><div class="wr-list" id="wr-ship"><div class="wr-li"><small>Loading shipping traffic&hellip;</small></div></div></div>
-    <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders expect each GPU’s monthly average rental price to be, read from the odds on all three sites. Different numbers for the same month can mean a price gap.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
-    </div>
+    <div class="wr-pane" data-w="news" id="conflict-radar"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">World conflict news, free to read. Big stories here often move markets first.</p><div class="wr-list" id="wr-news"></div>
+      <div class="ih-sub" id="trending"><h3 class="ih-h2">WHAT PEOPLE ARE SEARCHING RIGHT NOW</h3><p class="ih-use">Top Google searches in the US and UK.</p><div class="wr-list" id="wr-trend"></div></div></div>
+    <div class="wr-pane" data-w="fuel" id="gas-prices"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">What gas costs now and where traders think it&rsquo;s going.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="bond" id="bonds"><h2 class="ih-h">BONDS</h2><p class="ih-use">What bonds say about the economy, next to the last 100 years.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="alpha" id="alpha-pulse"><h2 class="ih-h">ALPHA &amp; ALGORAND</h2><p class="ih-use">The token, the app and the network behind Alpha Arcade.</p><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="gpu" id="gpu-prices"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders think it will cost to rent an AI chip, by month.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div>
+    <div class="wr-pane" data-w="movie" id="movies"><h2 class="ih-h">MOVIES</h2><p class="ih-use">What traders expect for movie scores and the weekend box office.</p><div class="wr-list" id="wr-movie"><div class="wr-li"><small>Loading movies&hellip;</small></div></div></div>
     <div class="wr-pane on" data-w="map" id="heat-map-old"><h2 class="ih-h">HEAT MAP</h2><p class="ih-use">Where conflict signals are adding up right now. Each score mixes military flights, conflict news, searches, market moves, shipping and oil. Tap a dot or a card for the evidence and the markets on that area.</p><svg class="wr-map" viewBox="0 40 1000 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Heat map of watched regions">
       <image href="/world-land.svg" x="0" y="0" width="1000" height="383"/><g id="wr-dots"></g></svg>
       <div class="wr-scale" aria-label="Heat scale from 0 (calm) to 100 (major conflict under way)"><div class="wr-sc-t">HEAT SCALE</div>
@@ -340,8 +321,9 @@
     <p>&copy; 2026 Alpha Intel Desk</p>
   </div>
 </footer>
-<script src="/intel-hub.js?v=15"></script>
+<script src="/intel-hub.js?v=17"></script>
 <script src="/intel-cc.js?v=4"></script>
-<script src="/alpha-pulse.js?v=4"></script>
+<script src="/alpha-pulse.js?v=5"></script>
+<script src="/movies.js?v=1"></script>
 </body>
 </html>

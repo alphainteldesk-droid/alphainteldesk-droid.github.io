@@ -1986,6 +1986,11 @@ def main():
                "counts": {"alpha": len(alpha), "polymarket": len(sites["polymarket"]), "kalshi": len(sites["kalshi"]),
                           "matched": len(out), "poly_kalshi": len(pk)}},
               open("matches.json", "w"), indent=1)        # counts: read by watchdog.py (Nov 12)
+    try:                                           # Dec 23 (James): Intel Hub MOVIES (market prices only)
+        import movies
+        movies.build(alpha, sites, get=get)
+    except Exception as err:
+        print("Movies failed:", err)
     same = sum(r["label"] == "SAME" for r in out)
     print("Matcher: %d matched (%d SAME, %d SIMILAR)" % (len(out), same, len(out) - same))
     try:

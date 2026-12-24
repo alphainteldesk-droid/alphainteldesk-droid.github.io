@@ -374,6 +374,21 @@ def main():
         out["catch_up"] = catch_up(now)
     except Exception as e:
         print("  Alpha Pulse catch-up failed:", str(e)[:80])
+    out["eco"] = st.get("eco") or {}
+    if "--no-chain" not in sys.argv:
+        try:                                               # Dec 23 (James): token price + ecosystem (alpha_token.py)
+            import alpha_token
+            out["eco"] = alpha_token.build(st.get("eco"), get, now)
+        except Exception as e:
+            print("  Alpha token failed:", str(e)[:80])
+    try:                                                   # USDC on Algorand: already read by warroom.py
+        u = load("warroom.json", {}).get("usdc") or {}
+        s30 = [x for x in u.get("series") or [] if x[0] >= nyday(now - 30 * 86400)]
+        if u.get("supply"):
+            out["eco"]["usdc"] = {"usd": u["supply"], "ch30": round((u["supply"] / s30[0][1] - 1) * 100, 1) if len(s30) >= 20 else None, "since": s30[0][0] if s30 else None, "series": s30}
+    except Exception as e:
+        print("  Alpha token usdc failed:", str(e)[:80])
+    out["month"] = round(sum(days[d] for d in ds if d[:7] == today[:7]))
     json.dump(out, open(OUT, "w"), separators=(",", ":"))
     json.dump(state, open(STATE, "w"), separators=(",", ":"))
     print("Alpha Pulse: 24h $%s, 7d $%s (prev 7d %s), %d markets traded today, %d map rows" %

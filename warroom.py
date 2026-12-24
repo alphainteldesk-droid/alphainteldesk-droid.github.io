@@ -666,13 +666,21 @@ LIVE_BOXES = {"Strait of Hormuz": [[25.85, 55.9], [26.95, 57.1]], "Persian Gulf 
               "Bab el-Mandeb Strait": [[12.35, 43.05], [13.05, 43.65]], "Suez Canal": [[29.85, 32.2], [31.35, 32.65]],
               "Panama Canal": [[8.85, -79.98], [9.42, -79.48]]}
 live = prev.get("live_ships") or {}
+# Dec 23 (Cato): aisstream went silent at 3:49 AM ET and every box was saved as 0. Drop those false zeros (safe to run every time).
+_sk = ["ships:" + n for n in LIVE_BOXES]
+_ok = {t for k in _sk for t, v in hist["obs"].get(k, []) if v or t < 1798015799}
+for k in _sk:
+    if k in hist["obs"]:
+        hist["obs"][k] = [x for x in hist["obs"][k] if x[0] in _ok]
+if not any(v.get("now") for v in live.values()):
+    live = {}
 KEY = os.environ.get("AISSTREAM_KEY")
 if SLOW and KEY:
     try:
         import asyncio, websockets
 
         async def listen(secs=70):
-            seen = {k: {} for k in LIVE_BOXES}
+            seen, got = {k: {} for k in LIVE_BOXES}, 0
             names = list(LIVE_BOXES)
             async with websockets.connect("wss://stream.aisstream.io/v0/stream", open_timeout=45) as ws:
                 await ws.send(json.dumps({"APIKey": KEY, "BoundingBoxes": [LIVE_BOXES[n] for n in names],
@@ -683,6 +691,9 @@ if SLOW and KEY:
                         msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=max(1, end - time.time())))
                     except asyncio.TimeoutError:
                         break
+                    if msg.get("error"):                 # e.g. a rejected key: used to be skipped without a word
+                        raise RuntimeError("aisstream says: %s" % msg["error"])
+                    got += 1
                     md = msg.get("MetaData") or {}
                     pr = (msg.get("Message") or {}).get("PositionReport") or {}
                     la, lo = md.get("latitude", pr.get("Latitude")), md.get("longitude", pr.get("Longitude"))
@@ -692,19 +703,22 @@ if SLOW and KEY:
                         (a1, o1), (a2, o2) = LIVE_BOXES[n]
                         if a1 <= la <= a2 and o1 <= lo <= o2:
                             seen[n][md.get("MMSI")] = pr.get("Sog") or 0
-            return seen
+            return seen, got
 
         try:
-            seen = asyncio.run(listen())
+            seen, got = asyncio.run(listen())
         except Exception as e1:                          # Dec 2: handshake timed out on 15 of 17 hourly tries, retry once
             print("  WR live ships: first try failed (%s), retrying" % str(e1)[:60])
             time.sleep(5)
-            seen = asyncio.run(listen())
-        for n, ships in seen.items():
-            moving = sum(1 for v in ships.values() if (v or 0) >= 3)
-            remember("ships:" + n, len(ships), keep_days=60)
-            live[n] = {"now": len(ships), "moving": moving, "normal": normal("ships:" + n, min_points=24), "at": NOW}
-        print("WR live ships:", {k: (v["now"], v["moving"], v["normal"]) for k, v in live.items()})
+            seen, got = asyncio.run(listen())
+        if not any(seen.values()):                       # Dec 23 (Cato): 0 in every box = the feed is silent, not empty seas
+            print("WR live ships: no data (%d messages received)" % got)
+        else:
+            for n, ships in seen.items():
+                moving = sum(1 for v in ships.values() if (v or 0) >= 3)
+                remember("ships:" + n, len(ships), keep_days=60)
+                live[n] = {"now": len(ships), "moving": moving, "normal": normal("ships:" + n, min_points=24), "at": NOW}
+            print("WR live ships:", {k: (v["now"], v["moving"], v["normal"]) for k, v in live.items()})
     except Exception as e:
         print("  WR live ships failed:", str(e)[:120])
 
@@ -1026,7 +1040,7 @@ for h in HOTSPOTS:
                     {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"}[b["site"]]), "u": b.get("url")})
     for n in h["choke"]:
         lv = live.get(n)
-        if n == "Panama Canal" and lv and lv.get("normal") is not None and NOW - (lv.get("at") or 0) <= 2 * 3600:   # Dec 3: aisstream only covers Panama well
+        if n == "Panama Canal" and lv and lv.get("now") and lv.get("normal") is not None and NOW - (lv.get("at") or 0) <= 2 * 3600:   # Dec 3: aisstream only covers Panama well
             why.append({"k": "ships", "t": "Live: %d ships in the %s right now (normally ~%d)" % (lv["now"], n, lv["normal"])})
         if n == "Strait of Hormuz" and hzn.get("waiting") and NOW - (hzn.get("at") or 0) <= 3 * 3600:
             l24 = hzn.get("last24") or {}

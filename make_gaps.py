@@ -430,6 +430,19 @@ def calendar(matches):
                       "links": direct.get(c["date"] + "|" + c["name"]),
                       "market": None if direct.get(c["date"] + "|" + c["name"]) else (market_card(linked[0]) if linked else None)})
     items += history_dates()                         # Nov 24 (James): every War Room date + black swan on the calendar
+    try:                                             # Dec 23 (James): movie score days, one line per day (movies.py)
+        by = {}
+        for x in json.load(open("movies.json", encoding="utf-8")).get("scores") or []:
+            if x.get("close"):
+                by.setdefault(x["close"], []).append(x["film"])
+        for d, films in by.items():
+            when = datetime.strptime(d, f).replace(tzinfo=timezone.utc)
+            if n - timedelta(hours=2) <= when <= n + timedelta(days=45):
+                items.append({"date": d, "name": "Movie scores settle: " + ", ".join(films[:3]) + (" + %d more" % (len(films) - 3) if len(films) > 3 else ""),
+                              "source": "", "kind": "scheduled", "cat": "fyi", "note": "Rotten Tomatoes score markets settle. See what traders expect in the Intel Hub's Movies box.",
+                              "end": None, "allday": False, "est": False, "impact": 1, "links": None, "market": None})
+    except Exception as err:
+        print("Calendar: no movie dates -", err)
     res = []
     for m in pool:                                   # markets that resolve in the next 2 weeks, on 2+ sites
         try:

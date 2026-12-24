@@ -201,3 +201,35 @@
 /* Dec 22 (James): no names on the heat scale (they overlapped when scores were close); the map and the circles name every area */
 .wr-sc-b i em { display:none; } .wr-sc-b { margin-top:1.2cqw; }
 @media (max-width: 760px) { .wr-sc-b { margin-top:10px; } }
+/* ALPHA ARCADE PULSE box (homepage tab + Intel Hub). Dec 23 (James): took the Shipping Traffic spot */
+  #wr-alpha .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+  #wr-alpha .sx-n em.up { color:#3ee88a; } #wr-alpha .sx-n em.dn { color:#ff7a7a; }
+  #wr-alpha .sx-l a { color:var(--amber); text-decoration:none; } #wr-alpha .sx-l a:hover { text-decoration:underline; }
+  .ap-df { font:800 1.08cqw "Space Grotesk",sans-serif; font-style:normal; letter-spacing:.06em; color:#071522; background:#ffb347; padding:0.15cqw 0.6cqw; border-radius:2px; }
+  #wr-alpha .ap-id { background:#8fa3b8; }
+  #wr-alpha .ap-g { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.05cqw; }
+  #wr-alpha .ap-t { padding:0.9cqw 1.05cqw; gap:0.3cqw; }
+  #wr-alpha .ap-l { font:800 1.17cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#8fa3b8; }
+  #wr-alpha .ap-b { font:800 3.3cqw "Space Grotesk",sans-serif; color:#fff; line-height:1.05; }
+  #wr-alpha .ap-c { font:800 1.35cqw "Space Grotesk",sans-serif; font-style:normal; color:#a9bccf; } #wr-alpha .ap-c small { font:500 1.17cqw system-ui,sans-serif; color:#8fa3b8; }
+  #wr-alpha .ap-c.up { color:#3ee88a; } #wr-alpha .ap-c.dn { color:#ff7a7a; }
+  #wr-alpha .ap-s { font-size:1.2cqw; color:#8fa3b8; } #wr-alpha .ap-s a { color:var(--amber); text-decoration:none; }
+  #wr-alpha .ap-t .sx-sp { height:3.2cqw; }
+  #wr-alpha .ap-q { display:block; margin-top:0.9cqw; }
+  #wr-alpha .ih-use { margin-bottom:0.2cqw; }
+  @media (max-width:760px) { #wr-alpha .ap-g { grid-template-columns:1fr 1fr; gap:8px; } #wr-alpha .ap-t { padding:8px 10px; } #wr-alpha .ap-l { font-size:10px; } #wr-alpha .ap-b { font-size:22px; }
+    #wr-alpha .ap-c, #wr-alpha .ap-c small, #wr-alpha .ap-s { font-size:11px; } #wr-alpha .ap-t .sx-sp { height:26px; } }
+  @media (max-width:760px) { #wr-alpha .lb { font-size:11px; margin:10px 0 4px; } #wr-alpha .ap-df { font-size:9px; padding:1px 4px; } }
+/* MOVIES (Dec 23, James): same rows, chips and labels as the other Intel Hub boxes */
+#wr-movie .lb { font:800 1.35cqw "Space Grotesk",sans-serif; letter-spacing:.07em; color:#3fdbe6; margin:1.238cqw 0 0.562cqw; }
+#wr-movie .mv-r { grid-template-columns:27cqw minmax(0,1fr) 23cqw; }
+.mv-t { position:relative; display:block !important; height:3.6cqw; border-left:1px solid rgba(143,163,184,.3); border-right:1px solid rgba(143,163,184,.3); background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(143,163,184,.16) calc(20% - 1px) 20%); }
+.mv-t i { position:absolute; display:block; } .mv-t .f { left:60%; top:0; bottom:0; border-left:1px dashed #8fa3b8; }
+.mv-t .l { height:0.6cqw; border-radius:0.3cqw; opacity:.5; transform:translateY(-50%); } .mv-t .d { width:1.5cqw; height:1.5cqw; border-radius:50%; transform:translate(-50%,-50%); }
+.mv-ax { display:grid; grid-template-columns:27cqw minmax(0,1fr) 23cqw; gap:1.125cqw; font-size:1.17cqw; color:#8fa3b8; } .mv-ax span { position:relative; height:1.6cqw; } .mv-ax i { position:absolute; font-style:normal; transform:translateX(-50%); }
+.mv-w { width:27cqw; }
+@media (max-width:760px) { #wr-movie .lb { font-size:11px; margin:10px 0 4px; } #wr-movie .mv-r { grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; } .mv-r .mv-t { grid-column:1 / -1; grid-row:2; height:22px; }
+  .mv-t .l { height:4px; border-radius:2px; } .mv-t .d { width:10px; height:10px; } .mv-ax { grid-template-columns:1fr; font-size:10px; } .mv-ax b:first-child, .mv-ax b:last-child { display:none; } .mv-ax span { height:14px; } .mv-w { width:34%; } }
+.mv-ch { font-style:normal; font-weight:700; } .mv-ch.up { color:#3ee88a; } .mv-ch.dn { color:#ff7a7a; }
+#wr-alpha .ap-g.ap-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:760px) { #wr-alpha .ap-g.ap-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); } #wr-alpha .ap-g3 .ap-b { font-size:15.5px; } #wr-alpha .ap-g3 .ap-t { padding:8px; } }
