@@ -964,6 +964,12 @@
     #warroom .wr-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; min-width:0; } #warroom .wr-tabs button { font-size:13px; padding:4px 6px; letter-spacing:.01em; white-space:nowrap; }
     #warroom { overflow:clip; }
   }
+  @media (min-width:761px) and (max-width:1330px) {   /* Dec 24 (James): small computer screens */
+    #warroom .wr-ft-x { display:none; } #warroom .wr-map.sm .wr-lab { font-size:16.5px; } #warroom .wr-tabs button { padding:3px 2px; letter-spacing:0; font-size:12px; }
+    #gapbox:not(.mv):not(.tr) .gb-cols, #gapbox:not(.mv):not(.tr) .gb-r { grid-template-columns:minmax(0,1fr) 44px 48px 44px 48px 24px; gap:4px; }
+  }
+  @media (min-width:761px) and (max-width:1000px) { .deskwrap { min-height:450px; } }   /* tablets: the Intel Hub box fills the row, so give its map real height */
+  @media (min-width:761px) and (max-width:1150px) { #gapbox .gb-m .gb-gr { font-size:11px; letter-spacing:0; padding:2px 4px; } #gapbox .gb-cols { font-size:12.5px; } }
   #warroom:has(.wr-tabs button.on:not([data-w="map"])) .wr-ft { display:none; }   /* the footnote is about the heat map only */
   @media (min-width:761px) {   /* Dec 23 (James): no tiny text: the gap board uses the site's 13px small size */
     .gb-gr, .gb-more .gb-tki, .gb-3, .gb-p.na small { font-size:max(12px,.8cqw); } .gb-cols, .gb-f, .gb-why, .gb-d, .gb-ch, .gb-go { font-size:max(13px,.86cqw); }
@@ -1598,7 +1604,7 @@
 })();
 </script>
 
-<script src="/intel-hub.js?v=22"></script>
+<script src="/intel-hub.js?v=23"></script>
 <script src="/alpha-pulse.js?v=8"></script>
 <script src="/movies.js?v=5"></script>
 <script>
