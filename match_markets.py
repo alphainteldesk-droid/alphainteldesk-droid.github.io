@@ -334,6 +334,9 @@ def poly_event(ev):
         for m in ev.get("markets") or []:
             if m.get("closed") or m.get("acceptingOrders") is False:
                 continue
+            if str(m.get("umaResolutionStatus") or "").lower() == "disputed":
+                continue                               # Dec 24 (James OK): an outcome in a UMA dispute (Satoshi, Dec 5 transfer)
+                                                       # can settle unlike any other site, so it is compared with none
             try:
                 names = json.loads(m.get("outcomes") or "[]")
                 prices = [float(p) for p in json.loads(m.get("outcomePrices") or "[]")]
