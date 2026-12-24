@@ -1,6 +1,32 @@
 {
 "about": "Full rules from each site's own public feed, for our rules check. cut = Alpha's feed stops at 2,000 characters.",
 "pairs": {
+"\"Werwulf\" Rotten Tomatoes Score?|70+": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fba877ed50",
+"outcome": "Above 69",
+"rules": "If Werwulf has a Tomatometer score of above 69 on Dec 28, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nThe \"Fresh!\" and \"Certified Fresh!\" subtitles are meant for illustrative purposes only. The Tomatometer score must be above the strike value to resolve as YES (for example, a score of 75 would resolve \"Above 75\" as No.) The market will be determined the Monday after wide release at 10:00 AM ET.\n\nThis market and these products have not been endorsed by Rotten Tomatoes. Any references to Rotten Tomatoes or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Rotten Tomatoes and Kalshi.",
+"since": "2026-12-24",
+"title": "Werwulf · Rotten Tomatoes score",
+"url": "https://kalshi.com/markets/kxrt"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "d8d1b2fa93",
+"outcome": "70+",
+"rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Werwulf is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
+"since": "2026-12-24",
+"title": "\"Werwulf\" Rotten Tomatoes Score?",
+"url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228"
+}
+}
+},
 "10.0 or above earthquake before 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -53,29 +79,29 @@
 }
 }
 },
-"2027 Minnesota Senate Republican Nominee|Pete Stauber": {
+"2027 Mississippi Governor Democratic Nominee|Chuck Espy": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "fa160e5d81",
-"outcome": "Pete Stauber",
-"rules": "If Pete Stauber wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
+"hash": "a4a313fca9",
+"outcome": "Chuck Espy",
+"rules": "If Chuck Espy wins the nomination for the Democratic Party to contest the 2027 Mississippi Governorship, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
 "since": "2026-12-24",
-"title": "Minnesota Republican Senate nominee? (2027)",
-"url": "https://kalshi.com/markets/kxsenatenom"
+"title": "Mississippi Democratic Governor nominee? (2027)",
+"url": "https://kalshi.com/markets/kxgovnom"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "8ba3f7a903",
-"outcome": "Pete Stauber",
-"rules": "This market will resolve according to the winner of the Republican nomination to contest the 2027 special election for United States Senator from Minnesota, held to fill the remainder of Amy Klobuchar's term (Class I). The Republican primary is scheduled to take place on August 10, 2027.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Republican Party of Minnesota; however, an overwhelming consensus of credible reporting may suffice.",
+"hash": "f6afc395a3",
+"outcome": "Chuck Espy",
+"rules": "This market will resolve according to the winner of the Democratic nomination to contest the Mississippi governorship in 2027. The Democratic primary is scheduled to take place on August 3, 2027, with a runoff, if required, scheduled for August 31, 2027. If a runoff is held, this market will resolve according to the winner of the runoff.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Mississippi Democratic Party; however, an overwhelming consensus of credible reporting may suffice.",
 "since": "2026-12-24",
-"title": "2027 Minnesota Senate Republican Nominee",
-"url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
+"title": "2027 Mississippi Governor Democratic Nominee",
+"url": "https://polymarket.com/event/2027-mississippi-governor-democratic-nominee"
 }
 }
 },
@@ -566,6 +592,32 @@
 "exact": true,
 "hash": "f16bc6a21c",
 "outcome": "December 31, 2027",
+"rules": "Retatrutide is an investigational drug developed by Eli Lilly for obesity and related conditions. As of market creation, it is in late-stage clinical trials and is not approved for any use.\n\nThis market will resolve to \"Yes\" if the U.S. Food and Drug Administration (FDA) grants full or conditional approval for Eli Lilly’s retatrutide (including any brand name or identifier such as LY3437943) for any use between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nAn approval is defined as:\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute qualifying approvals:\nStandard approval (traditional approval based on clinical benefit), Accelerated approval (based on surrogate endpoints), Approval with Risk Evaluation and Mitigation Strategy (REMS), Approval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do not constitute qualifying approvals:\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nApproval only for export or for use outside the United States\nEmergency Use Authorization (EUA) without full approval\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\n\nIf the listed drug is approved before the end of the specified period, the market will resolve to \"Yes,\" regardless of potential Advisory Committee votes against approval or later withdrawal of approval.\n\nConditional approvals may include post-marketing requirements or commitments and still qualify.\n\nThe date of approval is the date of the FDA's approval letter. An approval dated by the specified date will count if it is confirmed by official information or a consensus of credible reporting by 11:59 PM ET on the seventh calendar day after the specified date.\n\nThe primary resolution source will be official information from the FDA; however, a consensus of credible reporting will also be used.",
+"since": "2026-12-24",
+"title": "FDA approves Retatrutide by...?",
+"url": "https://polymarket.com/event/fda-approves-retatrutide-by"
+}
+}
+},
+"FDA approves Retatrutide by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "cb41592771",
+"outcome": "June 30, 2027",
+"rules": "If the FDA approves retatrutide (LY3437943) for marketing before Jan 1, 2027, then the market resolves to Yes. An approval is defined as:\n\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute approvals that trigger the Payout Criterion:\n\nStandard approval (traditional approval based on clinical benefit)\nAccelerated approval (based on surrogate endpoints)\nApproval with Risk Evaluation and Mitigation Strategy (REMS)\nApproval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do NOT constitute approvals:\n\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nEmergency Use Authorization (EUA) without full approval\nApproval only for export or for use outside the United States\n\nIf the FDA issues a Complete Response Letter before Jan 1, 2027, the market will resolve to No unless the FDA subsequently approves retatrutide (LY3437943) after addressing the CRL concerns and before Jan 1, 2027.\n\nIf the FDA convenes an Advisory Committee that votes against approval but the FDA approves retatrutide (LY3437943) anyway before Jan 1, 2027, the market will resolve to Yes.\n\nIf retatrutide (LY3437943) receives accelerated approval that is later withdrawn before Jan 1, 2027, the market will resolve based on whether the initial accelerated approval occurred after Issuance (Yes), regardless of the subsequent withdrawal.\n\nIf the drug sponsor withdraws the application before FDA action and before Jan 1, 2027, the market will resolve to No immediately. Resolution source: Food and Drug Administration.",
+"since": "2026-12-24",
+"title": "Will the FDA approve retatrutide?",
+"url": "https://kalshi.com/markets/kxfdaretatrutide"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f16bc6a21c",
+"outcome": "June 30, 2027",
 "rules": "Retatrutide is an investigational drug developed by Eli Lilly for obesity and related conditions. As of market creation, it is in late-stage clinical trials and is not approved for any use.\n\nThis market will resolve to \"Yes\" if the U.S. Food and Drug Administration (FDA) grants full or conditional approval for Eli Lilly’s retatrutide (including any brand name or identifier such as LY3437943) for any use between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nAn approval is defined as:\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute qualifying approvals:\nStandard approval (traditional approval based on clinical benefit), Accelerated approval (based on surrogate endpoints), Approval with Risk Evaluation and Mitigation Strategy (REMS), Approval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do not constitute qualifying approvals:\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nApproval only for export or for use outside the United States\nEmergency Use Authorization (EUA) without full approval\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\n\nIf the listed drug is approved before the end of the specified period, the market will resolve to \"Yes,\" regardless of potential Advisory Committee votes against approval or later withdrawal of approval.\n\nConditional approvals may include post-marketing requirements or commitments and still qualify.\n\nThe date of approval is the date of the FDA's approval letter. An approval dated by the specified date will count if it is confirmed by official information or a consensus of credible reporting by 11:59 PM ET on the seventh calendar day after the specified date.\n\nThe primary resolution source will be official information from the FDA; however, a consensus of credible reporting will also be used.",
 "since": "2026-12-24",
 "title": "FDA approves Retatrutide by...?",
@@ -1097,32 +1149,6 @@
 "since": "2026-12-24",
 "title": "Jon Ossoff announces a presidential run by...?",
 "url": "https://polymarket.com/event/jon-ossoff-announces-a-presidential-run-byptptpt"
-}
-}
-},
-"Kathmandu Mayoral Election Winner|RSP": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "2d1a2a8330",
-"outcome": "RSP",
-"rules": "If the Rastriya Swatantra Party candidate wins the next Kathmandu mayoral election, then the market resolves to Yes.\n\nA party's candidate is the candidate registered with the Election Commission of Nepal under that party's name, or under a registered party it merges into; a candidate who is only backed by a party does not count for it. A candidate registered under a listed party's own name counts only for that party; if a candidate would otherwise count for more than one listed party through a merger, the candidate counts only for the first of them in the order RSP, Congress, UML and NCP. A candidate registered under the former CPN (Maoist Centre) counts for the Nepali Communist Party.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
-"since": "2026-12-24",
-"title": "Next Kathmandu mayoral election winner?",
-"url": "https://kalshi.com/markets/kxkathmandumayor"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "09a2d80020",
-"outcome": "RSP",
-"rules": "Local elections in Nepal, including the election for the mayor of Kathmandu Metropolitan City (Kathmandu Mahanagarpalika), are expected to be held in 2027.\n\nThis market will resolve according to the political party of the candidate who becomes the next mayor of Kathmandu as a result of this election.\n\nA candidate's party will be determined by the party under which the candidate is registered with the Election Commission, Nepal. A candidate who is only endorsed or backed by a party will not count for that party. A candidate registered without a party affiliation will count as \"Independent\". If a listed party merges into another party before the election, a candidate registered under the resulting party will count for the listed party; if this would apply to more than one listed party, the candidate will count for the listed party that comes first alphabetically as listed in this market.\n\nTemporary, interim, acting, or placeholder mayors will not be considered.\n\nFor purposes of this market, the listed options represent political parties, or “Independent”, not individual candidates. The candidates may be named in the market options for the convenience of traders once candidacies are finalized. Any such names are for convenience only and will not affect resolution: this market will resolve based solely on the party of the candidate who becomes the next mayor of Kathmandu, as defined above. In the event that any named candidate is replaced as their party’s candidate before election day, the name in the market will be updated, and the market will resolve based on the party of the replacement candidate. If a candidate is named under “Independent”, that option will still cover any candidate registered without a party affiliation, whether or not they are named.\n\nIf the result of this election isn't known by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election, as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as published by the Nepali government, including Election Commission, Nepal (https://election.gov.np/).",
-"since": "2026-12-24",
-"title": "Kathmandu Mayoral Election Winner",
-"url": "https://polymarket.com/event/kathmandu-mayoral-election-winner-2027"
 }
 }
 },
@@ -1825,6 +1851,58 @@
 "since": "2026-12-24",
 "title": "Oscars 2027: Best Makeup and Hairstyling Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Original Screenplay Winner|Obsession": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "2036c97ca4",
+"outcome": "Obsession",
+"rules": "If Obsession has won Best Original Screenplay at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-24",
+"title": "Oscar Winner: Best Original Screenplay",
+"url": "https://kalshi.com/markets/kxoscarsplay"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "723dd33469",
+"outcome": "Obsession",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Original Screenplay.\n\nIf a film is not officially nominated for the Academy Award for Best Original Screenplay when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Oscars 2027: Best Original Screenplay Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Supporting Actor Winner|Paul Giamatti": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "67a29a058c",
+"outcome": "Paul Giamatti",
+"rules": "If Paul Giamatti has won Best Supporting Actor at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-24",
+"title": "Oscar winner: Best Supporting Actor",
+"url": "https://kalshi.com/markets/kxoscarsupacto"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "dc951131f1",
+"outcome": "Paul Giamatti",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed actor that wins the 99th Academy Award for Best Supporting Actor.\n\nIf an actor is not officially nominated for the Academy Award for Best Supporting Actor when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated actor whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Oscars 2027: Best Supporting Actor Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-supporting-actor-winner-1754500000000"
 }
 }
 },
@@ -3600,5 +3678,5 @@
 }
 }
 },
-"updated": "2026-12-24T05:51:15Z"
+"updated": "2026-12-24T06:11:17Z"
 }
