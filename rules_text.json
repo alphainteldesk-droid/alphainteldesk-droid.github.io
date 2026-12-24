@@ -1,32 +1,6 @@
 {
 "about": "Full rules from each site's own public feed, for our rules check. cut = Alpha's feed stops at 2,000 characters.",
 "pairs": {
-"\"Werwulf\" Rotten Tomatoes Score?|70+": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "fba877ed50",
-"outcome": "Above 69",
-"rules": "If Werwulf has a Tomatometer score of above 69 on Dec 28, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nThe \"Fresh!\" and \"Certified Fresh!\" subtitles are meant for illustrative purposes only. The Tomatometer score must be above the strike value to resolve as YES (for example, a score of 75 would resolve \"Above 75\" as No.) The market will be determined the Monday after wide release at 10:00 AM ET.\n\nThis market and these products have not been endorsed by Rotten Tomatoes. Any references to Rotten Tomatoes or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Rotten Tomatoes and Kalshi.",
-"since": "2026-12-24",
-"title": "Werwulf · Rotten Tomatoes score",
-"url": "https://kalshi.com/markets/kxrt"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "d8d1b2fa93",
-"outcome": "70+",
-"rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Werwulf is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
-"since": "2026-12-24",
-"title": "\"Werwulf\" Rotten Tomatoes Score?",
-"url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228"
-}
-}
-},
 "10.0 or above earthquake before 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -105,15 +79,15 @@
 }
 }
 },
-"2027 Minnesota Senate Republican Nominee|Pete Stauber": {
+"2027 Minnesota Senate Republican Nominee|Michele Tafoya": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "fa160e5d81",
-"outcome": "Pete Stauber",
-"rules": "If Pete Stauber wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
+"hash": "06d7433fd9",
+"outcome": "Michele Tafoya",
+"rules": "If Michele Tafoya wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
 "since": "2026-12-24",
 "title": "Minnesota Republican Senate nominee? (2027)",
 "url": "https://kalshi.com/markets/kxsenatenom"
@@ -123,11 +97,37 @@
 "cut": false,
 "exact": true,
 "hash": "8ba3f7a903",
-"outcome": "Pete Stauber",
+"outcome": "Michele Tafoya",
 "rules": "This market will resolve according to the winner of the Republican nomination to contest the 2027 special election for United States Senator from Minnesota, held to fill the remainder of Amy Klobuchar's term (Class I). The Republican primary is scheduled to take place on August 10, 2027.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Republican Party of Minnesota; however, an overwhelming consensus of credible reporting may suffice.",
 "since": "2026-12-24",
 "title": "2027 Minnesota Senate Republican Nominee",
 "url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
+}
+}
+},
+"2027 Mississippi Governor Democratic Nominee|Robert Johnson III": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "5a7269fb3b",
+"outcome": "Robert Johnson III",
+"rules": "If Robert Johnson III wins the nomination for the Democratic Party to contest the 2027 Mississippi Governorship, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
+"since": "2026-12-24",
+"title": "Mississippi Democratic Governor nominee? (2027)",
+"url": "https://kalshi.com/markets/kxgovnom"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f6afc395a3",
+"outcome": "Robert Johnson III",
+"rules": "This market will resolve according to the winner of the Democratic nomination to contest the Mississippi governorship in 2027. The Democratic primary is scheduled to take place on August 3, 2027, with a runoff, if required, scheduled for August 31, 2027. If a runoff is held, this market will resolve according to the winner of the runoff.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Mississippi Democratic Party; however, an overwhelming consensus of credible reporting may suffice.",
+"since": "2026-12-24",
+"title": "2027 Mississippi Governor Democratic Nominee",
+"url": "https://polymarket.com/event/2027-mississippi-governor-democratic-nominee"
 }
 }
 },
@@ -261,6 +261,32 @@
 }
 }
 },
+"Bank of England Decision in February?|25 bps increase": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "79f362785e",
+"outcome": "Hike 1-25bps",
+"rules": "If the Bank of England takes the action of hike 1-25bps at its February Monetary Policy Committee meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"since": "2026-12-24",
+"title": "Bank of England rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionengland"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fd98c7620e",
+"outcome": "25 bps increase",
+"rules": "This market will resolve according to the change in basis points in the Bank Rate resulting from the February 2027 meeting of the Bank of England’s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its February 2027 Monetary Policy Committee meeting, scheduled for February 4, 2027, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's February 2027 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-24",
+"title": "Bank of England Decision in February?",
+"url": "https://polymarket.com/event/bank-of-england-decision-in-february-2027"
+}
+}
+},
 "Bank of Russia Decision in February?|No Change": {
 "sites": {
 "kalshi": {
@@ -391,58 +417,6 @@
 }
 }
 },
-"CISA issues emergency directive by...?|Yes": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "55288d4cc8",
-"outcome": "Before Jan 1, 2027",
-"rules": "If CISA announces the issuance of a new Emergency Directive after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nAn Emergency Directive counts once CISA has published it on its Cybersecurity Directives page at https://www.cisa.gov/news-events/directives.\n\nIt counts whatever its subject, but it must be a newly issued Emergency Directive that carries its own Emergency Directive number.\n\nThe following do NOT count:\nA new version of an existing Emergency Directive, such as V1 of ED 26-03\nA supplemental direction to an existing Emergency Directive\nA Binding Operational Directive\nAn addition to the Known Exploited Vulnerabilities catalog, and any remediation deadline that follows from one\nA CISA alert, advisory or other guidance urging agencies or the public to act\nA statement that an Emergency Directive is under consideration or forthcoming",
-"since": "2026-12-24",
-"title": "When will CISA issue a new Emergency Directive?",
-"url": "https://kalshi.com/markets/kxcisaed"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "cec37db3a8",
-"outcome": "Yes",
-"rules": "This market will resolve to “Yes” if the US Cybersecurity and Infrastructure Security Agency (CISA) issues and publicly confirms the issuance of a new Emergency Directive between market creation and the listed date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nA qualifying Emergency Directive is any new directive formally designated by CISA as an “Emergency Directive”, regardless of its subject matter.\n\nBinding Operational Directives, additions to the Known Exploited Vulnerabilities (KEV) Catalog, alerts, advisories, and other guidance will not qualify. Supplemental direction, revised versions, or other updates to any existing Emergency Directive will also not qualify.\n\nThe date of issuance shown by CISA will be used to determine whether the directive was issued within this market's timeframe. Where an issuance time is available, it will be converted to ET. If CISA provides only an issuance date and that date is the market’s creation date in ET, the directive will qualify only if official information or a consensus of credible reporting establishes that issuance occurred after market creation. A directive issued before market creation will not qualify merely because it is publicly announced during the market period. Both the issuance and its public confirmation must occur by the listed date, 11:59 PM ET.\n\nThe primary resolution source for this market will be CISA's directives page (https://www.cisa.gov/directives); however, official CISA announcements and a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "CISA issues emergency directive by...?",
-"url": "https://polymarket.com/event/cisa-issues-emergency-directive-byptptpt"
-}
-}
-},
-"Cho Jung-tai out as Premier of Taiwan by...?|December 31, 2027": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "c7d63e5129",
-"outcome": "Before Jan 1, 2028",
-"rules": "If Cho Jung-tai leaves (or announces he will leave) as Premier of Taiwan after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nThis market resolves based on when the departure is publicly announced or officially communicated, regardless of the effective date. An acknowledgement that the person will leave the role due solely to the scheduled expiration of a term, including the end of a presidential term, does not count.\n\nThe Premier of Taiwan is the President of the Executive Yuan. A claim by someone other than Cho Jung-tai, the Executive Yuan or the Office of the President that he is leaving or has been replaced is not, on its own, an announcement or official communication of his departure.\n\nA resignation that the President declines, so that Cho Jung-tai remains Premier, does not count. A departure that is publicly announced or officially communicated counts even if Cho Jung-tai continues to act as Premier until a successor is sworn in, and even if he is appointed Premier again afterwards.\n\nIf the person leaves the role due to death (i.e., if the person dies while holding the role), all contracts on the person may resolve to the last fair price as determined in the sole discretion of the Exchange. Temporary leaves of absence, suspensions, or recusals do not constitute leaving, resigning from, or retiring from the role unless the individual formally and permanently ceases to hold the position. If the person vacates the role and then re-occupies the role, the contract may settle on the initial vacation of the role.\n\nFor \"leave,\" cessation of holding the role qualifies, including resignation, retirement, removal, expulsion, expiration of term without renewal, recall, or other means by which the individual no longer occupies the role.",
-"since": "2026-12-24",
-"title": "Cho Jung-tai out as Premier of Taiwan?",
-"url": "https://kalshi.com/markets/kxchoannounceout"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "e09d262426",
-"outcome": "December 31, 2027",
-"rules": "This market will resolve to “Yes” if Cho Jung-tai’s departure through resignation or removal as Premier of Taiwan is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation will not qualify.\n\nThe departure will be considered to be announced when Cho Jung-tai, the government of Taiwan, or their authorized representatives publicly and definitively announce that Cho has resigned or been removed, or will resign or be removed, as Premier of Taiwan. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation includes retiring or stepping down as Premier, including to take another role, and removal includes being fired or otherwise removed from the position by the President of Taiwan. A resignation following a vote of no confidence by the Legislative Yuan will qualify. A vote of no confidence passed by the Legislative Yuan will qualify as an announcement of removal on the date it passes.\n\nIf Cho Jung-tai has not yet taken office as Premier of Taiwan at market creation, an official announcement by the specified date that his appointment has been withdrawn or that he will not take the position will also qualify.\n\nOnly announcements which are framed as announcing a departure through resignation or removal intended to be effective within 18 months of the date of the announcement will qualify (e.g., neither “I will leave office in 2 years,” nor “I will not be in office forever,” would qualify).\n\nAnnouncements of temporary leaves of absence, dated suspensions, indefinite suspensions, administrative leaves, or other temporary changes to the specified person’s duties in the specified position do not qualify.\n\nThe following do not qualify as public and definitive announcements: statements that the specified person is considering or open to departing; conditional statements that the specified person will depart only if certain conditions are met; the announcement of an offer of resignation that requires acceptance and remains pending or has been refused; media reports that the specified person plans to depart; statements made in sarcasm or jest; and statements by persons other than the specified person, the relevant authority governing the specified position, or their respective authorized representatives.\n\nIf the specified person holds the specified position on a predefined term with a scheduled end date, only announcements that they will depart the position prior to the scheduled end of their term qualify. The position of Premier of Taiwan will not be considered a predefined term with a scheduled end date for the purposes of this market.\n\nIf the specified person formally ceases to hold the specified position before the end of their scheduled term through such a departure without a qualifying announcement, the market will resolve to “Yes” if a qualifying resignation or removal occurs by the specified date, 11:59 PM ET. If the specified person ceases to hold the specified position by any other means, this market will resolve to “No”.\n\nThe primary resolution sources for this market will be official information from Cho Jung-tai and the government of Taiwan; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Cho Jung-tai out as Premier of Taiwan by...?",
-"url": "https://polymarket.com/event/cho-jung-tai-out-as-premier-of-taiwan-by"
-}
-}
-},
 "Cloudflare CEO's encryption warning: what was found?|Elliptic-curve weakness": {
 "sites": {
 "alpha": {
@@ -466,6 +440,32 @@
 "since": "2026-12-24",
 "title": "Cloudflare CEO's encryption warning: what was found?",
 "url": "https://polymarket.com/event/cloudflare-ceos-encryption-warning-what-was-found"
+}
+}
+},
+"Critics Choice Awards 2027: Best Actor Winner|Andrew Scott": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "a80ad16e1f",
+"outcome": "Andrew Scott",
+"rules": "If Andrew Scott has won Best Actor at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
+"since": "2026-12-24",
+"title": "Critics Choice Awards: Best Actor",
+"url": "https://kalshi.com/markets/kxcriticsacto"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "daa805275c",
+"outcome": "Andrew Scott",
+"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Actor at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Critics Choice Awards 2027: Best Actor Winner",
+"url": "https://polymarket.com/event/critics-choice-awards-2027-best-actor-winner"
 }
 }
 },
@@ -544,58 +544,6 @@
 "since": "2026-12-24",
 "title": "Critics Choice Awards 2027: Best Director Winner",
 "url": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner"
-}
-}
-},
-"Critics Choice Awards 2027: Best Supporting Actress Winner|Amanda Seyfried": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b5d2a4cdce",
-"outcome": "Amanda Seyfried",
-"rules": "If Amanda Seyfried has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-24",
-"title": "Critics Choice Awards: Best Supporting Actress",
-"url": "https://kalshi.com/markets/kxcriticssupactr"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "a3c69e5c3c",
-"outcome": "Amanda Seyfried",
-"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Supporting Actress at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Critics Choice Awards 2027: Best Supporting Actress Winner",
-"url": "https://polymarket.com/event/critics-choice-awards-2027-best-supporting-actress-winner"
-}
-}
-},
-"Critics Choice Awards 2027: Best Supporting Actress Winner|Samantha Morton": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8b31601ed6",
-"outcome": "Samantha Morton",
-"rules": "If Samantha Morton has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-24",
-"title": "Critics Choice Awards: Best Supporting Actress",
-"url": "https://kalshi.com/markets/kxcriticssupactr"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "a3c69e5c3c",
-"outcome": "Samantha Morton",
-"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Supporting Actress at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Critics Choice Awards 2027: Best Supporting Actress Winner",
-"url": "https://polymarket.com/event/critics-choice-awards-2027-best-supporting-actress-winner"
 }
 }
 },
@@ -1230,6 +1178,32 @@
 }
 }
 },
+"JD Vance announces a presidential run by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "a90906e4ac",
+"outcome": "Before Jul 1, 2027",
+"rules": "If JD Vance has announced that he will run for President of the United States in 2028 after Issuance and before Jul 1, 2027 (ET), including running for the nomination of any political party to contest that office, then the market resolves to Yes.\n\nOnly a public announcement by the person or their official campaign that they are running counts, and it must be reported by a Source Agency. A run for any party's nomination, or as an independent or third-party candidate, counts.\n\nThe following do NOT count:\nFiling paperwork without a public announcement, such as an FEC statement of candidacy or ballot petitions\nForming an exploratory committee, or saying they are interested in or considering a run\nReports about their plans that do not come from them or their campaign\nAn announcement made before Issuance\n\nA person who announces and later withdraws still resolves to YES.\n\nRunning for Vice President, including being named a running mate, does NOT count.",
+"since": "2026-12-24",
+"title": "Will JD Vance announce a presidential run?",
+"url": "https://kalshi.com/markets/kxvancerun"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "89b3049935",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to “Yes” if J.D. Vance officially announces that they are running for U.S. President in the 2028 United States presidential election by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement by J.D. Vance will be sufficient to trigger a \"Yes\" resolution, regardless of whether they actually filed a nomination to run, or whether they actually file a nomination to run in the future.\n\nA qualifying announcement must be explicit and unambiguous. Conditional statements, or statements that are clearly sarcastic, made in jest, or immediately clarified as not being genuine will not count.\n\nThe primary resolution source for this market will be official statements by J.D. Vance (ex: via speech, social media, etc.), however a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "JD Vance announces a presidential run by...?",
+"url": "https://polymarket.com/event/jd-vance-announces-a-presidential-run-byptptpt"
+}
+}
+},
 "Jensen Huang divorce by...?|March 31, 2027": {
 "sites": {
 "alpha": {
@@ -1253,6 +1227,32 @@
 "since": "2026-12-24",
 "title": "Jensen Huang divorce by...?",
 "url": "https://polymarket.com/event/jensen-huang-divorce-in-2026"
+}
+}
+},
+"Jensen Huang out as NVIDIA CEO again by...?|December 31, 2027": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": true,
+"exact": false,
+"hash": "1796a7bb81",
+"outcome": "December 31, 2027",
+"rules": "On November 23, 2026, NVIDIA announced that its Board of Directors had reinstated Jensen Huang as President, Chief Executive Officer, and a member of the Board, effective immediately.\nThese markets will resolve to 'Yes' if Jensen Huang’s departure through resignation or removal as CEO of NVIDIA is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nAnnouncements made before these markets’s creation, including NVIDIA’s November 12, 2026 announcement of Jensen Huang’s resignation, will not qualify.\nThe departure will be considered to be announced when Jensen Huang, NVIDIA, or their authorized representatives publicly and definitively announce that Huang has resigned or been removed, or will resign or be removed, as CEO of NVIDIA. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation includes retiring or stepping down as CEO, including to take another role at NVIDIA, and removal includes dismissal or termination by NVIDIA’s Board of Directors.\nOnly announcements which are framed as announcing a departure through resignation or removal intended to be effective within 18 months of the date of the announcement will qualify (e.g., neither 'I will leave office in 2 years,' nor 'I will not be in office forever,' would qualify).\nAnnouncements of temporary leaves of absence, dated suspensions, indefinite suspensions, administrative leaves, or other temporary changes to the specified person’s duties in the specified position do not qualify.\nThe following do not qualify as public and definitive announcements: statements that the specified person is considering or open to departing; conditional statements that the specified person will depart only if certain conditions are met; the announcement of an offer of resignation that requires acceptance and remains pending or has been refused; media reports that the specified person plans to depart; s",
+"since": "2026-12-24",
+"title": "Jensen Huang out as NVIDIA CEO again by...?",
+"url": "https://www.alphaarcade.com/market/jensen-huang-out-as-nvidia-ceo-again-by"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "7f2203bb95",
+"outcome": "December 31, 2027",
+"rules": "On November 23, 2026, NVIDIA announced that its Board of Directors had reinstated Jensen Huang as President, Chief Executive Officer, and a member of the Board, effective immediately.\n\nThis market will resolve to “Yes” if Jensen Huang’s departure through resignation or removal as CEO of NVIDIA is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation, including NVIDIA’s November 12, 2026 announcement of Jensen Huang’s resignation, will not qualify.\n\nThe departure will be considered to be announced when Jensen Huang, NVIDIA, or their authorized representatives publicly and definitively announce that Huang has resigned or been removed, or will resign or be removed, as CEO of NVIDIA. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation includes retiring or stepping down as CEO, including to take another role at NVIDIA, and removal includes dismissal or termination by NVIDIA’s Board of Directors.\n\nOnly announcements which are framed as announcing a departure through resignation or removal intended to be effective within 18 months of the date of the announcement will qualify (e.g., neither “I will leave office in 2 years,” nor “I will not be in office forever,” would qualify).\n\nAnnouncements of temporary leaves of absence, dated suspensions, indefinite suspensions, administrative leaves, or other temporary changes to the specified person’s duties in the specified position do not qualify.\n\nThe following do not qualify as public and definitive announcements: statements that the specified person is considering or open to departing; conditional statements that the specified person will depart only if certain conditions are met; the announcement of an offer of resignation that requires acceptance and remains pending or has been refused; media reports that the specified person plans to depart; statements made in sarcasm or jest; and statements by persons other than the specified person, the relevant authority governing the specified position, or their respective authorized representatives.\n\nIf the specified person holds the specified position on a predefined term with a scheduled end date, only announcements that they will depart the position prior to the scheduled end of their term qualify.\n\nIf the specified person formally ceases to hold the specified position before the end of their scheduled term through such a departure without a qualifying announcement, the market will resolve to “Yes” if a qualifying resignation or removal occurs by the specified date, 11:59 PM ET. If the specified person ceases to hold the specified position by any other means, this market will resolve to “No”.\n\nThe primary resolution sources for this market will be official information from Jensen Huang and NVIDIA; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-24",
+"title": "Jensen Huang out as NVIDIA CEO again by...?",
+"url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt"
 }
 }
 },
@@ -1865,32 +1865,6 @@
 }
 }
 },
-"Next New Zealand government formed by...?|December 31, 2026": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "7bdf1578e1",
-"outcome": "Before Jan 1, 2027",
-"rules": "If a new government is formed in New Zealand after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nA new government is formed when the Governor-General has appointed or sworn in the Prime Minister and the government has begun exercising executive functions, such as making decisions, issuing orders or conducting official business beyond merely being appointed. A prime minister reappointed after the election counts once both of these have happened. Coalition agreements and announcements do NOT count, and caretaker service by the previous government does not count.",
-"since": "2026-12-24",
-"title": "When will a new government be formed in New Zealand?",
-"url": "https://kalshi.com/markets/kxgovformnz"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "16917be1ab",
-"outcome": "December 31, 2026",
-"rules": "This market will resolve to \"Yes\" if a new Government of New Zealand is officially sworn in by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nTo qualify, a newly formed government, headed by a Prime Minister and composed of appointed ministers must be sworn in by the Governor-General within this market's timeframe.\n\nOnly a government formed as a result of the 2026 New Zealand general election or any subsequent election will qualify. Caretaker or transitional governments, including the outgoing government continuing to serve in a caretaker capacity, will not count.\n\nThe primary resolution source for this market will be official information from the Government of New Zealand or the New Zealand Parliament; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Next New Zealand government formed by...?",
-"url": "https://polymarket.com/event/next-new-zealand-government-formed-by"
-}
-}
-},
 "Next Premier of Taiwan before 2028?|Chen Chi-mai": {
 "sites": {
 "kalshi": {
@@ -2021,29 +1995,29 @@
 }
 }
 },
-"Oscars 2027: Best International Feature Film Winner|La Bola Negra": {
+"Oscars 2027: Best Documentary Feature Film Winner|Once Upon a Time in Harlem": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "eca150e06e",
-"outcome": "La Bola Negra",
-"rules": "If La Bola Negra has won Best International Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"hash": "f115b11267",
+"outcome": "Once Upon a Time in Harlem",
+"rules": "If Once Upon a Time in Harlem has won Best Documentary Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
 "since": "2026-12-24",
-"title": "Oscar Winner: Best International Feature Film",
-"url": "https://kalshi.com/markets/kxoscarintlfilm"
+"title": "Oscar Winner: Best Documentary Feature Film",
+"url": "https://kalshi.com/markets/kxoscardocu"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "8ac3fb0ed8",
-"outcome": "La Bola Negra",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best International Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best International Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"hash": "189a1a9daa",
+"outcome": "Once Upon a Time in Harlem",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Documentary Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best Documentary Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
-"title": "Oscars 2027: Best International Feature Film Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
+"title": "Oscars 2027: Best Documentary Feature Film Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-documentary-feature-film-winner-1754500000000"
 }
 }
 },
@@ -2448,6 +2422,32 @@
 }
 }
 },
+"Reserve Bank of Australia Decision in February?|No Change": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f367c70caa",
+"outcome": "Maintain current rate",
+"rules": "If the Reserve Bank of Australia takes the action of maintain current rate at its February Monetary Policy Board meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"since": "2026-12-24",
+"title": "Reserve Bank of Australia rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionaustralia"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "58c336e5b1",
+"outcome": "No Change",
+"rules": "This market will resolve according to the change in basis points in the cash rate target resulting from the February 2027 meeting of the Reserve Bank of Australia (RBA) Monetary Policy Board, relative to the level it was prior to this meeting. \n\nThe resolution source will be official information from the Reserve Bank of Australia, including the statement or release from its February 2027 meeting, scheduled for February 8 and February 9, 2027, as listed on the official RBA calendar (https://www.rba.gov.au/schedules-events/calendar/?topics=monetary-policy-board). This market may resolve as soon as the statement or release of the Reserve Bank of Australia Monetary Policy Board resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-24",
+"title": "Reserve Bank of Australia Decision in February?",
+"url": "https://polymarket.com/event/reserve-bank-of-australia-decision-in-february-2027"
+}
+}
+},
 "Reserve Bank of India Decision in February?|25 bps increase": {
 "sites": {
 "kalshi": {
@@ -2641,32 +2641,6 @@
 }
 }
 },
-"Tesla Roadster delivered by...?|December 31, 2027": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "abe871b0f8",
-"outcome": "Before 2028",
-"rules": "If the Tesla Roadster begins delivery before Jan 1, 2028, the market resolves to Yes.",
-"since": "2026-12-24",
-"title": "Tesla Roadster delivery",
-"url": "https://kalshi.com/markets/kxteslaroadster"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "196e9b5894",
-"outcome": "December 31, 2027",
-"rules": "This market will resolve to \"Yes\" if it is confirmed that Tesla has delivered at least one Roadster to a qualifying customer by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\n\"Roadster\" refers to the next-generation Tesla Roadster unveiled on November 16, 2017, in any trim or edition, including the Founders Series, or a clearly designated successor product marketed by Tesla as the Roadster. The original Tesla Roadster produced from 2008 to 2012 will not qualify.\n\nA delivery means the physical handover of a production vehicle to a qualifying customer, in any region. A qualifying customer must be a member of the general public, including a reservation holder, who has purchased the vehicle in a bona fide retail transaction under publicly available terms. Deliveries to Tesla or SpaceX employees, executives, directors, or their family members, to subsidiaries or internal entities, or for promotional, testing, demonstration, or internal fleet purposes will not qualify. A single handover to a recipient selected by Tesla outside its public order or reservation process (for example a celebrity delivery ahead of deliveries to reservation holders) will not qualify.\n\nUnveilings, demonstrations, test rides, prototype displays, announced delivery dates, and production announcements will not qualify on their own; a completed delivery meeting the above criteria must occur within this market's timeframe.\n\nConfirmation of the delivery must occur within this market's timeframe.\n\nThe primary resolution source for this market will be official information from Tesla; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Tesla Roadster delivered by...?",
-"url": "https://polymarket.com/event/tesla-roadster-delivered-byptptpt"
-}
-}
-},
 "Trump declares election interference national emergency by December 31?|Yes": {
 "sites": {
 "alpha": {
@@ -2690,32 +2664,6 @@
 "since": "2026-12-24",
 "title": "Trump declares election interference national emergency by...?",
 "url": "https://polymarket.com/event/trump-declares-election-interference-national-emergency"
-}
-}
-},
-"Trump meets with Kim Jong Un by...?|December 31, 2027": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "efcdaf23f1",
-"outcome": "Before Jan 1, 2028",
-"rules": "If Donald Trump and Kim Jong Un meet in person after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nBoth Donald Trump and Kim Jong Un must be physically present in the same location and directly communicate or interact after Issuance and before the applicable date. A bilateral, pull-aside, sideline, informal, or multilateral encounter qualifies if direct interaction is documented. Mere co-attendance, proximity without interaction, an intermediary, a letter, a phone or video call, a prerecorded appearance, or a scheduled-but-cancelled meeting does NOT qualify.",
-"since": "2026-12-24",
-"title": "When will Trump and Kim Jong Un meet in person?",
-"url": "https://kalshi.com/markets/kxtrumpkimmeet"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "c7b2c8222f",
-"outcome": "December 31, 2027",
-"rules": "This market will resolve to \"Yes\" if Donald Trump meets with Kim Jong Un between market creation and the listed date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA meeting is defined as any encounter where both Trump and Kim are present and interact with each other in person.\n\nAn exchange of words, handshake, direct conversation, or other clear personal interaction between the named individuals will qualify as a meeting. Merely standing in proximity, making eye contact, or being present in the same room or event without direct interaction will not qualify.\n\nThe resolution source will be a consensus of credible reporting.",
-"since": "2026-12-24",
-"title": "Trump meets with Kim Jong Un by...?",
-"url": "https://polymarket.com/event/trump-meets-with-kim-jong-un-by"
 }
 }
 },
@@ -2909,6 +2857,58 @@
 "since": "2026-12-24",
 "title": "US recession by end of 2026?",
 "url": "https://polymarket.com/event/us-recession-by-end-of-2026"
+}
+}
+},
+"US strike on Cuba by December 31?|Yes": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "9921600a32",
+"outcome": "Yes",
+"rules": "These markets will resolve to 'Yes' if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by the listed date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nFor the purposes of these markets, a qualifying 'strike' is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within the listed country.\nA strike on any area within the terrestrial territory (including rivers, lakes, ports, but excluding territorial sea) of the listed country counts.\nMissiles or drones that are intercepted and surface-to-air missile strikes will not be sufficient for a 'Yes' resolution, regardless of whether they land territory or cause damage.\nActions such as artillery fire, small arms fire, ground incursions, naval shelling, or cyberattacks will not qualify.\nAny strike occurring during these markets’s timeframe that is claimed by either Donald Trump or the U.S. government will qualify.\nThe primary resolution source will be a consensus of credible reporting.\nThese markets will remain open until the end of the second day after the resolution time. If the date/time of a qualifying strike cannot be confirmed by a consensus of credible reporting by that time, it will resolve to 'No' regardless of whether a strike was later confirmed to have taken place.",
+"since": "2026-12-24",
+"title": "US strike on Cuba by December 31?",
+"url": "https://www.alphaarcade.com/market/us-strike-on-cuba-by-december-31"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "9d26d1ca46",
+"outcome": "December 31",
+"rules": "This market will resolve to \"Yes\" if a US-initiated drone, missile, or air strike on the soil of Cuba is announced or credibly reported to have occurred by the listed date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, a qualifying \"strike\" is defined as the use of aerial bombs, drones, or missiles (including FPV and ATGM strikes as well as cruise or ballistic missiles) launched by any United States operatives, including military forces, intelligence agencies, or other U.S. government operatives, that physically impact ground territory within the listed country.\n\nA strike on any area within the terrestrial territory (including rivers, lakes, ports, but excluding territorial sea) of the listed country counts.\n\nMissiles or drones that are intercepted and surface-to-air missile strikes will not be sufficient for a \"Yes\" resolution, regardless of whether they land territory or cause damage.\n\nActions such as artillery fire, small arms fire, ground incursions, naval shelling, or cyberattacks will not qualify.\n\nAny strike occurring during this market’s timeframe that is claimed by either Donald Trump or the U.S. government will qualify.\n\nThe primary resolution source will be a consensus of credible reporting.\n\nThis market will remain open until the end of the second day after the resolution time. If the date/time of a qualifying strike cannot be confirmed by a consensus of credible reporting by that time, it will resolve to \"No\" regardless of whether a strike was later confirmed to have taken place.",
+"since": "2026-12-24",
+"title": "US military action against Cuba by...?",
+"url": "https://polymarket.com/event/us-strike-on-cuba-by"
+}
+}
+},
+"US takes a stake in NVIDIA by...?|March 31, 2027": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "0b4b6cb41e",
+"outcome": "March 31, 2027",
+"rules": "These markets will resolve to 'Yes' if the U.S. federal government takes a stake in NVIDIA Corporation between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in NVIDIA Corporation or of a legal vehicle that primarily owns NVIDIA Corporation. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within these markets’s timeframe will be sufficient to resolve these markets to 'Yes'. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\nThe resolution source for these markets will be official information from the US federal government and a consensus of credible reporting.",
+"since": "2026-12-24",
+"title": "US takes a stake in NVIDIA by...?",
+"url": "https://www.alphaarcade.com/market/us-takes-a-stake-in-nvidia-by"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "ac96ec49e6",
+"outcome": "March 31, 2027",
+"rules": "This market will resolve to “Yes” if the U.S. federal government takes a stake in NVIDIA Corporation between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in NVIDIA Corporation or of a legal vehicle that primarily owns NVIDIA Corporation. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\n\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within this market’s timeframe will be sufficient to resolve this market to “Yes”. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\n\nThe resolution source for this market will be official information from the US federal government and a consensus of credible reporting.",
+"since": "2026-12-24",
+"title": "US takes a stake in NVIDIA by...?",
+"url": "https://polymarket.com/event/us-takes-a-stake-in-nvidia-byptptpt"
 }
 }
 },
@@ -3195,32 +3195,6 @@
 "since": "2026-12-24",
 "title": "Who will Trump endorse first in the 2028 US presidential election?",
 "url": "https://polymarket.com/event/who-will-trump-endorse-first-in-the-2028-us-presidential-election-20260727202224755"
-}
-}
-},
-"Who will a Senate committee vote to subpoena before 2028?|Jensen Huang": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "6617cc7f4f",
-"outcome": "Jensen Huang",
-"rules": "If Jensen Huang is subpoenaed by a vote of a committee or subcommittee of the U.S. Senate after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nThis must be confirmed, verified, or established as factual by at least one Source Agency before Jan 1, 2028.\n\nA person is subpoenaed by a committee vote only if a committee or subcommittee of the U.S. Senate, including a select committee, takes a recorded or voice vote, or agrees by unanimous consent, that approves a subpoena to that person or authorizes the chair to issue one to that person. Unanimous consent counts as a committee vote for this market. A subpoena for documents, testimony, or both qualifies. The vote counts when it is taken, even if the subpoena is signed, served, or complied with later or never. A single vote covering several people counts for each of them.\n\nThe following do NOT count:\nA subpoena issued by a chair or other member without a committee or subcommittee vote\nA motion to subpoena that fails, is tabled, or is not put to a vote\nA vote held before Issuance\nA vote by a House committee\nA subpoena addressed only to a company, agency, or office without naming the person\nA court or grand jury subpoena\nA vote that delegates subpoena authority generally without naming the person\nA letter, request, or threat to subpoena, or a voluntary interview or deposition",
-"since": "2026-12-24",
-"title": "Who will a Senate committee vote to subpoena before 2028?",
-"url": "https://kalshi.com/markets/kxsenatesubpoena"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "659ea6b9a9",
-"outcome": "Jensen Huang",
-"rules": "This market will resolve to \"Yes\" if a committee or subcommittee of the US Senate votes to subpoena the listed individual between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA vote to subpoena means a committee or subcommittee of the US Senate, including a select committee, approves by recorded vote, voice vote, or unanimous consent a subpoena naming the listed individual, or authorizes its chair to issue a subpoena naming the listed individual. A subpoena for documents, testimony, or both will qualify. The vote will count when it is taken, regardless of whether the subpoena is later signed, served, or complied with. A single vote that covers several individuals will count for each individual it names.\n\nThe following will not qualify: a subpoena issued by a chair or other member without a committee or subcommittee vote; a motion to subpoena that fails, is tabled, or is not put to a vote; a vote taken before market creation; a vote by a House committee; a subpoena addressed only to a company, agency, or office that does not name the listed individual; a court or grand jury subpoena; a vote that delegates subpoena authority generally without naming the listed individual; and a letter, request, or threat to subpoena, or a voluntary interview or deposition.\n\nThe primary resolution source for this market will be official information from the US Senate, including committee records and announcements; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Who will a Senate committee vote to subpoena before 2028?",
-"url": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028"
 }
 }
 },
@@ -3807,29 +3781,29 @@
 }
 }
 },
-"Will USD/BRL hit __ in 2026?|↑6.5": {
+"Will Trump veto another bill by February 1, 2027?|Yes": {
 "sites": {
-"kalshi": {
+"alpha": {
 "changed": null,
 "cut": false,
-"exact": true,
-"hash": "6fd813cbc8",
-"outcome": "6.5 or above",
-"rules": "If the USD/BRL rises above 6.4999 before Dec 31, 2026, then the market resolves to Yes.",
+"exact": false,
+"hash": "5c9aeb84d3",
+"outcome": "Yes",
+"rules": "These markets will resolve to 'Yes' if Donald Trump vetoes any bill or joint resolution between market creation and February 1, 2027, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nA veto means the President returns a bill or joint resolution to Congress without signature, with objections, as provided in Article I, Section 7 of the U.S. Constitution, or a pocket veto. A pocket veto will be considered to have occurred on the date the bill or joint resolution is presented to the President, even if the pocket veto does not take effect until after February 1, 2027. In the event of ambiguity over the timing or effect of a pocket veto, these markets will remain open until the status of the pocket veto is known. Veto threats, Statements of Administration Policy, and signing statements will not qualify.\nThe primary resolution sources for these markets will be official information from the U.S. government, including Congress.gov and the White House; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
-"title": "USD/BRL high in 20​26",
-"url": "https://kalshi.com/markets/kxusdbrlmax"
+"title": "Will Trump veto another bill by February 1, 2027?",
+"url": "https://www.alphaarcade.com/market/will-trump-veto-another-bill-by-february-1-2027"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "93253ac327",
-"outcome": "↑6.5",
-"rules": "This market will resolve to “Yes” if the Investing.com high price (“H”) for any USD/BRL hourly candle for an hour between market creation and December 31, 2026, 11:59 PM ET is equal to or above the listed price. Otherwise, this market will resolve to “No”.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized USD/BRL hourly candle high price is equal to or above the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market’s resolution will be based solely on information from the “H” figure located at the top of the USD/BRL Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/usd-brl-chart).",
+"hash": "30711a8cbf",
+"outcome": "Will Trump veto another bill by February 1, 2027?",
+"rules": "This market will resolve to \"Yes\" if Donald Trump vetoes any bill or joint resolution between market creation and February 1, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA veto means the President returns a bill or joint resolution to Congress without signature, with objections, as provided in Article I, Section 7 of the U.S. Constitution, or a pocket veto. A pocket veto will be considered to have occurred on the date the bill or joint resolution is presented to the President, even if the pocket veto does not take effect until after February 1, 2027. In the event of ambiguity over the timing or effect of a pocket veto, this market will remain open until the status of the pocket veto is known. Veto threats, Statements of Administration Policy, and signing statements will not qualify.\n\nThe primary resolution sources for this market will be official information from the U.S. government, including Congress.gov and the White House; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
-"title": "Will USD/BRL hit __ in 2026?",
-"url": "https://polymarket.com/event/will-usdbrl-hit-in-2026"
+"title": "Will Trump veto another bill by February 1, 2027?",
+"url": "https://polymarket.com/event/will-trump-veto-another-bill-by-february-1-2027"
 }
 }
 },
@@ -3990,5 +3964,5 @@
 }
 }
 },
-"updated": "2026-12-24T09:51:12Z"
+"updated": "2026-12-24T10:10:49Z"
 }
