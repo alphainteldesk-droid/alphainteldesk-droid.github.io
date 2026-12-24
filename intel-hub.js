@@ -2,7 +2,7 @@
 (function () {   /* Nov 24 (James): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff3b3b', ELEVATED: '#b18cff', ACTIVE: '#4274f5', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
+  var COL = { HOT: '#ff3b3b', ELEVATED: '#ff5fae', ACTIVE: '#d08bff', CALM: '#3fdbe6', EMERGING: '#e8eef5' };
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
@@ -151,8 +151,8 @@
     document.getElementById('wr-dots').innerHTML = hs.map(function (h) {
       var c = COL[h.level] || COL.CALM, x = X(h.lon).toFixed(0), y = Y(h.lat).toFixed(0), em = h.level === 'EMERGING';
       return '<g class="wr-dot" data-h="' + E(h.id) + '" tabindex="0" role="button"><title>' + E(h.name + ': ' + h.score + '/100 ' + h.level + ' (click for details)') + '</title>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + h.score * .5).toFixed(0) + '" fill="' + c + '" opacity=".22" class="wr-pulse"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (3.5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#071522' : c) + '"' + (em ? ' stroke="#e8eef5" stroke-width="2.5"' : '') + '/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + h.score * .5).toFixed(0) + '" fill="' + c + '" opacity=".34" class="wr-pulse"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (5 + h.score * .12).toFixed(1) + '" fill="' + (em ? '#071522' : c) + '" stroke="' + (em ? '#e8eef5' : '#04101a') + '" stroke-width="2.5" paint-order="stroke"/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="16" fill="transparent"/>' +
         lab(h, +x, +y, em) + '</g>';
     }).join('');
