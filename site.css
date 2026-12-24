@@ -194,12 +194,13 @@ button.vc.on, button.vc[aria-pressed="true"] { color:#e7eaf0 !important; backgro
    Gray surfaces, thin gray borders, white and gray text. Blue = buttons, the selected tab, highlights, links. Green = up / YES / confirmed / live.
    Red = down / NO / Danger Zone / breaking. Site names (Polymarket, Kalshi, Alpha Arcade) are plain white; their colors appear on chart lines only.
    Heat map = gray to red. No glows, no cyan, amber, purple or pink. New things use these variables, never a new color. */
-:root{--navy:#0f1217;--panel:#171b22;--line:#2b323e;--cyan:#c5ccd8;--amber:#2f66ee;--alpha:#e7eaf0;--text:#e7eaf0;--muted:#a3acba;--yes:#2fbf83;--no:#f0616d;--link:#7ea4ff}
+:root{--navy:#0f1217;--panel:#171b22;--line:#2b323e;--edge:#4f5a6b;--cyan:#c5ccd8;--amber:#2f66ee;--alpha:#e7eaf0;--text:#e7eaf0;--muted:#a3acba;--yes:#2fbf83;--no:#f0616d;--link:#7ea4ff}
 body{background:#0f1217 !important;color:var(--text)}
 *{text-shadow:none !important}
-.calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,#x-how,.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,#edge,.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,.worldbar,.brk.hubw,#brk-side .sign{border:1px solid var(--line) !important;box-shadow:none !important;background-color:var(--panel) !important}
+.calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,#x-how,.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,#edge,.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,.worldbar,.brk.hubw,#brk-side .sign{border:2px solid var(--edge) !important;box-shadow:none !important;background-color:var(--panel) !important}
 .calsec,.gbw,.wrp,.hx-card,.worldbar{background-image:none !important}
 .wrp.joined{border-top:0 !important}
+/* Dec 24 (James): section edges thicker and brighter so each box's start and end is clear; same gray family, no new hue */
 .ih-page .wrp{background:none !important}
 .wr-open,.gb-go,.hx-go,.dz-go,.btn,.gb-tab,.wr-tabs button{box-shadow:none !important}
 .wr-t,.ih-h2,.ih-c h3,main h2,.mw .cal-h h2{color:var(--text) !important}
