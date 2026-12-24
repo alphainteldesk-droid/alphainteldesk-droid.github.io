@@ -17,8 +17,24 @@ TOP = 10
 MAX_SPREAD = 15
 MIN_VOL = {"alpha": 50, "kalshi": 200, "polymarket": 200}
 _RT = re.compile(r"^(.*?)[\s:·\-–]*\bRotten Tomatoes\s+score\b", re.I)
-_BO = re.compile(r"^(.*?)[\s:·\-–]*\b(opening weekend|\d+(?:st|nd|rd|th) weekend)\s+box office\b", re.I)
+_BO = re.compile(r"^(.*?)[\s:·\-–\"”]*\s(?:\d-day\s+)?(opening weekend|\d+(?:st|nd|rd|th) weekend)\s+box office\b", re.I)
 _N = r"\$?\s*(\d+(?:\.\d+)?)\s*([mb])?"
+
+
+_READ = re.compile(r"\bon ([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (20\d\d) at 10:00 AM E[SD]?T")
+
+
+def read_day(rules):
+    """Dec 23: the day the score is read, from the rules ('on Jan 11, 2027 at 10:00 AM ET'). Kalshi's own expiry stamp can be weeks early."""
+    m = _READ.search(rules or "")
+    if not m:
+        return None
+    try:
+        d = datetime.strptime(" ".join(m.groups()), "%b %d %Y")
+    except ValueError:
+        return None
+    from zoneinfo import ZoneInfo
+    return d.replace(hour=10, tzinfo=ZoneInfo("America/New_York")).timestamp()
 
 
 def film(name):
@@ -183,6 +199,8 @@ def build(alpha, sites, now=None, path="movies.json", get=None):
         for e in evs:
             t, url = e.get("title") or "", e.get("url") or ""
             end = max([x for x in (e.get("ends") or {}).values() if x] or [e.get("end") or 0])
+            if _RT.match(t):
+                end = read_day(e.get("rules")) or end
             if end and end < now.timestamp():
                 continue
             v24, vol = float(e.get("volume24h") or 0), max(float(e.get("volume") or 0), float(e.get("volume24h") or 0))
