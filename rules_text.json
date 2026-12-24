@@ -1,6 +1,32 @@
 {
 "about": "Full rules from each site's own public feed, for our rules check. cut = Alpha's feed stops at 2,000 characters.",
 "pairs": {
+"\"Werwulf\" Rotten Tomatoes Score?|70+": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fba877ed50",
+"outcome": "Above 69",
+"rules": "If Werwulf has a Tomatometer score of above 69 on Dec 28, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nThe \"Fresh!\" and \"Certified Fresh!\" subtitles are meant for illustrative purposes only. The Tomatometer score must be above the strike value to resolve as YES (for example, a score of 75 would resolve \"Above 75\" as No.) The market will be determined the Monday after wide release at 10:00 AM ET.\n\nThis market and these products have not been endorsed by Rotten Tomatoes. Any references to Rotten Tomatoes or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Rotten Tomatoes and Kalshi.",
+"since": "2026-12-24",
+"title": "Werwulf · Rotten Tomatoes score",
+"url": "https://kalshi.com/markets/kxrt"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "d8d1b2fa93",
+"outcome": "70+",
+"rules": "This market will resolve to \"Yes\" if the displayed Rotten Tomatoes \"All Critics\" Tomatometer score for Werwulf is at least equal to the specified number at 10:00 AM ET on December 28, 2026. Otherwise, this market will resolve to \"No\".\n\nIf, for any reason, the resolution data is unavailable at this market's specified end time, the resolution source will be checked until the relevant data is available. This market will resolve to \"No\" if no data is available by January 1, 2027, 11:59 PM ET.",
+"since": "2026-12-24",
+"title": "\"Werwulf\" Rotten Tomatoes Score?",
+"url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228"
+}
+}
+},
 "10.0 or above earthquake before 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -235,29 +261,29 @@
 }
 }
 },
-"Bank of Canada Decision in January?|No Change": {
+"Bank of Russia Decision in February?|No Change": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "69aa7f01af",
+"hash": "d71b5f873d",
 "outcome": "Maintain current rate",
-"rules": "If the Bank of Canada takes the action of maintain current rate at its January monetary policy meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"rules": "If the Bank of Russia takes the action of maintain current rate at its February Board of Directors’ key rate meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
 "since": "2026-12-24",
-"title": "Bank of Canada rate decision in January",
-"url": "https://kalshi.com/markets/kxcbdecisioncanada"
+"title": "Bank of Russia rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionrussia"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "778b68872e",
+"hash": "c1573a7c06",
 "outcome": "No Change",
-"rules": "This market will resolve according to the change in basis points in the target for the overnight rate resulting from the January 2027 interest rate announcement of the Bank of Canada, relative to the level it was prior to this announcement.\n\nThe resolution source will be official information from the Bank of Canada, including the statement or release from its January 2027 interest rate announcement, scheduled for January 27, 2027, as listed on the official Bank of Canada calendar (https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/#target-dates). This market may resolve as soon as the statement or release of the Bank of Canada resulting from its January 2027 interest rate decision with relevant data is issued. \n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound. \n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified announcement is postponed to a date and time before the start of the next scheduled announcement, this market will resolve based on the outcome of that postponed announcement.  If the specified announcement is cancelled, or postponed such that no decision is announced by the start of the next scheduled announcement, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified announcement will not be considered.",
+"rules": "This market will resolve according to the change in basis points in the key rate resulting from the February 2027 meeting of the Bank of Russia, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of Russia, including the statement or release from its February 2027 meeting, scheduled for February 12, 2027, as listed on the official Bank of Russia calendar (https://www.cbr.ru/eng/dkp/cal_mp/#t13). This market may resolve as soon as the statement or release of the Bank of Russia resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
 "since": "2026-12-24",
-"title": "Bank of Canada Decision in January?",
-"url": "https://polymarket.com/event/bank-of-canada-decision-in-january-2027"
+"title": "Bank of Russia Decision in February?",
+"url": "https://polymarket.com/event/bank-of-russia-decision-in-february-2027"
 }
 }
 },
@@ -310,6 +336,32 @@
 "since": "2026-12-24",
 "title": "Bitcoin quantum-resistant upgrade implemented by...?",
 "url": "https://polymarket.com/event/bitcoin-quantum-resistant-upgrade-implemented-in-2026"
+}
+}
+},
+"Bitcoin's cryptography broken by...?|December 31, 2028": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": true,
+"exact": false,
+"hash": "7f804c65b1",
+"outcome": "December 31, 2028",
+"rules": "These markets will resolve to 'Yes' if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or r",
+"since": "2026-12-24",
+"title": "Bitcoin's cryptography broken by...?",
+"url": "https://www.alphaarcade.com/market/bitcoin-cryptography-broken-by"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "17647da156",
+"outcome": "December 31, 2028",
+"rules": "This market will resolve to \"Yes\" if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\n\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or restores the funds on the blockchain recognized as Bitcoin (BTC).\n\nThe transfer or mining must occur by the specified date, 11:59 PM ET. The occurrence and attribution of a potentially qualifying transfer or mining incident will be primarily determined based on a consensus of credible reporting, which may rely on onchain forensic analysis; an announcement or admission by the person or group responsible is not required. Reporting that only speculates about the cause, or only relays the claims of the person or group responsible, will not count toward attribution. Where credible reporting is unclear or conflicts regarding the occurrence or attribution of a potentially qualifying incident, this market will remain open with respect to that incident until the earlier of: i) the confirmation of the occurrence and attribution of the incident based on a consensus of credible reporting or ii) 30 full calendar days (ET) from the date of the first credible reporting of the transfer or mining as a potential break. If this period would extend past the specified date, this market will remain open to allow for 30 full calendar days to pass. At the end of the 30th calendar day, if the incident remains unclear or conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information. A transfer or mining first credibly reported as a potential break after the specified date will not count.\n\nThe resolution source for this market will be credible reporting.",
+"since": "2026-12-24",
+"title": "Bitcoin's cryptography broken by...?",
+"url": "https://polymarket.com/event/bitcoin-cryptography-broken-by"
 }
 }
 },
@@ -521,15 +573,15 @@
 }
 }
 },
-"Critics Choice Awards 2027: Best Supporting Actress Winner|Anne Hathaway": {
+"Critics Choice Awards 2027: Best Supporting Actress Winner|Samantha Morton": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "c2d62e251a",
-"outcome": "Anne Hathaway",
-"rules": "If Anne Hathaway has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
+"hash": "8b31601ed6",
+"outcome": "Samantha Morton",
+"rules": "If Samantha Morton has won Best Supporting Actress at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
 "since": "2026-12-24",
 "title": "Critics Choice Awards: Best Supporting Actress",
 "url": "https://kalshi.com/markets/kxcriticssupactr"
@@ -539,7 +591,7 @@
 "cut": false,
 "exact": true,
 "hash": "a3c69e5c3c",
-"outcome": "Anne Hathaway",
+"outcome": "Samantha Morton",
 "rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Supporting Actress at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
 "since": "2026-12-24",
 "title": "Critics Choice Awards 2027: Best Supporting Actress Winner",
@@ -807,14 +859,14 @@
 }
 }
 },
-"Foreign intervention in Gaza by..?|Yes": {
+"Foreign intervention in Gaza by..?|December 31": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": false,
 "exact": false,
 "hash": "9f05710aeb",
-"outcome": "Yes",
+"outcome": "December 31",
 "rules": "These markets will resolve to 'Yes' if police officers, security forces, or military personnel belonging to neither Israel nor a Palestinian entity begin an officially acknowledged police, military, peacekeeping, and/or security operation on the ground within Gaza by March 31, 2026, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nThe foreign personnel must physically enter the terrestrial territory of the Gaza Strip to qualify. Entering the maritime territory, as occurred during the US’s attempt to construct a floating pier in 2024, or entering the airspace will not qualify.\nEntering Israeli controlled buffer zones will not qualify.\nEgyptian or other forces operating solely along the Egyptian/Gaza border will not qualify regardless of if they cross the border.\nForeign personnel carrying out individual special operations, diplomatic missions, or solely humanitarian operations will not qualify.\nQualifying deployments must involve active-duty personnel of at least one foreign state or international institution (e.g., the UN or multinational missions) who are officially sent to Gaza for an operational role (e.g., peacekeeping, convoy escort, detention, logistical support). To qualify, the deployment must occur within the specified timeframe; mere announcements will not suffice.\nThe resolution source will be a consensus of credible reporting.",
 "since": "2026-12-24",
 "title": "Foreign intervention in Gaza by..?",
@@ -1969,32 +2021,6 @@
 }
 }
 },
-"Oscars 2027: Best Documentary Feature Film Winner|Once Upon a Time in Harlem": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "f115b11267",
-"outcome": "Once Upon a Time in Harlem",
-"rules": "If Once Upon a Time in Harlem has won Best Documentary Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-24",
-"title": "Oscar Winner: Best Documentary Feature Film",
-"url": "https://kalshi.com/markets/kxoscardocu"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "189a1a9daa",
-"outcome": "Once Upon a Time in Harlem",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Documentary Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best Documentary Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Oscars 2027: Best Documentary Feature Film Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-documentary-feature-film-winner-1754500000000"
-}
-}
-},
 "Oscars 2027: Best International Feature Film Winner|La Bola Negra": {
 "sites": {
 "kalshi": {
@@ -2419,32 +2445,6 @@
 "since": "2026-12-24",
 "title": "Republican Presidential Nominee 2028",
 "url": "https://polymarket.com/event/republican-presidential-nominee-2028"
-}
-}
-},
-"Reserve Bank of Australia Decision in February?|No Change": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "f367c70caa",
-"outcome": "Maintain current rate",
-"rules": "If the Reserve Bank of Australia takes the action of maintain current rate at its February Monetary Policy Board meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
-"since": "2026-12-24",
-"title": "Reserve Bank of Australia rate decision in February",
-"url": "https://kalshi.com/markets/kxcbdecisionaustralia"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "58c336e5b1",
-"outcome": "No Change",
-"rules": "This market will resolve according to the change in basis points in the cash rate target resulting from the February 2027 meeting of the Reserve Bank of Australia (RBA) Monetary Policy Board, relative to the level it was prior to this meeting. \n\nThe resolution source will be official information from the Reserve Bank of Australia, including the statement or release from its February 2027 meeting, scheduled for February 8 and February 9, 2027, as listed on the official RBA calendar (https://www.rba.gov.au/schedules-events/calendar/?topics=monetary-policy-board). This market may resolve as soon as the statement or release of the Reserve Bank of Australia Monetary Policy Board resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-"since": "2026-12-24",
-"title": "Reserve Bank of Australia Decision in February?",
-"url": "https://polymarket.com/event/reserve-bank-of-australia-decision-in-february-2027"
 }
 }
 },
@@ -3250,32 +3250,6 @@
 }
 }
 },
-"Who will announce Presidential run before 2027?|John McEntee": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b415ab55cb",
-"outcome": "John McEntee",
-"rules": "If John McEntee has announced that they will run for President of the United States in 2028 after Issuance and before Jan 1, 2027 (ET), as reported by the candidate or another Source Agency, then the market resolves to Yes.\n\nOnly a public announcement by the person or their official campaign that they are running counts, and it must be reported by a Source Agency. A run for any party's nomination, or as an independent or third-party candidate, counts.\n\nThe following do NOT count:\nFiling paperwork without a public announcement, such as an FEC statement of candidacy or ballot petitions\nForming an exploratory committee, or saying they are interested in or considering a run\nReports about their plans that do not come from them or their campaign\nAn announcement made before Issuance\n\nA person who announces and later withdraws still resolves to YES.\n\nRunning for Vice President, including being named a running mate, does NOT count.",
-"since": "2026-12-24",
-"title": "Who will announce a presidential run in 2026?",
-"url": "https://kalshi.com/markets/kxpresrun"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "7ea861a5b8",
-"outcome": "John McEntee",
-"rules": "This market will resolve to “Yes” if the listed individual announces that they are running for President in the 2028 United States presidential election by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement by the listed individual will be sufficient to trigger a \"Yes\" resolution, regardless of whether they actually filed a nomination to run, or whether they actually file a nomination to run in the future.\n\nThe primary resolution source for this market will be official statements by the listed individual (ex: via speech, social media, etc.), however a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
-"title": "Who will announce Presidential run before 2027?",
-"url": "https://polymarket.com/event/who-will-announce-presidential-run-before-2027"
-}
-}
-},
 "Who will attend Taylor Swift and Travis Kelce's wedding?|Yes": {
 "sites": {
 "alpha": {
@@ -3596,6 +3570,32 @@
 "since": "2026-12-24",
 "title": "Man City to be stripped of EPL title by June 30, 2027?",
 "url": "https://polymarket.com/event/will-manchester-city-be-stripped-of-a-premier-league-title-by-june-30-2027"
+}
+}
+},
+"Will NVIDIA (NVDA) file a financial restatement by March 31?|Yes": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": true,
+"exact": false,
+"hash": "ae80ceef3d",
+"outcome": "Yes",
+"rules": "These markets will resolve to 'Yes' if NVIDIA Corporation (CIK 0001045810) files a financial restatement with the U.S. Securities and Exchange Commission (SEC) with a Filing Date between December 8, 2026 and March 31, 2027, inclusive. Otherwise, these markets will resolve to 'No'.\nNVIDIA files a financial restatement if it files either of the following on SEC EDGAR:\n(a) a non-reliance conclusion: a filing stating that NVIDIA's board of directors, a committee of the board (such as the Audit Committee) or its authorized officers have concluded that any of NVIDIA's previously issued consolidated financial statements should no longer be relied upon (typically reported on Form 8-K under Item 4.02); or\n(b) restated financial statements: a filing that presents NVIDIA's consolidated financial statements for any previously reported period labeled 'restated' or 'as restated' to correct an error (typically a Form 10-K, 10-K/A, 10-Q or 10-Q/A).\nEither one is enough. A non-reliance conclusion counts when it is filed, even if NVIDIA has not yet filed the corrected figures. Filings of any form type count, including amendments such as Form 8-K/A, 10-K/A and 10-Q/A.\nA filing that only reports a notice from NVIDIA's independent auditor that previously issued financial statements should no longer be relied upon does not count, unless NVIDIA's board, a board committee or its authorized officers state in a filing that they have reached the same conclusion.\nDifferences between the results for the fiscal quarter ended October 25, 2026 that NVIDIA announced in its Form 8-K filed November 17, 2026 and the figures in its Form 10-Q for that quarter do not by themselves count, because those results had not been issued as financial statements.\n'Filing Date' means the filing date shown on SEC EDGAR; a submission accepted after 5:30 PM ET is assigned the next business day's Filing Date.\nIf no such filing is shown on SEC EDGAR by April 1, 2027, 11:59 PM ET, these markets will resolve to 'No'.\nThe ",
+"since": "2026-12-24",
+"title": "Will NVIDIA (NVDA) file a financial restatement by March 31?",
+"url": "https://www.alphaarcade.com/market/will-nvidia-nvda-file-a-financial-restatement-by-march-31"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "5cc075cca6",
+"outcome": "Will NVIDIA (NVDA) file a financial restatement by March 31?",
+"rules": "This market will resolve to \"Yes\" if NVIDIA Corporation (CIK 0001045810) files a financial restatement with the U.S. Securities and Exchange Commission (SEC) with a Filing Date between December 8, 2026 and March 31, 2027, inclusive. Otherwise, this market will resolve to \"No\".\n\nNVIDIA files a financial restatement if it files either of the following on SEC EDGAR:\n(a) a non-reliance conclusion: a filing stating that NVIDIA's board of directors, a committee of the board (such as the Audit Committee) or its authorized officers have concluded that any of NVIDIA's previously issued consolidated financial statements should no longer be relied upon (typically reported on Form 8-K under Item 4.02); or\n(b) restated financial statements: a filing that presents NVIDIA's consolidated financial statements for any previously reported period labeled \"restated\" or \"as restated\" to correct an error (typically a Form 10-K, 10-K/A, 10-Q or 10-Q/A).\n\nEither one is enough. A non-reliance conclusion counts when it is filed, even if NVIDIA has not yet filed the corrected figures. Filings of any form type count, including amendments such as Form 8-K/A, 10-K/A and 10-Q/A.\n\nA filing that only reports a notice from NVIDIA's independent auditor that previously issued financial statements should no longer be relied upon does not count, unless NVIDIA's board, a board committee or its authorized officers state in a filing that they have reached the same conclusion.\n\nDifferences between the results for the fiscal quarter ended October 25, 2026 that NVIDIA announced in its Form 8-K filed November 17, 2026 and the figures in its Form 10-Q for that quarter do not by themselves count, because those results had not been issued as financial statements.\n\n\"Filing Date\" means the filing date shown on SEC EDGAR; a submission accepted after 5:30 PM ET is assigned the next business day's Filing Date.\n\nIf no such filing is shown on SEC EDGAR by April 1, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe following do not count: a correction of prior-period amounts labeled with any term other than \"restated\" or \"as restated\" (for example \"revised\", \"as revised\", \"as corrected\" or \"as adjusted\"), unless accompanied by a non-reliance conclusion; a reclassification, a change in accounting principle or other retrospective adjustment not presented as the correction of an error; restated financial statements of an acquired business or an employee benefit plan; a Form 12b-25 (NT 10-Q or NT 10-K); a disclosure of a material weakness in internal control, including NVIDIA's December 4, 2026 disclosure; a conclusion that anything other than NVIDIA's previously issued consolidated financial statements should no longer be relied upon (for example, management's assessment of internal control or disclosure controls, or an auditor's report on internal control), including the conclusions NVIDIA disclosed on December 4, 2026; and press releases, earnings calls, media reports or other statements that are not made in an SEC filing as described above.\n\nThe resolution source for this market will be NVIDIA's filings on SEC EDGAR, available here: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810",
+"since": "2026-12-24",
+"title": "Will NVIDIA (NVDA) file a restatement by March 31?",
+"url": "https://polymarket.com/event/will-nvidia-nvda-file-a-financial-restatement-by-march-31"
 }
 }
 },
@@ -3990,5 +3990,5 @@
 }
 }
 },
-"updated": "2026-12-24T09:10:28Z"
+"updated": "2026-12-24T09:51:12Z"
 }
