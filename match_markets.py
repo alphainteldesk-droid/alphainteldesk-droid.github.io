@@ -357,6 +357,8 @@ def poly_event(ev):
                     pass
                 e.setdefault("ends", {})[lbl] = ts(m.get("endDate"))
                 e.setdefault("qs", {})[lbl] = q
+                if m.get("description"):               # Dec 23: this market's own full rules (rules_text.json)
+                    e.setdefault("rr", {})[lbl] = m["description"]
                 if poly_fee(m) is not None:            # Nov 15: the market's own fee, not our category guess
                     e.setdefault("fr", {})[lbl] = poly_fee(m)
                 if m.get("oneDayPriceChange") is not None:
@@ -487,6 +489,7 @@ def load_kalshi(extra="", fees=None):
                 e.setdefault("book", {})[label] = m["ticker"]       # for the order book (fillable size)
             e.setdefault("ends", {})[label] = ts(kend(m))
             e.setdefault("qs", {})[label] = m.get("title") or ""
+            e.setdefault("rr", {})[label] = ((m.get("rules_primary") or "") + "\n\n" + (m.get("rules_secondary") or "")).strip()
             pb = float(m.get("previous_yes_bid_dollars") or 0)
             pa = float(m.get("previous_yes_ask_dollars") or 0)
             prev = (pb + pa) / 2 if pb > 0 and pa > 0 else float(m.get("previous_price_dollars") or 0)
@@ -1986,6 +1989,11 @@ def main():
                "counts": {"alpha": len(alpha), "polymarket": len(sites["polymarket"]), "kalshi": len(sites["kalshi"]),
                           "matched": len(out), "poly_kalshi": len(pk)}},
               open("matches.json", "w"), indent=1)        # counts: read by watchdog.py (Nov 12)
+    try:                                           # Dec 23 (James): full official rules for the pairs we compare, for the rules check
+        import rules_text
+        rules_text.build(out, alpha, sites)
+    except Exception as err:
+        print("Rules text failed:", err)
     try:                                           # Dec 23 (James): Intel Hub MOVIES (market prices only)
         import movies
         movies.build(alpha, sites, get=get)
