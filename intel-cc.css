@@ -66,7 +66,7 @@
 /* Dec 17 (James): tighter brief, signal bars two to a row on wide screens */
 .cc-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
 @media (max-width:640px) { .cc-bars { grid-template-columns:1fr; } }
-.cc-map .cc-bord { opacity:.75; }   /* Dec 17 (James): country borders */
+.cc-map .cc-bord { opacity:.7; }   /* Dec 17 (James): country borders */
 /* Dec 17 (James): one area per row under the map, full names, trend line and 24h change lined up on the right */
 .cc-list { grid-template-columns:1fr; gap:2px; }
 .cc-row { padding:6px 10px; }
@@ -85,3 +85,5 @@
 @media (max-width:640px) { .cc-tile b small { display:block; font-size:.85rem; margin:2px 0 0; overflow:hidden; text-overflow:ellipsis; } }
 @media (max-width:640px) { .cc-row > span em { display:none; } }   /* the colour already says it; leaves room for the full name */
 .cc-mk .s.alpha { color:#c5ccd8; border-color:rgba(163,172,186,.6); } .cc-mk .s.polymarket { color:#7ea4ff; border-color:rgba(47,102,238,.6); } .cc-mk .s.kalshi { color:#2fbf83; border-color:rgba(47,191,131,.6); }   /* Dec 23 (James): each site keeps its own color */
+.cc-hint, .cc-leg { background:rgba(15,18,23,.86); border-radius:4px; padding:4px 8px; }   /* Dec 25 (James): dark backing so map lines do not run through the words */
+@media (max-width:640px) { .cc-leg { background:none; padding:8px 12px 10px; } }
