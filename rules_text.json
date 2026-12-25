@@ -79,16 +79,16 @@
 }
 }
 },
-"2027 Minnesota Senate Republican Nominee|Harry Niska": {
+"2027 Minnesota Senate Republican Nominee|Jordan Rasmusson": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "6212d82a55",
-"outcome": "Harry Niska",
-"rules": "If Harry Niska wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
-"since": "2026-12-24",
+"hash": "65eff8c60f",
+"outcome": "Jordan Rasmusson",
+"rules": "If Jordan Rasmusson wins the nomination for the Republican Party to contest the 2027 Class I Minnesota Senate seat, then the market resolves to Yes.\n\nThis market is eligible for accelerated determination after a consensus of media organizations project the winner.",
+"since": "2026-12-25",
 "title": "Minnesota Republican Senate nominee? (2027)",
 "url": "https://kalshi.com/markets/kxsenatenom"
 },
@@ -97,9 +97,9 @@
 "cut": false,
 "exact": true,
 "hash": "8ba3f7a903",
-"outcome": "Harry Niska",
+"outcome": "Jordan Rasmusson",
 "rules": "This market will resolve according to the winner of the Republican nomination to contest the 2027 special election for United States Senator from Minnesota, held to fill the remainder of Amy Klobuchar's term (Class I). The Republican primary is scheduled to take place on August 10, 2027.\n\nIf no nominee is announced by November 2, 2027, 11:59PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the first official announcement of the results from the Republican Party of Minnesota; however, an overwhelming consensus of credible reporting may suffice.",
-"since": "2026-12-24",
+"since": "2026-12-25",
 "title": "2027 Minnesota Senate Republican Nominee",
 "url": "https://polymarket.com/event/2027-minnesota-senate-republican-nominee"
 }
@@ -258,32 +258,6 @@
 "since": "2026-12-24",
 "title": "Bank of England Decision in February?",
 "url": "https://polymarket.com/event/bank-of-england-decision-in-february-2027"
-}
-}
-},
-"Bank of Israel Decision in January?|No Change": {
-"sites": {
-"kalshi": {
-"changed": "2026-12-25",
-"cut": false,
-"exact": false,
-"hash": "836c772186",
-"outcome": "No Change",
-"rules": "If the Bank of Israel takes the action of cut more than 25bps at its January Monetary Committee meeting, then the market resolves to Yes. The market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings. Resolution source: Bank of Israel, Trading Economics.",
-"since": "2026-12-25",
-"title": "Bank of Israel rate decision in January",
-"url": "https://kalshi.com/markets/kxcbdisrael"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "e7702a21d8",
-"outcome": "No Change",
-"rules": "This market will resolve according to the change in basis points in the Bank of Israel Interest Rate resulting from the January 2027 meeting of the Bank of Israel Monetary Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of Israel, including the statement or release from its January 2027 meeting, scheduled for January 4, 2027, as listed on the official Bank of Israel calendar (https://www.boi.org.il/en/economic-roles/monetary-policy/). This market may resolve as soon as the statement or release of the Bank of Israel Monetary Committee resulting from its January 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-"since": "2026-12-25",
-"title": "Bank of Israel Decision in January?",
-"url": "https://polymarket.com/event/bank-of-israel-decision-in-january-2027"
 }
 }
 },
@@ -495,16 +469,16 @@
 }
 }
 },
-"Cloudflare CEO's encryption warning: what was found?|Elliptic-curve weakness": {
+"Cloudflare CEO's encryption warning: what was found?|RSA weakness": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": true,
 "exact": false,
 "hash": "293328d392",
-"outcome": "Elliptic-curve weakness",
+"outcome": "RSA weakness",
 "rules": "These markets will resolve to 'Yes' if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nOn December 2, 2026, Cloudflare CEO Matthew Prince posted on X (https://x.com/eastdakota/status/2128329678633287903): 'Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.' In a reply in the same thread (https://x.com/eastdakota/status/2128333858798186982), he wrote: 'Assume anything that uses RSA or Elliptic Curve cryptography.'\nIn these rules, 'the briefing' means the information Cloudflare was briefed on, as referred to in these posts. Results publicly announced before December 2, 2026, including those in Anthropic's lattice cryptography papers of November 30, 2026, will not count as a subject of the briefing; a new or follow-up result first announced on or after that date will count if it is confirmed as a subject of the briefing, even if it builds on earlier work.\nThe findings are defined as follows:\n- Elliptic-curve weakness: a method run on classical (non-quantum) computers that solves the elliptic-curve discrete logarithm problem, or otherwise breaks elliptic-curve cryptography (e.g. ECDSA, ECDH, or EdDSA), faster than the best previously known classical method for at least one curve in standard use (e.g. P-256, secp256k1, or Curve25519).\n- RSA weakness: a method run on classical (non-quantum) computers that factors RSA moduli, or otherwise breaks RSA, faster than the best previously known classical method for at least one key size in standard use (e.g. RSA-2048).\n- Post-quantum cryptography weakness: a method, run on classical or quantum computers, that breaks a post-quantum algorithm standardized or selected by NIST (",
-"since": "2026-12-24",
+"since": "2026-12-25",
 "title": "Cloudflare CEO's encryption warning: what was found?",
 "url": "https://www.alphaarcade.com/market/cloudflare-ceos-encryption-warning-what-was-found"
 },
@@ -513,11 +487,37 @@
 "cut": false,
 "exact": true,
 "hash": "841fc2ffe4",
-"outcome": "Elliptic-curve weakness",
+"outcome": "RSA weakness",
 "rules": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOn December 2, 2026, Cloudflare CEO Matthew Prince posted on X (https://x.com/eastdakota/status/2128329678633287903): \"Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.\" In a reply in the same thread (https://x.com/eastdakota/status/2128333858798186982), he wrote: \"Assume anything that uses RSA or Elliptic Curve cryptography.\"\n\nIn these rules, \"the briefing\" means the information Cloudflare was briefed on, as referred to in these posts. Results publicly announced before December 2, 2026, including those in Anthropic's lattice cryptography papers of November 30, 2026, will not count as a subject of the briefing; a new or follow-up result first announced on or after that date will count if it is confirmed as a subject of the briefing, even if it builds on earlier work.\n\nThe findings are defined as follows:\n- Elliptic-curve weakness: a method run on classical (non-quantum) computers that solves the elliptic-curve discrete logarithm problem, or otherwise breaks elliptic-curve cryptography (e.g. ECDSA, ECDH, or EdDSA), faster than the best previously known classical method for at least one curve in standard use (e.g. P-256, secp256k1, or Curve25519).\n- RSA weakness: a method run on classical (non-quantum) computers that factors RSA moduli, or otherwise breaks RSA, faster than the best previously known classical method for at least one key size in standard use (e.g. RSA-2048).\n- Post-quantum cryptography weakness: a method, run on classical or quantum computers, that breaks a post-quantum algorithm standardized or selected by NIST (e.g. ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC), or solves a mathematical problem it relies on, faster than the best previously known method for at least one parameter set standardized by NIST.\n- Quantum computing advance: an advance in quantum hardware, quantum error correction, or quantum algorithms that reduces the estimated quantum resources (e.g. qubits, gates, or runtime) needed to break RSA or elliptic-curve cryptography, or increases the quantum computing resources available for that purpose. Any attack on RSA or elliptic-curve cryptography that requires a quantum computer counts only for this option.\n- Implementation flaw: a flaw in specific software, hardware, protocols, or key generation that use RSA, elliptic-curve, or post-quantum cryptography (e.g. a bug in a widely used cryptographic library, a side-channel attack, or weak random number generation) that allows private keys to be recovered or the cryptography to be bypassed.\n\nElliptic-curve weakness, RSA weakness, and Post-quantum cryptography weakness must lie in the cryptographic algorithm or the mathematical problem it relies on; flaws in specific software, hardware, protocols, or key generation count only as Implementation flaw. Improvements that apply only to nonstandard, deliberately weakened, or toy-sized parameters will not count as any of these findings. The finding does not need to be practical or demonstrated against systems in use, and a claim by the party that made the finding that its method is faster than the best previously known method will suffice without independent verification. A statement will qualify for Elliptic-curve weakness or RSA weakness only if it makes clear that the method does not require a quantum computer, and for Quantum computing advance only if it makes clear that it does. If the briefing concerned more than one finding, each confirmed finding will count. A statement that identifies the type of finding will qualify even if it gives no further details, but a statement that does not identify the type of finding (e.g. \"AI-discovered advances in cryptanalysis\") will not qualify.\n\nThe subject of the briefing must be confirmed by Matthew Prince, Cloudflare, or a party that made or disclosed the finding, in a statement that identifies it as the subject of the briefing, or by a consensus of credible reporting, including reporting that relies on unnamed sources. A single report, speculation, reporting that presents a finding as one of several possibilities, statements that present a finding as likely or possible rather than confirmed, and statements that describe the briefing only in general terms will not qualify. The posts quoted above, and restatements of them, will not qualify on their own. Reporting that repeats or attributes another outlet’s report counts as part of that single report. Statements or reporting about briefings given to several companies will qualify only if they state that Cloudflare was among those briefed.\n\nThe resolution source for this market will be official information from Matthew Prince, Cloudflare, and the parties that made or disclosed the finding; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-24",
+"since": "2026-12-25",
 "title": "Cloudflare CEO's encryption warning: what was found?",
 "url": "https://polymarket.com/event/cloudflare-ceos-encryption-warning-what-was-found"
+}
+}
+},
+"Critics Choice Awards 2027: Best Actor Winner|Anthony Ippolito": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "dcde5488f0",
+"outcome": "Anthony Ippolito",
+"rules": "If Anthony Ippolito has won Best Actor at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
+"since": "2026-12-25",
+"title": "Critics Choice Awards: Best Actor",
+"url": "https://kalshi.com/markets/kxcriticsacto"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "daa805275c",
+"outcome": "Anthony Ippolito",
+"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association. For the 32nd Annual Critics Choice Awards, nominations are scheduled for December 4, 2026, and the ceremony for January 3, 2027.\n\nThis market will resolve according to the listed person who wins Best Actor at the 32nd Annual Critics Choice Awards.\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated person whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source will be the television broadcast of the Critics Choice Awards and the official Critics Choice Association website (https://www.criticschoice.com/); however, a consensus of credible reporting may also be used.",
+"since": "2026-12-25",
+"title": "Critics Choice Awards 2027: Best Actor Winner",
+"url": "https://polymarket.com/event/critics-choice-awards-2027-best-actor-winner"
 }
 }
 },
@@ -674,6 +674,58 @@
 "since": "2026-12-24",
 "title": "EPL: 2027 Champion",
 "url": "https://polymarket.com/event/epl-2027-champion-20260701200428749"
+}
+}
+},
+"Estonia Parliamentary Election Winner|Centre Party": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "c2728f0697",
+"outcome": "Centre Party",
+"rules": "If the Centre Party wins the 2027 Estonian parliamentary election, then the market resolves to Yes.\n\nFor parliamentary/legislative elections, the winner is the party, coalition, or alliance winning the most seats in the specified chamber. If two or more parties have the same number of seats, the one with the higher share of the vote will resolve to Yes and all others to No.\n\nSeats are counted as awarded by the National Electoral Committee in the 101-seat Riigikogu, including personal, district and compensation mandates.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
+"since": "2026-12-25",
+"title": "Estonia parliamentary election winner?",
+"url": "https://kalshi.com/markets/kxestoniaparli"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "d4656acd17",
+"outcome": "Centre Party",
+"rules": "Parliamentary elections to elect the Riigikogu of Estonia are scheduled to take place on March 7, 2027.\n\nThis market will resolve to the political party that wins the greatest number of seats in the Riigikogu as a result of this election.\n\nIf the results of the specified election are not definitively known by December 31, 2027, this market will resolve to \"Other\".\n\nParties will be primarily ranked by the number of seats won in the specified election. If two or more parties are tied on seats, ties will be broken by the total number of valid votes received, with higher vote totals ranking higher. If parties remain tied, ties will be broken by alphabetical order of the listed party names. This market will resolve to the party that occupies the highest finishing position after applying this ranking.\n\nThis market's resolution will be based solely on the number of seats won by the named party.\n\nThe following rules govern the merging, joint contention, and splitting of listed parties:\n\n- If a listed party merges with, or contests the election as part of a joint candidate list with, one or more unlisted parties prior to the election, the option corresponding to the listed party will represent all seats won by the merged party or joint candidate list. If a listed party merges with, or contests the election as part of a joint candidate list with, one or more other listed parties prior to the election, the option corresponding to the party which held the most seats in the prior Riigikogu will represent all seats won by the merged party/joint candidate list. If these rules do not adequately determine which option represents a merged party or joint candidate list, the listed party whose name, as listed in this market, comes first in alphabetical order, will represent all seats won by the merged party or joint candidate list.\n\n- If a listed party splits into multiple parties prior to the election, the option corresponding to the listed party will represent the resulting party that holds the greatest number of seats in the Riigikogu as a result of the split. If these rules do not adequately determine which party represents a listed option after a split, the listed option will represent all seats won by the party resulting from the split whose primary English name comes first in alphabetical order.\n\nThis market will resolve based on the results of the elections, as indicated by a consensus of credible reporting. In the case of ambiguity, this market will resolve solely based on the results as reported by the Estonian State Electoral Office (https://www.valimised.ee/).",
+"since": "2026-12-25",
+"title": "Estonia Parliamentary Election Winner",
+"url": "https://polymarket.com/event/estonia-parliamentary-election-winner"
+}
+}
+},
+"FDA approves Retatrutide by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "cb41592771",
+"outcome": "June 30, 2027",
+"rules": "If the FDA approves retatrutide (LY3437943) for marketing before Jan 1, 2027, then the market resolves to Yes. An approval is defined as:\n\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute approvals that trigger the Payout Criterion:\n\nStandard approval (traditional approval based on clinical benefit)\nAccelerated approval (based on surrogate endpoints)\nApproval with Risk Evaluation and Mitigation Strategy (REMS)\nApproval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do NOT constitute approvals:\n\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nEmergency Use Authorization (EUA) without full approval\nApproval only for export or for use outside the United States\n\nIf the FDA issues a Complete Response Letter before Jan 1, 2027, the market will resolve to No unless the FDA subsequently approves retatrutide (LY3437943) after addressing the CRL concerns and before Jan 1, 2027.\n\nIf the FDA convenes an Advisory Committee that votes against approval but the FDA approves retatrutide (LY3437943) anyway before Jan 1, 2027, the market will resolve to Yes.\n\nIf retatrutide (LY3437943) receives accelerated approval that is later withdrawn before Jan 1, 2027, the market will resolve based on whether the initial accelerated approval occurred after Issuance (Yes), regardless of the subsequent withdrawal.\n\nIf the drug sponsor withdraws the application before FDA action and before Jan 1, 2027, the market will resolve to No immediately. Resolution source: Food and Drug Administration.",
+"since": "2026-12-25",
+"title": "Will the FDA approve retatrutide?",
+"url": "https://kalshi.com/markets/kxfdaretatrutide"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f16bc6a21c",
+"outcome": "June 30, 2027",
+"rules": "Retatrutide is an investigational drug developed by Eli Lilly for obesity and related conditions. As of market creation, it is in late-stage clinical trials and is not approved for any use.\n\nThis market will resolve to \"Yes\" if the U.S. Food and Drug Administration (FDA) grants full or conditional approval for Eli Lilly’s retatrutide (including any brand name or identifier such as LY3437943) for any use between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nAn approval is defined as:\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute qualifying approvals:\nStandard approval (traditional approval based on clinical benefit), Accelerated approval (based on surrogate endpoints), Approval with Risk Evaluation and Mitigation Strategy (REMS), Approval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do not constitute qualifying approvals:\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nApproval only for export or for use outside the United States\nEmergency Use Authorization (EUA) without full approval\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\n\nIf the listed drug is approved before the end of the specified period, the market will resolve to \"Yes,\" regardless of potential Advisory Committee votes against approval or later withdrawal of approval.\n\nConditional approvals may include post-marketing requirements or commitments and still qualify.\n\nThe date of approval is the date of the FDA's approval letter. An approval dated by the specified date will count if it is confirmed by official information or a consensus of credible reporting by 11:59 PM ET on the seventh calendar day after the specified date.\n\nThe primary resolution source will be official information from the FDA; however, a consensus of credible reporting will also be used.",
+"since": "2026-12-25",
+"title": "FDA approves Retatrutide by...?",
+"url": "https://polymarket.com/event/fda-approves-retatrutide-by"
 }
 }
 },
@@ -1153,32 +1205,6 @@
 "since": "2026-12-24",
 "title": "Jon Ossoff announces a presidential run by...?",
 "url": "https://polymarket.com/event/jon-ossoff-announces-a-presidential-run-byptptpt"
-}
-}
-},
-"Kathmandu Mayoral Election Winner|RSP": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "2d1a2a8330",
-"outcome": "RSP",
-"rules": "If the Rastriya Swatantra Party candidate wins the next Kathmandu mayoral election, then the market resolves to Yes.\n\nA party's candidate is the candidate registered with the Election Commission of Nepal under that party's name, or under a registered party it merges into; a candidate who is only backed by a party does not count for it. A candidate registered under a listed party's own name counts only for that party; if a candidate would otherwise count for more than one listed party through a merger, the candidate counts only for the first of them in the order RSP, Congress, UML and NCP. A candidate registered under the former CPN (Maoist Centre) counts for the Nepali Communist Party.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
-"since": "2026-12-25",
-"title": "Next Kathmandu mayoral election winner?",
-"url": "https://kalshi.com/markets/kxkathmandumayor"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "09a2d80020",
-"outcome": "RSP",
-"rules": "Local elections in Nepal, including the election for the mayor of Kathmandu Metropolitan City (Kathmandu Mahanagarpalika), are expected to be held in 2027.\n\nThis market will resolve according to the political party of the candidate who becomes the next mayor of Kathmandu as a result of this election.\n\nA candidate's party will be determined by the party under which the candidate is registered with the Election Commission, Nepal. A candidate who is only endorsed or backed by a party will not count for that party. A candidate registered without a party affiliation will count as \"Independent\". If a listed party merges into another party before the election, a candidate registered under the resulting party will count for the listed party; if this would apply to more than one listed party, the candidate will count for the listed party that comes first alphabetically as listed in this market.\n\nTemporary, interim, acting, or placeholder mayors will not be considered.\n\nFor purposes of this market, the listed options represent political parties, or “Independent”, not individual candidates. The candidates may be named in the market options for the convenience of traders once candidacies are finalized. Any such names are for convenience only and will not affect resolution: this market will resolve based solely on the party of the candidate who becomes the next mayor of Kathmandu, as defined above. In the event that any named candidate is replaced as their party’s candidate before election day, the name in the market will be updated, and the market will resolve based on the party of the replacement candidate. If a candidate is named under “Independent”, that option will still cover any candidate registered without a party affiliation, whether or not they are named.\n\nIf the result of this election isn't known by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election, as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as published by the Nepali government, including Election Commission, Nepal (https://election.gov.np/).",
-"since": "2026-12-25",
-"title": "Kathmandu Mayoral Election Winner",
-"url": "https://polymarket.com/event/kathmandu-mayoral-election-winner-2027"
 }
 }
 },
@@ -1881,6 +1907,32 @@
 "since": "2026-12-24",
 "title": "Oscars 2027: Best Original Screenplay Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Supporting Actress Winner|Amanda Seyfried": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "50726aeb65",
+"outcome": "Amanda Seyfried",
+"rules": "If Amanda Seyfried has won Best Supporting Actress at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-25",
+"title": "Oscar Winner: Best Supporting Actress",
+"url": "https://kalshi.com/markets/kxoscarsupactr"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "0bcc5e98a3",
+"outcome": "Amanda Seyfried",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed actress that wins the 99th Academy Award for Best Supporting Actress.\n\nIf an actress is not officially nominated for the Academy Award for Best Supporting Actress when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated actress whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-25",
+"title": "Oscars 2027: Best Supporting Actress Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-supporting-actress-winner-1754500000000"
 }
 }
 },
@@ -3515,5 +3567,5 @@
 }
 }
 },
-"updated": "2026-12-25T00:34:08Z"
+"updated": "2026-12-25T00:53:57Z"
 }
