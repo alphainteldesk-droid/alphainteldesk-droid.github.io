@@ -495,6 +495,32 @@
 }
 }
 },
+"FDA approves Retatrutide by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "cb41592771",
+"outcome": "June 30, 2027",
+"rules": "If the FDA approves retatrutide (LY3437943) for marketing before Jan 1, 2027, then the market resolves to Yes. An approval is defined as:\n\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute approvals that trigger the Payout Criterion:\n\nStandard approval (traditional approval based on clinical benefit)\nAccelerated approval (based on surrogate endpoints)\nApproval with Risk Evaluation and Mitigation Strategy (REMS)\nApproval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do NOT constitute approvals:\n\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nEmergency Use Authorization (EUA) without full approval\nApproval only for export or for use outside the United States\n\nIf the FDA issues a Complete Response Letter before Jan 1, 2027, the market will resolve to No unless the FDA subsequently approves retatrutide (LY3437943) after addressing the CRL concerns and before Jan 1, 2027.\n\nIf the FDA convenes an Advisory Committee that votes against approval but the FDA approves retatrutide (LY3437943) anyway before Jan 1, 2027, the market will resolve to Yes.\n\nIf retatrutide (LY3437943) receives accelerated approval that is later withdrawn before Jan 1, 2027, the market will resolve based on whether the initial accelerated approval occurred after Issuance (Yes), regardless of the subsequent withdrawal.\n\nIf the drug sponsor withdraws the application before FDA action and before Jan 1, 2027, the market will resolve to No immediately. Resolution source: Food and Drug Administration.",
+"since": "2026-12-25",
+"title": "Will the FDA approve retatrutide?",
+"url": "https://kalshi.com/markets/kxfdaretatrutide"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f16bc6a21c",
+"outcome": "June 30, 2027",
+"rules": "Retatrutide is an investigational drug developed by Eli Lilly for obesity and related conditions. As of market creation, it is in late-stage clinical trials and is not approved for any use.\n\nThis market will resolve to \"Yes\" if the U.S. Food and Drug Administration (FDA) grants full or conditional approval for Eli Lilly’s retatrutide (including any brand name or identifier such as LY3437943) for any use between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nAn approval is defined as:\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute qualifying approvals:\nStandard approval (traditional approval based on clinical benefit), Accelerated approval (based on surrogate endpoints), Approval with Risk Evaluation and Mitigation Strategy (REMS), Approval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do not constitute qualifying approvals:\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nApproval only for export or for use outside the United States\nEmergency Use Authorization (EUA) without full approval\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\n\nIf the listed drug is approved before the end of the specified period, the market will resolve to \"Yes,\" regardless of potential Advisory Committee votes against approval or later withdrawal of approval.\n\nConditional approvals may include post-marketing requirements or commitments and still qualify.\n\nThe date of approval is the date of the FDA's approval letter. An approval dated by the specified date will count if it is confirmed by official information or a consensus of credible reporting by 11:59 PM ET on the seventh calendar day after the specified date.\n\nThe primary resolution source will be official information from the FDA; however, a consensus of credible reporting will also be used.",
+"since": "2026-12-25",
+"title": "FDA approves Retatrutide by...?",
+"url": "https://polymarket.com/event/fda-approves-retatrutide-by"
+}
+}
+},
 "FDA approves skin cancer vaccine by December 31, 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -974,15 +1000,15 @@
 }
 }
 },
-"Kathmandu Mayoral Election Winner|RSP": {
+"Kathmandu Mayoral Election Winner|UML": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "2d1a2a8330",
-"outcome": "RSP",
-"rules": "If the Rastriya Swatantra Party candidate wins the next Kathmandu mayoral election, then the market resolves to Yes.\n\nA party's candidate is the candidate registered with the Election Commission of Nepal under that party's name, or under a registered party it merges into; a candidate who is only backed by a party does not count for it. A candidate registered under a listed party's own name counts only for that party; if a candidate would otherwise count for more than one listed party through a merger, the candidate counts only for the first of them in the order RSP, Congress, UML and NCP. A candidate registered under the former CPN (Maoist Centre) counts for the Nepali Communist Party.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
+"hash": "f425f78de9",
+"outcome": "UML",
+"rules": "If the CPN-UML candidate wins the next Kathmandu mayoral election, then the market resolves to Yes.\n\nA party's candidate is the candidate registered with the Election Commission of Nepal under that party's name, or under a registered party it merges into; a candidate who is only backed by a party does not count for it. A candidate registered under a listed party's own name counts only for that party; if a candidate would otherwise count for more than one listed party through a merger, the candidate counts only for the first of them in the order RSP, Congress, UML and NCP. A candidate registered under the former CPN (Maoist Centre) counts for the Nepali Communist Party.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
 "since": "2026-12-25",
 "title": "Next Kathmandu mayoral election winner?",
 "url": "https://kalshi.com/markets/kxkathmandumayor"
@@ -992,7 +1018,7 @@
 "cut": false,
 "exact": true,
 "hash": "09a2d80020",
-"outcome": "RSP",
+"outcome": "UML",
 "rules": "Local elections in Nepal, including the election for the mayor of Kathmandu Metropolitan City (Kathmandu Mahanagarpalika), are expected to be held in 2027.\n\nThis market will resolve according to the political party of the candidate who becomes the next mayor of Kathmandu as a result of this election.\n\nA candidate's party will be determined by the party under which the candidate is registered with the Election Commission, Nepal. A candidate who is only endorsed or backed by a party will not count for that party. A candidate registered without a party affiliation will count as \"Independent\". If a listed party merges into another party before the election, a candidate registered under the resulting party will count for the listed party; if this would apply to more than one listed party, the candidate will count for the listed party that comes first alphabetically as listed in this market.\n\nTemporary, interim, acting, or placeholder mayors will not be considered.\n\nFor purposes of this market, the listed options represent political parties, or “Independent”, not individual candidates. The candidates may be named in the market options for the convenience of traders once candidacies are finalized. Any such names are for convenience only and will not affect resolution: this market will resolve based solely on the party of the candidate who becomes the next mayor of Kathmandu, as defined above. In the event that any named candidate is replaced as their party’s candidate before election day, the name in the market will be updated, and the market will resolve based on the party of the replacement candidate. If a candidate is named under “Independent”, that option will still cover any candidate registered without a party affiliation, whether or not they are named.\n\nIf the result of this election isn't known by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election, as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as published by the Nepali government, including Election Commission, Nepal (https://election.gov.np/).",
 "since": "2026-12-25",
 "title": "Kathmandu Mayoral Election Winner",
@@ -1182,32 +1208,6 @@
 }
 }
 },
-"Livvy Dunne and Paul Skenes engaged in 2026?|Yes": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "0819b5326e",
-"outcome": "Before 2027",
-"rules": "If Olivia Dunne and Paul Skenes are reported to be engaged to be married before Jan 1, 2027, then the market resolves to Yes.",
-"since": "2026-12-25",
-"title": "Livvy Dunne and Paul Skenes: Engaged this year?",
-"url": "https://kalshi.com/markets/kxengagementdunske"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "2ffd8be4ab",
-"outcome": "Yes",
-"rules": "This market will resolve to \"Yes\" if it is announced that Livvy Dunne is engaged to be married to Paul Skenes by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nIf it is announced that Livvy Dunne and Paul Skenes have married, it will qualify for a \"Yes\" resolution.  \n\nThe primary resolution source for this market will be information from Livvy Dunne and/or Paul Skenes or one of their representatives, however a consensus of credible reporting will also be used.",
-"since": "2026-12-25",
-"title": "Livvy Dunne and Paul Skenes engaged in 2026?",
-"url": "https://polymarket.com/event/livvy-dunne-and-paul-skenes-engaged-in-2026"
-}
-}
-},
 "Major volcano eruption (VEI ≥6) in 2026?|Yes": {
 "sites": {
 "alpha": {
@@ -1231,6 +1231,32 @@
 "since": "2026-12-24",
 "title": "Major volcano eruption (VEI ≥6) in 2026?",
 "url": "https://polymarket.com/event/major-volcano-eruption-vei-6-in-2026"
+}
+}
+},
+"Marco Rubio announces a presidential run by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "510cc9b983",
+"outcome": "Before Jul 1, 2027",
+"rules": "If Marco Rubio has announced that he will run for President of the United States in 2028 after Issuance and before Jul 1, 2027 (ET), including running for the nomination of any political party to contest that office, then the market resolves to Yes.\n\nOnly a public announcement by the person or their official campaign that they are running counts, and it must be reported by a Source Agency. A run for any party's nomination, or as an independent or third-party candidate, counts.\n\nThe following do NOT count:\nFiling paperwork without a public announcement, such as an FEC statement of candidacy or ballot petitions\nForming an exploratory committee, or saying they are interested in or considering a run\nReports about their plans that do not come from them or their campaign\nAn announcement made before Issuance\n\nA person who announces and later withdraws still resolves to YES.\n\nRunning for Vice President, including being named a running mate, does NOT count.",
+"since": "2026-12-25",
+"title": "Will Marco Rubio announce a presidential run?",
+"url": "https://kalshi.com/markets/kxrubiorun"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "ea053cbad7",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to “Yes” if Marco Rubio officially announces that they are running for U.S. President in the 2028 United States presidential election by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement by Marco Rubio will be sufficient to trigger a \"Yes\" resolution, regardless of whether they actually filed a nomination to run, or whether they actually file a nomination to run in the future.\n\nA qualifying announcement must be explicit and unambiguous. Conditional statements, or statements that are clearly sarcastic, made in jest, or immediately clarified as not being genuine will not count.\n\nThe primary resolution source for this market will be official statements by Marco Rubio (ex: via speech, social media, etc.), however a consensus of credible reporting may also be used.",
+"since": "2026-12-25",
+"title": "Marco Rubio announces a presidential run by...?",
+"url": "https://polymarket.com/event/marco-rubio-announces-a-presidential-run-byptptpt"
 }
 }
 },
@@ -1598,29 +1624,29 @@
 }
 }
 },
-"Oscars 2027: Best Documentary Feature Film Winner|Once Upon a Time in Harlem": {
+"Oscars 2027: Best Makeup and Hairstyling Winner|Michael": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "f115b11267",
-"outcome": "Once Upon a Time in Harlem",
-"rules": "If Once Upon a Time in Harlem has won Best Documentary Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"hash": "a6cfd91554",
+"outcome": "Michael",
+"rules": "If Michael has won Best Makeup and Hairstyling at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
 "since": "2026-12-25",
-"title": "Oscar Winner: Best Documentary Feature Film",
-"url": "https://kalshi.com/markets/kxoscardocu"
+"title": "Oscar Winner: Best Makeup and Hairstyling",
+"url": "https://kalshi.com/markets/kxoscarmah"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "189a1a9daa",
-"outcome": "Once Upon a Time in Harlem",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Documentary Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best Documentary Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"hash": "74efa4a2a7",
+"outcome": "Michael",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Makeup and Hairstyling.\n\nIf a film is not officially nominated for the Academy Award for Best Makeup and Hairstyling when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-25",
-"title": "Oscars 2027: Best Documentary Feature Film Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-documentary-feature-film-winner-1754500000000"
+"title": "Oscars 2027: Best Makeup and Hairstyling Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
 }
 }
 },
@@ -2011,32 +2037,6 @@
 "since": "2026-12-24",
 "title": "Republican Presidential Nominee 2028",
 "url": "https://polymarket.com/event/republican-presidential-nominee-2028"
-}
-}
-},
-"Republican VP Nominee 2028|Ron DeSantis": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "0a5bf79a80",
-"outcome": "Ron DeSantis",
-"rules": "If Ron DeSantis accepts the nomination for the Vice Presidency for the Republican party in 2028, then the market resolves to Yes.",
-"since": "2026-12-25",
-"title": "2028 Republican VP nominee",
-"url": "https://kalshi.com/markets/kxvpresnomr"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "f2e6dc9745",
-"outcome": "Ron DeSantis",
-"rules": "This market will resolve according to the first individual to be formally nominated by the Republican Party for Vice President of the United States in the 2028 presidential election cycle who accepts the nomination. \n\nThe resolution source for this market will be a consensus of official GOP sources, including https://www.gop.com.\n\nAny replacement of the nominee before election day will not change the resolution of the market.",
-"since": "2026-12-25",
-"title": "Republican VP Nominee 2028",
-"url": "https://polymarket.com/event/republican-vp-nominee-2028"
 }
 }
 },
@@ -2683,32 +2683,6 @@
 "since": "2026-12-24",
 "title": "Which AI companies get a credit downgrade before 2028?",
 "url": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028"
-}
-}
-},
-"Which companies will be acquired before 2027?|MGM Resorts": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "233098d532",
-"outcome": "MGM Resorts",
-"rules": "If any company announces an agreement to acquire MGM Resorts before Jan 1, 2027, then the market resolves to Yes.\n\nThe announcement must involve a definitive, binding agreement accompanied by public announcement. Letters of intent, memoranda of understanding, or agreements in principle do not qualify. The deal does not need to close as long as an agreement has been announced. Regulatory blocking or later cancellation does not affect resolution. Cross-border transactions qualify if a definitive agreement is announced. Internal reorganizations, joint ventures, or minority investments do not qualify unless they involve controlling ownership transfer. The acquisition can be structured as asset purchases, stock purchases, tender offers, SPAC combinations, or takeover agreements. Transactions involving subsidiaries qualify, but those limited solely to assets or divisions must represent the majority of operations or equity control.",
-"since": "2026-12-25",
-"title": "Which companies will be acquired this year?",
-"url": "https://kalshi.com/markets/kxacqannounceannual"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "d38d9a608f",
-"outcome": "MGM Resorts",
-"rules": "This market will resolve to “Yes” if credible reporting confirms that any entity enters into an agreement to acquire the listed company by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nMergers where the listed company is subsumed by another entity will count toward a \"Yes\" resolution.\n\nAn announced agreement between the listed company and an acquiring entity will qualify for a “Yes” resolution, regardless of whether the acquisition is ultimately completed.\n\nThe primary resolution source for this market is official information from the listed company and/or its leadership; however, a consensus of credible reporting will also be used.",
-"since": "2026-12-25",
-"title": "Which companies will be acquired before 2027?",
-"url": "https://polymarket.com/event/which-companies-will-be-acquired-before-2027"
 }
 }
 },
@@ -3504,5 +3478,5 @@
 }
 }
 },
-"updated": "2026-12-25T23:38:04Z"
+"updated": "2026-12-25T23:57:39Z"
 }
