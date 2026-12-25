@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:54:51Z",
+ "updated": "2026-12-25T07:14:30Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "top": "Bitcoin's cryptography broken by...?|June 30, 2027",
@@ -28,7 +28,7 @@
   "checked": "2026-12-23",
   "check_note": null,
   "usd": 896,
-  "seen": "2026-12-25T06:54:51Z"
+  "seen": "2026-12-25T07:14:30Z"
  },
  "gaps": [
   {
@@ -109,7 +109,7 @@
     "usd": 896,
     "shares": 916,
     "exec": 1.6,
-    "t": 1798181697,
+    "t": 1798182879,
     "buy": {
      "site": "polymarket",
      "yes": 7.0,
@@ -144,7 +144,7 @@
      "usd": 896,
      "shares": 916,
      "exec": 1.6,
-     "t": 1798181697,
+     "t": 1798182879,
      "buy": {
       "site": "polymarket",
       "yes": 7.0,
@@ -184,128 +184,139 @@
    "first": 1797994282
   },
   {
-   "title": "FY2027 NDAA becomes law by...?",
-   "outcome": "March 31, 2027",
-   "close": "2027-04-01T03:59:00Z",
+   "title": "Which companies will the US take a stake in by December 31, 2027?",
+   "outcome": "Nvidia",
+   "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 54.5,
-    "kalshi": 48.0,
+    "polymarket": 18.5,
+    "kalshi": 25.5,
     "alpha": null
    },
    "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 48.0,
-    "url": "https://kalshi.com/markets/kxndaa"
-   },
-   "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 54.5,
-    "url": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026"
+    "price": 18.5,
+    "url": "https://polymarket.com/event/which-companies-will-the-us-take-a-stake-in-by-december-31-2027"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 25.5,
+    "url": "https://kalshi.com/markets/kxusacompanystake"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026",
-    "kalshi": "https://kalshi.com/markets/kxndaa"
+    "polymarket": "https://polymarket.com/event/which-companies-will-the-us-take-a-stake-in-by-december-31-2027",
+    "kalshi": "https://kalshi.com/markets/kxusacompanystake"
    },
    "volumes": {
-    "polymarket": 38386,
-    "kalshi": 115275
+    "polymarket": 13838,
+    "kalshi": 62051
    },
    "volumes24": {
-    "polymarket": 157,
-    "kalshi": 10
+    "polymarket": 2396,
+    "kalshi": 312
    },
-   "raw": 6.5,
-   "fees": 2.0,
-   "net": 4.5,
+   "raw": 7.0,
+   "fees": 1.5,
+   "net": 5.5,
    "all3": false,
-   "fee_low": 1.75,
-   "fee_high": 0.25,
-   "fair": 50.7,
-   "grade": "A",
+   "fee_low": 0.15,
+   "fee_high": 1.33,
+   "fair": 22.2,
+   "grade": "B",
    "fine": {
-    "src": "match",
+    "src": "similar",
     "srcs": [
-     "Congress"
+     "AP",
+     "Bloomberg",
+     "CBS",
+     "CNN"
     ],
     "void": "none"
    },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "Congress",
+   "rate_low": 0.01,
+   "rate_high": 0.07,
+   "category": "Tech",
    "pairs": [
     {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 6.5,
-     "fees": 2.0,
-     "net": 4.5,
-     "fee_low": 1.75,
-     "fee_high": 0.25,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
-     "grade": "A",
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 7.0,
+     "fees": 1.5,
+     "net": 5.5,
+     "fee_low": 0.15,
+     "fee_high": 1.33,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "B",
      "fine": {
-      "src": "match",
+      "src": "similar",
       "srcs": [
-       "Congress"
+       "AP",
+       "Bloomberg",
+       "CBS",
+       "CNN"
       ],
       "void": "none"
      }
     }
    ],
    "fill": {
-    "usd": 1,
-    "shares": 1,
-    "exec": 1.0,
-    "t": 1798181695,
+    "usd": 194,
+    "shares": 203,
+    "exec": 4.5,
+    "t": 1798182876,
     "buy": {
-     "site": "kalshi",
-     "yes": 49.0,
-     "fee": 1.75
+     "site": "polymarket",
+     "yes": 19.0,
+     "fee": 0.15
     },
     "sell": {
-     "site": "polymarket",
-     "no": 48.0,
-     "fee": 0.25
+     "site": "kalshi",
+     "no": 75.0,
+     "fee": 1.31
     },
-    "avg": 1.0,
-    "profit": 0,
-    "ladder": [],
+    "avg": 3.1,
+    "profit": 6,
+    "ladder": [
+     [
+      100,
+      3.8
+     ]
+    ],
     "ok": true,
     "why": null
    },
    "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 1,
-     "shares": 1,
-     "exec": 1.0,
-     "t": 1798181695,
+    "polymarket>kalshi": {
+     "usd": 194,
+     "shares": 203,
+     "exec": 4.5,
+     "t": 1798182876,
      "buy": {
-      "site": "kalshi",
-      "yes": 49.0,
-      "fee": 1.75
+      "site": "polymarket",
+      "yes": 19.0,
+      "fee": 0.15
      },
      "sell": {
-      "site": "polymarket",
-      "no": 48.0,
-      "fee": 0.25
+      "site": "kalshi",
+      "no": 75.0,
+      "fee": 1.31
      },
-     "avg": 1.0,
-     "profit": 0,
-     "ladder": [],
+     "avg": 3.1,
+     "profit": 6,
+     "ladder": [
+      [
+       100,
+       3.8
+      ]
+     ],
      "ok": true,
      "why": null
     }
    },
-   "checked": "2026-12-24",
-   "checked_sites": [
-    "kalshi",
-    "polymarket"
-   ],
    "chg": {},
-   "first": 1798181731
+   "first": 1798074941
   },
   {
    "title": "2027 Minnesota Senate Republican Nominee",
@@ -389,7 +400,7 @@
     "usd": 314,
     "shares": 320,
     "exec": 1.3,
-    "t": 1798181696,
+    "t": 1798182877,
     "buy": {
      "site": "kalshi",
      "yes": 5.0,
@@ -420,7 +431,7 @@
      "usd": 314,
      "shares": 320,
      "exec": 1.3,
-     "t": 1798181696,
+     "t": 1798182877,
      "buy": {
       "site": "kalshi",
       "yes": 5.0,
@@ -449,6 +460,132 @@
    },
    "chg": {},
    "first": 1797874329
+  },
+  {
+   "title": "FY2027 NDAA becomes law by...?",
+   "outcome": "March 31, 2027",
+   "close": "2027-04-01T03:59:00Z",
+   "prices": {
+    "polymarket": 54.5,
+    "kalshi": 48.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 48.5,
+    "url": "https://kalshi.com/markets/kxndaa"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 54.5,
+    "url": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/fy2027-ndaa-becomes-law-by-december-31-2026",
+    "kalshi": "https://kalshi.com/markets/kxndaa"
+   },
+   "volumes": {
+    "polymarket": 38386,
+    "kalshi": 115275
+   },
+   "volumes24": {
+    "polymarket": 157,
+    "kalshi": 10
+   },
+   "raw": 6.0,
+   "fees": 2.0,
+   "net": 4.0,
+   "all3": false,
+   "fee_low": 1.75,
+   "fee_high": 0.25,
+   "fair": 50.9,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "Congress"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.01,
+   "category": "Congress",
+   "pairs": [
+    {
+     "buy": "kalshi",
+     "sell": "polymarket",
+     "raw": 6.0,
+     "fees": 2.0,
+     "net": 4.0,
+     "fee_low": 1.75,
+     "fee_high": 0.25,
+     "rate_low": 0.07,
+     "rate_high": 0.01,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "Congress"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 1,
+    "shares": 1,
+    "exec": 3.0,
+    "t": 1798182877,
+    "buy": {
+     "site": "kalshi",
+     "yes": 49.0,
+     "fee": 1.75
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 46.0,
+     "fee": 0.25
+    },
+    "avg": 3.0,
+    "profit": 0,
+    "ladder": [],
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "kalshi>polymarket": {
+     "usd": 1,
+     "shares": 1,
+     "exec": 3.0,
+     "t": 1798182877,
+     "buy": {
+      "site": "kalshi",
+      "yes": 49.0,
+      "fee": 1.75
+     },
+     "sell": {
+      "site": "polymarket",
+      "no": 46.0,
+      "fee": 0.25
+     },
+     "avg": 3.0,
+     "profit": 0,
+     "ladder": [],
+     "ok": true,
+     "why": null
+    }
+   },
+   "checked": "2026-12-24",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
+   "chg": {
+    "kalshi": 0.5
+   },
+   "first": 1798181731
   },
   {
    "title": "JD Vance announces a presidential run by...?",
@@ -532,7 +669,7 @@
     "usd": 4,
     "shares": 4,
     "exec": 1.3,
-    "t": 1798181696,
+    "t": 1798182877,
     "buy": {
      "site": "polymarket",
      "yes": 66.0,
@@ -554,7 +691,7 @@
      "usd": 4,
      "shares": 4,
      "exec": 1.3,
-     "t": 1798181696,
+     "t": 1798182877,
      "buy": {
       "site": "polymarket",
       "yes": 66.0,
@@ -572,9 +709,7 @@
      "why": null
     }
    },
-   "chg": {
-    "kalshi": 0.5
-   },
+   "chg": {},
    "first": 1795355033
   },
   {
@@ -654,19 +789,19 @@
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": 2.6,
-    "t": 1798181695,
+    "exec": 3.6,
+    "t": 1798182876,
     "buy": {
      "site": "kalshi",
-     "yes": 22.0,
-     "fee": 1.2
+     "yes": 21.0,
+     "fee": 1.16
     },
     "sell": {
      "site": "polymarket",
      "no": 74.0,
      "fee": 0.19
     },
-    "avg": 2.6,
+    "avg": 3.6,
     "profit": 0,
     "ladder": [],
     "ok": true,
@@ -676,19 +811,19 @@
     "kalshi>polymarket": {
      "usd": 0,
      "shares": 0,
-     "exec": 2.6,
-     "t": 1798181695,
+     "exec": 3.6,
+     "t": 1798182876,
      "buy": {
       "site": "kalshi",
-      "yes": 22.0,
-      "fee": 1.2
+      "yes": 21.0,
+      "fee": 1.16
      },
      "sell": {
       "site": "polymarket",
       "no": 74.0,
       "fee": 0.19
      },
-     "avg": 2.6,
+     "avg": 3.6,
      "profit": 0,
      "ladder": [],
      "ok": true,
@@ -708,7 +843,7 @@
    "outcome": "Chen Chi-mai",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 83.5,
+    "polymarket": 84.0,
     "kalshi": 78.5,
     "alpha": null
    },
@@ -721,7 +856,7 @@
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 83.5,
+    "price": 84.0,
     "url": "https://polymarket.com/event/next-premier-of-taiwan-before-2028"
    },
    "urls": {
@@ -729,20 +864,20 @@
     "kalshi": "https://kalshi.com/markets/kxtwpremier"
    },
    "volumes": {
-    "polymarket": 10453,
+    "polymarket": 10516,
     "kalshi": 1684
    },
    "volumes24": {
-    "polymarket": 110,
+    "polymarket": 173,
     "kalshi": 46
    },
-   "raw": 5.0,
+   "raw": 5.5,
    "fees": 1.3,
-   "net": 3.7,
+   "net": 4.2,
    "all3": false,
    "fee_low": 1.18,
-   "fee_high": 0.14,
-   "fair": 82.9,
+   "fee_high": 0.13,
+   "fair": 83.4,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -758,11 +893,11 @@
     {
      "buy": "kalshi",
      "sell": "polymarket",
-     "raw": 5.0,
+     "raw": 5.5,
      "fees": 1.3,
-     "net": 3.7,
+     "net": 4.2,
      "fee_low": 1.18,
-     "fee_high": 0.14,
+     "fee_high": 0.13,
      "rate_low": 0.07,
      "rate_high": 0.01,
      "grade": "A",
@@ -778,8 +913,8 @@
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": -1.2,
-    "t": 1798181696,
+    "exec": -0.2,
+    "t": 1798182877,
     "buy": {
      "site": "kalshi",
      "yes": 81.0,
@@ -787,7 +922,7 @@
     },
     "sell": {
      "site": "polymarket",
-     "no": 19.0,
+     "no": 18.0,
      "fee": 0.15
     },
     "ok": true,
@@ -797,8 +932,8 @@
     "kalshi>polymarket": {
      "usd": 0,
      "shares": 0,
-     "exec": -1.2,
-     "t": 1798181696,
+     "exec": -0.2,
+     "t": 1798182877,
      "buy": {
       "site": "kalshi",
       "yes": 81.0,
@@ -806,7 +941,7 @@
      },
      "sell": {
       "site": "polymarket",
-      "no": 19.0,
+      "no": 18.0,
       "fee": 0.15
      },
      "ok": true,
@@ -818,7 +953,9 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {},
+   "chg": {
+    "polymarket": 0.5
+   },
    "first": 1797407056
   },
   {
@@ -897,7 +1034,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.5,
-    "t": 1798181696,
+    "t": 1798182877,
     "buy": {
      "site": "kalshi",
      "yes": 7.0,
@@ -916,7 +1053,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.5,
-     "t": 1798181696,
+     "t": 1798182877,
      "buy": {
       "site": "kalshi",
       "yes": 7.0,
@@ -938,245 +1075,6 @@
    ],
    "chg": {},
    "first": 1797030631
-  },
-  {
-   "title": "Who will a Senate committee vote to subpoena before 2028?",
-   "outcome": "Jensen Huang",
-   "close": "2028-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 50.5,
-    "kalshi": 56.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 50.5,
-    "url": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 56.0,
-    "url": "https://kalshi.com/markets/kxsenatesubpoena"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028",
-    "kalshi": "https://kalshi.com/markets/kxsenatesubpoena"
-   },
-   "volumes": {
-    "polymarket": 73715,
-    "kalshi": 26288
-   },
-   "volumes24": {
-    "polymarket": 676,
-    "kalshi": 675
-   },
-   "raw": 5.5,
-   "fees": 2.0,
-   "net": 3.5,
-   "all3": false,
-   "fee_low": 0.25,
-   "fee_high": 1.72,
-   "fair": 51.4,
-   "grade": "B",
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "AP",
-     "Bloomberg",
-     "CBS",
-     "CNN"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.01,
-   "rate_high": 0.07,
-   "category": "Trump",
-   "pairs": [
-    {
-     "buy": "polymarket",
-     "sell": "kalshi",
-     "raw": 5.5,
-     "fees": 2.0,
-     "net": 3.5,
-     "fee_low": 0.25,
-     "fee_high": 1.72,
-     "rate_low": 0.01,
-     "rate_high": 0.07,
-     "grade": "B",
-     "fine": {
-      "src": "similar",
-      "srcs": [
-       "AP",
-       "Bloomberg",
-       "CBS",
-       "CNN"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": -8.0,
-    "t": 1798181696,
-    "buy": {
-     "site": "polymarket",
-     "yes": 58.0,
-     "fee": 0.24
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 48.0,
-     "fee": 1.75
-    },
-    "ok": false,
-    "why": "polymarket book 58.0 vs listed 50.5"
-   },
-   "pair_fills": {
-    "polymarket>kalshi": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -8.0,
-     "t": 1798181696,
-     "buy": {
-      "site": "polymarket",
-      "yes": 58.0,
-      "fee": 0.24
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 48.0,
-      "fee": 1.75
-     },
-     "ok": false,
-     "why": "polymarket book 58.0 vs listed 50.5"
-    }
-   },
-   "checked": "2026-12-24",
-   "checked_sites": [
-    "kalshi",
-    "polymarket"
-   ],
-   "chg": {
-    "polymarket": 1.5
-   },
-   "first": 1795452100
-  },
-  {
-   "title": "FDA approves Retatrutide by...?",
-   "outcome": "June 30, 2027",
-   "close": "2028-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 13.0,
-    "kalshi": 8.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 8.5,
-    "url": "https://kalshi.com/markets/kxfdaretatrutide"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 13.0,
-    "url": "https://polymarket.com/event/fda-approves-retatrutide-by"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/fda-approves-retatrutide-by",
-    "kalshi": "https://kalshi.com/markets/kxfdaretatrutide"
-   },
-   "volumes": {
-    "polymarket": 7008,
-    "kalshi": 179742
-   },
-   "volumes24": {
-    "polymarket": 15,
-    "kalshi": 2637
-   },
-   "raw": 4.5,
-   "fees": 1.1,
-   "net": 3.4,
-   "all3": false,
-   "fee_low": 0.54,
-   "fee_high": 0.57,
-   "fair": 9.9,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "FDA"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.05,
-   "category": "FDA",
-   "pairs": [
-    {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 4.5,
-     "fees": 1.1,
-     "net": 3.4,
-     "fee_low": 0.54,
-     "fee_high": 0.57,
-     "rate_low": 0.07,
-     "rate_high": 0.05,
-     "grade": "A",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "FDA"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": -1.9,
-    "t": 1798181696,
-    "buy": {
-     "site": "kalshi",
-     "yes": 9.0,
-     "fee": 0.57
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 92.0,
-     "fee": 0.37
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -1.9,
-     "t": 1798181696,
-     "buy": {
-      "site": "kalshi",
-      "yes": 9.0,
-      "fee": 0.57
-     },
-     "sell": {
-      "site": "polymarket",
-      "no": 92.0,
-      "fee": 0.37
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "chg": {},
-   "first": 1797940045
   },
   {
    "title": "2027 Mississippi Governor Democratic Nominee",
@@ -1262,7 +1160,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.7,
-    "t": 1798181697,
+    "t": 1798182878,
     "buy": {
      "site": "kalshi",
      "yes": 7.9,
@@ -1281,7 +1179,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.7,
-     "t": 1798181697,
+     "t": 1798182878,
      "buy": {
       "site": "kalshi",
       "yes": 7.9,
@@ -1303,6 +1201,247 @@
    ],
    "chg": {},
    "first": 1797890009
+  },
+  {
+   "title": "Who will a Senate committee vote to subpoena before 2028?",
+   "outcome": "Jensen Huang",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 51.0,
+    "kalshi": 56.0,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 51.0,
+    "url": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 56.0,
+    "url": "https://kalshi.com/markets/kxsenatesubpoena"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/who-will-a-senate-committee-vote-to-subpoena-before-2028",
+    "kalshi": "https://kalshi.com/markets/kxsenatesubpoena"
+   },
+   "volumes": {
+    "polymarket": 73715,
+    "kalshi": 26288
+   },
+   "volumes24": {
+    "polymarket": 676,
+    "kalshi": 675
+   },
+   "raw": 5.0,
+   "fees": 2.0,
+   "net": 3.0,
+   "all3": false,
+   "fee_low": 0.25,
+   "fee_high": 1.72,
+   "fair": 51.8,
+   "grade": "B",
+   "fine": {
+    "src": "similar",
+    "srcs": [
+     "AP",
+     "Bloomberg",
+     "CBS",
+     "CNN"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.01,
+   "rate_high": 0.07,
+   "category": "Trump",
+   "pairs": [
+    {
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 5.0,
+     "fees": 2.0,
+     "net": 3.0,
+     "fee_low": 0.25,
+     "fee_high": 1.72,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "B",
+     "fine": {
+      "src": "similar",
+      "srcs": [
+       "AP",
+       "Bloomberg",
+       "CBS",
+       "CNN"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": -8.0,
+    "t": 1798182878,
+    "buy": {
+     "site": "polymarket",
+     "yes": 58.0,
+     "fee": 0.24
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 48.0,
+     "fee": 1.75
+    },
+    "ok": false,
+    "why": "polymarket book 58.0 vs listed 51.0"
+   },
+   "pair_fills": {
+    "polymarket>kalshi": {
+     "usd": 0,
+     "shares": 0,
+     "exec": -8.0,
+     "t": 1798182878,
+     "buy": {
+      "site": "polymarket",
+      "yes": 58.0,
+      "fee": 0.24
+     },
+     "sell": {
+      "site": "kalshi",
+      "no": 48.0,
+      "fee": 1.75
+     },
+     "ok": false,
+     "why": "polymarket book 58.0 vs listed 51.0"
+    }
+   },
+   "checked": "2026-12-24",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
+   "chg": {
+    "polymarket": 0.5
+   },
+   "first": 1795452100
+  },
+  {
+   "title": "FDA approves Retatrutide by...?",
+   "outcome": "June 30, 2027",
+   "close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 12.5,
+    "kalshi": 8.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 8.5,
+    "url": "https://kalshi.com/markets/kxfdaretatrutide"
+   },
+   "high": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 12.5,
+    "url": "https://polymarket.com/event/fda-approves-retatrutide-by"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/fda-approves-retatrutide-by",
+    "kalshi": "https://kalshi.com/markets/kxfdaretatrutide"
+   },
+   "volumes": {
+    "polymarket": 7008,
+    "kalshi": 179742
+   },
+   "volumes24": {
+    "polymarket": 15,
+    "kalshi": 2637
+   },
+   "raw": 4.0,
+   "fees": 1.1,
+   "net": 2.9,
+   "all3": false,
+   "fee_low": 0.54,
+   "fee_high": 0.55,
+   "fair": 9.8,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "FDA"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.07,
+   "rate_high": 0.05,
+   "category": "FDA",
+   "pairs": [
+    {
+     "buy": "kalshi",
+     "sell": "polymarket",
+     "raw": 4.0,
+     "fees": 1.1,
+     "net": 2.9,
+     "fee_low": 0.54,
+     "fee_high": 0.55,
+     "rate_low": 0.07,
+     "rate_high": 0.05,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "FDA"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": -1.9,
+    "t": 1798182878,
+    "buy": {
+     "site": "kalshi",
+     "yes": 9.0,
+     "fee": 0.57
+    },
+    "sell": {
+     "site": "polymarket",
+     "no": 92.0,
+     "fee": 0.37
+    },
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "kalshi>polymarket": {
+     "usd": 0,
+     "shares": 0,
+     "exec": -1.9,
+     "t": 1798182878,
+     "buy": {
+      "site": "kalshi",
+      "yes": 9.0,
+      "fee": 0.57
+     },
+     "sell": {
+      "site": "polymarket",
+      "no": 92.0,
+      "fee": 0.37
+     },
+     "ok": true,
+     "why": null
+    }
+   },
+   "chg": {
+    "polymarket": -0.5
+   },
+   "first": 1797940045
   },
   {
    "title": "Will Reza Pahlavi visit Iran by...?",
@@ -1386,7 +1525,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -0.4,
-    "t": 1798181697,
+    "t": 1798182878,
     "buy": {
      "site": "kalshi",
      "yes": 6.0,
@@ -1405,7 +1544,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -0.4,
-     "t": 1798181697,
+     "t": 1798182878,
      "buy": {
       "site": "kalshi",
       "yes": 6.0,
@@ -1422,130 +1561,6 @@
    },
    "chg": {},
    "first": 1797726184
-  },
-  {
-   "title": "Next UK general election held by...?",
-   "outcome": "December 31, 2027",
-   "close": "2028-01-01T04:59:00Z",
-   "prices": {
-    "polymarket": 26.5,
-    "kalshi": 22.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 22.5,
-    "url": "https://kalshi.com/markets/kxukgeyear"
-   },
-   "high": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 26.5,
-    "url": "https://polymarket.com/event/next-uk-general-election-held-by"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/next-uk-general-election-held-by",
-    "kalshi": "https://kalshi.com/markets/kxukgeyear"
-   },
-   "volumes": {
-    "polymarket": 9060,
-    "kalshi": 4933
-   },
-   "volumes24": {
-    "polymarket": 0,
-    "kalshi": 0
-   },
-   "raw": 4.0,
-   "fees": 1.4,
-   "net": 2.6,
-   "all3": false,
-   "fee_low": 1.22,
-   "fee_high": 0.19,
-   "fair": 26.1,
-   "grade": "B",
-   "fine": {
-    "src": "similar",
-    "srcs": [
-     "ABC News",
-     "AP",
-     "Bloomberg",
-     "CBS"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "UK",
-   "pairs": [
-    {
-     "buy": "kalshi",
-     "sell": "polymarket",
-     "raw": 4.0,
-     "fees": 1.4,
-     "net": 2.6,
-     "fee_low": 1.22,
-     "fee_high": 0.19,
-     "rate_low": 0.07,
-     "rate_high": 0.01,
-     "grade": "B",
-     "fine": {
-      "src": "similar",
-      "srcs": [
-       "ABC News",
-       "AP",
-       "Bloomberg",
-       "CBS"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": -4.5,
-    "t": 1798181697,
-    "buy": {
-     "site": "kalshi",
-     "yes": 25.0,
-     "fee": 1.31
-    },
-    "sell": {
-     "site": "polymarket",
-     "no": 78.0,
-     "fee": 0.17
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "kalshi>polymarket": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -4.5,
-     "t": 1798181697,
-     "buy": {
-      "site": "kalshi",
-      "yes": 25.0,
-      "fee": 1.31
-     },
-     "sell": {
-      "site": "polymarket",
-      "no": 78.0,
-      "fee": 0.17
-     },
-     "ok": true,
-     "why": null
-    }
-   },
-   "checked": "2026-12-24",
-   "checked_sites": [
-    "kalshi",
-    "polymarket"
-   ],
-   "chg": {},
-   "first": 1797303479
   }
  ],
  "alpha_side": [
@@ -1574,14 +1589,14 @@
    "prices": {
     "polymarket": 35.1,
     "kalshi": null,
-    "alpha": 35.1
+    "alpha": 35.2
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/will-anthropics-valuation-hit-by-december-31",
     "polymarket": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
    },
    "checked": "2026-12-23",
-   "diff": 0.0,
+   "diff": 0.1,
    "vol24": 2222,
    "grade": "A"
   },
@@ -1590,16 +1605,16 @@
    "outcome": "Yes",
    "close": "2027-04-01T03:59:00Z",
    "prices": {
-    "polymarket": 13.0,
+    "polymarket": 13.5,
     "kalshi": null,
-    "alpha": 14.5
+    "alpha": 14.0
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/will-trump-veto-the-chip-export-bill",
     "polymarket": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
    },
    "checked": "2026-12-24",
-   "diff": 1.5,
+   "diff": 0.5,
    "vol24": 1707,
    "grade": "A"
   },
@@ -1645,16 +1660,16 @@
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 64.5,
+    "polymarket": 64.0,
     "kalshi": null,
-    "alpha": 66.7
+    "alpha": 66.0
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/bitcoin-quantum-resistant-upgrade-2027",
     "polymarket": "https://polymarket.com/event/bitcoin-quantum-resistant-upgrade-implemented-in-2026"
    },
    "checked": "2026-12-24",
-   "diff": 2.2,
+   "diff": 2.0,
    "vol24": 1056,
    "grade": "A"
   },
@@ -1673,7 +1688,7 @@
    },
    "checked": "2026-12-23",
    "diff": 0.4,
-   "vol24": 666,
+   "vol24": 866,
    "grade": "A"
   },
   {
