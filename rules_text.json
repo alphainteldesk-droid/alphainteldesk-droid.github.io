@@ -1078,6 +1078,32 @@
 }
 }
 },
+"Jon Ossoff announces a presidential run by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "ca6da81842",
+"outcome": "Before Jul 1, 2027",
+"rules": "If Jon Ossoff has announced that he will run for President of the United States in 2028 after Issuance and before Jul 1, 2027 (ET), including running for the nomination of any political party to contest that office, then the market resolves to Yes.\n\nOnly a public announcement by the person or their official campaign that they are running counts, and it must be reported by a Source Agency. A run for any party's nomination, or as an independent or third-party candidate, counts.\n\nThe following do NOT count:\nFiling paperwork without a public announcement, such as an FEC statement of candidacy or ballot petitions\nForming an exploratory committee, or saying they are interested in or considering a run\nReports about their plans that do not come from them or their campaign\nAn announcement made before Issuance\n\nA person who announces and later withdraws still resolves to YES.\n\nRunning for Vice President, including being named a running mate, does NOT count.",
+"since": "2026-12-25",
+"title": "Will Jon Ossoff announce a presidential run?",
+"url": "https://kalshi.com/markets/kxossoffrun"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "bec9ed037b",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to “Yes” if Jon Ossoff officially announces that they are running for U.S. President in the 2028 United States presidential election by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAn announcement by Jon Ossoff will be sufficient to trigger a \"Yes\" resolution, regardless of whether they actually filed a nomination to run, or whether they actually file a nomination to run in the future.\n\nA qualifying announcement must be explicit and unambiguous. Conditional statements, or statements that are clearly sarcastic, made in jest, or immediately clarified as not being genuine will not count.\n\nThe primary resolution source for this market will be official statements by Jon Ossoff (ex: via speech, social media, etc.), however a consensus of credible reporting may also be used.",
+"since": "2026-12-25",
+"title": "Jon Ossoff announces a presidential run by...?",
+"url": "https://polymarket.com/event/jon-ossoff-announces-a-presidential-run-byptptpt"
+}
+}
+},
 "Ken Martin out as DNC Chair by...? |Yes": {
 "sites": {
 "kalshi": {
@@ -2723,6 +2749,32 @@
 }
 }
 },
+"What price will XRP hit in December?|↑ 1.00": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "826feb98a0",
+"outcome": "Above $1.00",
+"rules": "If the price of XRP after issuance and through 11:59 PM ET on Dec 31, 2026 is ever above $\n1.00, then the market resolves to Yes.\n\nAt each minute throughout the market duration, a settlement value is calculated using every minute-by-minute CF XRPUSD_RTI price for XRP. For each of these individual minute-by-minute checks, the top 20% and bottom 20% of the cumulative dataset are removed before calculating the average of the remaining values. If the trimmed mean associated with any single minute during the period is above the threshold, the market resolves to Yes. This methodology reduces the impact of extreme price spikes or drops. The measurement period runs from when the market is issued until the specified end time. If CF Benchmarks data is unavailable or incomplete at the expiration time, affected strikes resolve to No. For cryptocurrencies with multiple versions, the Exchange will specify which version or ticker is being tracked.",
+"since": "2026-12-25",
+"title": "How high will XRP get in December?",
+"url": "https://kalshi.com/markets/kxxrpmaxmon"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "aa02613165",
+"outcome": "↑ 1.00",
+"rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final High price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT High prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+"since": "2026-12-25",
+"title": "What price will XRP hit in December?",
+"url": "https://polymarket.com/event/what-price-will-xrp-hit-in-december-2026"
+}
+}
+},
 "Where will it snow on New Year's Eve 2026?|Cleveland": {
 "sites": {
 "kalshi": {
@@ -2853,58 +2905,6 @@
 }
 }
 },
-"Which companies will the US take a stake in by December 31, 2027?|Freeport-McMoRan": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "eece56b044",
-"outcome": "Freeport-McMoRan",
-"rules": "If any part of the United States federal government has taken or announced it is taking a stake of above 0% in Freeport-McMoRan after Issuance and before Jan 1, 2028, then the market resolves to Yes.\n\nA stake announced before the deadline counts, even if the deal closes after it. Taking a stake means acquiring direct equity ownership, voting shares, or equivalent ownership interests. This includes indirect ownership through wholly controlled investment vehicles and convertible rights treated as equity. Pre-existing stakes count toward the threshold. Ownership is aggregated across all share classes and listings. Crossing the threshold at any point satisfies the criterion regardless of subsequent changes. Non-equity instruments like bonds or loans don't qualify. Stakes by sovereign wealth funds, state-owned enterprises, or government investment arms attributed to the body count. The value can be expressed as percentage ownership, monetary value, or share count, with percentage being the default unless specified.",
-"since": "2026-12-25",
-"title": "Which companies will the US take a stake in before 2028?",
-"url": "https://kalshi.com/markets/kxusacompanystake"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "dea356ff71",
-"outcome": "Freeport-McMoRan",
-"rules": "This market will resolve to “Yes” if the U.S. federal government takes a stake in the listed company between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in the listed company or of a legal vehicle that primarily owns the listed company. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\n\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within this market’s timeframe will be sufficient to resolve this market to “Yes”. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\n\nThe resolution source for this market will be official information from the US federal government and a consensus of credible reporting.",
-"since": "2026-12-25",
-"title": "Which companies will the US take a stake in by December 31, 2027?",
-"url": "https://polymarket.com/event/which-companies-will-the-us-take-a-stake-in-by-december-31-2027"
-}
-}
-},
-"Which companies will the US take a stake in by December 31, 2027?|Nvidia": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "fa84516dab",
-"outcome": "Nvidia",
-"rules": "If any part of the United States federal government has taken or announced it is taking a stake of above 0% in Nvidia after Issuance and before Jan 1, 2028, then the market resolves to Yes.\n\nA stake announced before the deadline counts, even if the deal closes after it. Taking a stake means acquiring direct equity ownership, voting shares, or equivalent ownership interests. This includes indirect ownership through wholly controlled investment vehicles and convertible rights treated as equity. Pre-existing stakes count toward the threshold. Ownership is aggregated across all share classes and listings. Crossing the threshold at any point satisfies the criterion regardless of subsequent changes. Non-equity instruments like bonds or loans don't qualify. Stakes by sovereign wealth funds, state-owned enterprises, or government investment arms attributed to the body count. The value can be expressed as percentage ownership, monetary value, or share count, with percentage being the default unless specified.",
-"since": "2026-12-25",
-"title": "Which companies will the US take a stake in before 2028?",
-"url": "https://kalshi.com/markets/kxusacompanystake"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "dea356ff71",
-"outcome": "Nvidia",
-"rules": "This market will resolve to “Yes” if the U.S. federal government takes a stake in the listed company between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nTakes a stake refers to the U.S. federal government acquiring direct equity ownership, voting shares, convertible rights treated as equity, or equivalent ownership interests in the listed company or of a legal vehicle that primarily owns the listed company. Stakes acquired through independent entities entirely controlled or owned by the U.S. federal government (e.g. a sovereign wealth fund, state-owned enterprise, etc.) will count. Non-equity financial instruments or stakes acquired by private persons or entities not owned or controlled by the US federal government will not count; acquisitions by states, pensions, index or mutual funds, or consortia will not qualify.\n\nAn official US federal government announcement of a completed qualifying acquisition, or of a binding agreement to complete a qualifying acquisition, within this market’s timeframe will be sufficient to resolve this market to “Yes”. Speculation, suggestions, plans, or other announcements which do not announce a completed acquisition or a binding acquisition agreement, however, will not count.\n\nThe resolution source for this market will be official information from the US federal government and a consensus of credible reporting.",
-"since": "2026-12-25",
-"title": "Which companies will the US take a stake in by December 31, 2027?",
-"url": "https://polymarket.com/event/which-companies-will-the-us-take-a-stake-in-by-december-31-2027"
-}
-}
-},
 "Which film will get the most Oscar nominations at the 99th Academy Awards?|The Odyssey": {
 "sites": {
 "alpha": {
@@ -2954,32 +2954,6 @@
 "since": "2026-12-24",
 "title": "Who will Trump endorse first in the 2028 US presidential election?",
 "url": "https://polymarket.com/event/who-will-trump-endorse-first-in-the-2028-us-presidential-election-20260727202224755"
-}
-}
-},
-"Who will Trump pardon before 2028?|Jensen Huang": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "1621d493db",
-"outcome": "Jensen Huang",
-"rules": "If Jensen Huang has been given a presidential pardon, commutation, or reprieve by Donald Trump in 2027 (ET), then the market resolves to Yes.\n\nA presidential pardon, commutation, or reprieve issued by Donald Trump during the applicable time period counts when he issues it (ET), even if a condition in the warrant is satisfied later. A grant counts only if a Source Agency documents the specified person's grant by Expiration. A promise to grant clemency is not a grant. State-level pardons do not count.\n\nThe market resolves to Yes if the specified person receives a presidential pardon, commutation, or reprieve during the specified Presidential term and before the deadline date.",
-"since": "2026-12-25",
-"title": "Who will Trump pardon in 2027?",
-"url": "https://kalshi.com/markets/kxtrumppardon"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "1a82c64dcc",
-"outcome": "Jensen Huang",
-"rules": "This market will resolve to \"Yes\" if the listed individual receives a presidential pardon, commutation, or reprieve from Donald Trump between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe primary resolution source for whether the individual is pardoned or not will be official information from the US government, however a consensus of credible reporting will also be used.",
-"since": "2026-12-25",
-"title": "Who will Trump pardon before 2028?",
-"url": "https://polymarket.com/event/who-will-trump-pardon-before-2028"
 }
 }
 },
@@ -3645,5 +3619,5 @@
 }
 }
 },
-"updated": "2026-12-25T08:56:11Z"
+"updated": "2026-12-25T09:14:47Z"
 }
