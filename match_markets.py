@@ -1131,6 +1131,13 @@ RULE_INTENT = re.compile(r"(?i)announced (?:that )?it is taking|announced it wil
 RULE_BINDING = re.compile(r"(?i)binding (?:acquisition )?agreement|completed (?:qualifying )?acquisition")
 RULE_MERGE_ABC = re.compile(r"(?i)merge[^.]{0,250}?alphabetical")
 RULE_MERGE_ORD = re.compile(r"(?i)merge[^.]{0,250}?in the order")
+# Dec 26 (James approved): "Who will Trump pardon": Kalshi counts only grants "in 2027 (ET)", Polymarket from market creation,
+# so a late-2026 grant settles them differently (only while that year hasn't started). 2028 president: Kalshi pays on the
+# next person inaugurated, Polymarket/Alpha on the AP/Fox/NBC race call.
+RULE_INYEAR = re.compile(r"(?i)\bin (20\d\d) \(ET\)")
+RULE_FROMOPEN = re.compile(r"(?i)between market creation and [A-Z][a-z]+ \d{1,2}, (20\d\d)")
+RULE_INAUG = re.compile(r"(?i)next person inaugurated")
+RULE_CALL = re.compile(r"(?i)call the race")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1161,6 +1168,12 @@ def rule_traps(a, e):
         out.append("one site pays on an announced plan, the other needs a binding deal")
     if (RULE_MERGE_ABC.search(ra) and RULE_MERGE_ORD.search(rb)) or (RULE_MERGE_ABC.search(rb) and RULE_MERGE_ORD.search(ra)):
         out.append("merger tie-break differs (alphabetical vs listed order)")
+    ya, yb, fa, fb = RULE_INYEAR.search(ra), RULE_INYEAR.search(rb), RULE_FROMOPEN.search(ra), RULE_FROMOPEN.search(rb)
+    y = (ya if ya and fb and ya.group(1) == fb.group(1) else None) or (yb if yb and fa and yb.group(1) == fa.group(1) else None)
+    if y and datetime.now(timezone.utc).year < int(y.group(1)):
+        out.append("one site counts only from Jan 1, the other from market creation")
+    if (RULE_INAUG.search(ra) and RULE_CALL.search(rb)) or (RULE_INAUG.search(rb) and RULE_CALL.search(ra)):
+        out.append("one site pays on inauguration, the other on the media call")
     return out
 
 
