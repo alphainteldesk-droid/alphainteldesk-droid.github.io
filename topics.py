@@ -41,7 +41,7 @@ LINKS = [
 
 # Dec 26, 2026: markets left out of the "Just listed" posts: games, esports and markets that repeat every day or hour.
 GAME = {"🎮", "🎾", "🏈", "🏀", "⚾", "🏒", "⚽", "⛳", "🏏", "🥊", "🏎️"}
-NOISE = re.compile(r"\bvs\b|\be(basketball|soccer|football|hockey|cricket)\b|tomorrow|^temperature in|\d(am|pm) e[ds]t|up or down|"
+NOISE = re.compile(r"before \d+ ?(am|pm)|tsa passenger|\bvs\b|\be(basketball|soccer|football|hockey|cricket)\b|tomorrow|^temperature in|\d(am|pm) e[ds]t|up or down|"
                    r"(price|high|low|temperature)\b.* on (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d", re.I)
 
 def noise(text, url=""):
