@@ -1125,6 +1125,12 @@ RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|wi
 # Dec 23 (James approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
 # announcement (Polymarket: "effective within 18 months"). Eisenkot, Huang, Waltz and Gofman all failed the full read on it.
 RULE_WITHIN = re.compile(r"(?i)\b(?:effective|takes? effect)\b[^.]{0,40}?\bwithin (\d+|[a-z]+) months?\b")
+# Dec 25 (James approved): "US takes a stake" - Kalshi pays on an announced plan ("announced it is taking"), Polymarket
+# needs a completed deal or binding agreement. Kathmandu mayor - merger tie-break alphabetical vs listed order.
+RULE_INTENT = re.compile(r"(?i)announced (?:that )?it is taking|announced it will take")
+RULE_BINDING = re.compile(r"(?i)binding (?:acquisition )?agreement|completed (?:qualifying )?acquisition")
+RULE_MERGE_ABC = re.compile(r"(?i)merge[^.]{0,250}?alphabetical")
+RULE_MERGE_ORD = re.compile(r"(?i)merge[^.]{0,250}?in the order")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1151,6 +1157,10 @@ def rule_traps(a, e):
             clash = len(rb if wa else ra) < RULES_CUT
         if clash:
             out.append("only one site needs the exit to take effect within %s months" % (wa or wb).group(1))
+    if (RULE_INTENT.search(ra) and RULE_BINDING.search(rb)) or (RULE_INTENT.search(rb) and RULE_BINDING.search(ra)):
+        out.append("one site pays on an announced plan, the other needs a binding deal")
+    if (RULE_MERGE_ABC.search(ra) and RULE_MERGE_ORD.search(rb)) or (RULE_MERGE_ABC.search(rb) and RULE_MERGE_ORD.search(ra)):
+        out.append("merger tie-break differs (alphabetical vs listed order)")
     return out
 
 
