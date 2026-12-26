@@ -3,7 +3,7 @@
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#5aa9ff', EMERGING: '#e7eaf0' };
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
+  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station', odds: 'Strike odds' };   // Dec 17: last 4 = confirming signals. Dec 19: + planes on station
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
   var box = document.getElementById('warroom'); if (!box) return;
@@ -105,6 +105,7 @@
       advisory: 'The US State Department raising its travel advisory for a country here in the last week, or pulling embassy staff out. Adds heat only when it happens; a long-standing Level 4 adds nothing.',
       netout: 'Internet outages in the area\u2019s countries in the last 24 hours (IODA, Georgia Tech), against normal. Shutdowns often come right before a crackdown or an offensive. Adds heat only when clearly up.',
       station: 'Tankers, spy planes, AWACS and big drones holding near this area for 40 minutes or more (open ADS-B data), against its normal. Planes that stay on station fly refuelling and surveillance orbits, often the set-up for strikes; one passing through doesn\u2019t count. Adds heat only when clearly up.',
+      odds: 'What traders on Polymarket and Kalshi pay for new military action here within 45 days (the likeliest market). 5\u00a2 or less adds nothing, 30\u00a2 or more fills the bar. This one is a plain level, not compared with the area\u2019s normal. Adds heat only when clearly up.',
       wiki: 'How many people read Wikipedia\u2019s main articles on this area yesterday, against the 4 weeks before. A crowd rushing to read up is a sign something is happening. Adds heat only when clearly up.',
       oil: 'How much the oil price rose today. ' + (ow >= 1 ? 'Counts in full here: this area matters for oil supply.' : ow ? 'Counts ' + Math.round(ow * 100) + '% here: this area has some effect on oil supply.' : '') + ' A fall counts as calm.' };
     var ex = function (k) { return EX[k] ? '<div class="wr-bx">' + E(EX[k]) + '</div>' : ''; };

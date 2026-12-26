@@ -1859,6 +1859,12 @@ def main():
     except Exception as err:
         print("Movers failed:", err)
     try:
+        import war_odds                                # Dec 25 (James): strike odds for the heat map
+        if sites.get("polymarket"):
+            war_odds.build(sites, n.timestamp())
+    except Exception as err:
+        print("War odds failed:", err)
+    try:
         calendar_links(alpha, sites)
     except Exception as err:
         print("Calendar links failed:", err)
