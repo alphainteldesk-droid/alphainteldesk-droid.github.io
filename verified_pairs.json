@@ -598,6 +598,60 @@
     "alpha"
    ],
    "note": "Same event rules as the Los Angeles Rams entry: both pay on the team that wins the 2027 NFL league championship (Super Bowl); team eliminated = No; postponed past Mar 31, 2027 = No on Alpha, 'Other' on Polymarket (No for this team on both). Source: official NFL. Source: rules_text.json (event rules on both sites)."
+  },
+  "Which companies will the US take a stake in by December 31, 2027?|Anduril": {
+   "date": "2026-12-25",
+   "result": "different",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Kalshi pays if the US government 'has taken or announced it is taking' a stake (any announcement counts, deal can close later; pre-existing stakes count; no consortium exclusion). Polymarket needs an official announcement of a COMPLETED acquisition or a BINDING agreement ('plans or other announcements ... will not count') and excludes consortia, states and pensions. A stated plan to take a stake settles Kalshi Yes but not Polymarket. Applies to every company in the event. Source: rules_text.json (both sites, exact)."
+  },
+  "Kathmandu Mayoral Election Winner|UML": {
+   "date": "2026-12-25",
+   "result": "different",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Merger tie-break differs: if listed parties merge, Kalshi gives the candidate to the first in the order RSP, Congress, UML, NCP; Polymarket to the listed party that 'comes first alphabetically' (Congress, NCP, RSP, UML). A UML-NCP or RSP-Congress merger settles the two sites on different parties. Kalshi alone maps the former CPN (Maoist Centre) to NCP; Polymarket alone resolves 'Other' if no result by Dec 31, 2027. Applies to every party. Sources: rules_text.json (both), Polymarket option list via decrypt.co/polymarkets.co.il mirrors."
+  },
+  "FY2027 NDAA becomes law by...?|January 31, 2027": {
+   "date": "2026-12-25",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Same as the February 28, 2027 entry, deadline Jan 31, 2027, 11:59 PM ET (Kalshi: same template, before Feb 1, 2027 ET). Both pay if legislation authorizing FY2027 defense programs (any vehicle) becomes law; Polymarket alone spells out that narrow extensions don't count. NDAA not law yet (Polymarket 13c). Source: rules_text.json (Polymarket exact; Kalshi's template, exact text read on its Mar 31 date)."
+  },
+  "Cuban regime falls in 2026?|Yes": {
+   "date": "2026-12-25",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "alpha"
+   ],
+   "note": "Word for word the same: both pay if the Communist Party of Cuba stops exercising de facto governing control over Cuba by Dec 31, 2026, 11:59 PM ET; same examples, exclusions (leadership change, partial territory loss) and source (consensus of credible reporting). Source: rules_text.json (both, not cut)."
+  },
+  "RFK Jr. Out by December 31?|Yes": {
+   "date": "2026-12-25",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "alpha"
+   ],
+   "note": "Word for word the same (same market slug -524): both pay if RFK Jr. ceases to be HHS Secretary for any period between market creation and Dec 31 (ET; Polymarket says 11:59 PM ET), or an announced resignation/removal before then, whenever effective. Still in office (Polymarket 1.8c). Source: rules_text.json (both, not cut)."
+  },
+  "H100 average rental price in January 2027?|Above $3.00": {
+   "date": "2026-12-25",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "alpha"
+   ],
+   "note": "Same event rules as the Above $2.60 entry: both pay if the mean of finalized daily Ornn OCPI-H100 values in January 2027 (rounded to the cent) is above $3.00; same correction window, fallback source and 50-50 clause. Source: rules_text.json (both sites, event text word for word)."
   }
  }
 }
