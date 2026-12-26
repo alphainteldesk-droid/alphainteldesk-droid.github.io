@@ -61,7 +61,9 @@ def pick(hotspots, hit, not_conflict, alpha, src="area_raw.json", out="area_pick
         for a in alpha:
             if a.get("hidden") or not hit(a.get("title"), h):
                 continue
-            op = [{"l": o.get("title") or "Yes", "p": round(o["yesProb"] / 10000, 1)} for o in a.get("options") or [] if isinstance(o.get("yesProb"), (int, float))]
+            op = [{"l": o.get("label") or o.get("title") or "Yes", "p": round(o["yesProb"] / 10000, 1), "v": float(o.get("volume") or 0)} for o in a.get("options") or []
+                  if isinstance(o.get("yesProb"), (int, float)) and o["yesProb"] != 500000]     # exactly 50c = Alpha's placeholder when nobody is quoting
+            op.sort(key=lambda o: -o["v"])
             tot = max(float(a.get("volume") or 0), sum(float(o.get("volume") or 0) for o in a.get("options") or []))
             al.append({"site": "alpha", "title": a["title"], "url": "https://www.alphaarcade.com/market/" + (a.get("slug") or ""), "id": a.get("id"),
                        "slug": a.get("slug"), "tot": round(tot, 2), "opts": op, "n": len(a.get("options") or []), "pol": bool(not_conflict.search(a["title"]))})
@@ -79,6 +81,12 @@ def near(pts, t, slack):
 def lead(r):
     """The outcome to show: the most traded one that is still open to doubt (3-97c), else the most traded."""
     return next((o for o in r["opts"] if 3 <= o["p"] <= 97), r["opts"][0] if r["opts"] else None)
+
+
+def label(o, title):
+    """The deadline or answer shown under the title; nothing when it only repeats the question."""
+    l = (o or {}).get("l") or ""
+    return "" if l == "Yes" or l.endswith("?") or l.lower().startswith("will ") or l.rstrip("? ").lower() == title.rstrip("? ").lower() else l
 
 
 def candles(gc, ticker, start):
@@ -114,7 +122,7 @@ def main():
     def work(r):
         nonlocal bad
         o = lead(r)
-        x = {"site": r["site"], "title": r["title"], "url": r["url"], "opt": "" if r["n"] == 1 or not o else o["l"], "price": o["p"] if o else None,
+        x = {"site": r["site"], "title": r["title"], "url": r["url"], "opt": label(o, r["title"]), "price": o["p"] if o else None,
              "ch": None, "usd": None, "usual": None}
         try:
             if r["site"] == "alpha":
