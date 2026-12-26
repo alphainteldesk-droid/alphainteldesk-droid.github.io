@@ -3,7 +3,7 @@ Kalshi lists it already holds; warroom.py matches the rows to its areas. The "ma
 this one sees how high the odds already are.
 
 Counts only: a market about NEW military action (strike, clash, invasion, attack, airspace closure...), with a deadline 1 to
-45 days away, real trading ($50K+ in the event) and a bid/ask no wider than 10 cents.
+45 days away, real trading ($100K+ in the event) and a bid/ask no wider than 10 cents.
 Left out: peace / ceasefire markets, "how many / which / who" questions, single-day markets ("... on December 26?": in an
 ongoing war they sit near 90 every day) and Alpha Arcade prices (still thin: on Dec 25 its Iran invasion market read 25c
 against 0.5c on Polymarket). Alpha's markets stay listed beside the area on the page.
@@ -17,7 +17,7 @@ WAR = re.compile(r"(?i)\b(strikes?|military (?:action|clash|operation|conflict|e
 NOT = re.compile(r"(?i)\b(cease-?fire|truce|peace|deal|agreement|talks|summit|ends?|lift\w*|withdraw\w*|re-?open\w*|vote|election|"
                  r"heart|shark|labou?r|union|walkout|bowling|bitcoin|cyber\w*|how (?:many|high|much|long)|which|who|whom|where|what|when|mention\w*|say)\b"
                  r"|\bon\s*(?:\.\.\.|…)|\bon (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w* \d")
-DAYS, MIN_VOL, MAX_SPREAD = 45, 50000, 10
+DAYS, MIN_VOL, MAX_SPREAD = 45, 100000, 10
 
 
 def ok_title(t):
@@ -44,7 +44,7 @@ def build(sites, now, out="war_odds.json"):
                     continue
                 if not one and not ok_label(lab, t):
                     continue
-                rows.append({"site": site, "title": t, "label": "" if one or lab in ("Yes", t) else lab, "price": p,
+                rows.append({"site": site, "title": t, "label": "" if lab in ("Yes", t) or lab.rstrip("?") == t.rstrip("?") else lab, "price": p,
                              "end": round(end), "vol": round(e.get("volume") or 0), "url": e.get("url")})
     rows.sort(key=lambda r: -r["price"])
     json.dump({"at": now, "rows": rows}, open(out, "w"), indent=1, ensure_ascii=False)

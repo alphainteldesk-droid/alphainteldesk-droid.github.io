@@ -1107,6 +1107,11 @@ for h in HOTSPOTS:
     else:
         shown = raw
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
+    # Dec 25 (James): traders pricing a 15%+ chance of new military action within 45 days is not calm, however quiet the day.
+    od_ = (xs.get(i) or {}).get("odds")
+    if od_ and od_["v"] >= 15 and shown == 0:
+        shown = 1
+        why.append({"k": "gate", "t": "Kept at ACTIVE: strike odds are 15¢ or higher"})
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
     names = {"odds": "strike odds", "station": "planes on station", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}

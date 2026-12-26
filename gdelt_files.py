@@ -236,8 +236,7 @@ def run(state, hotspots, now, get):
     want = [(datetime.fromtimestamp(now, timezone.utc) - timedelta(days=d)).strftime("%Y%m%d") for d in range(1, BACKFILL_DAYS + 1)]
     have = set(st.get("daydone") or [])
     todo = [d for d in want if d not in have]
-    if todo and time.time() - t0 < 120:
-        d = todo[0]
+    for d in todo[:2] if time.time() - t0 < 120 else []:   # Dec 25: yesterday's file appears hours late; don't let it block the older days
         blob = get(BASE + "events/" + d + ".export.CSV.zip", raw=True, timeout=120, tries=1, wait=1)
         if blob:
             try:
