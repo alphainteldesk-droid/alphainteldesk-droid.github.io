@@ -102,3 +102,8 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
   .t4 .tx { display:flex; flex-direction:column; } .t4 .n { font-size:20px; } .t4 .o { order:1; margin:0; font-size:15px; } .t4 .d { order:2; min-height:0; } .t4 .g { order:3; display:flex; justify-content:space-between; align-items:center; min-height:44px; margin-top:10px; padding:0 14px; border:1px solid var(--bd); border-radius:9px; font-weight:600; } .t4 .n { order:0; }
   .tg-p > div { border:0; padding:4px 8px 4px 0; } .tg-b { width:100%; } .tg-b > * { flex:1 1 auto; }
 }
+
+/* Dec 26: one-line "what's a gap" in the hero + the Telegram alerts strip */
+.hero p.gx { font-size:17px; } .hero p.gx strong { color:var(--ac); }
+.tgm { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; padding:16px 20px; margin-top:0; } .tgm p { margin:0; flex:1 1 300px; font-size:18px; }
+@media (max-width:640px) { .tgm .bs { flex:1 1 100%; } }

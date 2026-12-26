@@ -39,6 +39,15 @@ LINKS = [
     ("🥊", r"ufc|boxing"), ("🏎️", r"f1|nascar"), ("🎮", r"dota|cs2|lol|valorant|esport"),
 ]
 
+# Dec 26, 2026: markets left out of the "Just listed" posts: games, esports and markets that repeat every day or hour.
+GAME = {"🎮", "🎾", "🏈", "🏀", "⚾", "🏒", "⚽", "⛳", "🏏", "🥊", "🏎️"}
+NOISE = re.compile(r"\bvs\b|\be(basketball|soccer|football|hockey|cricket)\b|tomorrow|^temperature in|\d(am|pm) e[ds]t|up or down|"
+                   r"(price|high|low|temperature)\b.* on (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d", re.I)
+
+def noise(text, url=""):
+    return topic(text, url) in GAME or bool(NOISE.search(text)) or bool(re.search(r"/kx[a-z0-9]*(game|match|goal|pts|total|spread|mention)$", url or "", re.I))
+
+
 def topic(text, url=""):
     t = text.lower()
     for emoji, words in TOPICS:

@@ -58,6 +58,15 @@ for m in ks:
 # ================= NEW MARKETS (listed in the last 48 hours) =================
 since = n - timedelta(hours=48)
 
+def quiet(rows, name):
+    """Dec 26: leave out games, esports and daily repeats, so "Just listed" is about news. Keeps the full list if nothing is left."""
+    try:
+        from topics import noise
+        return [r for r in rows if not noise(*name(r))] or rows
+    except Exception as err:
+        print("Noise filter skipped:", err)
+        return rows
+
 def new_poly():
     import polyapi                                     # Nov 12: keyset list, old list as backup
     try:
@@ -68,6 +77,7 @@ def new_poly():
     v24 = lambda e: float(e.get("volume24hr") or 0)
     evs = [e for e in evs if v24(e) >= 1000 and "Up or Down" not in e.get("title", "")
            and e.get("markets")]
+    evs = quiet(evs, lambda e: (e.get("title", ""), "https://polymarket.com/event/" + e.get("slug", "")))
     evs = sorted(evs, key=v24, reverse=True)[:3]
     res = []
     for e in evs:
@@ -88,6 +98,7 @@ def new_kalshi():
         if not cur:
             break
     ms = [m for m in ms if kv(m) >= 100]
+    ms = quiet(ms, lambda m: (m.get("title", ""), "/" + m["event_ticker"].split("-")[0]))
     ms = sorted(top_per_event(ms, lambda m: m["event_ticker"], kv), key=kv, reverse=True)[:3]
     res = []
     for m in ms:

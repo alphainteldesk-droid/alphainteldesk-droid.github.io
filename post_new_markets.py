@@ -5,7 +5,7 @@ import json, os, urllib.request
 from datetime import datetime, timedelta, timezone
 from html import escape
 from zoneinfo import ZoneInfo
-from topics import topic
+from topics import topic, noise
 
 CHANNEL = "@alphainteldesk"
 SITE = "https://alphainteldesk.com"
@@ -28,6 +28,8 @@ d = json.load(open("markets.json"))
 fresh = []
 for site, label in (("polymarket", "Polymarket"), ("kalshi", "Kalshi")):
     for m in (d.get("new_markets") or {}).get(site, []):
+        if noise(m["event"] + " " + (m.get("market") or ""), m.get("url", "")):   # Dec 26: no games, esports or daily repeats
+            continue
         if posted is None or key(site, m) not in posted:
             fresh.append((site, label, m))
 
