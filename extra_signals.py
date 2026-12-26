@@ -29,7 +29,8 @@ REGION = {
     "taiwan": {"adv": ["Taiwan", "China", "Philippines"], "net": ["TW", "PH"], "wiki": ["Taiwan", "Taiwan_Strait", "South_China_Sea"]},
     "korea": {"adv": ["North Korea", "South Korea"], "net": ["KP", "KR"], "wiki": ["North_Korea", "Kim_Jong_Un"]},
     "southasia": {"adv": ["India", "Pakistan"], "net": ["PK", "IN"], "wiki": ["Kashmir", "India–Pakistan_relations"]},
-    "caribbean": {"adv": ["Venezuela", "Cuba", "Colombia", "Trinidad and Tobago"], "net": ["VE", "CU"], "wiki": ["Venezuela", "Nicolás_Maduro"]},
+    "caribbean": {"adv": ["Venezuela", "Colombia", "Trinidad and Tobago"], "net": ["VE"], "wiki": ["Venezuela", "Nicolás_Maduro"]},
+    "cuba": {"adv": ["Cuba"], "net": ["CU"], "wiki": ["Cuba", "Guantanamo_Bay_Naval_Base", "Cuba–United_States_relations"]},
 }
 
 

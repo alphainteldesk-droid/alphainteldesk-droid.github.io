@@ -37,10 +37,11 @@ LOCAL = {
     "taiwan": ("tw", "ph", "cn", "hk", "vn", "taipeitimes.com", "focustaiwan.tw", "scmp.com", "inquirer.net", "rappler.com"),
     "korea": ("kr", "kp", "jp", "koreaherald.com", "koreatimes.co.kr", "yna.co.kr", "nknews.org", "dailynk.com", "japantimes.co.jp"),
     "southasia": ("in", "pk", "dawn.com", "thehindu.com", "hindustantimes.com", "indianexpress.com", "tribune.com.pk", "geo.tv", "thenews.com.pk", "haribhoomi.com", "jagran.com", "bhaskar.com", "amarujala.com", "aajtak.in", "jang.com.pk", "express.com.pk"),
-    "caribbean": ("ve", "co", "cu", "pa", "elnacional.com", "efectococuyo.com", "eltiempo.com", "14ymedio.com", "cibercuba.com"),
+    "caribbean": ("ve", "co", "pa", "elnacional.com", "efectococuyo.com", "eltiempo.com"),
+    "cuba": ("cu", "14ymedio.com", "cibercuba.com", "diariodecuba.com", "cubanet.org", "miamiherald.com", "elnuevoherald.com"),
 }
 STATE = ("irna.ir", "presstv.ir", "tasnimnews.com", "farsnews.ir", "mehrnews.com", "tass.ru", "tass.com", "ria.ru", "rt.com", "sputniknews",
-         "xinhuanet.com", "news.cn", "globaltimes.cn", "chinadaily.com.cn", "cgtn.com", "kcna.kp", "rodong.rep.kp", "telesurtv.net", "granma.cu",
+         "xinhuanet.com", "news.cn", "globaltimes.cn", "chinadaily.com.cn", "cgtn.com", "kcna.kp", "rodong.rep.kp", "telesurtv.net", "granma.cu", "prensa-latina.cu", "cubadebate.cu",
          "almanar.com.lb", "sana.sy", "sabanew.net")
 
 
@@ -178,6 +179,18 @@ def run(state, hotspots, now, get):
     st.setdefault("slots", {})                 # hid -> [[ts, n], ...] 15-minute counts, last 26 h
     st.setdefault("days", {})                  # hid -> {"YYYYMMDD": n} daily counts (GDELT 1.0 daily files)
     st.setdefault("local", {})                 # hid -> local reports
+    # Dec 25 (James): when an area is new or its boxes change, its old counts no longer fit. Drop them and count the past
+    # days again (one a run), so its "normal" comes from the same boxes. First run: only the two areas changed that day.
+    sig = {h["id"]: repr(h["boxes"]) for h in hotspots}
+    old = st.get("boxes") or {k: v for k, v in sig.items() if k not in ("cuba", "caribbean")}
+    changed = [k for k in sig if old.get(k) != sig[k]]
+    for k in changed:
+        for part in ("slots", "days", "local"):
+            st[part].pop(k, None)
+    if changed:
+        st["daydone"] = []
+        print("  GDELT files: boxes changed, recounting", changed)
+    st["boxes"] = sig
     t0 = time.time()
     # 1. the newest 15-minute files, English and translated
     for stream, name, key in (("en", "lastupdate.txt", "last_en"), ("tr", "lastupdate-translation.txt", "last_tr")):

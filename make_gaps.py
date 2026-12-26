@@ -359,7 +359,7 @@ def history_dates():
     except Exception:
         return []
     NAMES = {"gulf": "Iran & the Gulf", "levant": "Israel, Gaza & Lebanon", "redsea": "Red Sea & Yemen", "ukraine": "Ukraine & Russia",
-             "taiwan": "Taiwan Strait", "korea": "Korean Peninsula", "southasia": "India & Pakistan", "caribbean": "Venezuela & the Caribbean"}
+             "taiwan": "Taiwan Strait", "korea": "Korean Peninsula", "southasia": "India & Pakistan", "caribbean": "Venezuela & the Caribbean", "cuba": "Cuba & the Florida Straits"}
     rows = [(x["md"], "Anniversary: " + x["what"], hid, "Anniversary in the Intel Hub's %s region. Dates like this can bring "
              "protests, speeches, drills or attacks; the Intel Hub adds a little heat to the region around it." % NAMES.get(hid, hid), 1)
             for hid, xs in (cfg.get("dates") or {}).items() for x in xs]

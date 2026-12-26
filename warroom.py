@@ -80,9 +80,15 @@ HOTSPOTS = [
      "gdelt": '(Kashmir OR "India Pakistan" OR "Pakistan India" OR "Line of Control")',
      "terms": "kashmir, pakistan, pakistani, india pakistan, line of control", "choke": []},
     {"id": "caribbean", "name": "Venezuela & the Caribbean", "lat": 12, "lon": -68,
-     "boxes": [(5, 27, -85, -58)], "geos": ["VE", "CO"],
-     "gdelt": '(Venezuela OR Maduro OR Caracas OR Cuba)',
-     "terms": "venezuela, venezuelan, maduro, caracas, cuba, cuban", "choke": ["Panama Canal"]},
+     "boxes": [(5, 19, -85, -58), (19, 27, -73.9, -58)], "geos": ["VE", "CO"],
+     "gdelt": '(Venezuela OR Maduro OR Caracas)',
+     "terms": "venezuela, venezuelan, maduro, caracas", "choke": ["Panama Canal"]},
+    # Dec 25 (James): Cuba is its own area. Inside the Venezuela dot its signals were averaged with Venezuela's and
+    # Colombia's. The box holds the island, Guantanamo and the Florida Straits; it stops at 25N, south of Miami.
+    {"id": "cuba", "name": "Cuba & the Florida Straits", "lat": 21.8, "lon": -79,
+     "boxes": [(19, 25, -85.5, -73.9)], "geos": [],
+     "gdelt": '(Cuba OR Havana OR Guantanamo)',
+     "terms": "cuba, cuban, cubans, havana, guantanamo, guantánamo, diaz-canel, díaz-canel", "choke": []},
 ]
 GDELT_CONFLICT = ("(military OR strike OR missile OR attack OR troops OR drone OR warship OR invasion OR airstrike "
                   "OR cyberattack OR \"cyber attack\" OR hackers OR ransomware)"   # Nov 25 (James): cyber incidents count too
@@ -971,6 +977,8 @@ for h in HOTSPOTS:
             # Dec 8 (James, 14-day review): floor 2 like searches/headlines. With floor 1, a region that usually has 0
             # planes read "clearly up" at 2 planes: 20-38% of the time; floor 2 = 4-13% (Ukraine 22%).
             u = unusual(c[k], normal_tod(i + ":flights"), floor=2.0)
+            if u is None:                                          # Dec 25: a new area has no flight history yet (crashed here)
+                calib.append(k); u = level * 0.5
         else:
             u = unusual(c[k], normal(i + ":" + k), floor=float(CFG.get("count_floor", 2)))
             # Dec 5 (James, heat-map review): searches and headlines are small counts that are usually 0, so with floor 1 a

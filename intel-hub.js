@@ -135,7 +135,7 @@
   /* Dec 24 (James): on small computer screens the front page map zooms in on the watched areas, so the names stay readable */
   function crop() {
     var m = !PAGE && box.querySelector('.wr-map'); if (!m) return;
-    var sm = innerWidth > 760 && innerWidth <= 1330; m.setAttribute('viewBox', sm ? '285 55 645 205' : '270 0 660 383'); m.classList.toggle('sm', sm);
+    var sm = innerWidth > 760 && innerWidth <= 1330; m.setAttribute('viewBox', sm ? '250 55 680 205' : '250 0 680 383'); m.classList.toggle('sm', sm);
   }
   crop(); addEventListener('resize', crop);
   function draw(w) {
@@ -143,7 +143,7 @@
     var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });   // hottest drawn last (on top)
     var TOP3 = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (h) { return h.id; });   // the 3 cards always get a number on the map
     /* Dec 22 (James): area names on the homepage map. [short name, side of the dot (r/l/t/b), nudge down], so the Middle East labels don't touch */
-    var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',0], gulf:['Iran & Gulf','r',14], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-3], redsea:['Red Sea & Yemen','r',3] };
+    var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',0], cuba:['Cuba','r',0], gulf:['Iran & Gulf','r',14], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-3], redsea:['Red Sea & Yemen','r',3] };
     var lab = function (h, x, y, em) {
       var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], g = 9 + h.score * .12, s = n[1];
       return '<text class="wr-lab" x="' + (s === 'r' ? x + g : s === 'l' ? x - g : x).toFixed(0) + '" y="' + (s === 't' ? y - g - 3 : s === 'b' ? y + g + 12 : y + 5 + n[2]).toFixed(0) + '" text-anchor="' + (s === 'r' ? 'start' : s === 'l' ? 'end' : 'middle') + '">' +
@@ -203,9 +203,9 @@
     if (wh) wh.innerHTML = hist.length ? hist.join('') + '<div class="wr-li"><small>Anniversaries and past shocks near today. They add a little heat only to a region that is already active. Full list on the calendar under HISTORY.</small></div>'
       : '<div class="wr-li"><small>No anniversaries or past shocks this week.</small></div>';
     document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-    var cal = (w.hotspots || []).some(function (h) { return (h.calibrating || []).length; }),
-        bd = Math.min.apply(null, (w.hotspots || []).map(function (h) { return h.baseline_days == null ? 99 : h.baseline_days; }).concat([99]));   // Nov 27 (James)
-    document.getElementById('wr-ft').innerHTML = (cal || bd < 14 ? '<b style="color:#7ea4ff">Calibrating:</b> each region is scored against its own normal' + (bd < 14 ? ' (day ' + bd + ' of 14)' : '') + '. ' : '') +
+    var nw = (w.hotspots || []).filter(function (h) { return h.baseline_days != null && h.baseline_days < 14; }),   // Dec 25: name the new area, the others are past day 14
+        bd = Math.min.apply(null, nw.map(function (h) { return h.baseline_days; }).concat([99]));
+    document.getElementById('wr-ft').innerHTML = (nw.length ? '<b style="color:#7ea4ff">New area:</b> ' + nw.map(function (h) { return E(h.name.split(' & ')[0]); }).join(', ') + ', still learning its normal (day ' + bd + ' of 14). ' : '') +
       '<span class="wr-ft-x">ELEVATED needs 2 signals well above normal, HOT needs 3. </span>' +
       'Click a dot for its evidence<span class="wr-ft-x"> and markets. White dots = new places where 2+ signals agree</span>.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
   }
