@@ -1,0 +1,18 @@
+name: Hub money test
+on:
+  push:
+    branches: [hub-money-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 match_markets.py 2>&1 | grep -i "money\|odds\|error\|Traceback" || true
+      - run: |
+          pip install --quiet --break-system-packages websockets || true
+          timeout 300 python3 warroom.py 2>&1 | grep -i "money\|Traceback\|WR extra" || true
+      - run: FORCE=1 timeout 150 python3 area_money.py
+      - run: echo "JSONSTART"; python3 -c "import json;print(json.dumps(json.load(open('area_money.json')),ensure_ascii=False))"; echo JSONEND; ls -la area_*.json; python3 -c "import json;d=json.load(open('area_pick.json'));print('PICK',json.dumps({k:[(r['site'],r['title'][:70],r['v24'],r['v1w'],r['born'],r['pol']) for r in v['big']] for k,v in d['areas'].items()},ensure_ascii=False))"
