@@ -102,6 +102,7 @@ jobs:
           [ -f gap_track.json ] && git add gap_track.json
           [ -f movers.json ] && git add movers.json
           [ -f warroom.json ] && git add warroom.json warroom_hist.json
+          [ -f war_odds.json ] && git add war_odds.json   # Dec 25: strike odds for the heat map (war_odds.py)
           [ -f gas.json ] && git add gas.json
           [ -f gpu.json ] && git add gpu.json          # Nov 28: Intel Hub GPU PRICES (gpu.py, run by match_markets.py)
           [ -f movies.json ] && git add movies.json    # Dec 23: Intel Hub MOVIES (movies.py, run by match_markets.py)

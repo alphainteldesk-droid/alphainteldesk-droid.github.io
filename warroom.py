@@ -946,6 +946,17 @@ for h in HOTSPOTS:                                          # Dec 19: planes on 
     kinds_ = ", ".join("%d %s%s" % (v, k, "s" if v > 1 else "") for k, v in sorted(station[i].items(), key=lambda kv: -kv[1]))
     xs.setdefault(i, {})["station"] = {"v": n_, "u": u, "url": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"]),
         "t": ("Planes holding on station nearby for 40+ min: " + kinds_) if n_ else "No tankers or spy planes holding on station nearby"}
+# Dec 25 (James): strike odds. The likeliest new-military-action market about the area (war_odds.py: Polymarket + Kalshi,
+# deadline within 45 days). 5c or less adds nothing, 30c+ = full. An absolute level on purpose, not "vs this area's normal":
+# an area can be dangerous for weeks without a big move today. Adds heat, never pulls a score down.
+_wo = load("war_odds.json", {}) or {}
+for h in HOTSPOTS if NOW - (_wo.get("at") or 0) <= 6 * 3600 else []:
+    rows_ = [r for r in _wo.get("rows") or [] if hit(r.get("title"), h) and r["end"] - NOW >= 86400]
+    if rows_:
+        r = max(rows_, key=lambda r: r["price"])
+        xs.setdefault(h["id"], {})["odds"] = {"v": r["price"], "u": clamp((r["price"] - 5) / 25), "url": r["url"],
+            "t": "Highest odds of new military action: “%s” at %.0f¢ (%s)" % (r["title"] + (" · " + r["label"] if r["label"] else ""),
+                 r["price"], {"polymarket": "Polymarket", "kalshi": "Kalshi"}[r["site"]])}
 print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in xs.items() if r})
 
 hot = []
@@ -1008,7 +1019,7 @@ for h in HOTSPOTS:
         parts[k], us[k] = round(100 * v["u"]), v["u"]
         if v["u"] >= 0.3:
             wt[k] = WEIGHTS.get(k, 1)
-    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station")):
+    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station", "odds")):
         score = max(score, round(sum(parts[k] * wt[k] for k in wt) / sum(wt.values())))
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
@@ -1073,6 +1084,8 @@ for h in HOTSPOTS:
                      # Dec 19 (James, recalibration): Dec 13-19, 10-18% of all readings had flights "clearly up" with no news behind
                      # them (most of the flight agreements). An unbacked spike still adds heat (at half) but can't be one of the 2/3.
                      and not (k == "flights" and "half" in str(flights[i].get("check")))], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
+    if "odds" in strong and "markets" in strong:               # Dec 25: both read prediction markets = one signal, not two
+        strong.remove(min(("odds", "markets"), key=lambda k: us[k]))
     raw_score, gate = score, None
     if len(strong) < 3 and score >= 75:
         score, gate = 74, "HOT needs 3 signals clearly above normal"
@@ -1096,7 +1109,7 @@ for h in HOTSPOTS:
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
-    names = {"station": "planes on station", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
+    names = {"odds": "strike odds", "station": "planes on station", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
     if gate and shown == raw:
         why.append({"k": "gate", "t": "Held below %s: %s (now: %s)" % ("HOT" if "HOT" in gate else "ELEVATED", gate,
                     ", ".join(names[k] for k in strong) or "none")})
