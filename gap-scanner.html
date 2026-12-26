@@ -218,10 +218,12 @@
 <style>   /* Dec 26, 2026 (James's redesign): the board as one table on desktop, one card per gap on phones */
 .dk #board { margin-top:0; }
 .gh, .g-r { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,12fr) minmax(0,10fr) minmax(0,13fr) minmax(0,13fr) minmax(0,10fr) minmax(0,10fr); gap:0 14px; align-items:center; }
-.gh { padding:12px 16px; color:var(--mu); font-size:15px; border-bottom:1px solid var(--ln); } .gh > * { text-align:right; } .gh > :first-child { text-align:left; }
-.g-tb { background:var(--pn); border:1px solid var(--ln); border-radius:12px; overflow:hidden; }
+.gh { padding:12px 16px; color:var(--mu); font-size:15px; border-bottom:1px solid var(--ln);
+  position:sticky; top:var(--gh-top, 126px); z-index:4; background:var(--pn); border-radius:10px 10px 0 0; } .gh.st { border-radius:0; border-bottom:2px solid var(--eg); color:var(--tx2); }   /* Dec 26 (James): the headings stay in view while the board scrolls */
+.gh > * { text-align:right; } .gh > :first-child { text-align:left; }
+.g-tb { background:var(--pn); border:2px solid var(--eg); border-radius:12px; }
 .dk .g-tb .gp { margin:0 !important; padding:13px 16px 0 !important; border:0 !important; border-bottom:1px solid var(--ln) !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; opacity:1; }
-.dk .g-tb .gp:last-child { border-bottom:0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; } .dk .g-tb .gp.shared { box-shadow:inset 0 0 0 2px var(--ac) !important; }
+.dk .g-tb .gp:last-child { border-bottom:0 !important; border-radius:0 0 10px 10px !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; } .dk .g-tb .gp.shared { box-shadow:inset 0 0 0 2px var(--ac) !important; }
 .g-r > div { text-align:right; min-width:0; } .g-r > .g-m { text-align:left; } .g-m strong { display:block; font-size:16px; line-height:1.35; } .g-m .bt { color:var(--nm); font-size:15px; } .g-m small { font-size:15px; color:var(--mu); }
 .g-p a, .g-p b { font-size:19px; font-weight:600; color:var(--tx); text-decoration:none; } .g-p a:hover { text-decoration:underline; } .g-p.lo a, .g-p.lo b { color:var(--ac); } .g-p.no b { color:var(--mu); } .g-p span { display:none; }
 .g-g strong { font-size:21px; color:var(--nm); display:block; line-height:1.3; } .g-g small { font-size:14px; color:var(--mu); } .g-g.in strong { color:var(--mu); font-size:17px; }
@@ -234,7 +236,7 @@
 .dk .g-d .gp-px { display:none; } .dk .g-d .gp-fine, .dk .g-d .gp-fill, .dk .g-d .gp-math { margin:0 0 10px; line-height:1.7; }
 @media (max-width:899px) {
   .gh { display:none; } .g-tb { border:0; background:none; border-radius:0; display:flex; flex-direction:column; gap:12px; overflow:visible; }
-  .dk .g-tb .gp, .dk .g-tb .gp:last-child { border:1px solid var(--ln) !important; border-radius:12px !important; background:var(--pn) !important; padding:16px 16px 0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; }
+  .dk .g-tb .gp, .dk .g-tb .gp:last-child { border:2px solid var(--eg) !important; border-radius:12px !important; background:var(--pn) !important; padding:16px 16px 0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; }
   .g-r { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 8px; } .g-r > div { text-align:left; } .g-r > .g-m { grid-column:1/-1; } .g-m strong { font-size:18px; line-height:1.3; }
   .g-p span { display:block; font-size:14px; color:var(--mu); } .g-p a, .g-p b { font-size:20px; } .g-g strong { font-size:24px; } .g-v { display:none; } .g-u { text-align:right !important; align-self:center; } .g-g { grid-column:1/3; } .g-g small { font-size:15px; }
 }
@@ -608,12 +610,14 @@
     if (gm) {
       var el = document.getElementById('g-' + gm[1]), tkel = gm[2] && document.getElementById('tk-' + gm[1]);
       if (tkel) tkel.open = true;
-      if (el) { el.classList.add('shared'); setTimeout(function () {
-        if (!tkel) { el.scrollIntoView({ block: 'center' }); return; }
+      if (el) { el.classList.add('shared'); var moved = 0; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, function () { moved = 1; }, { passive: true, once: true }); });
+        var land = function () { if (moved) return;   // runs again as the page settles, unless the reader has started scrolling
+        if (!tkel) { el.scrollIntoView({ block: 'center', behavior: 'instant' }); return; }
         // the market's title stays in view when the ticket still fits on screen below it (desktop); on phones, start at the ticket
         var gap = tkel.getBoundingClientRect().top - el.getBoundingClientRect().top;
-        (gap < window.innerHeight * 0.55 ? el : tkel).scrollIntoView({ block: 'start' }); window.scrollBy(0, -80);
-      }, 150); }
+        var to = (gap < window.innerHeight * 0.55 ? el : tkel).getBoundingClientRect().top + scrollY - (window.ghStuck ? window.ghStuck() : 80);
+        scrollTo({ top: to, behavior: 'instant' });
+      }; [150, 700, 1500].forEach(function (t) { setTimeout(land, t); }); }
       else if (SEL.length < 3 && (D.gaps || []).some(function (x) { return gkey(x) === gm[1]; })) b.insertAdjacentHTML('afterbegin', '<p class="g-shared">The gap in your link is between sites you haven\u2019t picked. Tick all three sites above to see it.</p>');
       else b.insertAdjacentHTML('afterbegin', '<p class="g-shared">The gap in your link has closed or changed since it was shared: prices move through the day. Here are today\'s gaps.</p>');
     }
@@ -629,6 +633,18 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000) location.reload();
   });
+})();
+</script>
+<script>   /* Dec 26 (James): the column headings float just under the filter bar, which can wrap to two lines */
+(function () {
+  var f = document.getElementById('gs-pick'), h = document.querySelector('body > header'); if (!f || !h) return;
+  function top() { return h.offsetHeight + (getComputedStyle(f).position === 'sticky' ? f.offsetHeight : 0); }
+  function set() { f.style.top = h.offsetHeight + 'px'; document.documentElement.style.setProperty('--gh-top', (top() - 1) + 'px'); mark(); }
+  function mark() { var g = document.querySelector('.gh'); if (g && g.offsetHeight) g.classList.toggle('st', g.getBoundingClientRect().top <= top() && g.parentNode.getBoundingClientRect().top < top() - 4); }
+  window.ghStuck = function () { var g = document.querySelector('.gh'); return top() + (g ? g.offsetHeight : 0) + 12; };
+  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', set);
+  if (window.ResizeObserver) new ResizeObserver(set).observe(f);
+  set();
 })();
 </script>
 </body>
