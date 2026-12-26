@@ -74,7 +74,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 
 /* ---- homepage ---- */
 .hero { position:relative; overflow:hidden; } .hmap { position:absolute; right:0; top:8px; width:57%; height:calc(100% - 16px); pointer-events:none; }
-.hmap circle { fill:var(--ac); } .hmap circle.h { fill-opacity:.28; } .hmap text { font:600 8.4px "Space Grotesk",sans-serif; fill:#fff; stroke:#050b16; stroke-width:2.6px; paint-order:stroke; stroke-linejoin:round; }
+.hmap circle { fill:#ffb45c; } .hmap circle.h { fill-opacity:.32; }   /* Dec 26 (James): city dots = the site orange, a little lighter */ .hmap text { font:600 8.4px "Space Grotesk",sans-serif; fill:#fff; stroke:#050b16; stroke-width:2.6px; paint-order:stroke; stroke-linejoin:round; }
 @media (min-width:1600px) { .hmap text { font-size:7px; } }
 .hero > div { position:relative; max-width:1280px; margin:0 auto; padding:clamp(24px,2.6vw,38px) 20px 24px; }
 .hero h1 { margin:0; font-size:clamp(38px,4.4vw,62px); line-height:1.08; letter-spacing:-.02em; font-weight:700; } .hero h1 span { display:block; }
