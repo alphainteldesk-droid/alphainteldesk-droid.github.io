@@ -14,10 +14,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1200, 630
 MIN_HOURS = 3
 ET = ZoneInfo("America/New_York")
-NAVY, PANEL, LINE = (11, 20, 32), (17, 29, 44), (31, 48, 68)
-CYAN, AMBER, TEXT, MUTED = (63, 219, 230), (255, 179, 71), (232, 238, 245), (143, 163, 184)
-GREEN, RED = (62, 232, 138), (255, 122, 122)
-SITE = {"polymarket": "POLY", "kalshi": "KALSHI", "alpha": "ALPHA"}
+NAVY, PANEL, LINE = (5, 11, 22), (10, 21, 37), (44, 70, 95)   # Dec 26, 2026: the redesign's navy, cyan and orange
+CYAN, AMBER, TEXT, MUTED = (44, 199, 242), (255, 138, 51), (238, 243, 249), (166, 180, 198)
+ORANGE, ON_ORANGE = (255, 122, 26), (22, 10, 0)
+GREEN, RED = (61, 220, 151), (255, 143, 143)
+SITE = {"polymarket": "Polymarket", "kalshi": "Kalshi", "alpha": "Alpha Arcade"}
 n = datetime.now(timezone.utc)
 
 
@@ -27,6 +28,8 @@ def font(name, size):
 
 MONO, MONO_B = "JetBrainsMono-Bold.ttf", "JetBrainsMono-ExtraBold.ttf"
 SANS, SANS_B = "SpaceGrotesk-Medium.ttf", "SpaceGrotesk-Bold.ttf"
+GREEK = MONO_B                                      # only for the α in the logo
+MONO, MONO_B = SANS, SANS_B                         # Dec 26: one font, like the site
 
 
 def load(name):
@@ -34,6 +37,14 @@ def load(name):
         return json.load(open(name))
     except Exception:
         return {}
+
+
+def full_title(g):
+    """"JD Vance announces a run by...?" + "June 30, 2027" -> one readable line; None when the outcome still needs its own line."""
+    if "__" in (g.get("title") or ""):
+        return re.sub(r"_{2,}", g["outcome"], g["title"])
+    m = re.match(r"(.*\b(?:by|before|on|in))\s*\.\.\.\s*\??$", g.get("title") or "")
+    return m.group(1) + " " + g["outcome"] if m and re.search(r"\d{4}", g.get("outcome") or "") else None
 
 
 def fit(d, text, fnt, width):
@@ -62,40 +73,27 @@ def wrap(d, text, fnt, width, lines):
 
 def background():
     img = Image.new("RGB", (W, H), NAVY)
-    try:                                           # the desk photo, darkened, on the right
-        b = Image.open("banner.jpg").convert("RGB")
-        b = b.resize((int(b.width * H / b.height), H))
-        b = b.crop((b.width - 760, 0, b.width, H)).filter(ImageFilter.GaussianBlur(1.2))
-        b = Image.blend(Image.new("RGB", b.size, NAVY), b, 0.38)
-        img.paste(b, (W - 760, 0))
+    try:                                           # Dec 26: the homepage's dotted world map (card-map.png), in place of the office photo
+        m = Image.open("card-map.png").convert("RGBA")
+        img.paste(m, (W - m.width, 0), m)
     except Exception:
         pass
-    shade = Image.new("L", (W, 1))                 # fade the photo into the navy on the left
-    for x in range(W):
-        shade.putpixel((x, 0), 255 if x < 440 else max(0, int(255 - (x - 440) * 255 / 520)))
-    img.paste(Image.new("RGB", (W, H), NAVY), (0, 0), shade.resize((W, H)))
-    d = ImageDraw.Draw(img, "RGBA")
-    for x in range(0, W, 30):                       # faint desk grid
-        d.line([(x, 0), (x, H)], fill=(63, 219, 230, 10))
-    for y in range(0, H, 30):
-        d.line([(0, y), (W, y)], fill=(63, 219, 230, 10))
-    for (x, y, dx, dy) in ((14, 14, 1, 1), (W - 15, 14, -1, 1), (14, H - 15, 1, -1), (W - 15, H - 15, -1, -1)):
-        d.line([(x, y), (x + 26 * dx, y)], fill=AMBER, width=3)   # amber corner brackets
-        d.line([(x, y), (x, y + 26 * dy)], fill=AMBER, width=3)
-    return img, d
+    return img, ImageDraw.Draw(img, "RGBA")
 
 
-def header(d, sub):
+def header(d, sub, stamp=True):
     cx, cy, r = 62, 62, 22                          # α in a crosshair
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=CYAN, width=3)
     for a, b in (((cx - r - 7, cy), (cx - r + 7, cy)), ((cx + r - 7, cy), (cx + r + 7, cy)),
                  ((cx, cy - r - 7), (cx, cy - r + 7)), ((cx, cy + r - 7), (cx, cy + r + 7))):
         d.line([a, b], fill=CYAN, width=3)
-    d.text((cx, cy - 1), "α", font=font(MONO_B, 34), fill=TEXT, anchor="mm")   # JetBrains Mono has the Greek α
-    d.text((100, 44), "ALPHA INTEL DESK", font=font(MONO_B, 26), fill=AMBER)
+    d.text((cx, cy - 1), "α", font=font(GREEK, 34), fill=AMBER, anchor="mm")   # JetBrains Mono has the Greek α
+    d.text((100, 36), "Alpha Intel Desk", font=font(MONO_B, 30), fill=TEXT)
     d.text((100, 76), sub, font=font(MONO, 15), fill=MUTED)
-    stamp = n.astimezone(ET).strftime("%b %-d · %-I:%M %p ET").upper()
-    f = font(MONO_B, 17)
+    if not stamp:
+        return
+    stamp = n.astimezone(ET).strftime("%b %-d, %-I:%M %p ET")
+    f = font(MONO_B, 20)
     w = d.textlength(stamp, font=f)
     d.ellipse([W - 70 - w - 22, 52, W - 70 - w - 10, 64], fill=CYAN)
     d.text((W - 62 - w, 47), stamp, font=f, fill=CYAN)
@@ -103,7 +101,7 @@ def header(d, sub):
 
 def footer(d):
     d.text((44, H - 46), "alphainteldesk.com", font=font(MONO_B, 20), fill=CYAN)
-    d.text((W - 44, H - 44), "Polymarket · Kalshi · Alpha Arcade  ·  Not financial advice",
+    d.text((W - 44, H - 44), "Polymarket, Kalshi, Alpha Arcade. Not financial advice",
            font=font(MONO, 15), fill=MUTED, anchor="ra")
 
 
@@ -111,21 +109,21 @@ def price_boxes(d, g, x, y, bw=150, bh=78, gap=12):
     for i, s in enumerate(("polymarket", "kalshi", "alpha")):
         bx = x + i * (bw + gap)
         p = (g.get("prices") or {}).get(s)
-        edge = AMBER if s == "alpha" else LINE
-        d.rounded_rectangle([bx, y, bx + bw, y + bh], 8, fill=(5, 12, 20, 220), outline=edge, width=2)
-        d.text((bx + bw / 2, y + 16), SITE[s], font=font(MONO_B, 14), fill=AMBER if s == "alpha" else MUTED, anchor="mm")
+        edge = CYAN if s == g["low"]["site"] else LINE
+        d.rounded_rectangle([bx, y, bx + bw, y + bh], 8, fill=PANEL, outline=edge, width=2)
+        d.text((bx + bw / 2, y + 16), SITE[s], font=font(MONO, 16), fill=MUTED, anchor="mm")
         if p is None:
-            d.text((bx + bw / 2, y + 50), "NOT LISTED", font=font(MONO, 15), fill=(86, 104, 124), anchor="mm")
+            d.text((bx + bw / 2, y + 50), "not listed", font=font(MONO, 16), fill=MUTED, anchor="mm")
         else:
-            col = GREEN if s == g["low"]["site"] else RED if s == g["high"]["site"] else TEXT
-            d.text((bx + bw / 2, y + 50), "%d¢" % round(p), font=font(MONO_B, 34), fill=col, anchor="mm")
+            col = CYAN if s == g["low"]["site"] else TEXT   # cheapest in cyan, like the site
+            d.text((bx + bw / 2, y + 50), ("%.1f" % p).replace(".0", "") + "¢", font=font(MONO_B, 34), fill=col, anchor="mm")
     return x + 3 * (bw + gap)
 
 
 def gap_pill(d, g, x, y, h=78):
-    d.rounded_rectangle([x, y, x + 168, y + h], 8, fill=AMBER)
-    d.text((x + 84, y + 32), "%.1f¢" % g["net"], font=font(MONO_B, 34), fill=(17, 17, 17), anchor="mm")
-    d.text((x + 84, y + 61), "GAP AFTER FEES", font=font(MONO_B, 12), fill=(17, 17, 17), anchor="mm")
+    d.rounded_rectangle([x, y, x + 168, y + h], 8, fill=ORANGE)
+    d.text((x + 84, y + 32), "%.1f¢" % g["net"], font=font(MONO_B, 34), fill=ON_ORANGE, anchor="mm")
+    d.text((x + 84, y + 61), "gap after fees", font=font(MONO_B, 18), fill=ON_ORANGE, anchor="mm")
 
 
 def until(iso):
@@ -164,47 +162,49 @@ def featured(gl):
 
 def home_card(gaps, cal, mov):
     img, d = background()
-    header(d, "TODAY ON THE DESK · REAL-TIME PREDICTION MARKET INTEL")
+    header(d, "Same question. Different price.")
     gl = gaps.get("gaps") or []
     g = featured(gl)
     y = 128
     if g:
-        d.text((44, y), "PRICE GAP · " + ("ALL 3 SITES" if g.get("all3") else "ACROSS SITES"), font=font(MONO_B, 17), fill=CYAN)
-        lines = wrap(d, g["title"], font(SANS_B, 40), 1110, 2)
+        d.text((44, y), "Price gap " + ("on all 3 sites" if g.get("all3") else "right now, rules confirmed"), font=font(MONO_B, 20), fill=CYAN)
+        ft = full_title(g)
+        lines = wrap(d, ft or g["title"], font(SANS_B, 40), 1110, 2)
         for i, ln in enumerate(lines):
             d.text((44, y + 26 + i * 46), ln, font=font(SANS_B, 40), fill=TEXT)
         y2 = y + 30 + len(lines) * 46
-        d.text((44, y2), fit(d, "Outcome: " + g["outcome"], font(SANS, 20), 700), font=font(SANS, 20), fill=MUTED)
+        if not ft:
+            d.text((44, y2), fit(d, "Outcome: " + g["outcome"], font(SANS, 20), 700), font=font(SANS, 20), fill=MUTED)
         xe = price_boxes(d, g, 44, y2 + 36)
         gap_pill(d, g, xe + 8, y2 + 36)
         if g.get("check_note"):                        # Dec 21: wording difference between the two sites
             d.text((44, y2 + 121), fit(d, g["check_note"], font(SANS, 17), 1110), font=font(SANS, 17), fill=AMBER)
         y = y2 + 140
     else:
-        d.text((44, y), "PRICE GAPS ACROSS POLYMARKET, KALSHI & ALPHA ARCADE", font=font(MONO_B, 17), fill=CYAN)
+        d.text((44, y), "Price gaps across Polymarket, Kalshi and Alpha Arcade", font=font(MONO_B, 20), fill=CYAN)
         d.text((44, y + 30), "Live price-gap scanner, updated every 20 minutes", font=font(SANS_B, 36), fill=TEXT)
-        d.text((44, y + 84), "Fees included · rules checked twice a day · free, no sign-up", font=font(SANS, 22), fill=MUTED)
+        d.text((44, y + 84), "Fees included. Rules checked twice a day. Free, no sign-up.", font=font(SANS, 22), fill=MUTED)
         y += 120
     # bottom row: next event (left) and biggest mover (right)
     yb = max(y + 8, 420)
     ev = next_event(cal)
-    d.rounded_rectangle([44, yb, 590, yb + 118], 8, fill=(5, 12, 20, 215), outline=(255, 179, 71, 150), width=2)
-    d.text((62, yb + 14), "NEXT UP · CATALYST CALENDAR", font=font(MONO_B, 14), fill=CYAN)
+    d.rounded_rectangle([44, yb, 590, yb + 118], 8, fill=PANEL, outline=LINE, width=2)
+    d.text((62, yb + 14), "Next up on the calendar", font=font(MONO_B, 17), fill=CYAN)
     if ev:
         d.text((62, yb + 38), fit(d, ev["name"], font(SANS_B, 26), 510), font=font(SANS_B, 26), fill=TEXT)
         when = datetime.strptime(ev["date"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ET)
-        d.text((62, yb + 76), when.strftime("%a %b %-d · %-I:%M %p ET"), font=font(MONO, 17), fill=MUTED)
-        d.text((572, yb + 76), until(ev["date"]).upper(), font=font(MONO_B, 20), fill=AMBER, anchor="ra")
+        d.text((62, yb + 76), when.strftime("%a %b %-d, %-I:%M %p ET"), font=font(MONO, 17), fill=MUTED)
+        d.text((572, yb + 76), until(ev["date"]), font=font(MONO_B, 20), fill=AMBER, anchor="ra")
     else:
         d.text((62, yb + 40), "Economic data, the Fed, earnings & more", font=font(SANS_B, 24), fill=TEXT)
     ml = (mov.get("movers") or [])[:3]                 # Nov 10: rotate among the top 3 movers every 3 hours
     mv = ml[int(n.timestamp() // 10800) % len(ml)] if ml else None
-    d.rounded_rectangle([610, yb, W - 44, yb + 118], 8, fill=(5, 12, 20, 215), outline=LINE, width=2)
-    d.text((628, yb + 14), "BIGGEST MOVER · 24H", font=font(MONO_B, 14), fill=CYAN)
+    d.rounded_rectangle([610, yb, W - 44, yb + 118], 8, fill=PANEL, outline=LINE, width=2)
+    d.text((628, yb + 14), "Biggest move, last 24 hours", font=font(MONO_B, 17), fill=CYAN)
     if mv:
         ch = mv["change"]
         d.text((628, yb + 38), fit(d, mv["title"], font(SANS_B, 24), 510), font=font(SANS_B, 24), fill=TEXT)
-        d.text((628, yb + 76), fit(d, mv["outcome"] + " · " + mv["name"], font(MONO, 16), 360), font=font(MONO, 16), fill=MUTED)
+        d.text((628, yb + 76), fit(d, mv["outcome"] + ", " + mv["name"], font(MONO, 16), 360), font=font(MONO, 16), fill=MUTED)
         d.text((W - 62, yb + 72), "%+d¢" % round(ch), font=font(MONO_B, 30), fill=GREEN if ch > 0 else RED, anchor="ra")
     footer(d)
     return img
@@ -212,23 +212,23 @@ def home_card(gaps, cal, mov):
 
 def gaps_card(gaps):
     img, d = background()
-    header(d, "GAP SCANNER · SAME QUESTION, DIFFERENT PRICE")
+    header(d, "Gap Scanner")
     gl = confirmed(gaps.get("gaps") or [])[:3]
-    d.text((44, 120), "TOP PRICE GAPS AFTER FEES · POLYMARKET · KALSHI · ALPHA ARCADE", font=font(MONO_B, 16), fill=CYAN)
+    d.text((44, 120), "Top confirmed price gaps, after fees", font=font(MONO_B, 19), fill=CYAN)
     y = 152
     for g in gl:
-        d.rounded_rectangle([44, y, W - 44, y + 132], 10, fill=(5, 12, 20, 215),
-                            outline=(255, 179, 71, 170) if g.get("all3") else LINE, width=2)
-        tag = "ALL 3 SITES  " if g.get("all3") else ""
+        d.rounded_rectangle([44, y, W - 44, y + 132], 10, fill=PANEL,
+                            outline=LINE if g.get("all3") else LINE, width=2)
+        tag = "All 3 sites  " if g.get("all3") else ""
         if tag:
-            d.rounded_rectangle([62, y + 14, 62 + d.textlength("ALL 3", font=font(MONO_B, 13)) + 14, y + 34], 3, fill=AMBER)
-            d.text((69, y + 17), "ALL 3", font=font(MONO_B, 13), fill=(17, 17, 17))
-        tx = 62 + (d.textlength("ALL 3", font=font(MONO_B, 13)) + 24 if tag else 0)
-        d.text((tx, y + 12), fit(d, g["title"], font(SANS_B, 24), W - 44 - 18 - tx), font=font(SANS_B, 24), fill=TEXT)
+            d.rounded_rectangle([62, y + 14, 62 + d.textlength("All 3", font=font(MONO_B, 13)) + 14, y + 34], 3, fill=AMBER)
+            d.text((69, y + 17), "All 3", font=font(MONO_B, 13), fill=ON_ORANGE)
+        tx = 62 + (d.textlength("All 3", font=font(MONO_B, 13)) + 24 if tag else 0)
+        d.text((tx, y + 12), fit(d, full_title(g) or g["title"], font(SANS_B, 24), W - 44 - 18 - tx), font=font(SANS_B, 24), fill=TEXT)
         if g.get("check_note"):
             for i, ln in enumerate(wrap(d, g["check_note"], font(SANS, 14), 226, 4)):
                 d.text((62, y + 44 + i * 18), ln, font=font(SANS, 14), fill=AMBER)
-        else:
+        elif not full_title(g):
             d.text((62, y + 98), fit(d, g["outcome"], font(SANS, 18), 230), font=font(SANS, 18), fill=MUTED)
         price_boxes(d, g, 300, y + 46, bw=170, bh=72)
         gap_pill(d, g, W - 44 - 18 - 168, y + 46, h=72)
@@ -237,11 +237,12 @@ def gaps_card(gaps):
         d.text((44, 200), "No confirmed gap right now. See the live board.", font=font(SANS_B, 34), fill=TEXT)
         y = 270
     if len(gl) < 3:                                    # Dec 21: fill the rest with what "confirmed" means
-        d.text((62, y + 8), "TO GET ON THIS CARD, A GAP NEEDS", font=font(MONO_B, 15), fill=CYAN)
+        d.text((62, y + 8), "To get on this card, a gap needs", font=font(MONO_B, 18), fill=CYAN)
         for i, ln in enumerate(("Its rules read on both sites", "$100+ that can really be traded")):
-            d.text((62, y + 40 + i * 36), "✓", font=font(MONO_B, 22), fill=CYAN)
+            d.text((62, y + 40 + i * 36), "✓", font=font(GREEK, 22), fill=CYAN)
             d.text((94, y + 38 + i * 36), ln, font=font(SANS_B, 23), fill=TEXT)
-        d.text((62, y + 120), "More gaps are on the live board, marked confirmed or pending", font=font(SANS, 20), fill=MUTED)
+        if len(gl) < 2:
+            d.text((62, y + 120), "More gaps are on the live board, marked confirmed or pending", font=font(SANS, 20), fill=MUTED)
     footer(d)
     return img
 

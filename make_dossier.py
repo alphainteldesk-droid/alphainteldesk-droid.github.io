@@ -23,7 +23,7 @@ COMMENTS = '''<section class="cmt" id="comments" data-kind="dossier" aria-label=
   <p>Join the conversation on X. Reply to our post, or share your own take and tag @alphainteldesk.</p>
 </section>
 '''
-COMMENTS_JS = '<script src="/comments.js?v=2" defer></script>\n'
+COMMENTS_JS = '<script src="/comments.js?v=3" defer></script>\n'
 
 
 def shell():
@@ -56,7 +56,7 @@ def seo_title(t):
     return full if len(full) <= 70 else fit(t, 70)
 
 
-def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png", stitle=None, sdesc=None):
+def page(title, desc, url, body, og_type="article", img=SITE + "/share.jpg", stitle=None, sdesc=None):
     head, fonts, style, head_tail, header, footer = shell()
     meta = ('<title>%s</title>\n<meta name="description" content="%s">\n'
             '<link rel="canonical" href="%s">\n<link rel="icon" type="image/svg+xml" href="/logo.svg">\n'
@@ -64,8 +64,8 @@ def page(title, desc, url, body, og_type="article", img=SITE + "/banner.png", st
             '<meta property="og:image" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:type" content="%s">\n'
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@alphainteldesk">\n'
             % (html.escape(seo_title(stitle or title)), html.escape(sdesc or fit(desc)), url, html.escape(title), html.escape(desc), img, url, og_type))
-    tail = head_tail.replace('href="/site.css?v=18', 'href="/site.css?v=18')
-    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=5">\n</head>\n<body>\n\n'
+    tail = head_tail.replace('href="/site.css?v=20', 'href="/site.css?v=20')
+    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=6">\n</head>\n<body>\n\n'
             + header.replace('src="logo.svg"', 'src="/logo.svg"') + '\n\n<main class="wrap">\n' + body + '\n' + FOLLOW + COMMENTS + '</main>\n' + COMMENTS_JS + '\n' + footer)
 
 

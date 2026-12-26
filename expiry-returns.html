@@ -19,15 +19,15 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta property="og:title" content="The Danger Zone by Alpha Intel Desk">
 <meta property="og:description" content="Real-time intelligence for prediction markets.">
-<meta property="og:image" content="https://alphainteldesk.com/card.jpg?v=202611101401">
-<meta name="twitter:image" content="https://alphainteldesk.com/card.jpg?v=202611101401">
+<meta property="og:image" content="https://alphainteldesk.com/card.jpg?v=20261226">
+<meta name="twitter:image" content="https://alphainteldesk.com/card.jpg?v=20261226">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alphainteldesk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0f1217; --panel:#171b22; --line:#2b323e;
-    --cyan:#c5ccd8; --amber:#2f66ee; --alpha:#c5ccd8; --text:#e7eaf0; --muted:#a3acba; }
+  :root { --navy:#050b16; --panel:#0a1525; --line:#22384f;
+    --cyan:#c9d4e2; --amber:#0f7ba6; --alpha:#c9d4e2; --text:#eef3f9; --muted:#a6b4c6; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.6; }
@@ -35,7 +35,7 @@
   a:hover { text-decoration:underline; }
   .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0;
-    background:rgba(15,18,23,.92); backdrop-filter:blur(8px); z-index:10; }
+    background:rgba(5,11,22,.92); backdrop-filter:blur(8px); z-index:10; }
   .bar { display:flex; align-items:center; justify-content:space-between;
     gap:16px; padding:12px 16px; max-width:1120px; margin:0 auto; }
   .brand { display:flex; align-items:center; gap:10px; color:var(--text);
@@ -45,7 +45,7 @@
   nav a { color:var(--muted); }
   nav a:hover, nav a.on { color:var(--text); text-decoration:none; }
   .tag { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem;
-    letter-spacing:.06em; color:#7ea4ff; text-transform:uppercase; }
+    letter-spacing:.06em; color:#2cc7f2; text-transform:uppercase; }
   h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:8px 0 12px; line-height:1.2; }
   h2 { font-size:1.25rem; margin:36px 0 10px; }
   .lead { color:var(--muted); font-size:1.08rem; }
@@ -53,7 +53,7 @@
     border-radius:12px; padding:18px 20px; margin:12px 0; }
   .card h3 { margin:0 0 4px; font-size:1.02rem; }
   .card p { margin:0; color:var(--muted); }
-  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#7ea4ff;
+  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#2cc7f2;
     letter-spacing:.06em; margin-left:6px; }
   .wrap { max-width:1120px; }
   .lead { max-width:820px; }
@@ -64,18 +64,18 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px; }
   .chip { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:7px 12px; border-radius:6px;
     border:1px solid var(--line); background:var(--panel); color:var(--muted); cursor:pointer; }
-  .chip.on { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(163,172,186,.25); }
+  .chip.on { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(120,150,184,.25); }
   /* Dec 19 (James): "I trade on" picker + Danger Zone ticket, same look as the Gap Scanner's */
   .gs-pick { display:flex; flex-wrap:wrap; gap:8px; }
-  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(163,172,186,.7); background:none; color:var(--muted); cursor:pointer; }
-  .gs-pick button[aria-pressed="true"] { color:#e7eaf0; background:#2f66ee; border-color:#2f66ee; }
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(120,150,184,.7); background:none; color:var(--muted); cursor:pointer; }
+  .gs-pick button[aria-pressed="true"] { color:#eef3f9; background:#0f7ba6; border-color:#0f7ba6; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
-  .gs-pick button:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c5ccd8; }
-  .dz-tkb { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:2px 8px; margin-left:6px; border-radius:4px; border:1px solid #2fbf83; background:none; color:#2fbf83; cursor:pointer; }
+  .gs-pick button:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }
+  .dz-tkb { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:2px 8px; margin-left:6px; border-radius:4px; border:1px solid #3ddc97; background:none; color:#3ddc97; cursor:pointer; }
   .dz-tkb[aria-expanded="true"] { background:#1f7f58; color:#fff; }
   .alt-on { display:block; font-size:.8125rem; color:var(--cyan); font-weight:600; }
   .tk-b { padding:4px 4px 6px; font-size:.88rem; }
-  .tk-hd { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#2fbf83; margin:0 0 6px; }
+  .tk-hd { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ddc97; margin:0 0 6px; }
   .tk-eq { font:600 .84rem/1.5 "Space Grotesk",system-ui,sans-serif; color:var(--text); padding:8px 10px; border-radius:6px; background:rgba(255,255,255,.04); }
   .tk-pic { margin:10px 0 4px; }
   .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
@@ -83,16 +83,16 @@
   .tk-row > span small { display:block; font-weight:500; font-size:.8125rem; color:var(--muted); }
   .tk-row > em { font:800 .9rem "Space Grotesk",system-ui,sans-serif; font-style:normal; text-align:right; color:var(--text); }
   .tk-bar { display:flex; height:24px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.04); }
-  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#e7eaf0; white-space:nowrap; overflow:hidden; }
-  .tk-bar i.p, .tk-key i.p { background:#c5ccd8; } .tk-bar i.f, .tk-key i.f { background:#a3acba; } .tk-bar i.k, .tk-key i.k { background:#1f7f58; } .tk-bar i.l { background:rgba(240,97,109,.25); color:#f0616d; } .tk-bar i.b { background:rgba(163,172,186,.3); }
+  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#eef3f9; white-space:nowrap; overflow:hidden; }
+  .tk-bar i.p, .tk-key i.p { background:#c9d4e2; } .tk-bar i.f, .tk-key i.f { background:#a6b4c6; } .tk-bar i.k, .tk-key i.k { background:#1f7f58; } .tk-bar i.l { background:rgba(240,97,109,.25); color:#f0616d; } .tk-bar i.b { background:rgba(120,150,184,.3); }
   .tk-key { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 2px 120px; font-size:.8125rem; color:var(--muted); }
   .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
   .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
   .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
-  .tk-ifs b { color:var(--text); } .tk-ifs .w b { color:#2fbf83; } .tk-ifs .x b { color:#f0616d; }
-  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(47,191,131,.5); font-size:.86rem; line-height:1.5; }
-  .tk-ex b { color:#2fbf83; }
-  .tk-cmp { margin:8px 0; font-size:.82rem; color:var(--muted); line-height:1.6; } .tk-cmp b { color:var(--text); } .tk-cmp .best { color:#2fbf83; font-weight:700; }
+  .tk-ifs b { color:var(--text); } .tk-ifs .w b { color:#3ddc97; } .tk-ifs .x b { color:#f0616d; }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(61,220,151,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex b { color:#3ddc97; }
+  .tk-cmp { margin:8px 0; font-size:.82rem; color:var(--muted); line-height:1.6; } .tk-cmp b { color:var(--text); } .tk-cmp .best { color:#3ddc97; font-weight:700; }
   .tk-held { margin-top:6px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
   .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
   .xdd .tk-nfa, .tk-nfa { font-size:.8125rem !important; color:var(--muted); margin-top:6px; }
@@ -105,24 +105,24 @@
   .tt li:first-child { border-top:0; }
   .tt li[hidden] { display:none; }
   main.wrap { padding-top:22px; }
-  .tt-r { flex:none; width:1.8em; font:700 .95rem "Space Grotesk",system-ui,sans-serif; color:#7ea4ff; }
+  .tt-r { flex:none; width:1.8em; font:700 .95rem "Space Grotesk",system-ui,sans-serif; color:#2cc7f2; }
   .tt-b { flex:1 1 auto; min-width:0; }
   .tt-b > a:first-child { font-weight:600; overflow-wrap:anywhere; }
   .tt-b > b { float:right; margin-left:10px; font:600 .95rem "Space Grotesk",system-ui,sans-serif; }
-  .tt-b > b.up { color:#2fbf83; } .tt-b > b.dn { color:#f0616d; }
+  .tt-b > b.up { color:#3ddc97; } .tt-b > b.dn { color:#f0616d; }
   .tt-m { display:block; clear:both; color:var(--muted); font-size:.82rem; margin-top:2px; text-decoration:none; }
   a.tt-m:hover { color:var(--cyan); text-decoration:none; }
-  .tt-sub { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:#7ea4ff; margin:16px 0 4px; padding-top:12px; border-top:1px solid var(--line); }
+  .tt-sub { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:#2cc7f2; margin:16px 0 4px; padding-top:12px; border-top:1px solid var(--line); }
   .tt-big { list-style:none; margin:0; padding:0; }
   .tt-big li { padding:5px 0; font-size:.85rem; }
   .tt-big a { color:var(--muted); } .tt-big a:hover { color:var(--cyan); text-decoration:none; }
-  .tt-big b { color:#e7eaf0; font-family:"Space Grotesk",system-ui,sans-serif; }
+  .tt-big b { color:#eef3f9; font-family:"Space Grotesk",system-ui,sans-serif; }
   .more { display:block; width:100%; margin-top:10px; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--cyan);
     font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; cursor:pointer; }
   .x-more { text-align:center; margin:12px 0 4px; }   /* Nov 21 (James): 25 rows, then a button for the other 25 */
-  .x-more button { font:700 .95rem "Space Grotesk",sans-serif; color:var(--cyan); background:rgba(163,172,186,.08); border:1px solid rgba(163,172,186,.5);
-    border-radius:8px; padding:10px 22px; cursor:pointer; box-shadow:0 0 12px rgba(163,172,186,.18); }
-  .x-more button:hover { background:rgba(163,172,186,.16); }
+  .x-more button { font:700 .95rem "Space Grotesk",sans-serif; color:var(--cyan); background:rgba(120,150,184,.08); border:1px solid rgba(120,150,184,.5);
+    border-radius:8px; padding:10px 22px; cursor:pointer; box-shadow:0 0 12px rgba(120,150,184,.18); }
+  .x-more button:hover { background:rgba(120,150,184,.16); }
   .trk-rm { color:var(--muted); font-size:.8125rem; margin:6px 0 0; }
   .trk { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:28px 0; }
   .trk h2 { margin:0 0 6px; }
@@ -142,70 +142,70 @@
   .rec b { display:block; font:700 1.5rem "Space Grotesk",system-ui,sans-serif; color:var(--text); }
   .rec span { color:var(--muted); font-size:.8125rem; }
   .fw { border-left:3px solid var(--amber); }
-  .fw.won { border-left-color:#2fbf83; } .fw.lost { border-left-color:#f0616d; }
+  .fw.won { border-left-color:#3ddc97; } .fw.lost { border-left-color:#f0616d; }
   .fw-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); }
-  .fw-top .st { color:#7ea4ff; } .fw.won .st { color:#2fbf83; } .fw.lost .st { color:#f0616d; }
+  .fw-top .st { color:#2cc7f2; } .fw.won .st { color:#3ddc97; } .fw.lost .st { color:#f0616d; }
   .fw h3 { margin:6px 0 6px; font-size:1.08rem; } .fw h3 a { color:var(--text); }
-  .fw-line { color:var(--text); margin:0 0 4px; } .fw-line b { font-family:"Space Grotesk",system-ui,sans-serif; color:#7ea4ff; }
+  .fw-line { color:var(--text); margin:0 0 4px; } .fw-line b { font-family:"Space Grotesk",system-ui,sans-serif; color:#2cc7f2; }
   .fw-w { color:var(--muted); font-size:.85rem; margin:0; } .fw-w a { color:var(--muted); text-decoration:underline; }
   .empty { color:var(--muted); border:1px solid var(--line); border-radius:12px; padding:22px; text-align:center; }
   .ctl { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:14px 0 6px; }
   .ctl .lbl { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); margin-right:2px; }
   .ctl .chips { margin:0; }
   /* Dec 19 (James): SETTLES WITHIN and SORT match the I TRADE ON buttons: gray when off, light blue when on, thicker border */
-  .ctl .chips .chip { font:700 .82rem/1.2 "Space Grotesk",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none; padding:5px 11px !important; border-radius:6px !important; border:2px solid rgba(163,172,186,.7) !important; background:none !important; color:var(--muted) !important; box-shadow:none !important; }
-  .ctl .chips .chip.on { color:#e7eaf0 !important; background:#2f66ee !important; border-color:#2f66ee !important; }
-  .ctl .chips .chip:not(.on):hover { color:var(--text) !important; border-color:#c5ccd8 !important; background:none !important; }
+  .ctl .chips .chip { font:700 .82rem/1.2 "Space Grotesk",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none; padding:5px 11px !important; border-radius:6px !important; border:2px solid rgba(120,150,184,.7) !important; background:none !important; color:var(--muted) !important; box-shadow:none !important; }
+  .ctl .chips .chip.on { color:#eef3f9 !important; background:#0f7ba6 !important; border-color:#0f7ba6 !important; }
+  .ctl .chips .chip:not(.on):hover { color:var(--text) !important; border-color:#c9d4e2 !important; background:none !important; }
   .xt { width:100%; border-collapse:collapse; margin-top:10px; font-size:.92rem; }
   .xt th { text-align:right; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
   .xt th:first-child, .xt td:first-child { text-align:left; }
   .xt td { padding:10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; font-family:"Space Grotesk",system-ui,sans-serif; white-space:nowrap; }
   .xt td:first-child { font-family:inherit; white-space:normal; }
   .xt td a { color:var(--text); font-weight:600; } .xt td a:hover { color:var(--cyan); text-decoration:none; }
-  .xt .o { display:block; color:var(--muted); font-size:.82rem; } .xt .o b { color:#7ea4ff; } .xt .o b.not { color:#f0616d; } .xt .o b.yes { color:#2fbf83; } .xt .o i { color:var(--text); font-style:normal; opacity:.85; }
+  .xt .o { display:block; color:var(--muted); font-size:.82rem; } .xt .o b { color:#2cc7f2; } .xt .o b.not { color:#f0616d; } .xt .o b.yes { color:#3ddc97; } .xt .o i { color:var(--text); font-style:normal; opacity:.85; }
   .gkey { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:14px 0 4px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); font-size:.86rem; color:var(--muted); }   /* Nov 15: grade key */
   .gkey > b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--text); }
   .gkey span { white-space:nowrap; } .gkey .xg { margin-right:6px; cursor:default; } .gkey a { color:var(--cyan); margin-left:auto; } .gkey .gk-why { white-space:normal; flex:1 1 320px; font-size:.8125rem; } .gkey .gk-why b { font:inherit; color:var(--text); letter-spacing:0; }
   .xt .v { font:500 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan); margin-right:8px; }
-  .xt .ret { color:#2fbf83; font-weight:700; } .xt .est { color:var(--muted); font-size:.8125rem; }
+  .xt .ret { color:#3ddc97; font-weight:700; } .xt .est { color:var(--muted); font-size:.8125rem; }
   .xt .hot { color:#f0616d; }
-  .xt .be { color:#7ea4ff; font-weight:700; }
+  .xt .be { color:#2cc7f2; font-weight:700; }
   .sd { display:inline-block; min-width:44px; text-align:center; padding:2px 8px; border-radius:4px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; }
-  .sd.y { background:rgba(47,191,131,.15); color:#2fbf83; border:1px solid rgba(47,191,131,.5); }
+  .sd.y { background:rgba(61,220,151,.15); color:#3ddc97; border:1px solid rgba(61,220,151,.5); }
   .sd.n { background:rgba(240,97,109,.13); color:#f0616d; border:1px solid rgba(240,97,109,.5); }
   .xt .cl small { display:block; color:var(--muted); font-size:.8125rem; }
   .stale { margin:10px 0; padding:10px 14px; border:1px solid #f0616d; border-radius:8px; background:rgba(240,97,109,.1); color:#f0616d; font-weight:600; }
   .tw.old { opacity:.45; }
   .confirm { margin:8px 0 0; color:var(--text); font-size:.9rem; }
-  .howpay { max-width:760px; margin:6px 0 14px; padding:12px 16px; border:1px solid rgba(47,102,238,.35); border-left:3px solid var(--amber);
-    border-radius:6px; background:rgba(47,102,238,.06); }   /* Nov 17 (James): a real row, worked through */
-  .howpay > b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:#7ea4ff; }
-  .howpay p { margin:6px 0 0; line-height:1.55; } .howpay .hp-m { font-weight:600; } .howpay .g { color:#2fbf83; font-weight:700; }
+  .howpay { max-width:760px; margin:6px 0 14px; padding:12px 16px; border:1px solid rgba(44,199,242,.35); border-left:3px solid var(--amber);
+    border-radius:6px; background:rgba(44,199,242,.06); }   /* Nov 17 (James): a real row, worked through */
+  .howpay > b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:#2cc7f2; }
+  .howpay p { margin:6px 0 0; line-height:1.55; } .howpay .hp-m { font-weight:600; } .howpay .g { color:#3ddc97; font-weight:700; }
   .howpay small { display:block; margin-top:6px; color:var(--muted); font-size:.8125rem; }
   .tagline { margin:-4px 0 14px; font:700 1rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.02em; color:#f0616d; }
-  .edge { margin:26px 0 8px; padding:18px 20px; border:1px solid rgba(47,102,238,.5); border-radius:12px;
-    background:linear-gradient(90deg, rgba(47,102,238,.10), var(--panel) 60%); }
+  .edge { margin:26px 0 8px; padding:18px 20px; border:1px solid rgba(44,199,242,.5); border-radius:12px;
+    background:linear-gradient(90deg, rgba(44,199,242,.10), var(--panel) 60%); }
   .edge h2 { margin:0 0 6px; } .edge p { margin:0 0 12px; color:var(--muted); }
   .edge-g { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
-  .edge-g a { display:block; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:rgba(15,18,23,.6); color:var(--text); }
-  .edge-g a:hover { border-color:var(--cyan); text-decoration:none; background:rgba(163,172,186,.07); }
+  .edge-g a { display:block; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:rgba(5,11,22,.6); color:var(--text); }
+  .edge-g a:hover { border-color:var(--cyan); text-decoration:none; background:rgba(120,150,184,.07); }
   .edge-g b { display:block; color:var(--cyan); font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; }
   .edge-g span { color:var(--muted); font-size:.86rem; }
   .tw { overflow-x:auto; }
   .xg { display:inline-block; min-width:22px; text-align:center; padding:1px 6px; border-radius:4px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; border:1px solid; cursor:help; }   /* Nov 15: Exit grade */
-  .xg.a { color:#2fbf83; border-color:rgba(47,191,131,.6); background:rgba(47,191,131,.13); }
-  .xg.b { color:var(--cyan); border-color:rgba(163,172,186,.55); background:rgba(163,172,186,.1); }
-  .xg.c { color:#7ea4ff; border-color:rgba(47,102,238,.55); background:rgba(47,102,238,.1); }
+  .xg.a { color:#3ddc97; border-color:rgba(61,220,151,.6); background:rgba(61,220,151,.13); }
+  .xg.b { color:var(--cyan); border-color:rgba(120,150,184,.55); background:rgba(120,150,184,.1); }
+  .xg.c { color:#2cc7f2; border-color:rgba(44,199,242,.55); background:rgba(44,199,242,.1); }
   .xg.d { color:#f0616d; border-color:rgba(240,97,109,.55); background:rgba(240,97,109,.12); }
   .xg.s { color:var(--muted); border-color:var(--line); font-weight:500; font-size:.8125rem; }
-  .dz-sh { display:inline-block; margin:6px 0 0; padding:2px 8px; border:1px solid rgba(163,172,186,.4); border-radius:4px; background:rgba(163,172,186,.06);
+  .dz-sh { display:inline-block; margin:6px 0 0; padding:2px 8px; border:1px solid rgba(120,150,184,.4); border-radius:4px; background:rgba(120,150,184,.06);
     color:var(--cyan); font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; cursor:pointer; }   /* Nov 15: share links back to this page */
-  .dz-sh:hover { background:rgba(163,172,186,.16); }
-  .xt tr.shared > td { background:rgba(47,102,238,.09); box-shadow:inset 0 1px 0 rgba(47,102,238,.6), inset 0 -1px 0 rgba(47,102,238,.6); animation:dzhl 1.4s ease-in-out 3; }
-  @keyframes dzhl { 50% { background:rgba(47,102,238,.22); } }
-  .x-shared { margin:12px 0 0; padding:8px 12px; border:1px solid rgba(47,102,238,.5); border-radius:8px; color:#7ea4ff; font-size:.88rem; }
+  .dz-sh:hover { background:rgba(120,150,184,.16); }
+  .xt tr.shared > td { background:rgba(44,199,242,.09); box-shadow:inset 0 1px 0 rgba(44,199,242,.6), inset 0 -1px 0 rgba(44,199,242,.6); animation:dzhl 1.4s ease-in-out 3; }
+  @keyframes dzhl { 50% { background:rgba(44,199,242,.22); } }
+  .x-shared { margin:12px 0 0; padding:8px 12px; border:1px solid rgba(44,199,242,.5); border-radius:8px; color:#2cc7f2; font-size:.88rem; }
   .xbtn { cursor:pointer; font-size:.95rem; padding:2px 9px; } .xbtn:hover { filter:brightness(1.3); } .xbtn[aria-expanded=true] { box-shadow:0 0 0 2px currentColor; }
-  .xt tr.xd td { text-align:left; white-space:normal; font-family:inherit; background:rgba(15,18,23,.55); padding:4px 14px 12px; }
+  .xt tr.xd td { text-align:left; white-space:normal; font-family:inherit; background:rgba(5,11,22,.55); padding:4px 14px 12px; }
   .xdd p { margin:8px 0; font-size:.9rem; color:var(--text); } .xdd .xg { margin-right:6px; cursor:default; } .xdd .xh { color:var(--muted); font-size:.82rem; }
   .xt .xe small { display:block; color:var(--muted); font-size:.8125rem; margin-top:3px; }
   @media (max-width:640px) { .xt .xe .xp { display:none; } .xt .xe small { display:none; } .xbtn { padding:2px 7px; } .gkey .gk-why { flex-basis:100%; } .xt td:first-child { overflow-wrap:anywhere; } .xg { padding:1px 4px; } .sd { min-width:0; padding:2px 5px; font-size:.8125rem; } .xt td, .xt th { padding:8px 4px; } }
@@ -220,8 +220,8 @@
   .eg .eg-b i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; }
   .eg .eg-b i.f5 { opacity:.35; } .eg b { color:var(--text); font-weight:600; }
   .eg.a i { background:#1f7f58; } .eg.b i { background:var(--cyan); } .eg.c i { background:var(--amber); } .eg.d i { background:#c93c48; }
-  .chp { display:inline-flex; align-items:center; gap:7px; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; color:#7ea4ff; cursor:help;
-         border:1px solid rgba(47,102,238,.45); background:rgba(47,102,238,.08); border-radius:4px; padding:1px 7px 1px 5px; }
+  .chp { display:inline-flex; align-items:center; gap:7px; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; color:#2cc7f2; cursor:help;
+         border:1px solid rgba(44,199,242,.45); background:rgba(44,199,242,.08); border-radius:4px; padding:1px 7px 1px 5px; }
   .chp svg { display:block; } .chp small { color:var(--muted); font-weight:500; } .chp, .eg { white-space:nowrap; } .xm .dz-sh { margin:0; }
   .gkey .chp { cursor:default; margin-right:4px; }
   /* Dec 8 (James): the row key as a list, one tag per line */
@@ -239,11 +239,11 @@
   .slp { color:#fff; background:#c93c48; border:1px solid #f0616d; }
   .twn { color:#f0616d; border:1px solid rgba(240,97,109,.6); }
   .trk-pr .trk-gc > div b.lo { color:#f0616d; } .trk-pf { margin:10px 0 6px; } .trk-pf b.neg { color:#f0616d; }
-  .sty { display:inline-flex; align-items:center; gap:5px; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; color:#c5ccd8; cursor:help; white-space:nowrap; }
+  .sty { display:inline-flex; align-items:center; gap:5px; font:600 .8125rem "Space Grotesk",system-ui,sans-serif; color:#c9d4e2; cursor:help; white-space:nowrap; }
   .xdd .bev { border-left:3px solid var(--amber); padding-left:10px; }
-  .wch { display:inline-flex; align-items:center; gap:5px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#c5ccd8; border:1px solid rgba(163,172,186,.5); border-radius:6px; padding:2px 7px; cursor:help; white-space:nowrap; }
-  .xdd .wtc { border-left:3px solid #c5ccd8; padding-left:10px; } .xdd .wtc ul { margin:4px 0 0 18px; padding:0; }
-  .lwt { display:inline-flex; align-items:center; gap:4px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#c5ccd8; border:1px solid rgba(163,172,186,.5); border-radius:6px; padding:2px 7px; margin:4px 4px 0 0; white-space:nowrap; }
+  .wch { display:inline-flex; align-items:center; gap:5px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#c9d4e2; border:1px solid rgba(120,150,184,.5); border-radius:6px; padding:2px 7px; cursor:help; white-space:nowrap; }
+  .xdd .wtc { border-left:3px solid #c9d4e2; padding-left:10px; } .xdd .wtc ul { margin:4px 0 0 18px; padding:0; }
+  .lwt { display:inline-flex; align-items:center; gap:4px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:#c9d4e2; border:1px solid rgba(120,150,184,.5); border-radius:6px; padding:2px 7px; margin:4px 4px 0 0; white-space:nowrap; }
   .trk-tm { margin:8px 0 0; line-height:1.5; } .trk-gc span small { font-size:.8125rem; opacity:.85; }
   .trk-old, .trk-ty { color:var(--muted); font-size:.82rem; margin:6px 0; }
   @media (max-width:640px) { .eg .eg-b { width:44px; } .eg .eg-k, .eg .eg-5, .chp .c-in, .chp .c-w { display:none; } .chp { gap:4px; padding:1px 5px; } .chp svg { width:40px; } .eg .eg-b { width:36px; } .xm { gap:6px 8px; } }
@@ -260,63 +260,68 @@
   .th-sub { display:block; font-size:.85em; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.9; }   /* Nov 15 (James) */
   /* Dec 8 (James): every row tag looks the same: one font, one size, one outline, one colour (the site's amber) */
   .chp, .chp.hi, .wch, .sty, .slp, .twn, .gkl dt .tg { display:inline-flex; align-items:center; gap:5px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif !important;
-    letter-spacing:.04em; color:#7ea4ff !important; background:rgba(47,102,238,.08) !important; border:1px solid rgba(47,102,238,.55) !important;
+    letter-spacing:.04em; color:#2cc7f2 !important; background:rgba(44,199,242,.08) !important; border:1px solid rgba(44,199,242,.55) !important;
     border-radius:6px; padding:2px 7px; white-space:nowrap; line-height:1.3; }
   .chp .fl { font-weight:700; } .chp small { font:500 .8125rem "Space Grotesk",system-ui,sans-serif; }
   /* Dec 8 (James): red = a warning sign (slipping, cheaper elsewhere, very thin cushion); amber = good to know */
-  .twn.lag { color:#7ea4ff !important; background:rgba(47,102,238,.08) !important; border-color:rgba(47,102,238,.55) !important; }
+  .twn.lag { color:#2cc7f2 !important; background:rgba(44,199,242,.08) !important; border-color:rgba(44,199,242,.55) !important; }
   .chp.hi, .slp, .twn:not(.lag) { color:#f0616d !important; background:rgba(240,97,109,.08) !important; border-color:rgba(240,97,109,.6) !important; }
-  .gkl-c { margin:0 0 8px; font-size:.8125rem; color:var(--muted); } .gkl-c .r { color:#f0616d; font-weight:700; } .gkl-c .a { color:#7ea4ff; font-weight:700; }
+  .gkl-c { margin:0 0 8px; font-size:.8125rem; color:var(--muted); } .gkl-c .r { color:#f0616d; font-weight:700; } .gkl-c .a { color:#2cc7f2; font-weight:700; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/expiry-returns.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=8">
-<script src="/nav.js" defer></script>
-<link rel="stylesheet" href="/site.css?v=18">
-<script src="/sites.js?v=1" defer></script>
+<link rel="stylesheet" href="/nav.css?v=9">
+<script src="/nav.js?v=9" defer></script>
+<link rel="stylesheet" href="/site.css?v=20">
+<link rel="stylesheet" href="/desk.css?v=1">
+<script src="/desk.js?v=1"></script>
+<script src="/sites.js?v=2" defer></script>
+<style>   /* Dec 26, 2026 (James's redesign): one card per contract. Still a table underneath (#x-rows tr), which the daily Short reads */
+.dk .xt { display:block; width:100%; border:0; font-size:16px; } .dk .xt tbody { display:flex; flex-direction:column; gap:10px; } .dk .xt thead { display:none; }
+.dk .xt tr { display:grid; grid-template-columns:minmax(0,1fr) 92px 104px 84px; gap:0 18px; align-items:center; background:var(--pn); border:1px solid var(--ln); border-radius:12px; padding:14px 16px; }
+.dk .xt td { display:block; border:0 !important; padding:0 !important; text-align:left; white-space:normal; font-size:16px !important; vertical-align:middle; }
+.dk .xt td:nth-child(2), .dk .xt td.cl { display:none; }
+.dk .xt .m-t { font-size:17px; line-height:1.35; font-weight:700; color:var(--tx); display:block; } .dk .xt .m-t:hover { color:var(--ac); } .dk .xt .m-n { color:var(--tx2); } .dk .xt .m-n b { color:var(--ac); } .dk .xt .m-s { color:var(--mu); font-size:15px; display:block; } .dk .xt .m-w { color:var(--dn); font-weight:600; }
+.dk .m-al { display:inline-block; border:1px solid var(--ac); color:#8fdcf5; border-radius:99px; padding:1px 11px; font-size:15px; font-weight:600; margin-bottom:4px; }
+.dk .xt .k { display:block; color:var(--mu); font-size:15px; line-height:1.5; font-weight:400; } .dk .xt td > strong { font-size:21px; line-height:1.4; display:block; } .dk .xt td.ret { color:var(--up); }
+.dk .xt .xbtn { width:84px; min-height:48px; border-radius:9px; background:transparent; border:1px solid currentColor; font:700 22px "Space Grotesk",sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; padding:0; }
+.dk .xt .xbtn::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:-4px; } .dk .xt .xbtn[aria-expanded="true"]::after { transform:rotate(-135deg); margin-top:4px; }
+.dk .xg.a { color:#3ddc97 !important; border-color:#3ddc97; background:none; } .dk .xg.b { color:#7cc4ff !important; border-color:#7cc4ff; background:none; } .dk .xg.c { color:#ffb04d !important; border-color:#ffb04d; background:none; } .dk .xg.d { color:#ff8f8f !important; border-color:#ff8f8f; background:none; }
+.dk .xt tr.xd { display:block; margin-top:-22px; border-top:0; border-radius:0 0 12px 12px; padding:16px; } .dk .xt tr.xd td { background:none; } .dk .xt tr.xd + tr.xd { margin-top:-22px; }
+.dk .xt tr.shared { box-shadow:0 0 0 2px var(--ac); } .dk .xt tr.shared > td { background:none; box-shadow:none; animation:none; }
+.dk .x4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding-bottom:12px; border-bottom:1px solid var(--ln); margin-bottom:12px; color:var(--mu); } .dk .x4 strong { color:var(--tx); } .dk .x-b { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.dk .xdd p { max-width:90ch; font-size:15px; color:var(--tx2); } .dk .tw { border:0 !important; background:none !important; overflow:visible; } .dk .tw.old { opacity:.5; }
+.dz-t { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px 40px; margin-bottom:18px; } .dz-t > :first-child { flex:1 1 440px; } .dz-f { display:flex; flex-wrap:wrap; gap:14px 28px; }
+.dk .trk { border:0 !important; padding:0 !important; margin:0; background:none !important; } .dk .trk > h2 { display:none; }
+@media (max-width:640px) { .dk .xt tr { grid-template-columns:1fr 1fr auto; gap:12px; } .dk .xt td:first-child { grid-column:1/-1; } .dk .x4 { grid-template-columns:1fr 1fr; } .dz-f { gap:14px 18px; } }
+</style>
 </head>
-<body>
+<body class="dk">
 
 <header>
-  <div class="bar">
-    <a class="brand" href="/"><img src="logo.svg" alt="Alpha Intel Desk logo">Alpha Intel Desk</a>
-    <nav>
-      <a class="nav-home" href="/">Home</a>
+  <div class="hd-b">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36">Alpha Intel Desk</a>
+    <button class="hd-m" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="menu" aria-label="Main">
       <a href="/gap-scanner.html">Gap Scanner</a>
       <a class="on" href="/expiry-returns.html">Danger Zone</a>
       <a href="/intel-hub.html">Intel Hub</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
-      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/calendar.html">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
-      <a href="/guides.html">Guides</a>
-      <a class="nav-so" href="https://x.com/alphainteldesk" rel="noopener" title="Follow @alphainteldesk on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg>Follow</a><a class="nav-so nav-yt" href="https://www.youtube.com/@alphainteldesk" rel="noopener" title="Subscribe on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>Subscribe</a>
+      <a href="/guides.html">New? Start here</a>
+      <a class="hd-x" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <span class="tag live"><i></i><span id="x-live">Live · updated through the day</span></span>
-  <h1>The Danger Zone</h1>
-  <p class="tagline">80¢+ contracts settling in 1 week to 6 months. Up to <span id="x-best">25%</span> return, but one wrong call could cost it all.</p>
-  <p class="lead">Our top 50 contracts at 80¢ or more that settle within 6 months, chosen from hundreds. We rank them on
-    the return after fees, how easy they are to sell, how clear their rules are, and how busy the market is.</p>
-  <div class="howpay" id="x-how"><b>HOW IT WORKS</b><p>Say you buy a contract at 84¢. If you're right, it pays $1 when the market settles:
-    your 84¢ back plus 16¢ profit. If you're wrong, it pays nothing and you lose the 84¢.</p></div>
-  <p class="lead">Each row shows the side to buy, the price now, your return after fees if you're right, and the close date, for
-    Polymarket, Kalshi and Alpha Arcade side by side.</p>
-  <p class="note" id="x-upd"></p>
+<main class="pg">
+  <div class="dz-t"><div><h1>The Danger Zone</h1><p class="ld" style="margin-bottom:0">80¢+ contracts settling within 6 months. Up to <span id="x-best">25%</span> return, and one wrong call could cost it all.</p></div>
+    <div class="dz-f" id="dz-f"><!--b:dz-f--><div class="fx1"><span>Paid out</span><strong>84%</strong><small>286 of 342</small></div><div class="fx1"><span>$1 on each</span><strong>−3.1%</strong><small>after fees</small></div><div class="fx1"><span>Listed now</span><strong>50</strong><small>23 graded A</small></div><!--/b--></div></div>
   <p class="stale" id="x-stale" hidden></p>
-  <p class="note"><a href="#edge">Gain an edge on your call: use the desk's free research tools before you buy &darr;</a> &middot; <a href="#track">Our track record &darr;</a></p>
-
-  <div class="ctl">
-    <span class="lbl">I TRADE ON</span><div class="gs-pick" id="f-pick" title="Pick the sites you use. Each contract is priced on your site when it's listed there. Your choice is shared with the Gap Scanner."></div>
-    <span class="lbl">SETTLES WITHIN</span><div class="chips" id="f-days"></div>
-    <span class="lbl">SORT</span><div class="chips" id="f-sort"></div>
-  </div>
-  <p class="x-shared" id="x-shared" hidden>The contract in your link isn't in today's top 50 any more: prices and the list change through the day. Here's the current list.</p>
-  <div class="gkey gk-list"><b>DZ GRADE</b>   <!-- Dec 8 (James): a list, matching the row key -->
-    <dl class="gkl">
+  <details class="dp" style="margin-bottom:12px" id="how"><summary>How to read this, and check your call</summary><div class="ddb">
+    <div class="howpay" id="x-how" style="max-width:none !important"><b>HOW IT WORKS</b><p>Say you buy a contract at 84¢. If you're right, it pays $1 when the market settles: your 84¢ back plus 16¢ profit. If you're wrong, it pays nothing and you lose the 84¢.</p></div>
+    <p class="t2" style="margin:14px 0 4px">Tap a grade for the reasons behind it.</p><dl class="gkl">
       <dt><span class="xg a">A</span></dt><dd>Clean</dd>
       <dt><span class="xg b">B</span></dt><dd>Solid</dd>
       <dt><span class="xg c">C</span></dt><dd>Watch out</dd>
@@ -328,27 +333,20 @@
       <dt><span class="tg">CUSHION</span></dt><dd>The distance between the current price and 50¢ (at 85¢, a 35¢ cushion), compared with how much the price moves.</dd>
       <dt><span class="tg">HEADLINE RISK</span></dt><dd>Is it riding on someone or something in the news (a CEO, a leader, a war)? Then one headline can flip it overnight. Contracts settled on a measured number, like an official report, score better.</dd>
     </dl>
-    <p class="gkl-l">How easily you can sell back is the EXIT bar, shown separately. Tap any grade for details. <a href="#exit-qa">How it works</a></p></div>
-  <div class="gkey gk-list"><b>ON EACH ROW</b>   <!-- Dec 8 (James): one line per tag, not a paragraph -->
-    <p class="gkl-c"><span class="r">Red</span> = a warning sign. <span class="a">Blue</span> = good to know.</p>
-    <dl class="gkl">
-      <dt><span class="tg">EXIT BAR</span></dt><dd>How much you could sell back right now: giving up 2¢ or less (bright part), 5¢ or less (faint part).</dd>
-      <dt><span class="chp">⚠ THIN CUSHION</span></dt><dd>Cushion = the distance between the current price and 50¢. At 85¢, that's a 35¢ cushion. Thin means that's small for how much this market moves.</dd>
-      <dt><span class="wch">⚑ EXIT WATCH</span></dt><dd>Something changed since we listed it (the cushion got thin, or fewer buyers to sell to): a reason to take another look.</dd>
-      <dt><span class="lwt">⏳ LONG WAIT</span></dt><dd>A "No" trade with more than 30 days to go: a long time for the thing to happen.</dd>
-      <dt><span class="sty">SAME STORY +2</span></dt><dd>Other contracts ride on the same news. We list only the best one.</dd>
-      <dt><span class="slp">▼ SLIPPING</span></dt><dd>Down 5¢ or more since we listed it (or in the last 2 days). The market is moving the wrong way.</dd>
-      <dt><span class="twn">CHEAPER ON …</span></dt><dd>Another site sells the same side 5¢ or more cheaper. This could be a sign of a lagging market or a leading market.</dd>
-    </dl>
-    <p class="gkl-l"><a href="#warn-qa">What the warnings mean</a> · <a href="#chop-qa">More on EXIT, cushion and stories</a></p></div>
-  <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>MARKET</th><th>SIDE</th><th>PRICE NOW</th><th title="After fees, if it resolves this way">RETURN IF RIGHT <span class="th-sub">after fees</span></th><th title="Source + Cushion + Headline risk, combined. Tap a grade for details.">DZ GRADE <span class="th-sub">tap for details</span></th><th>CLOSES</th></tr></thead>
-    <tbody id="x-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
-  <div class="x-more" id="x-more" hidden><button type="button" aria-expanded="false"></button></div>
-  <p class="confirm"><b>Prices change by the minute.</b> Always confirm the price, the fee and the rules on the site itself before you buy.</p>
-  <p class="note">The return only happens if the market resolves the way the row says. If it doesn't, the contract pays nothing and you lose what you paid. A high price means the market thinks it is likely, not that it is certain. Not financial advice. Always check each site's rules before you trade.</p>
-
-
-  <section class="trk" id="track">
+    
+    <p class="t2" id="edge" style="margin:14px 0 4px">Before you buy, check your call:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0 24px"><a class="lk" href="/rule-risk.html">Rule Risk: the fine print →</a><a class="lk" href="/gap-scanner.html">Cheaper on another site? →</a><a class="lk" href="/calendar.html">What's scheduled first →</a><a class="lk" href="/momentum-scanner.html">Has the price been moving? →</a><a class="lk" href="/top-traders.html">What top traders are buying →</a><a class="lk" href="/conflict-radar.html">World headlines →</a></div></div></details>
+  <div class="flt" role="group" aria-label="Filter the contracts"><button type="button" class="tb" data-sp="all" aria-pressed="true">All</button><button type="button" class="tb" data-sp="soon" aria-pressed="false">Under 1 month</button><button type="button" class="tb" data-sp="long" aria-pressed="false">1 to 6 months</button>
+    <label><input type="checkbox" id="f-a">Grade A only</label>
+    <label>Site <select id="f-site"><option value="">All three</option><option value="alpha">Alpha Arcade</option><option value="polymarket">Polymarket</option><option value="kalshi">Kalshi</option></select></label>
+    <label>Sort <select id="f-sort"><option value="soon">Settles soonest</option><option value="grade">Best grade</option><option value="ret">Highest return</option></select></label>
+    <span class="mu" role="status" id="x-n"></span></div>
+  <p class="x-shared" id="x-shared" hidden>The contract in your link isn't in today's top 50 any more: prices and the list change through the day. Here's the current list.</p>
+  <div class="tw" id="x-tw"><table class="xt"><thead><tr><th>Market</th><th>Side</th><th>Price now</th><th>Return if right</th><th>DZ Grade</th><th>Closes</th></tr></thead><tbody id="x-rows"><!--b:dz-l--><tr><td><span class="m-t">Miller Lite point of sale growth in December 2026</span><span class="m-n">You need <b>NO</b> on “Above 92”</span><span class="m-s">Kalshi, closes Jan 3, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>85.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+16.4%</strong></td><td><strong>C</strong></td></tr><tr><td><span class="m-t">Sprite point of sale growth in December 2026</span><span class="m-n">You need <b>NO</b> on “Above 97.5”</span><span class="m-s">Kalshi, closes Jan 3, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>80.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+23.3%</strong></td><td><strong>C</strong></td></tr><tr><td><span class="m-t">Pendulum · Rotten Tomatoes score</span><span class="m-n">You need <b>NO</b> on “Above 50”</span><span class="m-s">Kalshi, closes Jan 4, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>88.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+12.7%</strong></td><td><strong>A</strong></td></tr><tr><td><span class="m-t">Paramount+ app download growth in December 2026</span><span class="m-n">You need <b>NO</b> on “Above 85”</span><span class="m-s">Kalshi, closes Jan 7, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>84.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+17.7%</strong></td><td><strong>B</strong></td></tr><tr><td><span class="m-t">CPI in December</span><span class="m-n">You need <b>NO</b> on “Above 0.0%”</span><span class="m-s">Kalshi, closes Jan 13, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>90.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+10.3%</strong></td><td><strong>A</strong></td></tr><tr><td><span class="m-t">Bank of Korea Decision in January?</span><span class="m-n">You need <b>NO</b> on “25 bps increase”</span><span class="m-s">Polymarket, closes Jan 14, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>90.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+11.0%</strong></td><td><strong>A</strong></td></tr><tr><td><span class="m-t">Nigerian Presidential Election Winner</span><span class="m-n">You need <b>NO</b> on “Peter Obi”</span><span class="m-s">Polymarket, closes Jan 16, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>87.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+14.2%</strong></td><td><strong>C</strong></td></tr><tr><td><span class="m-t">Children of Blood and Bone · Rotten Tomatoes score</span><span class="m-n">You need <b>NO</b> on “Above 75”</span><span class="m-s">Kalshi, closes Jan 18, 2027</span></td><td>NO</td><td><span class="k">Price</span><strong>82.0¢</strong></td><td class="ret"><span class="k">If right</span><strong>+20.4%</strong></td><td><strong>A</strong></td></tr><!--/b--></tbody></table></div>
+  <button type="button" class="mbtn" id="x-more" hidden></button>
+  <p class="mu sm" style="margin:14px 0 24px" id="x-upd"></p>
+  <section class="pn" aria-label="Track record" style="padding:18px 20px 2px;margin-bottom:12px"><h2 class="h" style="font-size:24px">Track record</h2><div id="tr-top"><!--b:dz-r2--><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:12px 0 16px"><strong class="nm" style="font-size:clamp(56px,5vw,72px);line-height:1;letter-spacing:-.04em">84%</strong><span style="flex:1 1 260px;font-size:18px"><strong>paid out</strong>, 286 of 342 since Nov 15.<br>$1 on every one would be down 3¢ per dollar after fees.</span></div><div style="max-width:640px;margin-bottom:18px"><p class="mu sm" style="margin:0">Bar: how often it paid. White line: how often it had to pay to break even.</p><div class="br"><span>80–84¢</span><div role="img" aria-label="Paid 78.5 percent, needed 82.7 percent"><i style="width:78.5%"></i><u style="left:82.7%"></u></div><strong>78.5%</strong></div><div class="br"><span>85–89¢</span><div role="img" aria-label="Paid 86.7 percent, needed 88.3 percent"><i style="width:86.7%"></i><u style="left:88.3%"></u></div><strong>86.7%</strong></div><div class="br"><span>90–94¢</span><div role="img" aria-label="Paid 90.2 percent, needed 91.4 percent"><i style="width:90.2%"></i><u style="left:91.4%"></u></div><strong>90.2%</strong></div></div><!--/b--></div>
+    <details class="dd" id="track-more"><summary>By price, wait and grade</summary><div class="ddb"><section class="trk" id="track">
     <h2>Track record</h2>
     <p class="sub" id="trk-sub">Loading…</p>
     <div class="trk-big" id="trk-big"></div>
@@ -364,22 +362,8 @@
       <p class="sub">$100 in every contract we graded A, bought at the price we listed it (fees included), held until it settled. Losses count in full.</p>
       <div class="trk-big trk-pf" id="trk-pfb"></div><p class="note" id="trk-pfn"></p></div>
     <div id="trk-miss"></div>
-  </section>
-
-  <section class="edge" id="edge">
-    <h2>Gain an edge on your call</h2>
-    <p>The price tells you what the market thinks. Your edge is knowing something it hasn't priced in yet. Before you buy, check it with the desk's free research tools:</p>
-    <div class="edge-g">
-      <a href="/rule-risk.html"><b>RULE RISK &rarr;</b><span>Read the fine print first. Deadlines, sources and cancel rules can differ between sites.</span></a>
-      <a href="/gap-scanner.html"><b>GAP SCANNER &rarr;</b><span>Is the same contract cheaper on another site? Buy where the price is best.</span></a>
-      <a href="/calendar.html"><b>CATALYST CALENDAR &rarr;</b><span>What's scheduled before it settles: data releases, the Fed, votes, earnings.</span></a>
-      <a href="/momentum-scanner.html"><b>MOMENTUM SCANNER &rarr;</b><span>Has the price been moving? A sudden drop can mean news you haven't seen.</span></a>
-      <a href="/top-traders.html"><b>TOP TRADERS &rarr;</b><span>See what the week's most profitable traders are buying and selling.</span></a>
-      <a href="/conflict-radar.html"><b>CONFLICT RADAR &rarr;</b><span>World headlines next to the markets they move. Most useful for geopolitics contracts.</span></a>
-    </div>
-  </section>
-
-  <h2 id="how">How this page works</h2>
+  </section></div></details></section>
+  <details class="dp"><summary>How this page works, in full</summary><div class="ddb">
   <div class="qa"><b>How do I read a row?</b><span>The bold line is the market. The line under it is the exact question for that contract, and whether you need the answer to be YES or NO. If it is, you get $1 per contract; if not, you lose what you paid.</span></div>
   <div class="qa"><b>What is "Price now"?</b><span>The price you can actually buy at right now: the best ask for Yes, or 100¢ minus the best bid for No. Never the midpoint. We skip any contract whose bid and ask are more than 4¢ apart.</span></div>
   <div class="qa"><b>How is the return worked out?</b><span>(100¢ − price − fee) ÷ (price + fee). The fee is the trading fee each site publishes for that exact market, read fresh every update. If a site doesn't publish one, we estimate it and mark it "est". Holding to settlement has no second fee. Kalshi rounds each order's fee up to the next cent, so a very small order (a few contracts) pays a little more than shown.</span></div>
@@ -400,43 +384,28 @@
   <div class="qa"><b>Where do Alpha Arcade prices come from?</b><span>Straight from Alpha Arcade's order book on the Algorand blockchain: the price is the cheapest offer you could buy right now, same as Polymarket and Kalshi. If no one is selling at that moment, the row shows the last trade price marked "est". Alpha rows also need a trade in the last 5 days. Check the order book before you trade.</span></div>
   <div class="qa"><b>How are the 50 picked?</b><span>We check hundreds of contracts every update and keep the best one per market. Each gets a score from its return after fees, how easy it is to sell, how clear its rules are (the two halves of the DZ Grade) and how much the market trades. The top 40 make the list, plus the 10 busiest Alpha Arcade contracts, so the site's Alpha coverage doesn't get crowded out by bigger sites. Contracts that are hard to sell (D), crypto and price markets are left out, and no more than 10 come from one area.</span></div>
   <div class="qa"><b>What else is left out?</b><span>Sports, thin markets, anything settling in under 6 hours or over 6 months, and returns under 0.3% after fees.</span></div>
-
-  <h2>Keep going</h2>
-  <p><a href="/calendar.html">Catalyst Calendar →</a> &nbsp;·&nbsp; <a href="/gap-scanner.html">Gap Scanner: price gaps after fees →</a> &nbsp;·&nbsp; <a href="/top-traders.html">Top Traders →</a></p>
-<section class="follow" aria-label="Follow Alpha Intel Desk">
-  <div><h3>Follow the desk</h3>
-  <p>The best finds during the day on X, and short videos of the day's biggest price gaps and Danger Zone picks on YouTube.</p></div>
-  <div class="follow-b"><a class="chip on" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
-  <a class="chip" href="https://www.youtube.com/@alphainteldesk" rel="noopener">Subscribe on YouTube</a></div>
-</section>
+  </div></details>
+  <p class="mu sm" style="margin:18px 0 0">The return only happens if the market resolves the way the row says. If it doesn't, you lose what you paid. Prices change by the minute, so confirm the price, the fee and the rules on the site before you buy. Not financial advice. Read our <a class="ac" href="/disclosures.html">disclosures</a>.</p>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><strong style="color:var(--text)">Alpha Intel Desk</strong><br>Information is our edge.</div>
-      <div class="social">
-        <a href="https://x.com/alphainteldesk" rel="noopener">X</a>
-        <a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a>
-        <a href="/top-traders.html">Top Traders</a>
-        <a href="/about.html">About</a>
-        <a href="/disclosures.html">Disclosures</a>
-      </div>
-    </div>
-    <p>Not financial advice. Prediction markets involve risk, and you can lose money.
-      Some links on this site are referral links and may earn us a commission at no cost to you.</p>
+  <div class="ft-b">
+    <nav class="ft-l" aria-label="More pages">
+      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rule Risk</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
+    </nav>
+    <p>Not financial advice. You can lose money trading prediction markets. Fees are estimates, so check each site's rules before you trade. Some links are referral links and may earn us a commission at no cost to you.</p>
     <p>&copy; 2026 Alpha Intel Desk</p>
   </div>
 </footer>
 
+<script src="/home.js?v=1"></script>
 <script>
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var NAMES = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' };
-  var st = { site: 'all', days: 180, sort: 'soon', px: 'hide' }, rows = [], shown = [], UPD = 0;
+  var st = { site: 'all', span: 'all', a: false, sort: 'soon', px: 'hide' }, rows = [], shown = [], UPD = 0;
   /* Dec 19 (James): "I trade on". Saved in aid_sites2, the same choice as the Gap Scanner. Nothing picked = every site. */
   var ALLS = ['polymarket', 'kalshi', 'alpha'], NM = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' }, PICK = [];
-  try { var sv = JSON.parse(localStorage.getItem('aid_sites2') || 'null'); if (Array.isArray(sv)) PICK = ALLS.filter(function (s) { return sv.indexOf(s) >= 0; }); } catch (e) {}
   var FAR = 5;   /* Dec 19 (James): sites more than 5c apart on the "same" contract may not be the same contract: no ticket, no "on your site" price */
   function opts(x) { return [{ site: x.site, ask: x.ask, fee: x.fee, ret: x.ret, url: x.url, home: true }].concat((x.alts || []).map(function (a) {
     var o = {}; for (var k in a) o[k] = a[k]; o.far = Math.abs(a.ask - x.ask) > FAR; return o; })); }
@@ -446,10 +415,6 @@
     if (!o.length) return null;
     if (!PICK.length) return o[0];
     return o.sort(function (a, b) { return b.ret - a.ret; })[0]; }
-  function paintPick() {
-    var el = document.getElementById('f-pick');
-    el.innerHTML = ALLS.map(function (s) { return '<button data-s="' + s + '" aria-pressed="' + (PICK.indexOf(s) >= 0) + '">' + NM[s] + '</button>'; }).join('');
-  }
   function retOf(p, f) { return (100 - p - f) / (p + f) * 100; }
   function tkHeld(x, v) {   /* the same kind of safeguards as the Gap Scanner ticket: never show a ticket from numbers that don't add up */
     var age = (Date.now() - UPD) / 60000;
@@ -632,63 +597,65 @@
     if (!o) return '<span class="o">You get $1 if the answer is ' + yn + '</span>';
     o = o.replace(/^(Above|Below|Before|After|Between|Under|Over|At least|At most|More than|Less than|Fewer than|Exactly)\b/, function (w) { return w.toLowerCase(); });
     return '<span class="o">You get $1 if the answer is ' + (x.side === 'No' ? '<b class="not">NOT</b> ' : '') + '<b>' + esc(o) + '</b></span>'; }
-  function chips(id, key, opts) {
-    var el = document.getElementById(id);
-    el.innerHTML = opts.map(function (o) { return '<button class="chip' + (st[key] === o[0] ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-    el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
-      st[key] = key === 'days' ? +b.getAttribute('data-v') : b.getAttribute('data-v'); chips(id, key, opts); draw(); };
-  }
-  var FIRST = 25, more = false;
-  document.getElementById('x-more').firstChild.addEventListener('click', function () {
-    more = !more; draw();
-    if (!more) document.getElementById('x-tw').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  var FIRST = 8, N = FIRST, SPANS = { all: [0, 184], soon: [0, 30], long: [30, 184] };
+  function need(x) {   /* Dec 26 (James's redesign): "You need NO on “Above 104”". The full question is in the drop-down. */
+    var o = x.outcome && x.outcome !== 'Yes' && x.outcome !== 'No' && x.outcome !== x.title && !/_{2,}/.test(x.title) ? ' on “' + esc(x.outcome) + '”' : '';
+    return '<span class="m-n">You need <b>' + x.side.toUpperCase() + '</b>' + o + '</span>'; }
+  function warns(x) { var f = x.dz && x.dz.flip, w = [];
+    if (slipDrop(x)) w.push('Slipping'); else if (f && f.lvl !== 'LOW' && x.ch) w.push('Thin cushion');
+    if (x.dz && x.dz.twin) w.push('Cheaper elsewhere');
+    if (watchTag(x)) w.push('Exit watch');
+    return w.join(', '); }
   function draw() {
     rows.forEach(function (x) { x.v = view(x); });
-    var r = rows.filter(function (x) { return x.v && (st.px === 'show' || !daily(x)) && (Date.parse(x.close) - Date.now()) / 86400000 <= st.days && Date.parse(x.close) > Date.now(); });
-    r.sort(st.sort === 'ret' ? function (a, b) { return b.v.ret - a.v.ret; } : function (a, b) { return Date.parse(a.close) - Date.parse(b.close); });
-    shown = r.slice(0, 120);
-    var mb = document.getElementById('x-more'), extra = shown.length - FIRST;   /* Nov 21 (James): first 25, button for the rest */
-    mb.hidden = extra <= 0;
-    mb.firstChild.textContent = more ? 'Show fewer ▴' : 'Show the other ' + extra + ' contract' + (extra === 1 ? '' : 's') + ' ▾';
-    mb.firstChild.setAttribute('aria-expanded', more ? 'true' : 'false');
-    document.getElementById('x-rows').innerHTML = r.length ? shown.slice(0, more ? shown.length : FIRST).map(function (x, i) {
-      var cd = new Date(x.close), yr2 = cd.getFullYear() !== new Date().getFullYear();
-      var day = cd.toLocaleDateString('en-US', yr2 ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
-      var mt = slipTag(x) + twinTag(x) + (x.v.home ? gauge(x) : '') +   /* the exit gauge measures the listed site's book, so not shown when priced on another site */ watchTag(x) + flipTag(x) + storyTag(x) + longTag(x);
-      var what = pays(x) + '<span class="xm">' + mt + '<button class="dz-sh" data-i="' + i + '" title="Share a link to this contract on Alpha Intel Desk">↗ Share</button><button class="dz-tkb" data-i="' + i + '" aria-expanded="false" title="What you pay, what you get back, and a $100 example">TICKET</button></span>' +
-        '<span class="o mcl">Closes ' + day + ' · in ' + left(x.close) + '</span>';   /* phones: the close date moves under the market */
-      var v = x.v, moved = !v.home;   /* Dec 19 (James): priced on the visitor's site */
-      return '<tr id="c-' + ckey(x) + '"><td><span class="v">' + NAMES[v.site] + '</span><a href="' + esc(v.url) + '" rel="noopener">' + esc(x.title) + '</a>' + what + '</td>' +
-        '<td><span class="sd ' + (x.side === 'Yes' ? 'y' : 'n') + '">' + x.side.toUpperCase() + '</span></td>' +
-        '<td>' + v.ask.toFixed(1) + '¢' + (!moved && x.est ? ' <span class="est" title="No one is selling this on Alpha Arcade right now, so this is the last trade price">est</span>' : '') +
-          (moved ? '<span class="alt-on" title="Listed from ' + NM[x.site] + ' at ' + x.ask.toFixed(1) + '¢; this is the same contract on your site">on your site</span>' : '') + '</td>' +
-        '<td class="ret" title="After a ' + v.fee.toFixed(2) + '¢ fee' + (!moved && x.fs === 'est' ? ' (our estimate)' : '') + '. Break-even: you need to be right ' + (v.ask + v.fee).toFixed(0) + '% of the time.">+' + v.ret.toFixed(1) + '%</td>' +
-        '<td class="xe" data-i="' + i + '">' + exit(x) + '</td>' +
-        '<td class="cl">' + day +
-        '<small>in ' + left(x.close) + '</small></td></tr>'; }).join('')
-      : '<tr><td colspan="6">Nothing fits these filters right now.</td></tr>';
+    var now = Date.now(), sp = SPANS[st.span], G = 'ABCD', gi = function (x) { var k = G.indexOf(dz(x) || ''); return k < 0 ? 9 : k; };
+    var r = rows.filter(function (x) { var d = (Date.parse(x.close) - now) / 86400000; return x.v && (st.px === 'show' || !daily(x)) && d > 0 && d >= sp[0] && d < sp[1] && (!st.a || dz(x) === 'A'); });
+    r.sort(st.sort === 'ret' ? function (a, b) { return b.v.ret - a.v.ret; } : st.sort === 'grade' ? function (a, b) { return gi(a) - gi(b) || b.v.ret - a.v.ret; } : function (a, b) { return Date.parse(a.close) - Date.parse(b.close); });
+    var held = [];
+    if (st.sort === 'soon' && !PICK.length) {   /* James: the first two spots are kept for Alpha Arcade: best grade, then most you could sell back */
+      held = r.filter(function (x) { return x.site === 'alpha'; }).sort(function (a, b) { return gi(a) - gi(b) || ((b.ex || {}).usd || 0) - ((a.ex || {}).usd || 0); }).slice(0, 2);
+      r = held.concat(r.filter(function (x) { return held.indexOf(x) < 0; })); }
+    shown = r;
+    var mb = document.getElementById('x-more'), left_ = r.length - N;
+    mb.hidden = left_ <= 0; mb.textContent = 'Show ' + Math.min(15, left_) + ' more';
+    document.getElementById('x-n').textContent = r.length ? Math.min(N, r.length) + ' of ' + r.length + ' shown' : '';
+    document.getElementById('x-rows').innerHTML = r.length ? r.slice(0, N).map(function (x, i) {
+      var v = x.v, moved = !v.home, g = dz(x), w = warns(x);
+      return '<tr id="c-' + ckey(x) + '"><td>' + (held.indexOf(x) >= 0 ? '<span class="m-al">On Alpha Arcade</span>' : '') + '<a class="m-t" href="' + AID.url(v.url) + '" target="_blank" rel="noopener">' + esc(/_{2,}/.test(x.title) ? x.title.replace(/_{2,}/, x.outcome) : x.title) + '</a>' + need(x) +
+        '<span class="m-s">' + NM[v.site] + ', closes ' + AID.day(x.close, 1) + ' <span class="m-w">' + w + '</span></span></td>' +
+        '<td>' + x.side.toUpperCase() + '</td>' +
+        '<td><span class="k">Price</span><strong' + (!moved && x.est ? ' title="No one is selling this on Alpha Arcade right now, so this is the last trade price"' : moved ? ' title="Listed from ' + NM[x.site] + ' at ' + x.ask.toFixed(1) + '¢; this is the same contract on ' + NM[v.site] + '"' : '') + '>' + v.ask.toFixed(1) + '¢' + (!moved && x.est ? ' <small class="est">est</small>' : '') + '</strong></td>' +
+        '<td class="ret"><span class="k">If right</span><strong title="After a ' + v.fee.toFixed(2) + '¢ fee' + (!moved && x.fs === 'est' ? ' (our estimate)' : '') + '. You need to be right ' + (v.ask + v.fee).toFixed(0) + '% of the time to break even.">+' + v.ret.toFixed(1) + '%</strong></td>' +
+        '<td class="xe" data-i="' + i + '">' + (g ? '<button type="button" class="xg ' + g.toLowerCase() + ' xbtn" aria-expanded="false" aria-label="Grade ' + g + ', show details">' + g + '</button>' : '<button type="button" class="xbtn mu" aria-expanded="false" aria-label="Show details">–</button>') + '</td>' +
+        '<td class="cl">' + AID.day(x.close) + '</td></tr>'; }).join('')
+      : '<tr><td>Nothing fits these filters right now.</td></tr>';
   }
+  function info(x, i) {   /* the drop-down under a row: four quick facts, then the reasons, then the ticket */
+    var p = (x.dz && x.dz.parts) || {}, body = dz(x) ? detail(x) : '<tr class="xd"><td colspan="6"><div class="xdd"><p>Not graded yet: we couldn’t read this contract’s order book on the last update.</p></div></td></tr>';
+    return body.replace('<div class="xdd">', '<div class="xdd"><div class="x4"><span>Source <strong>' + (p.rules || '–') + '</strong></span><span>Cushion <strong>' + (p.flip || '–') + '</strong></span><span>Headline risk <strong>' + (p.story || '–') + '</strong></span><span>Sell back <strong>' + (x.v.home && x.ex && x.ex.usd ? '$' + x.ex.usd.toLocaleString('en-US') : x.v.home ? 'none now' : 'not measured') + '</strong></span></div><p>' + pays(x) + '</p>')
+      .replace(/<\/div><\/td><\/tr>$/, '<div class="x-b"><button type="button" class="bs c dz-tkb" data-i="' + i + '" aria-expanded="false">Trade ticket</button><button type="button" class="bs dz-sh2" data-i="' + i + '">Share this contract</button></div></div></td></tr>'); }
+  document.getElementById('x-more').onclick = function () { N += 15; draw(); };
   document.getElementById('x-rows').addEventListener('click', function (e) {
-    var sh = e.target.closest('.dz-sh'); if (sh) { shareIt(shown[+sh.getAttribute('data-i')], sh); return; }
+    var sh = e.target.closest('.dz-sh,.dz-sh2'); if (sh) { shareIt(shown[+sh.getAttribute('data-i')], sh); return; }
     var tb = e.target.closest('.dz-tkb');
     if (tb) { var t0 = tb.closest('tr'), nx0 = t0.nextElementSibling;
       while (nx0 && nx0.classList.contains('xd')) { var was = nx0.classList.contains('tkr'), nn = nx0.nextElementSibling; nx0.remove(); nx0 = nn; if (was) { tb.setAttribute('aria-expanded', 'false'); return; } }
       var xx = shown[+tb.getAttribute('data-i')]; t0.insertAdjacentHTML('afterend', ticket(xx, xx.v)); tb.setAttribute('aria-expanded', 'true');
       if (typeof gtag === 'function') gtag('event', 'dz_ticket', { site: xx.v.site }); return; }
     var b = e.target.closest('.xbtn'); if (!b) return;
-    var tr = b.closest('tr'), nx = tr.nextElementSibling;
-    if (nx && nx.classList.contains('xd')) { nx.remove(); b.setAttribute('aria-expanded', 'false'); return; }
-    tr.insertAdjacentHTML('afterend', detail(shown[+b.parentNode.getAttribute('data-i')])); b.setAttribute('aria-expanded', 'true'); });
-  paintPick();
-  document.getElementById('f-pick').onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
-    var s2 = b.getAttribute('data-s'), j = PICK.indexOf(s2);
-    if (j >= 0) PICK.splice(j, 1); else PICK.push(s2);
-    PICK = ALLS.filter(function (s) { return PICK.indexOf(s) >= 0; });
-    try { localStorage.setItem('aid_sites2', JSON.stringify(PICK)); } catch (e2) {}
-    paintPick(); draw(); };
-  chips('f-days', 'days', [[14, '14 days'], [30, '30 days'], [90, '3 months'], [180, '6 months']]);
-  chips('f-sort', 'sort', [['soon', 'Closing soonest'], ['ret', 'Highest return']]);
+    var tr = b.closest('tr'), open = b.getAttribute('aria-expanded') === 'true';
+    while (tr.nextElementSibling && tr.nextElementSibling.classList.contains('xd')) tr.nextElementSibling.remove();
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (!open) { var ix = +b.parentNode.getAttribute('data-i'); tr.insertAdjacentHTML('afterend', info(shown[ix], ix)); } });
+  var spb = [].slice.call(document.querySelectorAll('[data-sp]')), again = function () { N = FIRST; draw(); };
+  spb.forEach(function (b) { b.onclick = function () { st.span = b.getAttribute('data-sp'); spb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); again(); }; });
+  document.getElementById('f-a').onchange = function (e) { st.a = e.target.checked; again(); };
+  document.getElementById('f-site').onchange = function (e) { PICK = e.target.value ? [e.target.value] : []; again(); };
+  document.getElementById('f-sort').onchange = function (e) { st.sort = e.target.value; again(); };
+  window.dzShow = function (key) { N = 200; draw(); return !!document.getElementById('c-' + key); };   /* the daily Short (make_short.py) uses this to bring its pick into the list */
+  var TR = null;
   fetch('track.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    TR = d; document.getElementById('dz-f').innerHTML = HOME.dzFacts(d, { rows: rows })['dz-f']; document.getElementById('tr-top').innerHTML = HOME.dzFacts(d, { rows: rows })['dz-r2'];
     var m = d.summary || {}, a = m.all || {}, g = m.groups || {}, MIN = 10;
     var st = new Date(m.started + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     var sub = document.getElementById('trk-sub');
@@ -767,8 +734,8 @@
     howWorks();
     if (best >= 1) document.getElementById('x-best').textContent = best.toFixed(1) + '%';   // Nov 17 (James): same live number as the homepage
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
-    document.getElementById('x-upd').textContent = d.all && d.all.length > rows.length ? 'Top ' + rows.length + ' of ' + d.all.length + ' contracts checked' : rows.length + ' contracts';
-    document.getElementById('x-live').textContent = 'Live · last checked ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');   // Nov 17 (James): one time, not two
+    document.getElementById('x-upd').textContent = (d.all && d.all.length > rows.length ? 'Top ' + rows.length + ' of ' + d.all.length + ' contracts checked. ' : '') + 'Last checked ' + (m < 60 ? m + ' min' : Math.round(m / 60) + ' h') + ' ago.';
+    document.getElementById('dz-f').innerHTML = HOME.dzFacts(TR, d)['dz-f'];
     if (m > 120) {   /* Nov 15: never let old prices look current. James: warn at 2 h only (GitHub queues runs 30+ min on busy days) */
       var w = document.getElementById('x-stale'); w.hidden = false;
       w.textContent = 'These prices are ' + (m < 180 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.round(m / 60) + ' hours') + ' old because our update is running late. Do not trade from them: check the live price on each site.';
@@ -778,65 +745,12 @@
     var cm = /#c=([0-9a-z]+)/.exec(location.hash);
     if (cm) {
       var hit = rows.filter(function (x) { return ckey(x) === cm[1]; })[0];
-      if (hit) { st.site = 'all'; st.days = 180; more = true; if (!view(hit)) { PICK = []; paintPick(); } draw(); }   /* a shared link may point past row 25 */
+      if (hit) { draw(); N = Math.max(FIRST, shown.indexOf(hit) + 1); draw(); }   /* a shared link may point past row 8 */
       var tr = document.getElementById('c-' + cm[1]), note = document.getElementById('x-shared');
       if (tr) { tr.classList.add('shared'); setTimeout(function () { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
       else { note.hidden = false; }
     }
-  }).catch(function () { document.getElementById('x-rows').innerHTML = '<tr><td colspan="6">Loading late. Try again in a few minutes.</td></tr>'; });
-})();
-</script>
-<script>
-(function () {   // Share menu: direct buttons for X, Telegram, WhatsApp, Facebook, Reddit, LinkedIn, copy link, device share
-  var css = document.createElement('style');
-  css.textContent = '.shm{position:fixed;z-index:9999;min-width:210px;background:#0f1217;border:1px solid rgba(163,172,186,.45);' +
-    'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(163,172,186,.15);padding:6px;font:600 14px "Space Grotesk",sans-serif}' +
-    '.shm a,.shm button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:5px;background:none;' +
-    'color:#e7eaf0;font:inherit;text-align:left;cursor:pointer;text-decoration:none}' +
-    '.shm a:hover,.shm button:hover{background:rgba(163,172,186,.12);text-decoration:none}' +
-    '.shm i{font-style:normal;width:22px;text-align:center;font:800 13px "Space Grotesk",system-ui,sans-serif;color:#c5ccd8}' +
-    '.shm .t{font:700 12px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;color:#a3acba;padding:4px 10px 6px}';
-  document.head.appendChild(css);
-  var menu = null;
-  function close() { if (menu) { menu.remove(); menu = null; } }
-  window.aidShare = function (text, url, anchor) {
-    close();
-    var e = encodeURIComponent, full = text + ' ' + url;
-    var u = function (s) { var h = url.indexOf('#'), b = h < 0 ? url : url.slice(0, h), f = h < 0 ? '' : url.slice(h); return b + (b.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + s + '&utm_medium=share' + f; };
-    full = text + ' ' + u('copy');
-    var items = [
-      ['𝕏', 'Post on X', 'https://x.com/intent/post?text=' + e(text) + '&url=' + e(u('x'))],
-      ['✈', 'Telegram', 'https://t.me/share/url?url=' + e(u('telegram')) + '&text=' + e(text)],
-      ['☎', 'WhatsApp', 'https://wa.me/?text=' + e(text + ' ' + u('whatsapp'))],
-      ['f', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + e(u('facebook'))],
-      ['r/', 'Reddit', 'https://www.reddit.com/submit?url=' + e(u('reddit')) + '&title=' + e(text)],
-      ['in', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(u('linkedin'))]
-    ];
-    menu = document.createElement('div'); menu.className = 'shm'; menu.setAttribute('role', 'menu');
-    menu.innerHTML = '<div class="t">SHARE</div>' + items.map(function (it) {
-      return '<a href="' + it[2] + '" target="_blank" rel="noopener" role="menuitem"><i>' + it[0] + '</i>' + it[1] + '</a>';
-    }).join('') + '<button type="button" data-a="copy" role="menuitem"><i>⧉</i>Copy text + link</button>' +
-      (navigator.share ? '<button type="button" data-a="more" role="menuitem"><i>…</i>More apps</button>' : '');
-    document.body.appendChild(menu);
-    var r = anchor.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
-    var left = Math.min(Math.max(8, r.right - mw), innerWidth - mw - 8);
-    var top = r.bottom + 6 + mh > innerHeight ? Math.max(8, r.top - mh - 6) : r.bottom + 6;
-    menu.style.left = left + 'px'; menu.style.top = top + 'px';
-    menu.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button');
-      if (b && b.getAttribute('data-a') === 'copy') {
-        (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () {
-          b.innerHTML = '<i>✓</i>Copied'; setTimeout(close, 900);
-        }).catch(function () { prompt('Copy this:', full); close(); });
-        return;
-      }
-      if (b && b.getAttribute('data-a') === 'more') { navigator.share({ text: text, url: u('share_sheet') }).catch(function () {}); }
-      setTimeout(close, 50);
-    });
-  };
-  document.addEventListener('click', function (ev) { if (menu && !menu.contains(ev.target) && !ev.target.closest('.gb-sh,.gp-sh,.dz-sh')) close(); }, true);
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
-  addEventListener('scroll', close, { passive: true });
+  }).catch(function () { document.getElementById('x-rows').innerHTML = '<tr><td>Loading late. Try again in a few minutes.</td></tr>'; });
 })();
 </script>
 <script>

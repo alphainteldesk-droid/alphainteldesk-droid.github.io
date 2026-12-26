@@ -68,6 +68,7 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
           python3 make_card.py
         continue-on-error: true
+      - run: node bake.js || true   # Dec 26: latest numbers written into index.html, gap-scanner.html and expiry-returns.html, so search engines never see an empty page
       - run: python3 indexnow.py   # once a day: tell Bing & co. about our pages (Nov 10)
         continue-on-error: true
       - run: python3 top_traders.py   # Nov 14: weekly leaderboards for the Top Traders section (about once an hour)
@@ -109,6 +110,7 @@ jobs:
           [ -f rules_text.json ] && git add rules_text.json   # Dec 23: full rules of the pairs we compare (rules_text.py)
           [ -f most_traded.json ] && git add most_traded.json
           [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
+          git add index.html gap-scanner.html expiry-returns.html   # Dec 26: bake.js
           [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json index.html gap-scanner.html
           [ -f alpha_hist.json ] && git add alpha_hist.json
           [ -f indexnow_state.json ] && git add indexnow_state.json

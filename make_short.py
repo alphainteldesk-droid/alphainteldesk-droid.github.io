@@ -31,6 +31,8 @@ short = lambda x, n: x if len(x) <= n else x[:n - 1].rsplit(" ", 1)[0].rstrip(",
 
 def label(title, outcome, n=64):
     """'US announces end of Iranian blockade by December 31, 2026' - the outcome is never cut off"""
+    if "__" in title and outcome:                   # Dec 26: "above __?" + "$20.5B" -> "above $20.5B"
+        return short(re.sub(r"_{2,}", outcome, title).replace("?", "").strip(), n)
     t = re.sub(r"\s+", " ", title.replace("...", "").replace("?", "")).strip()
     if outcome in ("Yes", title) or not outcome:
         return short(t, n)
@@ -182,7 +184,7 @@ async def main():
 
         # ---- 1. homepage: hook, then click Gap Scanner (0 - 3.2 s)
         await go("index.html")
-        gs = await rect(pg, 'nav a[href="%s"]' % ("/gap-scanner.html" if g else "/expiry-returns.html"))   # no confirmed gap: straight to the Danger Zone
+        gs = await rect(pg, '.hero a[href="/gap-scanner.html"]' if g else '.t4 a[href="/expiry-returns.html"]')   # Dec 26: the big button / the Danger Zone card (the menu is folded on phones). No confirmed gap: straight to the Danger Zone
         cap1 = "Same question.<br><b>%.1f¢ apart</b> after fees." % g["net"] if g else "80¢+ contracts.<br><b>One wrong call</b> can cost it all."
         def s1(t, s):
             x, y = lerp(300, gs[0], (s - 0.8) / 1.5), lerp(560, gs[1], (s - 0.8) / 1.5)
@@ -200,7 +202,7 @@ async def main():
                               "document.querySelectorAll('#board .gp').forEach(e=>e.id='');if(c)c.id='aid-pick';else document.querySelector('#board .gp').id='aid-pick'}",
                               g["title"][:40] if g else "")
             bd = await rect(pg, "#aid-pick")
-            dz = await rect(pg, 'nav a[href="/expiry-returns.html"]')
+            dz = await rect(pg, '.hd-m')   # Dec 26: the menu button in the sticky header
             sy = max(0, bd[2] - 100)
             bd[1] = bd[2] + 40              # point at the card's title line
             cap2 = "<b>Gap Scanner</b><small>%s<br>%s%s</small>" % (G_TITLE, GAP, "<br>" + G_NOTE if G_NOTE else "")
@@ -259,16 +261,14 @@ async def main():
         # ---- 3. Danger Zone: scroll to the table, point at the return column (8.6 - 12.8 s)
         swooshes.append(n[0] / FPS)
         await go("expiry-returns.html")
-        await pg.evaluate(("()=>{for(const [id,re] of [['#f-days',/%s/i],['#f-sort',/highest/i]]){"
-                          "const b=[...document.querySelectorAll(id+' .chip')].find(c=>re.test(c.textContent));b&&b.click()}}") % (
-                          "14 DAYS" if d["days"] <= 14 else "30 DAYS" if d["days"] <= 30 else "3 MONTHS"))   # Dec 3: the chip that holds the pick
+        await pg.evaluate("k=>window.dzShow&&window.dzShow(k)", dz_link.ckey(d))   # Dec 26: the page lists 8 contracts first; this brings the pick into the list
         await pg.wait_for_timeout(400)
-        await pg.evaluate("([t,o])=>{const rs=[...document.querySelectorAll('#x-rows tr')];"
+        await pg.evaluate("([t,o,k])=>{const own=document.getElementById('c-'+k);if(own){own.id='aid-row';return}const rs=[...document.querySelectorAll('#x-rows tr')];"
                           "const r=rs.find(e=>e.innerText.includes(t)&&e.innerText.includes(o))||rs.find(e=>e.innerText.includes(t))||rs.find(e=>e.children.length>=4)||rs[0];r.id='aid-row'}",
-                          [d["title"][:40], d["outcome"][:20]])
+                          [d["title"][:40], d["outcome"][:20], dz_link.ckey(d)])
         tw = await rect(pg, "#aid-row td:nth-child(4)") or await rect(pg, "#x-rows") or [W / 2, 400, 400, 40]   # never crash on a missing row
         sy3 = max(0, tw[2] - 200)
-        dz2 = await rect(pg, 'nav a[href="/expiry-returns.html"]')
+        dz2 = await rect(pg, '.hd-m')
         cap3 = "<b>Danger Zone</b> · closes %s<small>%s<br>%s at %.0f¢ · %+.1f%% if right</small>" % (
             D_WHEN, D_TITLE, d["side"].upper(), d["ask"], d["ret"])
         def s3(t, s):

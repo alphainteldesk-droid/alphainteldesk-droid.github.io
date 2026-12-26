@@ -19,15 +19,15 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta property="og:title" content="Gap Scanner by Alpha Intel Desk">
 <meta property="og:description" content="Real-time intelligence for prediction markets.">
-<meta property="og:image" content="https://alphainteldesk.com/card-gaps.jpg?v=202612261501">
-<meta name="twitter:image" content="https://alphainteldesk.com/card-gaps.jpg?v=202612261501">
+<meta property="og:image" content="https://alphainteldesk.com/card-gaps.jpg?v=202612261617">
+<meta name="twitter:image" content="https://alphainteldesk.com/card-gaps.jpg?v=202612261617">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alphainteldesk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0f1217; --panel:#171b22; --line:#2b323e;
-    --cyan:#c5ccd8; --amber:#2f66ee; --alpha:#c5ccd8; --text:#e7eaf0; --muted:#a3acba; }
+  :root { --navy:#050b16; --panel:#0a1525; --line:#22384f;
+    --cyan:#c9d4e2; --amber:#0f7ba6; --alpha:#c9d4e2; --text:#eef3f9; --muted:#a6b4c6; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--navy); color:var(--text);
     font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.6; }
@@ -35,7 +35,7 @@
   a:hover { text-decoration:underline; }
   .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0;
-    background:rgba(15,18,23,.92); backdrop-filter:blur(8px); z-index:10; }
+    background:rgba(5,11,22,.92); backdrop-filter:blur(8px); z-index:10; }
   .bar { display:flex; align-items:center; justify-content:space-between;
     gap:16px; padding:12px 16px; max-width:1120px; margin:0 auto; }
   .brand { display:flex; align-items:center; gap:10px; color:var(--text);
@@ -45,7 +45,7 @@
   nav a { color:var(--muted); }
   nav a:hover, nav a.on { color:var(--text); text-decoration:none; }
   .tag { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem;
-    letter-spacing:.06em; color:#7ea4ff; text-transform:uppercase; }
+    letter-spacing:.06em; color:#2cc7f2; text-transform:uppercase; }
   h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:8px 0 12px; line-height:1.2; }
   h2 { font-size:1.25rem; margin:36px 0 10px; }
   .lead { color:var(--muted); font-size:1.08rem; }
@@ -53,19 +53,19 @@
     border-radius:12px; padding:18px 20px; margin:12px 0; }
   .card h3 { margin:0 0 4px; font-size:1.02rem; }
   .card p { margin:0; color:var(--muted); }
-  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#7ea4ff;
+  .soon { font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:#2cc7f2;
     letter-spacing:.06em; margin-left:6px; }
   .board { margin:22px 0 8px; }
   .gp { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
   .gp-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
   .gp-t { font-weight:700; color:var(--text); }
   .gp-o { color:var(--muted); font-size:.92rem; }
-  .gp-age { display:inline-block; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.05em; color:var(--muted); border:1px solid rgba(163,172,186,.4); border-radius:5px; padding:1px 6px; margin-left:6px; vertical-align:1px; text-transform:uppercase; cursor:help; }
-  .gp-age.new { color:#2fbf83; border-color:rgba(47,191,131,.5); } .gp-age.stuck { color:#7ea4ff; border-color:rgba(47,102,238,.55); }
-  .gt { background:var(--panel, #1e232c); border:1px solid var(--line, #1e232c); border-radius:12px; padding:16px 20px; margin:26px 0; } .gt:empty { display:none; }
+  .gp-age { display:inline-block; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.05em; color:var(--muted); border:1px solid rgba(120,150,184,.4); border-radius:5px; padding:1px 6px; margin-left:6px; vertical-align:1px; text-transform:uppercase; cursor:help; }
+  .gp-age.new { color:#3ddc97; border-color:rgba(61,220,151,.5); } .gp-age.stuck { color:#2cc7f2; border-color:rgba(44,199,242,.55); }
+  .gt { background:var(--panel, #0f1d30); border:1px solid var(--line, #0f1d30); border-radius:12px; padding:16px 20px; margin:26px 0; } .gt:empty { display:none; }
   .gt h2 { margin:0 0 6px; } .gt-big { display:flex; flex-wrap:wrap; gap:12px 30px; margin:12px 0 6px; } .gt-big div { min-width:120px; max-width:170px; }
-  .gt-big b { display:block; font:700 1.6rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan, #c5ccd8); } .gt-big b.neg { color:#7ea4ff; } .gt-big span { color:var(--muted); font-size:.8125rem; }
-  .gp-net { flex:none; text-align:right; font-family:"Space Grotesk",system-ui,sans-serif; color:#7ea4ff;
+  .gt-big b { display:block; font:700 1.6rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan, #c9d4e2); } .gt-big b.neg { color:#2cc7f2; } .gt-big span { color:var(--muted); font-size:.8125rem; }
+  .gp-net { flex:none; text-align:right; font-family:"Space Grotesk",system-ui,sans-serif; color:#2cc7f2;
     font-size:1.35rem; font-weight:500; line-height:1.1; }
   .gp-net small { display:block; font-size:.8125rem; letter-spacing:.06em; color:var(--muted); }
   .gp-px { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
@@ -73,15 +73,15 @@
   .px b { display:block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:var(--muted); font-weight:500; }
   .px span { font-size:1.1rem; font-weight:700; }
   /* .px.aa: Alpha Arcade box now styled like the others (James, Nov 10) */
-  .px.lo span { color:#2fbf83; } .px.hi span { color:#f0616d; }
+  .px.lo span { color:#3ddc97; } .px.hi span { color:#f0616d; }
   .px.none span { color:var(--muted); font-weight:500; font-size:.9rem; }
   .gp-sec { display:flex; align-items:center; gap:10px; margin:22px 0 10px; font-size:1.15rem; }
-  .gp-sec span { background:var(--amber); color:#e7eaf0; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:3px 7px; border-radius:3px; }
-  .gp.g3 { border-color:rgba(47,102,238,.55); box-shadow:0 0 16px rgba(47,102,238,.1); }
+  .gp-sec span { background:var(--amber); color:#eef3f9; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; padding:3px 7px; border-radius:3px; }
+  .gp.g3 { border-color:rgba(44,199,242,.55); box-shadow:0 0 16px rgba(44,199,242,.1); }
   .px .ch { font-style:normal; font-size:.8125rem; font-family:"Space Grotesk",system-ui,sans-serif; }
-  .px .ch.up { color:#2fbf83; } .px .ch.dn { color:#f0616d; }
+  .px .ch.up { color:#3ddc97; } .px .ch.dn { color:#f0616d; }
   .px small { display:block; margin-top:2px; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.35; }
-  .px small i { font-style:normal; color:#e7eaf0; }
+  .px small i { font-style:normal; color:#eef3f9; }
   a.px:hover { text-decoration:none; border-color:var(--cyan); }
   .gp-math { margin-top:8px; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; color:var(--muted); }
   .note { color:var(--muted); font-size:.86rem; }
@@ -97,35 +97,35 @@
     nav { gap:14px; font-size:.9rem; }
     .bar { flex-direction:column; align-items:flex-start; }
   }
-  .gp-sh { margin-left:8px; background:none; border:1px solid rgba(163,172,186,.45); color:#c5ccd8;
+  .gp-sh { margin-left:8px; background:none; border:1px solid rgba(120,150,184,.45); color:#c9d4e2;
     font:700 .8125rem "Space Grotesk",system-ui,sans-serif; border-radius:3px; padding:3px 8px; cursor:pointer; }
-  .gp.shared { border-color:rgba(47,102,238,.8); box-shadow:0 0 0 1px rgba(47,102,238,.6), 0 0 22px rgba(47,102,238,.25); animation:gphl 1.4s ease-in-out 3; }
-  @keyframes gphl { 50% { background:rgba(47,102,238,.12); } }
-  .g-shared { margin:10px 0; padding:8px 12px; border:1px solid rgba(47,102,238,.5); border-radius:8px; color:#7ea4ff; font-size:.88rem; }
-  .gp-sh:hover { background:rgba(163,172,186,.15); }
-  .fx { font-family:"Space Grotesk",system-ui,sans-serif; font-size:1.05rem; color:var(--amber,#2f66ee); background:var(--panel);
+  .gp.shared { border-color:rgba(44,199,242,.8); box-shadow:0 0 0 1px rgba(44,199,242,.6), 0 0 22px rgba(44,199,242,.25); animation:gphl 1.4s ease-in-out 3; }
+  @keyframes gphl { 50% { background:rgba(44,199,242,.12); } }
+  .g-shared { margin:10px 0; padding:8px 12px; border:1px solid rgba(44,199,242,.5); border-radius:8px; color:#2cc7f2; font-size:.88rem; }
+  .gp-sh:hover { background:rgba(120,150,184,.15); }
+  .fx { font-family:"Space Grotesk",system-ui,sans-serif; font-size:1.05rem; color:var(--amber,#0f7ba6); background:var(--panel);
     border:1px solid var(--line); border-radius:10px; padding:12px 16px; display:inline-block; }
   .fee-tbl { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:12px 0; }
   .fr { display:grid; grid-template-columns:2fr 1fr 1.3fr; gap:8px; padding:9px 14px; border-top:1px solid var(--line); font-size:.92rem; }
   .fr:first-child { border-top:0; } .fh { background:var(--panel); color:var(--muted); font-size:.8125rem; text-transform:uppercase; letter-spacing:.06em; }
   .sub { font-size:1.02rem; margin:22px 0 6px; }
   .steps { padding-left:22px; } .steps li { margin:4px 0; }
-  .amber { color:#7ea4ff; } .gp-how { font-size:.8125rem; margin-left:4px; }
+  .amber { color:#2cc7f2; } .gp-how { font-size:.8125rem; margin-left:4px; }
   @media (max-width:640px) { .fr { grid-template-columns:1.6fr .8fr 1fr; font-size:.82rem; padding:8px 10px; } }
-  .how-link { display:inline-block; vertical-align:middle; margin-left:12px; padding:5px 12px; border:1px solid var(--cyan,#c5ccd8);
-    border-radius:999px; font:600 .82rem/1.2 "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--cyan,#c5ccd8); }
-  .how-link:hover { background:rgba(163,172,186,.12); }
+  .how-link { display:inline-block; vertical-align:middle; margin-left:12px; padding:5px 12px; border:1px solid var(--cyan,#c9d4e2);
+    border-radius:999px; font:600 .82rem/1.2 "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--cyan,#c9d4e2); }
+  .how-link:hover { background:rgba(120,150,184,.12); }
   html { scroll-behavior:smooth; } #fees, #board { scroll-margin-top:80px; }
   .gp-fine { margin-top:8px; font:500 .8125rem/1.6 "Space Grotesk",system-ui,sans-serif; color:var(--muted); }
-  .gp-fine i { font-style:normal; font-weight:800; margin:0 3px 0 8px; } .gp-fine .ok { color:#2fbf83; } .gp-fine .q { color:#7ea4ff; }
+  .gp-fine i { font-style:normal; font-weight:800; margin:0 3px 0 8px; } .gp-fine .ok { color:#3ddc97; } .gp-fine .q { color:#2cc7f2; }
   .gr { display:inline-block; font:800 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; padding:4px 7px; border-radius:4px; text-decoration:none; }
-  .gr-A { color:#2fbf83; background:rgba(47,191,131,.12); } .gr-B { color:#e7eaf0; background:#2f66ee; } .gr-C { color:#e7eaf0; background:#c5ccd8; }
+  .gr-A { color:#3ddc97; background:rgba(61,220,151,.12); } .gr-B { color:#eef3f9; background:#0f7ba6; } .gr-C { color:#eef3f9; background:#c9d4e2; }
   .fr.fg { grid-template-columns:150px 1fr; align-items:center; }
   #grades { scroll-margin-top:80px; }
   .vf { display:block; font:600 .8125rem/1.3 "Space Grotesk",system-ui,sans-serif; font-style:normal; color:var(--muted); margin-top:2px; }
-  .gp-fair { display:block; margin-top:6px; font:700 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan,#c5ccd8); }
+  .gp-fair { display:block; margin-top:6px; font:700 .8125rem/1 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--cyan,#c9d4e2); }
   #fair { scroll-margin-top:80px; }
-  .bl { background:rgba(163,172,186,.07); border-left:3px solid var(--cyan,#c5ccd8); padding:10px 14px; border-radius:6px; }
+  .bl { background:rgba(120,150,184,.07); border-left:3px solid var(--cyan,#c9d4e2); padding:10px 14px; border-radius:6px; }
   .quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
   .q1 { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:12px 14px; }
   .q1 b { display:block; color:var(--cyan); font-size:1rem; margin-bottom:2px; } .q1 span { color:var(--text); font-size:.92rem; line-height:1.45; }
@@ -139,34 +139,34 @@
   #details { scroll-margin-top:80px; }
   .gp-fill { margin-top:8px; font:800 .8125rem/1.5 "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; }
   .gp-fill span { font-weight:500; letter-spacing:0; color:var(--muted); margin-left:6px; }
-  .gp-fill.ok { color:#2fbf83; } .gp-fill.no { color:#f0616d; } .gp-fill.na { color:var(--muted); font-weight:600; }
+  .gp-fill.ok { color:#3ddc97; } .gp-fill.no { color:#f0616d; } .gp-fill.na { color:var(--muted); font-weight:600; }
   .gp.unfill { opacity:.6; }
   /* Nov 22 (James): TRADE TICKET = which side on which site, cost, payout either way, and how far the gap holds as size grows */
-  .tk { margin-top:8px; border:1px solid rgba(47,191,131,.35); border-radius:8px; background:rgba(47,191,131,.05); }
-  .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#2fbf83; }
+  .tk { margin-top:8px; border:1px solid rgba(61,220,151,.35); border-radius:8px; background:rgba(61,220,151,.05); }
+  .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ddc97; }
   .tk summary::-webkit-details-marker { display:none; } .tk summary span { color:var(--muted); font-weight:500; letter-spacing:0; margin-left:6px; }
   .tk summary:after { content:" ▾"; } .tk[open] summary:after { content:" ▴"; }
   /* Dec 19 (James): easier to find: a full-width green bar right under the prices */
-  .tk { margin-top:10px; border-color:rgba(47,191,131,.6); background:rgba(47,191,131,.08); }
+  .tk { margin-top:10px; border-color:rgba(61,220,151,.6); background:rgba(61,220,151,.08); }
   .tk summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; padding:9px 12px; }
-  .tk summary b { font-weight:800; color:#2fbf83; background:rgba(47,191,131,.12); padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
+  .tk summary b { font-weight:800; color:#3ddc97; background:rgba(61,220,151,.12); padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
   .tk summary span { margin-left:0; }
-  .tk summary:hover { background:rgba(47,191,131,.12); }
+  .tk summary:hover { background:rgba(61,220,151,.12); }
   .tk-sh { margin-top:10px; }
   .gp-on { color:var(--muted); font-size:.8125rem; margin-left:4px; }
   /* Dec 19 (James): "I trade on" picker + the ticket's money picture */
   .gs-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:6px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
   .gs-pick > span { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--cyan); }
-  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(163,172,186,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (James): bolder border */
-  .gs-pick button[aria-pressed="true"] { color:#e7eaf0; background:#2f66ee; border-color:#2f66ee; }
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(120,150,184,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (James): bolder border */
+  .gs-pick button[aria-pressed="true"] { color:#eef3f9; background:#0f7ba6; border-color:#0f7ba6; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
-  .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c5ccd8; }
+  .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }
   .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.8125rem; }
   .gs-pick .gs-thin { margin-left:6px; }
-  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c5ccd8; }   /* Dec 19 (James): same blue as the site buttons when on */
+  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }   /* Dec 19 (James): same blue as the site buttons when on */
   .gp-liq { display:block; margin-top:4px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; padding:2px 6px; border-radius:3px; text-align:center; }
-  .gp-liq.ok { color:#2fbf83; background:rgba(47,191,131,.12); } .gp-liq.mid { color:#e7eaf0; background:#2f66ee; } .gp-liq.thin { color:#f0616d; border:1px solid rgba(240,97,109,.5); }
-  .tk-thin { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#e7eaf0; background:#2f66ee; padding:2px 6px; border-radius:3px; }
+  .gp-liq.ok { color:#3ddc97; background:rgba(61,220,151,.12); } .gp-liq.mid { color:#eef3f9; background:#0f7ba6; } .gp-liq.thin { color:#f0616d; border:1px solid rgba(240,97,109,.5); }
+  .tk-thin { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#eef3f9; background:#0f7ba6; padding:2px 6px; border-radius:3px; }
   .px.off { opacity:.45; } .px.off span { font-size:.8125rem; color:var(--muted); }
   .tk-pic { margin:10px 0 4px; }
   .tk-row { display:grid; grid-template-columns:110px 1fr 58px; gap:10px; align-items:center; margin:6px 0; }
@@ -174,12 +174,12 @@
   .tk-row > span small { display:block; font-weight:500; font-size:.8125rem; color:var(--muted); }
   .tk-row > em { font:800 .9rem "Space Grotesk",system-ui,sans-serif; font-style:normal; text-align:right; color:var(--text); }
   .tk-bar { display:flex; height:24px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.04); }
-  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#e7eaf0; white-space:nowrap; overflow:hidden; }
-  .tk-bar i.y, .tk-key i.y { background:#1f7f58; } .tk-bar i.n, .tk-key i.n { background:#c93c48; } .tk-bar i.f, .tk-key i.f { background:#a3acba; }
-  .tk-bar i.b { background:rgba(163,172,186,.3); color:var(--text); } .tk-bar i.k, .tk-key i.k { background:#2f66ee; }
+  .tk-bar i { display:flex; align-items:center; justify-content:center; font:700 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; color:#eef3f9; white-space:nowrap; overflow:hidden; }
+  .tk-bar i.y, .tk-key i.y { background:#1f7f58; } .tk-bar i.n, .tk-key i.n { background:#c93c48; } .tk-bar i.f, .tk-key i.f { background:#a6b4c6; }
+  .tk-bar i.b { background:rgba(120,150,184,.3); color:var(--text); } .tk-bar i.k, .tk-key i.k { background:#0f7ba6; }
   .tk-key { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 2px 120px; font-size:.8125rem; color:var(--muted); }
   .tk-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0; }
-  .tk-key .kp { color:#7ea4ff; font-weight:700; }
+  .tk-key .kp { color:#2cc7f2; font-weight:700; }
   .gp.alt .gc-row { display:none; }
   .tk-held { margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--muted); }
   .tk-held span { font-weight:500; letter-spacing:0; margin-left:6px; }
@@ -188,80 +188,93 @@
   .tk-ifs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
   .tk-ifs div { border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.82rem; color:var(--muted); line-height:1.45; }
   .tk-ifs b { color:var(--text); }
-  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(47,191,131,.5); font-size:.86rem; line-height:1.5; }
-  .tk-ex b { color:#2fbf83; }
+  .tk-ex { margin:8px 0; padding:9px 11px; border-radius:6px; border:1px solid rgba(61,220,151,.5); font-size:.86rem; line-height:1.5; }
+  .tk-ex b { color:#3ddc97; }
   @media (max-width:640px) { .tk-ifs { grid-template-columns:1fr; } }
-  .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(47,102,238,.45); border-radius:6px; background:rgba(47,102,238,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
-  .tk-al b { color:#7ea4ff; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; margin-right:6px; }
+  .tk-al { margin:6px 0 10px; padding:7px 10px; border:1px solid rgba(44,199,242,.45); border-radius:6px; background:rgba(44,199,242,.06); font-size:.82rem; color:var(--muted); line-height:1.5; }
+  .tk-al b { color:#2cc7f2; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; margin-right:6px; }
   .tk-b { padding:2px 12px 12px; font-size:.88rem; }
   .tk-s { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; margin:4px 0 10px; }
   .tk-s b.n { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; color:var(--muted); letter-spacing:.06em; }
-  .tk-s .y { color:#2fbf83; font-weight:700; } .tk-s .no { color:#f0616d; font-weight:700; } .tk-s a { color:var(--cyan); }
+  .tk-s .y { color:#3ddc97; font-weight:700; } .tk-s .no { color:#f0616d; font-weight:700; } .tk-s a { color:var(--cyan); }
   .tk-eq { font:600 .84rem/1.5 "Space Grotesk",system-ui,sans-serif; color:var(--text); padding:8px 10px; border-radius:6px; background:rgba(255,255,255,.04); }
-  .tk-eq b { color:#7ea4ff; }
+  .tk-eq b { color:#2cc7f2; }
   .tk-l { width:100%; border-collapse:collapse; margin:10px 0 4px; font:500 .8125rem "Space Grotesk",system-ui,sans-serif; }
   .tk-l th { text-align:left; color:var(--muted); font-weight:600; font-size:.8125rem; letter-spacing:.06em; padding:3px 8px 3px 0; }
-  .tk-l td { padding:3px 8px 3px 0; border-top:1px solid var(--line); } .tk-l td.g { color:#2fbf83; font-weight:700; } .tk-l td.x { color:#f0616d; }
+  .tk-l td { padding:3px 8px 3px 0; border-top:1px solid var(--line); } .tk-l td.g { color:#3ddc97; font-weight:700; } .tk-l td.x { color:#f0616d; }
   .tk-l i { display:inline-block; height:6px; border-radius:3px; background:#1f7f58; vertical-align:middle; opacity:.7; }
   .tk-n { color:var(--muted); font-size:.8125rem; line-height:1.5; margin-top:8px; }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/gap-scanner.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=8">
-<script src="/nav.js" defer></script>
-<script src="/gapchart.js?v=5" defer></script>
-<link rel="stylesheet" href="/site.css?v=18">
-<script src="/sites.js?v=1" defer></script>
+<link rel="stylesheet" href="/nav.css?v=9">
+<script src="/nav.js?v=9" defer></script>
+<script src="/gapchart.js?v=6" defer></script>
+<link rel="stylesheet" href="/site.css?v=20">
+<link rel="stylesheet" href="/desk.css?v=1">
+<script src="/desk.js?v=1"></script>
+<script src="/sites.js?v=2" defer></script>
+<style>   /* Dec 26, 2026 (James's redesign): the board as one table on desktop, one card per gap on phones */
+.dk #board { margin-top:0; }
+.gh, .g-r { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,12fr) minmax(0,10fr) minmax(0,13fr) minmax(0,13fr) minmax(0,10fr) minmax(0,10fr); gap:0 14px; align-items:center; }
+.gh { padding:12px 16px; color:var(--mu); font-size:15px; border-bottom:1px solid var(--ln); } .gh > * { text-align:right; } .gh > :first-child { text-align:left; }
+.g-tb { background:var(--pn); border:1px solid var(--ln); border-radius:12px; overflow:hidden; }
+.dk .g-tb .gp { margin:0 !important; padding:13px 16px 0 !important; border:0 !important; border-bottom:1px solid var(--ln) !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; opacity:1; }
+.dk .g-tb .gp:last-child { border-bottom:0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; } .dk .g-tb .gp.shared { box-shadow:inset 0 0 0 2px var(--ac) !important; }
+.g-r > div { text-align:right; min-width:0; } .g-r > .g-m { text-align:left; } .g-m strong { display:block; font-size:16px; line-height:1.35; } .g-m .bt { color:var(--nm); font-size:15px; } .g-m small { font-size:15px; color:var(--mu); }
+.g-p a, .g-p b { font-size:19px; font-weight:600; color:var(--tx); text-decoration:none; } .g-p a:hover { text-decoration:underline; } .g-p.lo a, .g-p.lo b { color:var(--ac); } .g-p.no b { color:var(--mu); } .g-p span { display:none; }
+.g-g strong { font-size:21px; color:var(--nm); display:block; line-height:1.3; } .g-g small { font-size:14px; color:var(--mu); } .g-g.in strong { color:var(--mu); font-size:17px; }
+.g-u { font-weight:600; color:var(--up); } .g-u.w { color:var(--mu); font-weight:500; font-size:15px; }
+.dk .gp .tk, .dk .gp .g-d { border:0 !important; border-top:1px solid var(--ln) !important; border-radius:0 !important; background:none !important; margin:12px 0 0 !important; } .dk .gp .g-d { margin:0 !important; } .dk .gp .g-r + .g-d { margin-top:12px !important; }
+.dk .gp .tk > summary { min-height:46px; display:flex !important; align-items:center; flex-wrap:wrap; gap:0 10px; padding:0 !important; color:var(--ac) !important; text-transform:none !important; font-size:16px !important; letter-spacing:0 !important; }
+.dk .gp .tk > summary > * { margin:0 !important; } .dk .gp .tk > summary::after { display:none !important; } .dk .gp .tk > summary b { background:none !important; padding:0 !important; border:0 !important; color:var(--ac); font:600 16px "Space Grotesk",sans-serif; letter-spacing:0; } .dk .gp .tk > summary span { color:var(--mu); font-size:15px; }
+.dk .gp .tk > summary::before { content:""; flex:none; width:8px; height:8px; margin:0 2px 0 2px; border:solid var(--ac); border-width:0 2px 2px 0; transform:rotate(-45deg); transition:transform .15s; } .dk .gp .tk[open] > summary::before { transform:rotate(45deg); }
+.dk .gp .tk-n { background:none !important; border:0 !important; padding:0 !important; } .dk .tk-held { margin:12px 0 0; padding:10px 0; border:0; border-top:1px solid var(--ln); background:none; color:var(--mu); font-size:15px; } .dk .tk-held span { color:var(--mu); }
+.dk .g-d .gp-px { display:none; } .dk .g-d .gp-fine, .dk .g-d .gp-fill, .dk .g-d .gp-math { margin:0 0 10px; line-height:1.7; }
+@media (max-width:899px) {
+  .gh { display:none; } .g-tb { border:0; background:none; border-radius:0; display:flex; flex-direction:column; gap:12px; overflow:visible; }
+  .dk .g-tb .gp, .dk .g-tb .gp:last-child { border:1px solid var(--ln) !important; border-radius:12px !important; background:var(--pn) !important; padding:16px 16px 0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; }
+  .g-r { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 8px; } .g-r > div { text-align:left; } .g-r > .g-m { grid-column:1/-1; } .g-m strong { font-size:18px; line-height:1.3; }
+  .g-p span { display:block; font-size:14px; color:var(--mu); } .g-p a, .g-p b { font-size:20px; } .g-g strong { font-size:24px; } .g-v { display:none; } .g-u { text-align:right !important; align-self:center; } .g-g { grid-column:1/3; } .g-g small { font-size:15px; }
+}
+</style>
 </head>
-<body>
+<body class="dk">
 
 <header>
-  <div class="bar">
-    <a class="brand" href="/"><img src="logo.svg" alt="Alpha Intel Desk logo">Alpha Intel Desk</a>
-    <nav>
-      <a class="nav-home" href="/">Home</a>
+  <div class="hd-b">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36">Alpha Intel Desk</a>
+    <button class="hd-m" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="menu" aria-label="Main">
       <a class="on" href="/gap-scanner.html">Gap Scanner</a>
       <a href="/expiry-returns.html">Danger Zone</a>
       <a href="/intel-hub.html">Intel Hub</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
-      <details class="nt"><summary>Tools</summary><div class="nt-m"><a href="/momentum-scanner.html">Momentum Scanner<small>Biggest odds moves, with the news</small></a><a href="/top-traders.html">Top Traders<small>This week's most profitable traders</small></a><a href="/rule-risk.html">Rule Risk<small>Where the same market has different rules</small></a><a href="/calendar.html">Catalyst Calendar<small>Dates that move markets, next 2 weeks</small></a><a href="/conflict-radar.html">Conflict Radar<small>World conflict headlines + the markets they move</small></a></div></details>
-      <a href="/guides.html">Guides</a>
-      <a class="nav-so" href="https://x.com/alphainteldesk" rel="noopener" title="Follow @alphainteldesk on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg>Follow</a><a class="nav-so nav-yt" href="https://www.youtube.com/@alphainteldesk" rel="noopener" title="Subscribe on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>Subscribe</a>
+      <a href="/guides.html">New? Start here</a>
+      <a class="hd-x" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <span class="tag live"><i></i>Live · updated every 20 min</span>
-  <h1>Gap Scanner <a class="how-link" href="#details">Full details ↓</a></h1>
-  <p class="lead">The same question can trade at different prices on different prediction markets.
-    Gap Scanner shows the biggest price gaps across Polymarket, Kalshi and Alpha Arcade after each site's trading fee, with every gap priced on all three sites listed first.
-    Politics, world events, economy, crypto and tech. No sports.</p>
-  <div class="quick top" id="how" aria-label="How it works">
-    <div class="q1"><b>Gap after fees</b><span>Same outcome, two sites, different price. We subtract each site's trading fee. What's left is the real gap.</span></div>
-    <div class="q1"><b>Fair price</b><span>Our best guess at what it's really worth: the sites' prices blended, trusting the busiest site most.</span></div>
-    <div class="q1"><b>Graded <i class="gr gr-A">A</i> <i class="gr gr-B">B</i></b><span>Only confirmed gaps get a grade. A = the rules match. B = they match, with small differences to read first.</span></div>
-    <div class="q1"><b>Which gaps show</b><span>Real matches with real trading and a tight bid/ask, 1¢+ after fees. All three sites first. Checked every 20 min. No sports.</span></div>
-  </div>
-  <p class="note"><b class="gr gr-A">✓ RULES CONFIRMED</b> Both sites' rules match. &nbsp; <b class="gr gr-B">1ST RULES CHECK ✓ · 2ND PENDING</b> First check passed. The full read runs twice a day.</p>
-  <p class="note">Gaps can close at any time. Not financial advice. Always check each site's rules before you trade.</p>
-  <p class="note" id="gr-updated"></p>
-  <div class="gs-pick" id="gs-pick" role="group" aria-label="Sites you trade on"><span>I TRADE ON</span>
-    <button type="button" data-s="polymarket" aria-pressed="true">Polymarket</button><button type="button" data-s="kalshi" aria-pressed="true">Kalshi</button><button type="button" data-s="alpha" aria-pressed="true">Alpha Arcade</button>
-    <button type="button" class="gs-thin" data-thin="1" aria-pressed="false">Hide gaps under $100 fillable</button>
-    <small>Tap the sites you trade on (they turn blue) to see only gaps you can trade, with tickets for your best pair. None picked = all sites. Saved in this browser.</small></div>
-  <div class="board" id="board"><p class="note">Loading the scanner&hellip;</p></div>
-  <p class="note">How to read it: <span style="color:#2fbf83">green</span> is the lowest price for that outcome,
-    <span style="color:#f0616d">red</span> the highest. The gap is the difference in cents per $1 share, minus
-    each site's trading fee, shown site by site under every gap (<a href="#fees">see the fee table</a>). Prices are midpoints, so the bid/ask spread can shrink a gap further.
-    Vol is the total traded on each site's market, 24h the last day (Polymarket and Alpha Arcade in dollars,
-    Kalshi in contracts). Low volume can mean a price is hard to trade at.
-    Matches are automatic. Always check each site's rules before you trade.</p>
-  <section class="gt" id="gap-track"></section>
-  <h2 id="details">The details</h2>
-
+<main class="pg">
+  <h1>Gap Scanner</h1>
+  <p class="ld">The same market at different prices, with fees already taken out. <span id="gr-updated">Checked every 20 minutes.</span></p>
+  <details class="dp" style="margin-bottom:12px" id="how"><summary>How to read this</summary><div class="ddb" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 36px;color:var(--tx2)">
+    <div><p style="margin:0 0 8px"><strong class="ac">Blue price</strong> is the cheapest site.</p><p style="margin:0 0 8px"><strong class="nm">Gap</strong> is what's left after each site's trading fee.</p><p style="margin:0 0 8px"><strong style="color:var(--tx)">Fillable</strong> is how much you could trade now at real buy and sell prices.</p></div>
+    <div><p style="margin:0 0 8px"><strong class="up">A</strong> means we read both sites' rules and they match.</p><p style="margin:0 0 8px"><strong class="up">B</strong> means they match with small differences to read first.</p><p style="margin:0 0 8px"><strong style="color:var(--tx)">2nd pending</strong> means the first rules check passed and the full read is still to come.</p></div>
+    <p style="margin:0;grid-column:1/-1">Politics, world events, economy, crypto and tech across Polymarket, Kalshi and Alpha Arcade. No sports. Gaps can close at any time. <a class="ac" href="#details">Fees, grades and what we leave out</a></p></div></details>
+  <div class="flt" id="gs-pick" role="group" aria-label="Filter the gaps"><span class="mu">I trade on</span>
+    <button type="button" class="tb" data-s="polymarket" aria-pressed="true">Polymarket</button><button type="button" class="tb" data-s="kalshi" aria-pressed="true">Kalshi</button><button type="button" class="tb" data-s="alpha" aria-pressed="true">Alpha Arcade</button>
+    <label><input type="checkbox" id="gs-hide">Hide gaps you can't fill</label>
+    <label>Sort <select id="gs-sort"><option value="usd">Most fillable</option><option value="net">Biggest gap</option><option value="close">Settles soonest</option></select></label>
+    <span class="mu" role="status" id="gs-n"></span></div>
+  <div class="board" id="board"><!--b:gs-b--><div class="rw"><span><strong>JD Vance announces a presidential run by June 30, 2027</strong><br><span class="mu sm">Polymarket 65.5¢, Kalshi 70.5¢. Settles Jun 30, 2027</span></span><strong class="nm">3.3¢ after fees</strong></div><div class="rw"><span><strong>Will Anthropic (ANT) Q4 revenue be above $20.5B?</strong><br><span class="mu sm">Polymarket 88.5¢, Alpha Arcade 91.1¢. Settles Apr 30, 2027</span></span><strong class="nm">2.0¢ after fees</strong></div><div class="rw"><span><strong>Bitcoin quantum-resistant upgrade implemented by December 31, 2027</strong><br><span class="mu sm">Polymarket 62.0¢, Alpha Arcade 67.5¢. Settles Dec 31, 2027</span></span><strong class="nm">3.7¢ after fees</strong></div><div class="rw"><span><strong>TIME Person of the Year 2027: Sam Altman</strong><br><span class="mu sm">Polymarket 7.5¢, Kalshi 4.0¢. Settles Dec 31, 2027</span></span><strong class="nm">3.2¢ after fees</strong></div><div class="rw"><span><strong>Who will a Senate committee vote to subpoena before 2028?: Jensen Huang</strong><br><span class="mu sm">Polymarket 48.5¢, Kalshi 55.0¢. Settles Dec 31, 2027</span></span><strong class="nm">4.5¢ after fees</strong></div><!--/b--></div>
+  <button type="button" class="mbtn" id="gs-more" hidden></button>
+  <p class="mu sm" style="margin:14px 0 24px">Prices are midpoints, so the bid/ask spread can shrink a gap further. Not financial advice. Always check both sites' rules before you trade.</p>
+  <details class="dp" style="margin-bottom:12px"><summary>Did past gaps close?</summary><div class="ddb"><section class="gt" id="gap-track" style="border:0 !important;padding:0 !important;margin:0"></section></div></details>
+  <details class="dp" id="details"><summary>Fees, grades and what we leave out</summary><div class="ddb">
   <h3 class="sub" id="fees">Fees</h3>
   <p>All three sites charge the same kind of fee when your order fills against one already on the book (a "taker" order).
     It's biggest at 50¢ and shrinks toward 1¢ and 99¢. We subtract both sites' fees from every gap:</p>
@@ -312,38 +325,16 @@
   <p class="note">Buying the same outcome for less on one site than it costs on another, usually Yes on one and No on
     the other, so the pair pays $1 whatever happens. Fees, timing, rule differences and thin order books often wipe the gap out.
     Gap Scanner shows the numbers. It doesn't place trades or tell you what to do.</p>
-  <p><a class="how-link" href="#board">↑ Back to the scanner</a></p>
-
-  <h2>Follow the desk</h2>
-  <p>The best finds during the day on X, and short videos of the day's biggest price gaps and Danger Zone picks on YouTube.</p>
-  <p><a href="https://x.com/alphainteldesk" rel="noopener">Follow on X →</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@alphainteldesk" rel="noopener">Subscribe on YouTube →</a> &nbsp;·&nbsp;
-    <a href="/">Back to the live desk</a></p>
-
-  <p style="color:var(--muted);font-size:.88rem;margin-top:28px">Gap Scanner shows price differences for
-    information only. It is not a guarantee of profit and not financial advice. Read our
-    <a href="/disclosures.html">disclosures</a>.</p>
-<section class="follow" aria-label="Follow Alpha Intel Desk">
-  <div><h3>Follow the desk</h3>
-  <p>The best finds during the day on X, and short videos of the day's biggest price gaps and Danger Zone picks on YouTube.</p></div>
-  <div class="follow-b"><a class="chip on" href="https://x.com/alphainteldesk" rel="noopener">Follow on X</a>
-  <a class="chip" href="https://www.youtube.com/@alphainteldesk" rel="noopener">Subscribe on YouTube</a></div>
-</section>
+  <p class="note">Our <a href="/disclosures.html">disclosures</a> explain how the site earns money.</p>
+  </div></details>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><strong style="color:var(--text)">Alpha Intel Desk</strong><br>Information is our edge.</div>
-      <div class="social">
-        <a href="https://x.com/alphainteldesk" rel="noopener">X</a>
-        <a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a>
-        <a href="/top-traders.html">Top Traders</a>
-        <a href="/about.html">About</a>
-        <a href="/disclosures.html">Disclosures</a>
-      </div>
-    </div>
-    <p>Not financial advice. Prediction markets involve risk, and you can lose money.
-      Some links on this site are referral links and may earn us a commission at no cost to you.</p>
+  <div class="ft-b">
+    <nav class="ft-l" aria-label="More pages">
+      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rule Risk</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
+    </nav>
+    <p>Not financial advice. You can lose money trading prediction markets. Fees are estimates, so check each site's rules before you trade. Some links are referral links and may earn us a commission at no cost to you.</p>
     <p>&copy; 2026 Alpha Intel Desk</p>
   </div>
 </footer>
@@ -456,7 +447,7 @@
         Math.max(4, Math.round(f.avg / Math.max(top, 0.1) * 90)) + 'px"></i></td></tr>' : '') +
       '<tr><td>above ' + money(f.usd) + '</td><td class="x">gone</td><td style="color:var(--muted)">gap under 1¢ after fees</td></tr>';
     var link = function (s) { var u = (g.urls || {})[s]; return u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener">open ↗</a>' : ''; };
-    return '<details class="tk" id="tk-' + gkey(g) + '"><summary><b>TRADE TICKET</b>' + (thin ? '<em class="tk-thin">THIN: ABOUT $' + Math.round(f.usd) + ' FILLABLE</em>' : '') + '<span>Step by step: which side on which site, what it costs, how far the gap holds as you size up</span></summary><div class="tk-b">' + tkNote(g) +
+    return '<details class="tk" id="tk-' + gkey(g) + '"><summary><b>Trade ticket</b>' + (thin ? '<em class="tk-thin">THIN: ABOUT $' + Math.round(f.usd) + ' FILLABLE</em>' : '') + '<span>Which side on which site, and what it costs</span></summary><div class="tk-b">' + tkNote(g) +
       '<div class="tk-s"><b class="n">STEP 1</b><div>Buy <span class="y">YES</span> on <b>' + esc(NM[f.buy.site]) + '</b> at ' + f.buy.yes.toFixed(1) + '¢' +
         (f.buy.fee >= 0.05 ? ' + ' + f.buy.fee.toFixed(1) + '¢ fee' : ' (no fee)') + link(f.buy.site) + '</div>' +
       '<b class="n">STEP 2</b><div>Buy <span class="no">NO</span> on <b>' + esc(NM[f.sell.site]) + '</b> at ' + f.sell.no.toFixed(1) + '¢' +
@@ -474,7 +465,7 @@
     if (g.fee_low == null) return esc(g.raw.toFixed(1)) + '¢ price gap − ' + esc(g.fees.toFixed(1)) + '¢ est. fees';
     var f = function (v, n, r) { return r ? ' − ' + esc(v.toFixed(1)) + '¢ ' + esc(n) + ' fee' : ' − no ' + esc(n) + ' fee (world events)'; };
     return esc(g.raw.toFixed(1)) + '¢ gap' + f(g.fee_low, g.low.name, g.rate_low) + f(g.fee_high, g.high.name, g.rate_high) +
-      ' = <b style="color:#7ea4ff">' + esc(g.net.toFixed(1)) + '¢ after fees</b> <a href="#fees" class="gp-how">how?</a>';
+      ' = <b style="color:#2cc7f2">' + esc(g.net.toFixed(1)) + '¢ after fees</b> <a href="#fees" class="gp-how">how?</a>';
   }
   var when = function (s) { return new Date(s).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   var SITES = [['polymarket', 'POLYMARKET'], ['kalshi', 'KALSHI'], ['alpha', 'ALPHA ARCADE']];
@@ -542,73 +533,64 @@
     }
     return v;
   }
-  fetch('gaps.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (D) {
-    var d = Object.assign({}, D);
+  AID.get('/gaps.json').then(function (D) {
+    var d = Object.assign({}, D), SORT = 'usd', ALLROWS = /#g=/.test(location.hash), FIRST = 5;
     var pick = document.getElementById('gs-pick');
-    function paint() { pick.querySelector('[data-thin]').setAttribute('aria-pressed', THIN ? 'true' : 'false');
-      [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', PICK.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
+    var usd = function (g) { return (g.fill && g.fill.usd) || 0; }, hide = AID.$('gs-hide'); hide.checked = THIN;
+    function paint() { [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
     function build() {
-      // Dec 19 (James): a gap only shows once the order books confirm it can be traded (fillable after fees); none dimmed
-      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return g.fill && g.fill.usd >= 25 && (!THIN || g.fill.usd >= 100); });   /* Dec 19 (James): under $25 fillable = hidden */
-      if (SEL.length < 3) d.gaps.sort(function (a, c) { return c.net - a.net; });
+      /* Dec 26 (James's redesign): every gap is listed and says how much can be filled; the box hides the ones that can't. In-line Alpha Arcade markets are listed after the gaps. */
+      d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return !THIN || usd(g) >= 25; });
+      if (!THIN && SEL.indexOf('alpha') >= 0) d.gaps = d.gaps.concat((D.alpha_side || []).filter(function (g) { return SEL.filter(function (s) { return g.prices[s] != null; }).length >= 2; }).map(function (g) { return Object.assign({ inline: true }, g); }));
+      var by = { usd: function (a, b) { return usd(b) - usd(a) || (b.net || 0) - (a.net || 0); }, net: function (a, b) { return (b.net || 0) - (a.net || 0); }, close: function (a, b) { return Date.parse(a.close) - Date.parse(b.close); } }[SORT];
+      d.gaps.sort(function (a, b) { return SORT === 'close' ? by(a, b) : (!!a.inline - !!b.inline) || by(a, b); });
+      d.best = AID.best(d.gaps);
     }
     paint(); build();
+    var again = function () { if (/#g=/.test(location.hash)) history.replaceState(null, '', location.pathname); paint(); build(); render(); };
+    hide.onchange = function () { THIN = hide.checked; try { localStorage.setItem('aid_thin', THIN ? '1' : ''); } catch (e4) {} again(); };
+    AID.$('gs-sort').onchange = function (e) { SORT = e.target.value; again(); };
+    AID.$('gs-more').onclick = function () { ALLROWS = !ALLROWS; render(); };
     pick.addEventListener('click', function (e) {
-      var x = e.target.closest('button'); if (!x) return;
-      if (x.hasAttribute('data-thin')) { THIN = !THIN; try { localStorage.setItem('aid_thin', THIN ? '1' : ''); } catch (e4) {} paint(); build(); render(); return; }
-      var s0 = x.getAttribute('data-s'), k = PICK.indexOf(s0);
-      if (k >= 0) PICK.splice(k, 1); else PICK.push(s0);
-      PICK = ALLS.filter(function (z) { return PICK.indexOf(z) >= 0; });
-      SEL = PICK.length ? PICK.slice() : ALLS.slice();
+      var x = e.target.closest('button[data-s]'); if (!x) return;
+      var s0 = x.getAttribute('data-s');
+      SEL = ALLS.filter(function (z) { return z === s0 ? SEL.indexOf(z) < 0 : SEL.indexOf(z) >= 0; });
+      PICK = SEL.length === 3 ? [] : SEL.slice();
       try { localStorage.setItem('aid_sites2', JSON.stringify(PICK)); } catch (e2) {}
       try { gtag('event', 'gap_sites', { sites: SEL.join('+') }); } catch (e3) {}
-      paint(); build(); render();
+      again();
     });
     trackBox(d.track);
     var stamp = function () {
       var m = Math.max(0, Math.round((Date.now() - new Date(d.updated).getTime()) / 60000));
-      document.getElementById('gr-updated').textContent = 'Last checked ' + when(d.updated) + ' (' +
-        (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + 'h ' + (m % 60) + 'm ago') + ') · ▲▼ = price change since the previous check';
+      document.getElementById('gr-updated').innerHTML = m > 90 ? '<strong class="nm">These prices are ' + Math.round(m / 60) + ' h old. Check both sites first.</strong>' : 'Updated ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago') + '.';
     };
     stamp(); setInterval(stamp, 30000);
     var b = document.getElementById('board');
     function render() {
-    if (SEL.length < 2) { b.innerHTML = '<div class="gp"><div class="gp-t">Pick one more site.</div><div class="gp-o">A gap is the same market priced differently on two sites, so we need two of yours to compare.</div></div>'; return; }
-    if (!d.gaps || !d.gaps.length) {
-      b.innerHTML = '<div class="gp"><div class="gp-t">No gaps pass our filters right now' + (SEL.length < 3 ? ' between your sites' : '') + '.</div>' +
-        '<div class="gp-o">That happens when prices line up across ' + SEL.map(function (x) { return NM[x]; }).join(', ') + '. The scanner checks again every 20 minutes.</div></div>';
-      return;
+    var mb = AID.$('gs-more'), list = d.gaps, show = ALLROWS ? list : list.slice(0, FIRST);
+    AID.$('gs-n').textContent = SEL.length < 2 || !list.length ? '' : show.length + ' of ' + list.length + ' shown';
+    mb.hidden = SEL.length < 2 || list.length <= FIRST; mb.textContent = ALLROWS ? 'Show fewer' : 'Show ' + (list.length - FIRST) + ' more';
+    if (SEL.length < 2) { b.innerHTML = '<p class="t2">Turn on a second site to compare prices. A gap is the same market at two different prices.</p>'; return; }
+    if (!list.length) { b.innerHTML = '<p class="t2">No gaps ' + (THIN ? 'you can fill ' : '') + 'right now between ' + SEL.map(function (x) { return NM[x]; }).join(', ') + '. The scanner checks again every 20 minutes.</p>'; return; }
+    b.innerHTML = '<div class="g-tb"><div class="gh" aria-hidden="true"><span>Market</span><span>Polymarket</span><span>Kalshi</span><span>Alpha Arcade</span><span>Gap after fees</span><span>Rules</span><span>24h volume</span></div>' + show.map(function (g, i) {
+      var on = SEL.filter(function (s) { return g.prices[s] != null; }), low = g.inline ? on.slice().sort(function (x, y) { return g.prices[x] - g.prices[y]; })[0] : g.low.site;
+      var cell = function (s) { var p = g.prices[s], u = (g.urls || {})[s], off = SEL.indexOf(s) < 0;
+        return '<div class="g-p' + (p == null || off ? ' no' : s === low ? ' lo' : '') + '"><span>' + NM[s] + '</span>' + (p == null ? '<b>–</b>' : u && !off ? '<a href="' + AID.url(u) + '" target="_blank" rel="noopener" title="Open this market on ' + NM[s] + '">' + AID.c(p) + '</a>' : '<b>' + AID.c(p) + '</b>') + '</div>'; };
+      var v24 = g.inline ? g.vol24 : ['polymarket', 'kalshi', 'alpha'].reduce(function (n, s) { var v = (g.volumes24 || {})[s] || 0; return n + (s === 'kalshi' ? v * (g.prices.kalshi || 0) / 100 : v); }, 0);
+      var volB = Object.keys(g.volumes || {}).map(function (s) { return NM[s] + ' ' + AID.vol(s, g.volumes[s]) + ' traded in all, ' + AID.vol(s, (g.volumes24 || {})[s]) + ' in 24 hours'; }).join('. ');
+      return '<div id="g-' + gkey(g) + '" class="gp' + (g === d.best ? ' best' : '') + (g.alt ? ' alt' : '') + '"><div class="g-r"><div class="g-m">' + (g === d.best ? '<strong class="bt">Today\u2019s biggest with $100+ to fill</strong>' : '') + '<strong>' + esc(g.title.replace(/_{2,}/, g.outcome)) + '</strong><small>' + (g.outcome && g.outcome !== 'Yes' && !/_{2,}/.test(g.title) ? esc(g.outcome) + ', settles ' : 'Settles ') + AID.day(g.close, 1) + '</small></div>' +
+        cell('polymarket') + cell('kalshi') + cell('alpha') +
+        (g.inline ? '<div class="g-g in"><strong>In line</strong><small>no gap now</small></div>' : '<div class="g-g"><strong>' + AID.c(g.net) + '</strong><small>' + (usd(g) ? AID.usd(usd(g)) + ' fillable' : 'none to fill') + '</small></div>') +
+        '<div class="g-u' + (g.checked && g.grade ? '' : ' w') + '">' + (g.checked && g.grade ? '<span class="sm" style="font-weight:500">Rules</span> ' + esc(g.grade) : '2nd pending') + '</div><div class="g-v">' + AID.usd(v24) + '</div></div>' +
+        (g.inline ? '<div style="height:13px"></div>' : (/^<div class="tk-held"/.test(ticket(g, i)) ? '' : ticket(g, i)) + '<details class="dd g-d"><summary>Price chart, fees and rules</summary><div class="ddb"><div class="gp-px"></div>' + finePrint(g) + fillLine(g) + (/^<div class="tk-held"/.test(ticket(g, i)) ? '<p class="mu sm" style="margin:0 0 10px">No trade ticket: ' + tkHeld(tkFill(g)) + '</p>' : '') + '<div class="gp-math">' + feeMath(g) + '. Lowest on ' + esc(g.low.name) + ', highest on ' + esc(g.high.name) + '.' +
+          (g.fair != null ? ' Fair price about ' + esc(g.fair.toFixed(1)) + '¢ (<a href="#fair">how we work it out</a>).' : '') + '</div><p class="mu sm" style="margin:0 0 12px">' + ageTag(g).replace(/<[^>]+>/g, '').trim().replace(/^CLOSES/, 'Closes').replace(/(DAYS?|MONTHS|YEARS| H)\b/, function (w) { return w.toLowerCase(); }).replace(' IN ', ' in ').replace(/ +(on the board|new on)/, ', $1') + '. ' + esc(volB) + '.</p><button type="button" class="bs gp-sh2" data-i="' + i + '">Share this gap</button></div></details>') + '</div>';
+    }).join('') + '</div>';
     }
-    var n3 = d.gaps.filter(function (g) { return g.all3; }).length;
-    b.innerHTML = d.gaps.map(function (g, i) {
-      var head = '';                                       // section headings: all three sites, then two sites
-      if (i === 0 && n3) head = '<h2 class="gp-sec"><span>ALL 3</span>On all three sites</h2>';
-      if (i === n3) head = '<h2 class="gp-sec">' + (n3 ? 'More price gaps (2 sites)' : 'Price gaps (2 sites)') + '</h2>' +
-        (n3 ? '' : '<p class="note">No market priced on all three sites has a gap after fees right now.</p>');
-      var px = SITES.map(function (s) {
-        var p = g.prices[s[0]], u = (g.urls || {})[s[0]];
-        var off = SEL.indexOf(s[0]) < 0;
-        var cls = 'px' + (s[0] === 'alpha' ? ' aa' : '') + (s[0] === g.low.site ? ' lo' : s[0] === g.high.site ? ' hi' : '') +
-          (p == null ? ' none' : '') + (off ? ' off' : '');
-        var ch = (g.chg || {})[s[0]], arrow = ch ? ' <em class="ch ' + (ch > 0 ? 'up' : 'dn') + '">' + (ch > 0 ? '▲' : '▼') + ' ' + Math.abs(ch) + '¢</em>' : '';
-        var inner = '<b>' + s[1] + '</b><span>' + (p == null ? (u ? 'not compared' : 'not listed') : esc(p) + '¢' + arrow) + '</span>' + (off && p != null ? '<span>not on your list</span>' : vsFair(g, p) + vol(g, s[0]));
-        return u ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '</a>'
-                 : '<div class="' + cls + '">' + inner + '</div>';
-      }).join('');
-      return head + '<div id="g-' + gkey(g) + '" class="gp' + (g.all3 ? ' g3' : '') + (g.fill && !g.fill.usd ? ' unfill' : '') + (g.alt ? ' alt' : '') + '"><div class="gp-top"><div><div class="gp-t">' + (i + 1) + '. ' + esc(g.title) + '</div>' +
-        '<div class="gp-o">' + esc(g.outcome) + ' · ' + esc(g.category) + ' · closes ' + esc(when(g.close)) + ageTag(g) + '</div></div>' +
-        '<div class="gp-net">' + esc(g.net.toFixed(1)) + '¢<small>GAP AFTER FEES</small>' + liq(g) + (g.fair != null ? '<a class="gp-fair" href="#fair" title="Our best guess at what this is really worth: the sites\' prices blended, trusting the busiest site the most. Click to learn more.">FAIR ≈ ' + esc(g.fair.toFixed(1)) + '¢</a>' : '') + '</div></div>' +
-        '<div class="gp-px">' + px + '</div>' + ticket(g, i) +
-        finePrint(g) + fillLine(g) + '<div class="gp-math">' + feeMath(g) + ' · lowest on ' +
-        esc(g.low.name) + ', highest on ' + esc(g.high.name) +
-        ' <button class="gp-sh" data-i="' + i + '">Share &#x2197;</button></div></div>';
-    }).join('');
-    if (SEL.indexOf('alpha') >= 0 && !d.gaps.some(function (g) { return g.prices && g.prices.alpha != null; }))   /* Nov 21 (James): only when no Alpha gap is listed */
-      b.insertAdjacentHTML('afterbegin', '<p class="note" style="border:1px solid rgba(47,102,238,.5);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#7ea4ff">Alpha Arcade: no gap of 2¢+ right now. Alpha’s prices are in line with Polymarket and Kalshi after fees (checked against Alpha’s live order book).</p>');
-    }
+    b.addEventListener('toggle', function (e) { if (e.target.open) window.dispatchEvent(new Event('resize')); }, true);   // a chart inside a closed drop-down gets its size when it opens
     render();
     b.addEventListener('click', function (e) {
-      var btn = e.target.closest('.gp-sh'); if (!btn) return;
+      var btn = e.target.closest('.gp-sh,.gp-sh2'); if (!btn) return;
       var g = d.gaps[+btn.getAttribute('data-i')], tk = btn.classList.contains('tk-sh'), f = tkFill(g) || {},
           url = 'https://alphainteldesk.com/gap-scanner.html#g=' + gkey(g) + (tk ? '&tk=1' : '');   // Nov 17: lands on this gap. Dec 19: &tk=1 opens its trade ticket
       if (tk && f.buy && f.sell) {
@@ -647,59 +629,6 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000) location.reload();
   });
-})();
-</script>
-<script>
-(function () {   // Share menu: direct buttons for X, Telegram, WhatsApp, Facebook, Reddit, LinkedIn, copy link, device share
-  var css = document.createElement('style');
-  css.textContent = '.shm{position:fixed;z-index:9999;min-width:210px;background:#0f1217;border:1px solid rgba(163,172,186,.45);' +
-    'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(163,172,186,.15);padding:6px;font:600 14px "Space Grotesk",sans-serif}' +
-    '.shm a,.shm button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:5px;background:none;' +
-    'color:#e7eaf0;font:inherit;text-align:left;cursor:pointer;text-decoration:none}' +
-    '.shm a:hover,.shm button:hover{background:rgba(163,172,186,.12);text-decoration:none}' +
-    '.shm i{font-style:normal;width:22px;text-align:center;font:800 13px "Space Grotesk",system-ui,sans-serif;color:#c5ccd8}' +
-    '.shm .t{font:700 12px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;color:#a3acba;padding:4px 10px 6px}';
-  document.head.appendChild(css);
-  var menu = null;
-  function close() { if (menu) { menu.remove(); menu = null; } }
-  window.aidShare = function (text, url, anchor) {
-    close();
-    var e = encodeURIComponent, full = text + ' ' + url;
-    var u = function (s) { var h = url.indexOf('#'), b = h < 0 ? url : url.slice(0, h), f = h < 0 ? '' : url.slice(h); return b + (b.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + s + '&utm_medium=share' + f; };
-    full = text + ' ' + u('copy');
-    var items = [
-      ['𝕏', 'Post on X', 'https://x.com/intent/post?text=' + e(text) + '&url=' + e(u('x'))],
-      ['✈', 'Telegram', 'https://t.me/share/url?url=' + e(u('telegram')) + '&text=' + e(text)],
-      ['☎', 'WhatsApp', 'https://wa.me/?text=' + e(text + ' ' + u('whatsapp'))],
-      ['f', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + e(u('facebook'))],
-      ['r/', 'Reddit', 'https://www.reddit.com/submit?url=' + e(u('reddit')) + '&title=' + e(text)],
-      ['in', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(u('linkedin'))]
-    ];
-    menu = document.createElement('div'); menu.className = 'shm'; menu.setAttribute('role', 'menu');
-    menu.innerHTML = '<div class="t">SHARE</div>' + items.map(function (it) {
-      return '<a href="' + it[2] + '" target="_blank" rel="noopener" role="menuitem"><i>' + it[0] + '</i>' + it[1] + '</a>';
-    }).join('') + '<button type="button" data-a="copy" role="menuitem"><i>⧉</i>Copy text + link</button>' +
-      (navigator.share ? '<button type="button" data-a="more" role="menuitem"><i>…</i>More apps</button>' : '');
-    document.body.appendChild(menu);
-    var r = anchor.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
-    var left = Math.min(Math.max(8, r.right - mw), innerWidth - mw - 8);
-    var top = r.bottom + 6 + mh > innerHeight ? Math.max(8, r.top - mh - 6) : r.bottom + 6;
-    menu.style.left = left + 'px'; menu.style.top = top + 'px';
-    menu.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button');
-      if (b && b.getAttribute('data-a') === 'copy') {
-        (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () {
-          b.innerHTML = '<i>✓</i>Copied'; setTimeout(close, 900);
-        }).catch(function () { prompt('Copy this:', full); close(); });
-        return;
-      }
-      if (b && b.getAttribute('data-a') === 'more') { navigator.share({ text: text, url: u('share_sheet') }).catch(function () {}); }
-      setTimeout(close, 50);
-    });
-  };
-  document.addEventListener('click', function (ev) { if (menu && !menu.contains(ev.target) && !ev.target.closest('.gb-sh,.gp-sh')) close(); }, true);
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
-  addEventListener('scroll', close, { passive: true });
 })();
 </script>
 </body>

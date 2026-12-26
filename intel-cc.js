@@ -3,7 +3,7 @@
 (function () {
   var root = document.getElementById('heat-map'); if (!root) return;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#5aa9ff', EMERGING: '#e7eaf0' };
+  var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#5aa9ff', EMERGING: '#eef3f9' };
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station', odds: 'Strike odds' };
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
@@ -42,7 +42,7 @@
     var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], s = n[1], ph = innerWidth <= 640;
     if (ph) s = 'r';
     return '<text x="' + (s === 'r' ? x + 9 : s === 'l' ? x - 9 : x).toFixed(1) + '" y="' + (s === 't' ? y - 11 : s === 'b' ? y + 24 : y + 5 + (ph ? 0 : n[2])).toFixed(1) + '" text-anchor="' + (s === 'r' ? 'start' : s === 'l' ? 'end' : 'middle') + '" fill="' + c + '">' +
-      h.score + '<tspan class="cc-nm" fill="#e7eaf0"> ' + E(n[0]) + '</tspan></text>';
+      h.score + '<tspan class="cc-nm" fill="#eef3f9"> ' + E(n[0]) + '</tspan></text>';
   }
   function map() {
     var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });
@@ -51,7 +51,7 @@
       return '<g class="cc-dot' + (h.id === SEL ? ' sel' : '') + '" data-cc="' + E(h.id) + '" tabindex="0" role="button" aria-label="' + E(h.name + ', ' + h.score + ' out of 100, ' + h.level) + '">' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#cc-g-' + h.level + ')"/>' +
         (live ? '<circle class="cc-pulse" cx="' + x + '" cy="' + y + '" r="6" fill="none" stroke="' + c + '"/>' : '') +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + (h.id === SEL ? 7 : 5.5) + '" fill="' + c + '" stroke="#0f1217" stroke-width="2"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (h.id === SEL ? 7 : 5.5) + '" fill="' + c + '" stroke="#050b16" stroke-width="2"/>' +
         lab(h, +x, +y, c) + '</g>'; }).join('');
   }
   function list() {
