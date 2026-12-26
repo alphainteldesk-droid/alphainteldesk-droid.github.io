@@ -585,6 +585,12 @@ for h in HOTSPOTS:
     calm = calm if calm and abs(calm.get("move") or 0) >= 3 and escalation(calm) == 0 else None
     mk[h["id"]] = {"alpha": rows[:4], "other": other[:3], "big": big if big and escalation(big) >= 3 else None, "calm": calm}
 
+try:                                                               # Dec 26 (James): money behind the headlines. Display only: no score reads it
+    import area_money
+    area_money.pick(HOTSPOTS, hit, NOT_CONFLICT, alpha)
+except Exception as e:
+    print("  WR area money matching failed:", e)
+
 # ---------------------------------------------------------------- 6. chokepoints (IMF PortWatch, hourly)
 choke = prev.get("chokepoints") or {}
 # Dec 22 (James: shipping sat on Dec 13): the IMF publishes once a week (usually Tuesday, days through Sunday) and its server

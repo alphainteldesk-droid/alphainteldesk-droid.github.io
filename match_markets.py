@@ -331,6 +331,8 @@ def poly_event(ev):
              "volume": float(ev.get("volume") or 0), "volume24h": float(ev.get("volume24hr") or 0),
              "rules": ev.get("description") or "", "url": "https://polymarket.com/event/" + (ev.get("slug") or ""),
              "categories": [t.get("label") or "" for t in (ev.get("tags") or []) if isinstance(t, dict)]}
+        e["born"] = min([x for x in (ts(m.get("startDate") or m.get("createdAt")) for m in ev.get("markets") or []) if x] or [ts(ev.get("startDate")) or 0])
+        e["v1w"] = sum(float(m.get("volume1wk") or 0) for m in ev.get("markets") or [])   # Dec 26: 7-day volume (area_money.py)
         for m in ev.get("markets") or []:
             if m.get("closed") or m.get("acceptingOrders") is False:
                 continue
@@ -1877,6 +1879,12 @@ def main():
             war_odds.build(sites, n.timestamp())
     except Exception as err:
         print("War odds failed:", err)
+    try:
+        import area_money                              # Dec 26 (James): money behind the headlines, for the Intel Hub areas
+        if sites.get("polymarket"):
+            area_money.raw(sites)
+    except Exception as err:
+        print("Area money list failed:", err)
     try:
         calendar_links(alpha, sites)
     except Exception as err:

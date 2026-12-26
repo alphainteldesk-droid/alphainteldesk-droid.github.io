@@ -47,6 +47,8 @@ jobs:
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
           FIRMS_KEY: ${{ secrets.FIRMS_KEY }}   # Dec 17: NASA FIRMS MAP_KEY (satellite fires); without it that signal is skipped
+      - run: timeout 150 python3 area_money.py   # Dec 26 (James): Intel Hub "Money on this area" (48 h price change + dollars traded vs usual, hourly)
+        continue-on-error: true
       - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (James): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
         continue-on-error: true
         env:
@@ -103,6 +105,7 @@ jobs:
           [ -f gap_track.json ] && git add gap_track.json
           [ -f movers.json ] && git add movers.json
           [ -f warroom.json ] && git add warroom.json warroom_hist.json
+          [ -f area_money.json ] && git add area_money.json area_money_hist.json   # Dec 26: Intel Hub money behind the headlines (area_money.py)
           [ -f war_odds.json ] && git add war_odds.json   # Dec 25: strike odds for the heat map (war_odds.py)
           [ -f gas.json ] && git add gas.json
           [ -f gpu.json ] && git add gpu.json          # Nov 28: Intel Hub GPU PRICES (gpu.py, run by match_markets.py)
