@@ -36,6 +36,14 @@
     document.getElementById('cc-tiles').innerHTML = t.map(function (x) {
       return '<div class="cc-tile" style="--c:' + x[3] + '"><small>' + x[0] + '</small><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
   }
+  /* Dec 25 (James): area names on this map too, same short names as the front page. [name, side of the dot (r/l/t/b), nudge down]. Phones show numbers only; the list under the map has the names */
+  var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',3], cuba:['Cuba','r',0], gulf:['Iran & Gulf','r',13], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-4], redsea:['Red Sea & Yemen','r',6] };
+  function lab(h, x, y, c) {
+    var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], s = n[1], ph = innerWidth <= 640;
+    if (ph) s = 'r';
+    return '<text x="' + (s === 'r' ? x + 9 : s === 'l' ? x - 9 : x).toFixed(1) + '" y="' + (s === 't' ? y - 11 : s === 'b' ? y + 24 : y + 5 + (ph ? 0 : n[2])).toFixed(1) + '" text-anchor="' + (s === 'r' ? 'start' : s === 'l' ? 'end' : 'middle') + '" fill="' + c + '">' +
+      h.score + '<tspan class="cc-nm" fill="#e7eaf0"> ' + E(n[0]) + '</tspan></text>';
+  }
   function map() {
     var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });
     document.getElementById('cc-dots').innerHTML = hs.map(function (h) {
@@ -44,7 +52,7 @@
         '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#cc-g-' + h.level + ')"/>' +
         (live ? '<circle class="cc-pulse" cx="' + x + '" cy="' + y + '" r="6" fill="none" stroke="' + c + '"/>' : '') +
         '<circle cx="' + x + '" cy="' + y + '" r="' + (h.id === SEL ? 7 : 5.5) + '" fill="' + c + '" stroke="#0f1217" stroke-width="2"/>' +
-        '<text x="' + (+x + 9) + '" y="' + (+y + 4) + '" fill="' + c + '">' + h.score + '</text></g>'; }).join('');
+        lab(h, +x, +y, c) + '</g>'; }).join('');
   }
   function list() {
     document.getElementById('cc-list').innerHTML = ALL.slice().sort(function (a, b) { return b.score - a.score; }).map(function (h, i) {
