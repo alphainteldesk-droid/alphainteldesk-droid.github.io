@@ -27,6 +27,8 @@ try:                      # Dec 27 (James): the towns behind the counts, for the
 except Exception:
     war_pts = None
 
+import news_filter
+
 BASE = "http://data.gdeltproject.org/"
 CONFLICT = {"15": "Show of military force", "18": "Assault / attack", "19": "Fighting", "20": "Mass violence"}
 MAX_FILES = 6            # 15-minute files per stream per run (a run every ~20 min needs 1-2)
@@ -128,8 +130,8 @@ def _inside(lat, lon, boxes):
 
 
 def count(blob, hotspots, translated=False, keep_local=None, ts=0):
-    """Conflict events per hotspot in one file. keep_local: dict hid -> list, filled with local reports."""
-    out = {h["id"]: 0 for h in hotspots}
+    """Keys of the conflict stories per hotspot in one file. keep_local: dict hid -> list, filled with local reports."""
+    out = {h["id"]: set() for h in hotspots}      # Dec 27: different stories that pass news_filter.py, not GDELT records
     for r in _rows(blob):
         f = _fields(r)
         if not f or f[0] not in CONFLICT:
@@ -145,9 +147,11 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
             if _inside(lat, lon, h["boxes"]):
                 dom = _domain(f[5])
                 if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
-                    out[h["id"]] += 1          # but they still show, labelled, in the local press list
-                    if war_pts and ts and not translated and len(r) >= 61 and not noise_url(f[5]):
-                        war_pts.event(h["id"], ts, r[51], lat, lon, f[2], f[5])
+                    key = None if noise_url(f[5]) else news_filter.story(f[5], h["id"], r[53] if len(r) >= 61 else r[51], (r[12], r[22]))
+                    if key:                    # but they still show, labelled, in the local press list
+                        out[h["id"]].add(key)
+                    if key and war_pts and ts and not translated and len(r) >= 61:
+                        war_pts.event(h["id"], ts, r[51], lat, lon, f[2], f[5], key)
                 if keep_local is not None:
                     if dom and is_local(h["id"], dom, translated) and not noise_url(f[5]) and topic_ok(h["id"], dom, f[5]):
                         try:
@@ -193,16 +197,23 @@ def run(state, hotspots, now, get):
     """-> (state, readings, local). readings: hid -> {"day","normal","at","v":3,"src":"files","days"} for hotspots with
     MIN_DAYS of normal. local: hid -> recent local reports (newest first). state is stored in warroom.json."""
     st = dict(state or {})
-    st.setdefault("slots", {})                 # hid -> [[ts, n], ...] 15-minute counts, last 26 h
+    if st.get("v") != 5:                       # Dec 27: the count changed from records to stories. gd_seed.json = the last weeks counted the new way
+        try:
+            import json
+            st = dict(json.load(open("gd_seed.json")), local=st.get("local") or {}, last_tr=st.get("last_tr"))
+        except Exception:
+            st = {"v": 5, "local": st.get("local") or {}}
+    st.setdefault("slots", {})                 # hid -> [[ts, n], ...] new stories per 15 minutes, last 26 h
+    st.setdefault("seen", {})                  # hid -> {story key: first seen}, last 26 h
     st.setdefault("days", {})                  # hid -> {"YYYYMMDD": n} daily counts (GDELT 1.0 daily files)
     st.setdefault("local", {})                 # hid -> local reports
     # Dec 25 (James): when an area is new or its boxes change, its old counts no longer fit. Drop them and count the past
     # days again (one a run), so its "normal" comes from the same boxes. First run: only the two areas changed that day.
     sig = {h["id"]: repr(h["boxes"]) for h in hotspots}
-    old = st.get("boxes") or {k: v for k, v in sig.items() if k not in ("cuba", "caribbean")}
+    old = st.get("boxes") or sig
     changed = [k for k in sig if old.get(k) != sig[k]]
     for k in changed:
-        for part in ("slots", "days", "local"):
+        for part in ("slots", "days", "local", "seen"):
             st[part].pop(k, None)
     if changed:
         st["daydone"] = []
@@ -227,8 +238,11 @@ def run(state, hotspots, now, get):
                 print("  GDELT files: %s unreadable (%s)" % (s, str(e)[:60]))
                 continue
             if stream == "en":                 # the count (and its normal) uses the English stream, like the daily files
-                for hid, n in c.items():
-                    st["slots"].setdefault(hid, []).append([ts, n])
+                for hid, ks in c.items():
+                    sn = st["seen"].setdefault(hid, {})
+                    fresh = [k for k in ks if k not in sn]
+                    sn.update({k: ts for k in fresh})
+                    st["slots"].setdefault(hid, []).append([ts, len(fresh)])
             for hid, items in loc.items():
                 st["local"].setdefault(hid, []).extend(items)
             st[key] = s
@@ -238,6 +252,8 @@ def run(state, hotspots, now, get):
         if len(yd) >= 90 and yday not in st["days"].setdefault(hid, {}):
             st["days"][hid][yday] = round(sum(yd) * 96 / len(yd))
         st["slots"][hid] = [x for x in st["slots"][hid] if now - x[0] < 26 * 3600]
+    for hid in list(st["seen"]):
+        st["seen"][hid] = {k: t for k, t in st["seen"][hid].items() if now - t < 26 * 3600}
     for hid in list(st["local"]):              # newest first, one per link, 36 h, 8 per area
         seen, keep, per = set(), [], {}
         for x in sorted(st["local"][hid], key=lambda x: (-x["t"], -x["n"])):
@@ -258,10 +274,10 @@ def run(state, hotspots, now, get):
         if blob:
             try:
                 c = count(blob, hotspots)
-                for hid, n in c.items():
-                    st["days"].setdefault(hid, {})[d] = n
+                for hid, ks in c.items():
+                    st["days"].setdefault(hid, {})[d] = len(ks)
                 have.add(d)
-                print("  GDELT files: daily %s counted %s" % (d, c))
+                print("  GDELT files: daily %s counted %s" % (d, {k: len(v) for k, v in c.items()}))
             except Exception as e:
                 print("  GDELT files: daily %s unreadable (%s)" % (d, str(e)[:60]))
         elif (datetime.fromtimestamp(now, timezone.utc) - datetime.strptime(d, "%Y%m%d").replace(tzinfo=timezone.utc)).days > 2:
