@@ -261,6 +261,32 @@
 }
 }
 },
+"Bank of Russia Decision in February?|25 bps increase": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "61193431fc",
+"outcome": "25 bps increase",
+"rules": "If the Bank of Russia takes the action of cut more than 25bps at its February Board of Directors’ key rate meeting, then the market resolves to Yes. The market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings. Resolution source: Bank of Russia, Trading Economics.",
+"since": "2026-12-27",
+"title": "Bank of Russia rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionrussia"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "c1573a7c06",
+"outcome": "25 bps increase",
+"rules": "This market will resolve according to the change in basis points in the key rate resulting from the February 2027 meeting of the Bank of Russia, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of Russia, including the statement or release from its February 2027 meeting, scheduled for February 12, 2027, as listed on the official Bank of Russia calendar (https://www.cbr.ru/eng/dkp/cal_mp/#t13). This market may resolve as soon as the statement or release of the Bank of Russia resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-27",
+"title": "Bank of Russia Decision in February?",
+"url": "https://polymarket.com/event/bank-of-russia-decision-in-february-2027"
+}
+}
+},
 "Bitcoin all time high this year?|Yes": {
 "sites": {
 "alpha": {
@@ -313,14 +339,14 @@
 }
 }
 },
-"Bitcoin's cryptography broken by...?|June 30, 2027": {
+"Bitcoin's cryptography broken by...?|December 31, 2027": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": true,
 "exact": false,
 "hash": "7f804c65b1",
-"outcome": "June 30, 2027",
+"outcome": "December 31, 2027",
 "rules": "These markets will resolve to 'Yes' if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or r",
 "since": "2026-12-27",
 "title": "Bitcoin's cryptography broken by...?",
@@ -331,7 +357,7 @@
 "cut": false,
 "exact": true,
 "hash": "17647da156",
-"outcome": "June 30, 2027",
+"outcome": "December 31, 2027",
 "rules": "This market will resolve to \"Yes\" if Bitcoin's cryptography is broken between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nBitcoin's cryptography is broken if either of the following occurs on the Bitcoin blockchain, by any computing method, including quantum computing:\n\n(a) bitcoin (BTC) is transferred from an address using a private key derived from its public key, or using a valid signature otherwise produced without the private key, under any signature scheme Bitcoin accepts for authorizing transfers at the time of the transfer. The derivation or signature must be carried out by a person or group that did not previously know the private key; the transfer itself may be made by anyone; or\n\n(b) blocks are mined with proof of work produced using a mathematical break of SHA-256, or any other hash function Bitcoin uses for proof of work at the time. Faster or more efficient hardware, or mining techniques that do not use such a break, including ASICBoost and quantum computers running a generic search, will not count.\n\nThe following will not count: research, methods, announcements, demonstrations, or signed messages that do not involve such a transfer or mining on the Bitcoin blockchain; transfers or mining on test networks; transfers from puzzle keys or keys generated with weak or limited randomness; transfers using keys or signatures obtained through theft of stored keys, leaks, malware, weak or reused signature nonces, or other software or hardware flaws; double-spends or chain reorganizations using ordinary hashpower; and transfers or mining on any blockchain other than the one recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges at the time of the transfer or mining, following any soft or hard forks. A qualifying transfer or mining counts even if it is later reversed, whether by the return of the funds, a chain reorganization, or a soft or hard fork that undoes the transfer or mining or restores the funds on the blockchain recognized as Bitcoin (BTC).\n\nThe transfer or mining must occur by the specified date, 11:59 PM ET. The occurrence and attribution of a potentially qualifying transfer or mining incident will be primarily determined based on a consensus of credible reporting, which may rely on onchain forensic analysis; an announcement or admission by the person or group responsible is not required. Reporting that only speculates about the cause, or only relays the claims of the person or group responsible, will not count toward attribution. Where credible reporting is unclear or conflicts regarding the occurrence or attribution of a potentially qualifying incident, this market will remain open with respect to that incident until the earlier of: i) the confirmation of the occurrence and attribution of the incident based on a consensus of credible reporting or ii) 30 full calendar days (ET) from the date of the first credible reporting of the transfer or mining as a potential break. If this period would extend past the specified date, this market will remain open to allow for 30 full calendar days to pass. At the end of the 30th calendar day, if the incident remains unclear or conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information. A transfer or mining first credibly reported as a potential break after the specified date will not count.\n\nThe resolution source for this market will be credible reporting.",
 "since": "2026-12-27",
 "title": "Bitcoin's cryptography broken by...?",
@@ -1776,32 +1802,6 @@
 }
 }
 },
-"Next Premier of Taiwan before 2028?|Chen Chi-mai": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8a2372cc2a",
-"outcome": "Chen Chi-mai",
-"rules": "If Chen Chi-mai formally holds the position of Premier of Taiwan before Jan 1, 2028 (ET), and is the first such subject to do so after Issuance, then the market resolves to Yes.\n\nThe holder of the position at the time of Issuance is excluded.\n\nFor the purposes of this Contract, only a subject who holds the position in a permanent, confirmed, elected, or otherwise non-acting and non-temporary capacity, as formally designated by the body or organization at which the position is held, is treated as formally holding the position; assumption of the role solely in an acting, interim, transitional, provisional, caretaker, pro tempore, or otherwise temporary capacity does not, by itself, satisfy the Payout Criterion.\n\n\"No new person\" resolves to Yes only if no new person formally holds the position in a permanent capacity before Jan 1, 2028; in that case every other market resolves to No.",
-"since": "2026-12-27",
-"title": "Who will be the next Premier of Taiwan?",
-"url": "https://kalshi.com/markets/kxtwpremier"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "1a958067d9",
-"outcome": "Chen Chi-mai",
-"rules": "Cho Jung-tai has served as Premier of Taiwan since May 20, 2024.\n\nThis market will resolve to the next individual, other than Cho Jung-tai, who formally assumes the office of Premier of Taiwan between market creation and December 31, 2027, 11:59 PM ET.\n\nTo count, the individual must be appointed Premier by the President of Taiwan and the appointment must take effect within this market's timeframe. An announcement or nomination alone will not count. Any acting or caretaker Premier will not count toward the resolution of this market.\n\nIf no such individual assumes office within this market's timeframe, this market will resolve to “No Next Premier before 2028”.\n\nThe primary resolution source for this market will be official information from the Office of the President and the Executive Yuan of Taiwan; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-27",
-"title": "Next Premier of Taiwan before 2028?",
-"url": "https://polymarket.com/event/next-premier-of-taiwan-before-2028"
-}
-}
-},
 "Next Premier of Taiwan before 2028?|Pan Men-an": {
 "sites": {
 "kalshi": {
@@ -1958,6 +1958,32 @@
 }
 }
 },
+"Oscars 2027: Best Cinematography Winner|Project Hail Mary": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "bb0b02137c",
+"outcome": "Project Hail Mary",
+"rules": "If Project Hail Mary has won Best Cinematography at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-27",
+"title": "Oscar Winner: Best Cinematography",
+"url": "https://kalshi.com/markets/kxoscarcine"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "c56a369025",
+"outcome": "Project Hail Mary",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Cinematography.\n\nIf a film is not officially nominated for the Academy Award for Best Cinematography when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-27",
+"title": "Oscars 2027: Best Cinematography Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-cinematography-winner-1754500000000"
+}
+}
+},
 "Oscars 2027: Best Documentary Feature Film Winner|Once Upon a Time in Harlem": {
 "sites": {
 "kalshi": {
@@ -2007,32 +2033,6 @@
 "since": "2026-12-27",
 "title": "Oscars 2027: Best Documentary Feature Film Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-documentary-feature-film-winner-1754500000000"
-}
-}
-},
-"Oscars 2027: Best International Feature Film Winner|Fatherland": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "67319a671c",
-"outcome": "Fatherland",
-"rules": "If Fatherland has won Best International Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-27",
-"title": "Oscar Winner: Best International Feature Film",
-"url": "https://kalshi.com/markets/kxoscarintlfilm"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8ac3fb0ed8",
-"outcome": "Fatherland",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best International Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best International Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-27",
-"title": "Oscars 2027: Best International Feature Film Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
 }
 }
 },
@@ -2475,6 +2475,32 @@
 "since": "2026-12-27",
 "title": "Republican VP Nominee 2028",
 "url": "https://polymarket.com/event/republican-vp-nominee-2028"
+}
+}
+},
+"Reserve Bank of India Decision in February?|25 bps increase": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "9f4bb28e59",
+"outcome": "Hike 1-25bps",
+"rules": "If the Reserve Bank of India takes the action of hike 1-25bps at its February Monetary Policy Committee meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"since": "2026-12-27",
+"title": "Reserve Bank of India rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionindia"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "7f4ee34c18",
+"outcome": "25 bps increase",
+"rules": "This market will resolve according to the change in basis points in the policy repo rate resulting from the February 2027 meeting of the Reserve Bank of India Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Reserve Bank of India Monetary Policy Committee, including the statement or release from its February 2027 meeting, with the decision to be announced on February 5, 2027, as listed on the official Reserve Bank of India calendar (https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62422). This market may resolve as soon as the statement or release of the Reserve Bank of India Monetary Policy Committee resulting from its February 2027 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-27",
+"title": "Reserve Bank of India Decision in February?",
+"url": "https://polymarket.com/event/reserve-bank-of-india-decision-in-february-2027"
 }
 }
 },
@@ -3098,14 +3124,14 @@
 }
 }
 },
-"What price will Bitcoin hit in December?|↑ 50,000": {
+"What price will Bitcoin hit in December?|↓ 45,000": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": false,
 "exact": false,
 "hash": "a6281a6198",
-"outcome": "↑ 50,000",
+"outcome": "↓ 45,000",
 "rules": "Each option resolves independently using Binance BTC/USDT one-minute candles.\nUPWARD OPTIONS (↑): Resolve to 'Yes' if any eligible candle's final HIGH price is equal to or ABOVE the option's stated price. Use the candle's HIGH, not its LOW or closing price.\nDOWNWARD OPTIONS (↓): Resolve to 'Yes' if any eligible candle's final LOW price is equal to or BELOW the option's stated price. Use the candle's LOW, not its HIGH or closing price.\nThe observation period ends on December 31, 2026, at 11:59 PM Eastern Time. For options whose corresponding Polymarket rules cover the full month, the observation period begins on December 1, 2026, at 12:00 AM Eastern Time. For options whose corresponding Polymarket rules begin at market creation, the observation period begins at that Polymarket market's creation time. Earlier price activity does not count.\nAn option resolves to 'No' if no eligible candle meets its condition during its observation period. Multiple options can resolve to 'Yes'.\nThe resolution source is Binance: https://www.binance.com/en/trade/BTC_USDT, with the chart interval set to '1m'. Only Binance BTC/USDT candle data counts. Prices from other exchanges, trading pairs, or spot markets do not count.",
 "since": "2026-12-27",
 "title": "What price will Bitcoin hit in December?",
@@ -3115,9 +3141,9 @@
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "feb647dbae",
-"outcome": "↑ 50,000",
-"rules": "This market will resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT from the creation of this market through 11:59 PM ET on the last day of the month specified in the title has a final High price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\". Price action before this market's creation will not be considered.\n\nThe resolution source for this market is Binance, specifically the BTC/USDT High prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+"hash": "0d59f979fe",
+"outcome": "↓ 45,000",
+"rules": "This market will resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT from the creation of this market through 11:59 PM ET on the last day of the month specified in the title has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No\". Price action before this market's creation will not be considered.\n\nThe resolution source for this market is Binance, specifically the BTC/USDT Low prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
 "since": "2026-12-27",
 "title": "What price will Bitcoin hit in December?",
 "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026"
@@ -3147,32 +3173,6 @@
 "since": "2026-12-27",
 "title": "What price will Dogecoin hit in 2026?",
 "url": "https://polymarket.com/event/what-price-will-dogecoin-hit-before-2027"
-}
-}
-},
-"What price will XRP hit December 21-27?|↓ 0.60": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "4addb3d81d",
-"outcome": "Below $0.60",
-"rules": "If the price of XRP after issuance and through 11:59 PM ET on Dec 31, 2026 is ever below $0.60, then the market resolves to Yes.\n\nAt each minute throughout the market duration, a settlement value is calculated using every minute-by-minute CF XRPUSD_RTI price for XRP. For each of these individual minute-by-minute checks, the top 20% and bottom 20% of the cumulative dataset are removed before calculating the average of the remaining values. If the trimmed mean associated with any single minute during the period is below the threshold, the market resolves to Yes. This methodology reduces the impact of extreme price spikes or drops. The measurement period runs from when the market is issued until the specified end time. If CF Benchmarks data is unavailable or incomplete at the expiration time, affected strikes resolve to No. For cryptocurrencies with multiple versions, the Exchange will specify which version or ticker is being tracked.",
-"since": "2026-12-27",
-"title": "How low will XRP get in December?",
-"url": "https://kalshi.com/markets/kxxrpminmon"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "49523d7680",
-"outcome": "↓ 0.60",
-"rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP (XRP/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT \"Low\" prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-"since": "2026-12-27",
-"title": "What price will XRP hit December 21-27?",
-"url": "https://polymarket.com/event/what-price-will-xrp-hit-december-21-27-2026"
 }
 }
 },
@@ -3968,5 +3968,5 @@
 }
 }
 },
-"updated": "2026-12-27T17:48:09Z"
+"updated": "2026-12-27T18:08:20Z"
 }
