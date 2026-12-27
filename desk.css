@@ -48,9 +48,9 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .dk .br strong { text-align:right; }
 /* news ticker */
 .dk .nw-n { display:flex; align-items:stretch; overflow:hidden; border:2px solid var(--eg); border-radius:12px; background:var(--pn); min-height:48px; }
-.dk .nw-n > strong { flex:none; display:flex; align-items:center; padding:0 16px; background:var(--sel); color:var(--ac); } .dk .nw-n.hot > strong { background:#d3202f; color:#fff; }
+.dk .nw-n > strong { flex:none; display:flex; align-items:center; padding:0 16px; background:var(--sel); color:var(--ac); }
 .dk .nw-v { flex:1 1 0; min-width:0; overflow:hidden; } .dk .nw-r { display:inline-flex; animation:aid-tick 75s linear infinite; } @media (hover:hover) { .dk .nw-n:hover .nw-r { animation-play-state:paused; } } .dk .nw-n:has(a:focus-visible) .nw-r { animation-play-state:paused; }
-.dk .nw-r > span { display:inline-flex; flex:none; } .dk .nw-r a { color:var(--tx); text-decoration:none; white-space:nowrap; padding:0 26px; line-height:48px; } .dk .nw-r a:hover { color:var(--ac); } .dk .nw-r a.hot, .dk .nw-r a.hot b { color:#ff6354; font-weight:600; } .dk .nw-r a.hot:hover { text-decoration:underline; } .dk .nw-r b { color:var(--ac); font-weight:600; margin-right:8px; }
+.dk .nw-r > span { display:inline-flex; flex:none; } .dk .nw-r a { color:var(--tx); text-decoration:none; white-space:nowrap; padding:0 26px; line-height:48px; } .dk .nw-r a:hover { color:var(--ac); } .dk .nw-r b i { display:none; font-style:normal; } .dk .nw-r a.hot { font-weight:600; } .dk .nw-r a.hot b { padding:5px 9px; margin-right:12px; border-radius:3px; background:#c93c48; color:#fff; font-size:14px; font-weight:800; letter-spacing:.05em; } .dk .nw-r a.hot b i { display:inline; } .dk .nw-r a.hot b::before { content:''; display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#fff; vertical-align:1px; animation:ds-p 1.4s ease-in-out infinite; } .dk .nw-r b { color:var(--ac); font-weight:600; margin-right:8px; }
 @keyframes aid-tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @media (prefers-reduced-motion:reduce) { .dk .nw-r { animation:none; } .dk .nw-v { overflow-x:auto; } }
 /* heat map */
