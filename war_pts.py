@@ -92,10 +92,14 @@ def _group(pts, frame):
     return [[round(a / n, 2), round(b / n, 2), n] for a, b, n in sorted(c.values(), key=lambda x: -x[2])[:90]]
 
 
+ABOUT = re.compile(r"(?i)\b(strikes?|struck|attack\w*|kill\w*|war|wars|warship\w*|missiles?|drones?|militar\w*|militants?|militia\w*|troops?|forces|army|navy|naval|soldiers?|bomb\w*|blasts?|explo\w*|"
+                   r"shell\w*|raid\w*|clash\w*|invasion|invad\w*|ceasefire|truce|hostages?|rockets?|airstrikes?|fighting|offensive|casualt\w*|dead|deadly|hezbollah\w*|hamas|houthis?|irgc|guantanamo|nuclear|sanctions?|troop|tanks?|jets?|air force|aggression)\b")
+
+
 def stories(urls, place):
     """Up to 4 linked stories for a town: newest first, ones naming the town ahead of the rest, one per outlet, no repeats."""
     key, out, seen, per = _plain(place), [], set(), set()
-    rows = [(key in _plain(headline(u) or ""), t, u) for u, t in urls]
+    rows = [(key in _plain(headline(u) or ""), t, u) for u, t in urls if ABOUT.search(headline(u) or "")]
     for named, t, u in sorted(rows, key=lambda r: (-r[0], -r[1])):
         o, h = outlet(u), headline(u)
         if not o or not h or o in per or h.lower()[:40] in seen:
