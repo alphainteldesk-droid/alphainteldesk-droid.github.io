@@ -135,3 +135,18 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 /* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
 :root body :is(.pn,details.dp,.nw-n,.howpay,.fee-tbl,.gt,.ih-c,.card,.xt tbody tr,[id=x-how],[id=edge],.g-tb .gp:not(.best):not(.shared)) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
 :root body .hub1 .nw-n { background:#0a1525 !important; border-color:var(--ln) !important; }
+
+/* Dec 27 (James): the neon sign is back, on the office photo. Red = the color with the best evidence for catching the eye.
+   It works: lit only while the prices are under 90 minutes old, and it links to what is moving right now. Two dips per cycle, far below the 3-flashes-a-second safety limit */
+.ds { display:none; }
+@media (min-width:760px) {
+  .ds { display:block; position:absolute; z-index:2; top:26px; left:calc(75% + 4px); transform:translateX(-50%); box-sizing:border-box; width:min(410px,calc(50% - 48px)); padding:12px 16px 11px; text-align:center; text-decoration:none; line-height:1.4;
+    border:2px solid #ff4a3d; border-radius:12px; background:rgba(5,11,22,.8); color:var(--tx); box-shadow:0 0 20px rgba(255,45,32,.55),inset 0 0 14px rgba(255,45,32,.22); animation:ds-b 7s ease-in-out infinite; }
+  .ds strong { display:block; font-size:clamp(20px,2.1vw,29px); line-height:1.25; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; color:#ff6354; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); animation:ds-t 7s ease-in-out infinite; }
+  .ds span { display:block; font-size:15px; color:var(--tx2); } .ds .go { font-size:16px; font-weight:600; color:var(--ac); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ds:hover .go { text-decoration:underline; }
+  .ds:hover { border-color:#ff8a7f; }
+  .ds.out { border-color:var(--bd); box-shadow:none; animation:none; } .ds.out strong { color:var(--mu); text-shadow:none; animation:none; }
+}
+@keyframes ds-t { 0%,40%,100% { opacity:1; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); } 20%,60% { opacity:.9; text-shadow:0 0 4px rgba(255,60,45,.6),0 0 10px rgba(255,45,32,.35); } 80% { opacity:1; } 81.5% { opacity:.3; } 83% { opacity:1; } 88% { opacity:1; } 89.5% { opacity:.42; } 91% { opacity:1; } }
+@keyframes ds-b { 0%,40%,100% { box-shadow:0 0 22px rgba(255,45,32,.6),inset 0 0 14px rgba(255,45,32,.24); } 20%,60% { box-shadow:0 0 9px rgba(255,45,32,.3),inset 0 0 8px rgba(255,45,32,.12); } }
+@media (prefers-reduced-motion:reduce) { .ds, .ds strong { animation:none !important; } }
