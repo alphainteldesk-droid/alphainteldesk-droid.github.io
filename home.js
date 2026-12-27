@@ -66,14 +66,15 @@
     var it = ds && (ds.items || []).slice().sort(function (a, b) { return b.n - a.n; })[0];
     if (it) o['wk-d'] = '<span class="mu">The Dossier No. ' + it.n + '</span><h3>' + E(it.title) + '</h3><p>' + (it.call ? 'Our call: ' + E(it.call) + '.' : E(it.dek)) + '</p><a class="lk" href="/dossier/' + E(it.slug) + '.html">Read the Dossier →</a>';
     var k1 = function (x) { return new Date(x).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, up = cal && (cal.items || []).filter(function (x) { return Date.parse(x.date) > Date.now() && !x.allday; }).sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
-    if (up && up.length) { var d0 = k1(up[0].date), day = up.filter(function (x) { return k1(x.date) === d0; }), show = day.slice().sort(function (a, b) { return (b.impact || 1) - (a.impact || 1); }).slice(0, 2).sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
-      o['wk-c'] = '<span class="mu">Catalyst Calendar</span><h3>Next up: ' + new Date(up[0].date).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'short', day: 'numeric' }) + '</h3><p>' + show.map(function (x) { return '<strong style="color:var(--tx)">' + A.time(x.date).replace(' ET', '') + '</strong> ' + E(x.name.replace(/^Resolves: /, 'Settles: ')); }).join('<br>') + (day.length > 2 ? '<br><span class="mu">and ' + (day.length - 2) + ' more</span>' : '') + '</p><a class="lk" href="/calendar.html">Full 2-week calendar →</a>'; }
+    if (up && up.length) { var days = []; up.forEach(function (x) { var k = k1(x.date); if (days.indexOf(k) < 0) days.push(k); });   // Dec 26 (James): the next four days with something on them, near the top of the page
+      o['wk-c'] = days.slice(0, 4).map(function (k) { var day = up.filter(function (x) { return k1(x.date) === k; }), show = day.slice().sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || Date.parse(a.date) - Date.parse(b.date); }).slice(0, 2).sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
+        return '<div><h3>' + new Date(day[0].date).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'short', day: 'numeric' }) + '</h3>' + show.map(function (x) { return '<p><span>' + A.time(x.date) + '</span>' + E(x.name.replace(/^Resolves: /, 'Settles: ')) + '</p>'; }).join('') + (day.length > 2 ? '<p class="mu">and ' + (day.length - 2) + ' more</p>' : '') + '</div>'; }).join(''); }
     return o; };
   root.HOME = H;
   if (typeof document === 'undefined' || !document.getElementById('tg')) return;
 
   /* ---- in the browser ---- */
-  var IDS = { 'wk-m': 'market-of-the-week', 'wk-d': 'dossier', 'wk-c': 'calendar' };
+  var IDS = { 'wk-m': 'market-of-the-week', 'wk-d': 'dossier', 'wk-c': 'cs-g' };
   var put = function (o) { Object.keys(o).forEach(function (k) { var el = A.$(IDS[k] || k); if (el) el.innerHTML = o[k]; }); };
   var no = function (x) { return function (e) { if (window.console) console.warn(x, e); }; };
   function gaps() { A.get('/gaps.json').then(function (d) { put(H.gaps(d)); var g = H.top(d), m = A.mins(d.updated), s = A.$('tg-s');

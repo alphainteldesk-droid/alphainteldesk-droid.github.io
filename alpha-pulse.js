@@ -37,10 +37,7 @@
     var SITE = { polymarket: 'POLY', kalshi: 'KALSHI' }, NMS = { polymarket: 'Polymarket', kalshi: 'Kalshi' };
     var bg = (tr.big || []).slice(0, 3).map(function (f) {   /* every fill has a buyer and a seller, so no "bought/sold"; no wallets */
       return '<div class="sx-m"><b>' + E(f.title) + '<small>' + (f.yes ? 'YES' : 'NO') + (f.outcome ? ' on ' + E(f.outcome) : '') + ' traded at ' + f.price + '&cent; &middot; ' + ago(f.t) + '</small></b><span><a class="s alpha" href="' + E(f.url) + '" target="_blank" rel="noopener">' + usd(f.usd) + '</a></span></div>'; }).join('');
-    var cu = (d.catch_up || []).slice(0, 2).map(function (r) {
-      return '<div class="sx-m"><b>' + E(r.title) + '<small><em style="font-style:normal;font-weight:700;color:' + (r.checked ? '#3ddc97">&#10003; Rules confirmed' : '#2cc7f2">1st rules check &#10003; &middot; 2nd pending') + '</em> &middot; ' + E(r.outcome) + ' &middot; no Alpha trade in ' + r.idle + ' days &middot; ' + NMS[r.site] + ' traded ' + usd(r.other_vol24) + ' today</small></b><span>' +
-        '<a class="s alpha" href="' + E(r.url) + '" target="_blank" rel="noopener">ALPHA ' + Math.round(r.alpha) + '&cent;</a><a class="s ' + r.site + '" href="' + E(r.other_url) + '" target="_blank" rel="noopener">' + SITE[r.site] + ' ' + Math.round(r.other) + '&cent;</a></span></div>'; }).join('');
-    var fills = bg ? '<p class="lb">BIGGEST ALPHA FILLS, LAST 24 HOURS</p>' + bg : '', catchup = cu ? '<p class="lb">ALPHA HASN&rsquo;T CAUGHT UP</p>' + cu + '<p class="gx-n">Could be a lagging or a leading market. Check each site&rsquo;s rules.</p>' : '';
+    var fills = bg ? '<p class="lb">BIGGEST ALPHA FILLS, LAST 24 HOURS</p>' + bg : '', catchup = '<div class="wr-li"><a href="/gap-scanner.html#alpha-behind">Markets where Alpha hasn&rsquo;t caught up: now on the Gap Scanner &rarr;</a></div>';   /* Dec 26 (James) */
     var app = row('ALPHA ARCADE, THE APP', [
       lk && tile('LOCKED IN MARKETS', usd(lk.usd), small('USDC in open markets')),
       d.month != null && tile(mo.toUpperCase() + ' SO FAR', usd(d.month), small('traded')),
