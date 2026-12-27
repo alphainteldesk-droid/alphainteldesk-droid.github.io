@@ -34,21 +34,26 @@
   $('lag-f').onclick = function (e) { var b = e.target.closest('[data-lf]'); if (b) { F = b.getAttribute('data-lf'); ALL = false; lag(); var n = $('lag-f').querySelector('[aria-pressed="true"]'); if (n) n.focus(); } };
   $('lag-m').onclick = function () { ALL = !ALL; lag(); };
 
-  /* ---- money bars, with a replay of the last 24 hours ---- */
-  var T = 24, PLAY = null, seen = false, N = innerWidth > 1000 ? 10 : 7;
+  /* ---- money bars: the last 24 hours on a loop (James, Dec 27: no button). It rests on "Now" for 6 s, picks up the newest numbers, and starts again */
+  var T = 24, RUN = null, FD = null, GOT = 0, N = innerWidth > 1000 ? 10 : 7, over = false, inView = !('IntersectionObserver' in window);
   var usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
-  function flow() { if (!D || !D.flow) return; var f = D.flow, box = $('flow'), R = f.rows.map(function (r) { var s = 0; for (var i = 0; i < T; i++) s += r.v[i]; return { t: r.t, u: r.u, s: s, n: T ? r.v[T - 1] : 0 }; }), mx = Math.max.apply(null, f.rows.map(function (r) { return r.v.reduce(function (a, b) { return a + b; }, 0); }).concat(1));
+  function flow() { if (!FD) return; var f = FD, box = $('flow'), R = f.rows.map(function (r) { var s = 0; for (var i = 0; i < T; i++) s += r.v[i]; return { t: r.t, u: r.u, s: s, n: T ? r.v[T - 1] : 0 }; }), mx = Math.max.apply(null, f.rows.map(function (r) { return r.v.reduce(function (a, b) { return a + b; }, 0); }).concat(1));
     var ord = R.slice().sort(function (a, b) { return b.s - a.s; }), at = {}; ord.forEach(function (r, i) { at[r.u] = i; });
     R.forEach(function (r) { var el = box.querySelector('[data-u="' + r.u + '"]'), i = at[r.u]; if (!el) { el = document.createElement('a'); el.className = 'fl'; el.setAttribute('data-u', r.u); el.setAttribute('href', utm(r.u).replace(/&amp;/g, '&')); el.target = '_blank'; el.rel = 'noopener'; el.innerHTML = '<span class="fl-t"></span><span class="fl-b"><i></i></span><strong></strong><em></em>'; el.firstChild.textContent = r.t; box.appendChild(el); }
       el.style.transform = 'translateY(' + i * 46 + 'px)'; el.style.opacity = i < N && r.s > 0 ? 1 : 0; el.style.pointerEvents = i < N && r.s > 0 ? '' : 'none'; el.tabIndex = i < N && r.s > 0 ? 0 : -1;
-      el.querySelector('i').style.width = Math.max(r.s ? 1.5 : 0, r.s / mx * 100) + '%'; el.querySelector('strong').textContent = usd(r.s); var em = el.querySelector('em'); em.textContent = r.n && T < 25 && (PLAY || T < 24) ? '+' + usd(r.n) : ''; el.classList.toggle('hit', !!(r.n && (PLAY || T < 24))); });
+      el.querySelector('i').style.width = Math.max(r.s ? 1.5 : 0, r.s / mx * 100) + '%'; el.querySelector('strong').textContent = usd(r.s); var em = el.querySelector('em'); em.textContent = r.n && T < 24 ? '+' + usd(r.n) : ''; el.classList.toggle('hit', !!(r.n && T < 24)); });
     box.style.height = Math.min(N, f.rows.length) * 46 + 'px';
-    var d = new Date((f.start + T * 3600) * 1000); $('flow-r').value = T; $('flow-r').setAttribute('aria-valuetext', A.time(d));
+    var d = new Date((f.start + T * 3600) * 1000), hr = function (i) { return new Date((f.start + i * 3600) * 1000).toLocaleTimeString('en-US', { hour: 'numeric' }); };
+    $('flow-x').style.transform = 'scaleX(' + T / 24 + ')'; $('flow-k').style.left = T / 24 * 100 + '%';
+    $('flow-h').innerHTML = [0, 6, 12, 18].map(function (i) { return '<span>' + hr(i) + '</span>'; }).join('') + '<span>Now</span>';
     $('flow-w').innerHTML = (T === 24 ? 'Now' : A.day(d) + ', ' + A.time(d)) + ' <strong>' + usd(R.reduce(function (a, r) { return a + r.s; }, 0)) + '</strong>'; }
-  function halt() { clearInterval(PLAY); PLAY = null; $('flow-p').textContent = '▶ Replay'; }
-  function play() { if (PLAY) { halt(); flow(); return; } T = 0; $('flow-p').textContent = '❚❚ Pause'; PLAY = setInterval(function () { T++; if (T >= 24) { T = 24; halt(); } flow(); }, 420); flow(); }
-  $('flow-p').onclick = play; $('flow-r').oninput = function () { halt(); T = +this.value; flow(); };
-  if (!still && 'IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && D && !seen) { seen = true; o.disconnect(); play(); } }, { threshold: .5 }).observe($('flow'));
+  function fresh() { if (D && D.flow) { FD = D.flow; $('flow-u').textContent = 'Updated ' + A.time(D.updated); } }
+  function desk() { GOT = Date.now(); return A.get('/alpha_desk.json').then(function (d) { D = d; lag(); if (!FD || still || T === 24) { fresh(); flow(); } }).catch(warn('desk')); }
+  function step() { clearTimeout(RUN); var wait = 450;
+    if (FD && inView && !document.hidden && !over) { if (T >= 24) { fresh(); T = 0; } else T++; flow(); if (T === 24) { wait = 6000; if (Date.now() - GOT > 60000) desk(); } }      // the pointer on a bar holds it still, so it can be clicked
+    RUN = setTimeout(step, wait); }
+  $('flow').addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; }); $('flow').addEventListener('pointerleave', function () { over = false; }); $('flow').addEventListener('focusin', function (e) { over = e.target.matches(':focus-visible'); }); $('flow').addEventListener('focusout', function () { over = false; });
+  if (!still) { if (!inView) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: .3 }).observe($('flow')); RUN = setTimeout(step, 1500); }
 
   /* ---- the strip of numbers ---- */
   var NEXT = null, P = null;
@@ -75,7 +80,7 @@
     setTimeout(function () { var r = $(innerWidth > 1000 ? 'sd-area' : 'hm').getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) $('mv').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }, 60); }, true);
 
   function all() {
-    A.get('/alpha_desk.json').then(function (d) { D = d; lag(); if (!PLAY) flow(); }).catch(warn('desk'));
+    desk();
     A.get('/alpha_pulse.json').then(function (d) { P = d; strip(); W.alpha = (((d.trades || {}).wire) || []).map(function (f) { return { k: 'alpha', at: f.t * 1000, u: f.url, t: usd(f.usd) + ' of ' + (f.yes ? 'YES' : 'NO') + ' at ' + A.c(f.price) + ': ' + f.title + (f.outcome ? ', ' + f.outcome : '') }; }); wire(); }).catch(warn('pulse'));
     A.get('/desk.json').then(function (d) { W.news = (d.conflict || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).map(function (x) { return { k: 'news', at: Date.parse(x.time), u: x.url, t: x.source + ': ' + x.title }; }); wire(); }).catch(warn('news'));
     A.get('/gaps.json').then(function (d) { W.gap = (d.gaps || []).filter(function (g) { return g.first && !g.inline; }).map(function (g) { return { k: 'gap', at: g.first * 1000, u: location.origin + '/gap-scanner.html#g=' + A.key(g), t: name({ t: g.title, o: g.outcome }) + ', ' + A.c(g.net) + ' after fees' }; }); wire(); }).catch(warn('gaps'));
