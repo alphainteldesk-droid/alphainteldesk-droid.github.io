@@ -34,7 +34,14 @@ REGION = {
 }
 
 
-BUDGET = {"end": 0}   # all four feeds together get at most ~75 s, so warroom.py always finishes inside its 300 s limit
+try:                      # Dec 27 (James): every other trouble spot (war_areas.py)
+    import war_areas
+    REGION.update({h["id"]: {"adv": h["adv"], "net": h["net"], "wiki": h["wiki"]} for h in war_areas.NEW})
+except Exception:
+    pass
+
+BUDGET = {"end": 0}   # all four feeds together get at most ~100 s, so warroom.py always finishes inside its time limit
+NEW_PER_HOUR = 7      # satellite fires: the nine core areas every hour, the others take turns (those with a market first), so each is read every few hours
 
 
 def late():
@@ -45,13 +52,16 @@ def clamp(x):
     return max(0.0, min(1.0, x))
 
 
-def _fires(hotspots, get):
+def _fires(hotspots, get, old=None):
     key = os.environ.get("FIRMS_KEY", "").strip()
     if not key:
         print("  XS fires: no FIRMS_KEY, skipped")
         return {}
-    out = {}
-    for h in hotspots:
+    out, old, stop = {}, old or {}, time.time() + 55
+    new = sorted((h for h in hotspots if h.get("own")), key=lambda h: (old.get(h["id"]) or {}).get("at", 0) - (3 * 3600 if h.get("mk") else 0))
+    for h in [h for h in hotspots if not h.get("own")] + new[:NEW_PER_HOUR]:
+        if h.get("own") and time.time() > stop:
+            break
         n, ok, pts = 0, False, []
         for b in h["boxes"]:
             for src in ("VIIRS_NOAA20_NRT", "VIIRS_SNPP_NRT"):
@@ -77,7 +87,7 @@ def _fires(hotspots, get):
                         except (KeyError, ValueError):
                             pass
         if ok and not late():                 # a region cut short by the time budget keeps its last reading
-            out[h["id"]] = {"n": n}
+            out[h["id"]] = {"n": n, "at": round(time.time())}
             try:                              # Dec 27 (James): where they are, for the regional maps
                 import war_pts
                 war_pts.fires(h["id"], pts)
@@ -120,13 +130,16 @@ def _netout(get, now):
     return out
 
 
-def _wiki(hotspots, get, now):
+def _wiki(hotspots, get, now, old=None):
     end = datetime.fromtimestamp(now, timezone.utc) - timedelta(days=1)
     start = end - timedelta(days=29)
     out = {}
     for h in hotspots:
         arts = REGION.get(h["id"], {}).get("wiki") or []
         days = {}
+        if ((old or {}).get(h["id"]) or {}).get("day") == end.strftime("%Y%m%d"):      # daily numbers: already have yesterday's
+            out[h["id"]] = old[h["id"]]
+            continue
         for a in arts:
             if late():
                 return out
@@ -145,10 +158,10 @@ def _wiki(hotspots, get, now):
 def run(hotspots, prev, get, now, slow, remember, normal, unusual, obs):
     """Returns ({hotspot_id: {key: {"v": shown value, "u": 0..1 or None, "t": evidence line, "url": link}}}, state)."""
     st = dict(prev.get("xs_state") or {})
-    BUDGET["end"] = time.time() + 75
+    BUDGET["end"] = time.time() + 100
     if slow:
-        for k, fn in (("fires", lambda: _fires(hotspots, get)), ("advisory", lambda: _advisory(get, now)),
-                      ("netout", lambda: _netout(get, now)), ("wiki", lambda: _wiki(hotspots, get, now))):
+        for k, fn in (("fires", lambda: _fires(hotspots, get, (st.get("fires") or {}).get("d"))), ("advisory", lambda: _advisory(get, now)),
+                      ("netout", lambda: _netout(get, now)), ("wiki", lambda: _wiki(hotspots, get, now, (st.get("wiki") or {}).get("d")))):
             try:
                 if late():
                     print("  XS %s: out of time this run" % k); continue
@@ -163,9 +176,9 @@ def run(hotspots, prev, get, now, slow, remember, normal, unusual, obs):
     res = {}
     for h in hotspots:
         i, reg, r = h["id"], REGION.get(h["id"], {}), {}
-        if fresh("fires", 6) and i in st["fires"]["d"]:
+        if fresh("fires", 6) and i in st["fires"]["d"] and now - (st["fires"]["d"][i].get("at") or now) <= 10 * 3600:
             n = st["fires"]["d"][i]["n"]
-            if slow:
+            if slow and now - (st["fires"]["d"][i].get("at") or now) < 3000:      # a reading counts once toward "normal"
                 remember(i + ":fires", n)
             base = normal(i + ":fires")
             u = unusual(n, base, floor=20) if base is not None else None
@@ -175,7 +188,7 @@ def run(hotspots, prev, get, now, slow, remember, normal, unusual, obs):
         if fresh("advisory", 6):
             best = None
             for name, a in st["advisory"]["d"].items():
-                if not any(name.lower().startswith(c.lower()) for c in reg.get("adv") or []):
+                if not any(re.match(re.escape(c) + r"(?![a-z])", name, re.I) for c in reg.get("adv") or []):
                     continue
                 k = "adv:" + name
                 if slow:

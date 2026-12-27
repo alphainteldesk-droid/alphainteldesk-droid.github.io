@@ -118,7 +118,7 @@
   A.ticker(A.$('tick'));
   var sel = null;
   function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; put(H.hub(d));
-    var draw = function (id) { sel = id; A.map(A.$('hm'), hs, sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
+    var draw = function (id) { sel = id; A.map(A.$('hm'), hs.slice(0, 9), sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
   map(); setInterval(map, 5 * 60000);
   var TZ = [['Los Angeles', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
   function clocks() { A.$('clk').innerHTML = TZ.map(function (z) { return '<span><span class="mu">' + z[0] + '</span> <strong>' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: z[1] }) + '</strong></span>'; }).join(''); }

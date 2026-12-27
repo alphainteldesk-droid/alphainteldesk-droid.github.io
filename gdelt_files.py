@@ -55,6 +55,13 @@ def _domain(url):
     return m.group(1).lower() if m else ""
 
 
+try:                      # Dec 27 (James): the new areas bring their own list
+    import war_areas
+    LOCAL.update({h["id"]: h["local"] for h in war_areas.NEW})
+except Exception:
+    pass
+
+
 def is_local(hid, dom, translated):
     """Nov 29: local = an outlet based in the region (its country web ending or a known local outlet). A translated
     paper from elsewhere (a Greek site on Taiwan) is not on the ground, so `translated` only labels, it doesn't qualify."""
@@ -131,7 +138,10 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
             lat, lon = float(f[3]), float(f[4])
         except ValueError:
             continue
+        core = False                               # core areas: the first one that holds the spot counts it, as before. A new area always counts its own box
         for h in hotspots:
+            if core and not h.get("own"):
+                continue
             if _inside(lat, lon, h["boxes"]):
                 dom = _domain(f[5])
                 if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
@@ -146,7 +156,7 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
                             arts = 0
                         keep_local.setdefault(h["id"], []).append({"u": f[5], "d": dom, "p": f[2], "w": CONFLICT[f[0]], "n": arts,
                                                                    "t": ts, "tr": bool(translated), "st": is_state(dom)})
-                break
+                core = core or not h.get("own")
     return out
 
 

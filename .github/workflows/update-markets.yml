@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
       - run: |                    # Nov 24: War Room heat map (flights, news, searches, radar, markets, ships, oil, VIX, gold, dates)
           python3 -m pip install --quiet --break-system-packages websockets || python3 -m pip install --quiet websockets
-          timeout 300 python3 warroom.py
+          timeout 420 python3 warroom.py
         continue-on-error: true
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}

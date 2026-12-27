@@ -45,51 +45,19 @@ def load(p, d):
 
 prev = load(OUT, {})
 hist = load(HIST, {"v": 1, "obs": {}})
+# Dec 27: working notes the page never reads (GDELT counts, fire readings...) live in the history file, so warroom.json stays small for visitors
+prev = dict(hist.get("state") or {}, **prev)
 SLOW = NOW - (prev.get("slow_at") or 0) > 55 * 60 or "--all" in sys.argv
 
 # ---------------------------------------------------------------- hotspots
 # boxes = (lat_min, lat_max, lon_min, lon_max) watched for military aircraft
 # geos = Google Trends countries; terms = words that tie a story / search / market to the hotspot
-HOTSPOTS = [
-    {"id": "gulf", "name": "Iran & the Gulf", "lat": 27.5, "lon": 54,
-     "boxes": [(22, 39, 44, 63)], "geos": ["IR", "AE", "SA", "IL"],
-     "gdelt": '(Iran OR Tehran OR Hormuz OR "Persian Gulf" OR IRGC)',
-     "terms": "iran, iranian, tehran, hormuz, persian gulf, irgc, khamenei, iranian blockade", "choke": ["Strait of Hormuz"]},
-    {"id": "levant", "name": "Israel, Gaza & Lebanon", "lat": 32, "lon": 35.2,
-     "boxes": [(29, 34.8, 33, 37)], "geos": ["IL", "LB"],
-     "gdelt": '(Israel OR Gaza OR Hezbollah OR Lebanon OR "West Bank")',
-     "terms": "israel, israeli, gaza, hamas, hezbollah, lebanon, lebanese, netanyahu, west bank, idf", "choke": []},
-    {"id": "redsea", "name": "Red Sea & Yemen", "lat": 15, "lon": 43,
-     "boxes": [(10, 22, 36, 52)], "geos": ["YE", "SA"],
-     "gdelt": '(Houthi OR Houthis OR Yemen OR "Red Sea" OR "Bab el-Mandeb")',
-     "terms": "houthi, houthis, yemen, yemeni, red sea, bab el-mandeb", "choke": ["Bab el-Mandeb Strait", "Suez Canal"]},
-    {"id": "ukraine", "name": "Ukraine & Russia", "lat": 49, "lon": 34,
-     "boxes": [(44, 57, 22, 45), (53.5, 60, 18, 30)], "geos": ["UA", "RU", "PL"],
-     "gdelt": '(Ukraine OR Kyiv OR Kremlin OR Crimea OR Donbas)',
-     "terms": "ukraine, ukrainian, kyiv, russia, russian, kremlin, putin, zelensky, crimea, donbas", "choke": []},
-    {"id": "taiwan", "name": "Taiwan Strait & South China Sea", "lat": 22, "lon": 119,
-     "boxes": [(5, 28, 105, 125)], "geos": ["TW", "PH", "JP"],
-     "gdelt": '(Taiwan OR "South China Sea" OR "Taiwan Strait" OR PLA)',
-     "terms": "taiwan, taiwanese, south china sea, pla, china invade, invade taiwan", "choke": []},
-    {"id": "korea", "name": "Korean Peninsula", "lat": 38.5, "lon": 127.5,
-     "boxes": [(33, 43, 124, 132)], "geos": ["KR", "JP"],
-     "gdelt": '("North Korea" OR Pyongyang OR "Kim Jong Un")',
-     "terms": "north korea, north korean, pyongyang, kim jong", "choke": []},
-    {"id": "southasia", "name": "India & Pakistan", "lat": 31, "lon": 72,
-     "boxes": [(23, 37, 66, 80)], "geos": ["IN", "PK"],
-     "gdelt": '(Kashmir OR "India Pakistan" OR "Pakistan India" OR "Line of Control")',
-     "terms": "kashmir, pakistan, pakistani, india pakistan, line of control", "choke": []},
-    {"id": "caribbean", "name": "Venezuela & the Caribbean", "lat": 12, "lon": -68,
-     "boxes": [(5, 19, -85, -58), (19, 27, -73.9, -58)], "geos": ["VE", "CO"],
-     "gdelt": '(Venezuela OR Maduro OR Caracas)',
-     "terms": "venezuela, venezuelan, maduro, caracas", "choke": ["Panama Canal"]},
-    # Dec 25 (James): Cuba is its own area. Inside the Venezuela dot its signals were averaged with Venezuela's and
-    # Colombia's. The box holds the island, Guantanamo and the Florida Straits; it stops at 25N, south of Miami.
-    {"id": "cuba", "name": "Cuba & the Florida Straits", "lat": 21.8, "lon": -79,
-     "boxes": [(19, 25, -85.5, -73.9)], "geos": [],
-     "gdelt": '(Cuba OR Havana OR Guantanamo)',
-     "terms": "cuba, cuban, cubans, havana, guantanamo, guantánamo, diaz-canel, díaz-canel", "choke": []},
-]
+# Dec 27 (James): the list lives in war_areas.py: the nine core areas plus every other trouble spot we watch. All go through the same
+# signals and rules; an area is shown on the site only while Alpha Arcade, Polymarket or Kalshi has an open market about it.
+import war_areas
+HOTSPOTS = [dict(h) for h in war_areas.CORE + war_areas.NEW]
+CORE_IDS = {h["id"] for h in war_areas.CORE}
+NEW_IDS = {h["id"] for h in HOTSPOTS} - CORE_IDS
 GDELT_CONFLICT = ("(military OR strike OR missile OR attack OR troops OR drone OR warship OR invasion OR airstrike "
                   "OR cyberattack OR \"cyber attack\" OR hackers OR ransomware)"   # Nov 25 (James): cyber incidents count too
                   " -\"peace talks\" -\"peace deal\" -\"peace plan\" -\"peace agreement\" -negotiations")   # Nov 27: talks are not escalation
@@ -133,7 +101,7 @@ for h in HOTSPOTS:
     x = (CFG.get("hotspots") or {}).get(h["id"]) or {}
     if x.get("add_terms"):
         h["terms"] += ", " + x["add_terms"]
-    h["exclude"] = x.get("exclude", "")
+    h["exclude"] = x.get("exclude") or h.get("exclude") or ""
     h["oil"] = x.get("oil", h.get("oil", OIL_LINK.get(h["id"], 0)))
     h.setdefault("choke", []); h.setdefault("geos", []); h.setdefault("boxes", [])
 CONFLICT_WORDS += CFG.get("add_conflict_words") or []
@@ -148,32 +116,10 @@ SPORTS_WORDS = ("football, soccer, fc, vs, striker, goalkeeper, midfielder, defe
 SPORTS_WORDS += "".join(", " + w for w in (CFG.get("sports_words") or "").split(",") if w.strip())
 # Nov 24 (James): dots appear wherever signals converge, not only on the 8 watched hotspots. Places outside them
 # (lat, lon, words); warroom_config.json "places" adds more. Iran, Israel, Ukraine etc. stay with their hotspots.
-PLACES = [
-    ("Sudan", 15.5, 32.5, "sudan, sudanese, khartoum, darfur, el fasher, rapid support forces"),
-    ("DR Congo", -2, 28, "congo, congolese, kinshasa, goma, m23, drc"),
-    ("The Sahel", 15, 0, "mali, bamako, niger, niamey, burkina faso, sahel, jnim"),
-    ("Nigeria", 9, 8, "nigeria, nigerian, abuja, boko haram"),
-    ("Somalia", 5, 46, "somalia, somali, mogadishu, al-shabaab, puntland"),
-    ("Ethiopia & Eritrea", 12, 39, "ethiopia, ethiopian, eritrea, eritrean, tigray, amhara"),
-    ("Libya", 27, 17, "libya, libyan, tripoli, benghazi"),
-    ("Egypt & Sinai", 28, 31, "egypt, egyptian, cairo, sinai"),
-    ("Syria", 35, 38.5, "syria, syrian, damascus, aleppo, idlib"),
+PLACES = [                                               # Dec 27: the rest became full areas (war_areas.py). These three sit inside the Gulf and Ukraine maps
     ("Iraq", 33, 43.5, "iraq, iraqi, baghdad, erbil, kurdistan"),
-    ("Turkey", 39, 35, "turkey, turkish, ankara, erdogan, pkk"),
-    ("Caucasus", 40.5, 45.5, "armenia, armenian, azerbaijan, azerbaijani, karabakh, baku, yerevan, georgia's"),
-    ("The Baltics", 57, 24, "estonia, estonian, latvia, latvian, lithuania, lithuanian, baltic, kaliningrad"),
     ("Belarus", 53.5, 28, "belarus, belarusian, minsk, lukashenko"),
     ("Moldova", 47, 28.8, "moldova, moldovan, transnistria"),
-    ("The Balkans", 43.5, 20.5, "serbia, serbian, kosovo, bosnia, republika srpska"),
-    ("Greenland & the Arctic", 72, -40, "greenland, nuuk, arctic"),
-    ("Afghanistan", 34, 66, "afghanistan, afghan, taliban, kabul"),
-    ("Myanmar", 21, 96, "myanmar, burma, burmese"),
-    ("Philippines", 13, 122, "philippines, philippine, filipino, manila, scarborough shoal, second thomas shoal"),
-    ("Japan", 36, 138, "japan, japanese, senkaku, okinawa"),
-    ("Thailand & Cambodia", 13.5, 103, "thailand, thai, cambodia, cambodian"),
-    ("Haiti", 19, -72.5, "haiti, haitian, port-au-prince"),
-    ("Mexico", 23, -102, "mexico, mexican, cartel, cartels, sinaloa, cjng"),
-    ("Colombia & Ecuador", 2, -76, "colombia, colombian, ecuador, ecuadorian, farc"),
 ] + [tuple(x) for x in CFG.get("places") or []]
 # Dec 8 (James, heat-map text audit): searches that contain a war word but aren't conflict. Found Dec 4-8: "звёздные войны"
 # (Star Wars, Russia), "bono de guerra" (Venezuela's government cash payment), "太平洋戦争" (the Pacific War, trending for
@@ -246,6 +192,14 @@ def is_conflict(text):
 def remember(key, value, keep_days=35):
     s = hist["obs"].setdefault(key, [])
     s.append([round(NOW), value])
+    if (key[6:] if key.startswith("score:") else key.split(":")[0]) in NEW_IDS:
+        # Dec 27: the added areas keep every reading for a day, then one per 3 hours for 3 weeks (same medians, a file 6x smaller)
+        out_, last = [], 0
+        for x in s:
+            if NOW - x[0] < 86400 or (NOW - x[0] < 21 * 86400 and x[0] - last >= 3 * 3600 - 600):
+                out_.append(x); last = x[0]
+        hist["obs"][key] = out_
+        return
     hist["obs"][key] = [x for x in s if NOW - x[0] < keep_days * 86400][-1500:]
 
 
@@ -280,6 +234,16 @@ def unusual(cur, base, floor=1.0):
     r = (cur + floor) / (base + floor)
     return max(0.0, min(1.0, math.log2(r) / math.log2(3))) if r > 1 else 0.0
 
+
+# Dec 27 (James): "only can go on the map if at least one of the 3 have a market associated with it". Polymarket and Kalshi: war_odds.json
+# (written by match_markets.py just before this). Alpha Arcade: its live list. If the list is missing, whatever was shown stays shown.
+_am = (load("war_odds.json", {}) or {}).get("areas")
+_al = [m for m in (load("alpha_live.json", {}) or {}).get("markets") or [] if not m.get("hidden")]
+for h in HOTSPOTS:
+    h["mk"] = bool((_am or {}).get(h["id"])) or any(war_areas.about(m.get("title"), h) for m in _al)
+    if not _am:
+        h["mk"] = h["mk"] or any(x.get("id") == h["id"] for x in prev.get("hotspots") or []) or h["id"] in CORE_IDS
+print("WR areas with an open market: %d of %d. No market, off the map: %s" % (sum(h["mk"] for h in HOTSPOTS), len(HOTSPOTS), [h["id"] for h in HOTSPOTS if not h["mk"]]))
 
 # ---------------------------------------------------------------- 1. military flights (every run, ~1 s)
 ac, seen, per_feed = [], set(), {}
@@ -567,7 +531,7 @@ mk = {}
 for h in HOTSPOTS:
     rows = []
     for m in alpha:
-        if m.get("hidden") or not hit(m.get("title"), h):
+        if m.get("hidden") or not hit(m.get("title"), h) or (h["id"] in NEW_IDS and not war_areas.about(m.get("title"), h)):
             continue
         mv, lab = alpha_move(m.get("id"))
         if not alpha_traded(m):
@@ -579,7 +543,7 @@ for h in HOTSPOTS:
     rows.sort(key=lambda r: -r["vol"])
     other = []
     for x in movers:
-        if hit(x.get("title"), h) and x.get("site") in ("polymarket", "kalshi"):
+        if hit(x.get("title"), h) and x.get("site") in ("polymarket", "kalshi") and (h["id"] in CORE_IDS or war_areas.about(x.get("title"), h)):
             other.append({"site": x["site"], "title": x["title"] + ("" if x.get("outcome") in (None, "Yes") else " · " + x["outcome"]),
                           "price": x.get("price"), "move": round(x.get("change") or 0, 1), "url": x.get("url"), "vol": x.get("vol24") or 0})
     other.sort(key=lambda r: -abs(r["move"]))
@@ -588,6 +552,8 @@ for h in HOTSPOTS:
     calm = max([r for r in allm if not NO_DIRECTION.search(r.get("title") or "")],
                key=lambda r: abs(r.get("move") or 0) - escalation(r), default=None)
     calm = calm if calm and abs(calm.get("move") or 0) >= 3 and escalation(calm) == 0 else None
+    have = {r["url"] for r in other[:3]}                   # Dec 27: no big mover? show the busiest open markets about the area
+    other = other[:3] + [r for r in (_am or {}).get(h["id"]) or [] if r["url"] not in have]
     mk[h["id"]] = {"alpha": rows[:4], "other": other[:3], "big": big if big and escalation(big) >= 3 else None, "calm": calm}
 
 # ---------------------------------------------------------------- 6. chokepoints (IMF PortWatch, hourly)
@@ -967,9 +933,9 @@ print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in x
 hot = []
 MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (James): 75% of each signal = unusual for THIS region
 RANK, TH = ["CALM", "ACTIVE", "ELEVATED", "HOT"], [0, 25, 50, 75]
-PREVH = {x.get("id"): x for x in prev.get("hotspots") or []}
+PREVH = {x.get("id"): x for x in (prev.get("watch") or []) + (prev.get("hotspots") or [])}
 FLOOR = dict({"flights": 12, "news": 300, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4, "airspace": 60}, **(CFG.get("floor") or {}))   # "a lot" for each signal
-maxv = {k: max([cur[i].get(k, 0) for i in cur] + [FLOOR[k]]) for k in SIG}
+maxv = {k: max([cur[i].get(k, 0) for i in cur if i in CORE_IDS] + [FLOOR[k]]) for k in SIG}   # Dec 27: measured on the core areas, so adding areas never shifts their scores
 for h in HOTSPOTS:
     i, c = h["id"], cur[h["id"]]
     parts, why, calib, us = {}, [], [], {}
@@ -1213,6 +1179,8 @@ for name, lat, lon, terms in PLACES:
              "trends": min(1, len(tr) / 2), "flights": air.get(name, 0)}
     kinds = [k for k, v in parts.items() if v > 0]
     score = round(100 * sum(parts.values()) / 2.5)
+    if not any(war_areas.GEO.search(x.get("title") or "") and not war_areas.BAD.search(x.get("title") or "") for x in mks):
+        continue                                         # Dec 27: no open market about it, no dot
     if len(kinds) < 2 or score < 20:                     # a dot needs at least two independent signals agreeing
         continue
     why = []
@@ -1232,6 +1200,12 @@ for name, lat, lon, terms in PLACES:
 emerging.sort(key=lambda x: -x["score"])
 print("WR emerging:", [(x["name"], x["score"]) for x in emerging])
 
+# Dec 27: areas without an open market stay off the page ("watch": their level and score, so they carry on where they were)
+_show = {h["id"] for h in HOTSPOTS if h["mk"]}
+watch = [{k: h_.get(k) for k in ("id", "name", "score", "level", "raw_level", "strong")} for h_ in hot if h_["id"] not in _show]
+hot = [h_ for h_ in hot if h_["id"] in _show]
+print("WR watched, no market:", [(x["name"], x["score"], x["level"]) for x in watch])
+hist["state"] = {"gd_state": gd_state, "xs_state": xs_state, "news_raw": news, "trends_raw": trends, "em_trends": em_trends}
 try:                                                     # Dec 3 (James): Intel Hub BONDS tab (never fails the job)
     import bonds
     bonds_out = bonds.build(prev.get("bonds"))
@@ -1240,8 +1214,8 @@ except Exception as err:
     bonds_out = prev.get("bonds")
 out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
-       "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "em_trends": em_trends,
-       "bonds": bonds_out, "hormuz_now": hzn, "news_raw": news, "trends_raw": trends, "aircraft": len(ac), "gd_state": gd_state, "xs_state": xs_state,
+       "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "watch": watch,
+       "bonds": bonds_out, "hormuz_now": hzn, "aircraft": len(ac),
        "sources": "Military aircraft and planes on station: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
@@ -1249,6 +1223,6 @@ json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])
 try:                                                     # Dec 27 (James): regional maps (war_pts.json)
     import war_pts
-    war_pts.save(NOW, HOTSPOTS)
+    war_pts.save(NOW, HOTSPOTS, _show)
 except Exception as err:
     print("  Map points failed:", err)
