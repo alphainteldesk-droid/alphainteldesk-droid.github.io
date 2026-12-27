@@ -49,13 +49,13 @@ def summary(st, now):
 
 def closed(st, now, n=5):
     """Dec 26 (James): the last few gaps that closed, for the Gap Scanner page. Only gaps we can stand behind: rules confirmed on
-    both sites, still closed (within 2.5c), and not simply decided (both prices at 97c+ or 3c or less)."""
+    both sites, still closed (within 2c, as the page says), and not simply decided (both prices at 97c+ or 3c or less)."""
     import private_topics, rules_check
     ver, seed, out = rules_check.load(), 1797123817, []          # seed: Dec 12, when old history was loaded; a "closed" stamp from that minute isn't a real time
     for r in sorted((x for x in list(st["open"].values()) + st["done"] if x.get("shut")), key=lambda x: -x["shut"]):
         a, b = r.get("lp") or [None, None]
         t, _, o = r["k"].partition("|")
-        if a is None or abs(r["shut"] - seed) < 60 or abs(a - b) > 2.5 or min(a, b) >= 97 or max(a, b) <= 3 or now - r["shut"] > 21 * 86400:
+        if a is None or abs(r["shut"] - seed) < 60 or round(abs(a - b), 1) > 2 or min(a, b) >= 97 or max(a, b) <= 3 or now - r["shut"] > 21 * 86400:
             continue
         if private_topics.is_private(t, o) or not rules_check.confirmed(t, o, r["s"], ver):
             continue

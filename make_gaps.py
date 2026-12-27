@@ -3,6 +3,7 @@
 # Writes gaps.json  (price gaps after estimated fees, no sports, strict filters: all-3-site gaps first, then top 10 two-site)
 #    and calendar.json (next scheduled catalysts + big non-sports markets resolving soon).
 # Wording rule: "price gap after fees" - never "guaranteed" or "arbitrage", no trade instructions.
+import settle_date
 import json
 import re
 from datetime import datetime, timezone, timedelta
@@ -264,7 +265,7 @@ def gaps(matches, alpha_fresh):
             skipped["lean"] += 1
             continue
         try:
-            left = (datetime.strptime(row["close"], f).replace(tzinfo=timezone.utc) - n).total_seconds() / 3600
+            left = (datetime.strptime(settle_date.latest(row), f).replace(tzinfo=timezone.utc) - n).total_seconds() / 3600
         except (KeyError, ValueError):
             continue
         if left < MIN_HOURS_LEFT:
@@ -317,8 +318,11 @@ def gaps(matches, alpha_fresh):
             fees = f_lo + f_hi
             net = raw - fees
             three = len(ps) == 3
+            end = settle_date.settle(row["title"], o, row["close"])
+            if (datetime.strptime(end, f).replace(tzinfo=timezone.utc) - n).total_seconds() / 3600 < MIN_HOURS_LEFT:
+                continue                               # Dec 27: this option settles too soon, whatever the event's own date says
             if net >= MIN_NET_GAP and (best is None or (three, net) > (best["all3"], best["net"])):
-                best = {"title": row["title"], "outcome": o, "close": row["close"],
+                best = {"title": row["title"], "outcome": o, "close": end,
                         "prices": {s: ps.get(s) for s in ("polymarket", "kalshi", "alpha")},
                         "low": {"site": lo, "name": NAMES[lo], "price": ps[lo], "url": row["sites"][lo]["url"]},
                         "high": {"site": hi, "name": NAMES[hi], "price": ps[hi], "url": row["sites"][hi]["url"]},
@@ -558,7 +562,7 @@ def rule_risk(matches):
                 pa = next(iter(sites[a]["outcomes"].values()))
             if row.get("rules_note") and {a, b} == set(row["rules_sites"]):   # Dec 22: read in full, found different
                 bad.insert(0, ["RULES DIFFER", row["rules_note"].split(" Sources:")[0]])
-            rows.append({"title": row["title"], "outcome": o, "close": row.get("close"), "a": a, "b": b,
+            rows.append({"title": row["title"], "outcome": o, "close": settle_date.settle(row["title"], o, row.get("close")), "a": a, "b": b,
                          "urls": [sites[a]["url"], x["url"]], "prices": [pa, pb],
                          "level": "differ" if bad else "check" if warn else "clear",
                          "bad": bad, "warn": warn, "ok": ok,
@@ -686,7 +690,7 @@ def main():
         diff = max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None)
         if diff > 15:
             continue                                  # a gap this big on a no-gap list = a placeholder price or a bad match
-        side.append({"title": r["title"], "outcome": r.get("outcome"), "close": r.get("close"),
+        side.append({"title": r["title"], "outcome": r.get("outcome"), "close": settle_date.settle(r["title"], r.get("outcome"), r.get("close")),
                      "prices": {s_: ps.get(s_) for s_ in ("polymarket", "kalshi", "alpha")},
                      "urls": dict({s_: x["url"] for s_, x in r["sites"].items()}, **(r.get("not_compared") or {})),
                      "checked": rules_check.confirmed(r["title"], r.get("outcome"), list(ps), ver_),

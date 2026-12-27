@@ -229,6 +229,9 @@ def build(alpha, sites, now=None, path="movies.json", get=None):
                 pk = pick_bracket(usable(e))
                 if not pk:
                     continue
+                # Dec 27 (James): a loosely priced favorite is left out by usable(), and a 1c leftover once showed as "most likely"
+                if pk[1] < 15 or (not pk[0].endswith("or more") and max([p for p in (e.get("outcomes") or {}).values() if p is not None] or [0]) > pk[1] + 5 and len(e.get("outcomes") or {}) > 2 and not all((bracket(x) or (0, 1))[1] is None for x in e["outcomes"])):
+                    continue
                 k = (key(film(m[1])), m[2].lower(), site)
                 if k not in box or vol > box[k]["vol"]:                   # same weekend listed twice: keep the busiest
                     box[k] = {"film": film(m[1]), "what": m[2].lower().capitalize(), "site": site, "pick": pk[0], "p": round(pk[1], 1),
