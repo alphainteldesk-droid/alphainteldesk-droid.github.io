@@ -123,6 +123,6 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 
 /* Dec 27 (James): the office over the city is back at the top of the homepage, on tablets and computers. Phones keep the dotted map */
 .ofc { display:none; }
-@media (min-width:760px) { .hero .hmap { display:none; } .hero h1, .hero p, .hero-b { max-width:calc(50vw - max(20px, (100vw - 1240px) / 2)) !important; }      /* Dec 27 (James): the words stop where the photo starts */
-  .ofc { display:block; position:absolute; right:0; top:0; width:48%; height:100%; pointer-events:none; -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%); mask-image:linear-gradient(90deg,transparent,#000 16%); } .ofc .rd { animation:rdr 5s linear infinite; } }
+@media (min-width:760px) { .hero .hmap { display:none; } .hero h1, .hero p, .hero-b { max-width:calc(50vw - 16px - max(20px, (100vw - 1240px) / 2)) !important; }      /* Dec 27 (James): the words stop where the photo starts */
+  .ofc { display:block; position:absolute; top:clamp(24px,2.6vw,38px); bottom:24px; left:calc(50vw + 8px); width:calc(50vw - 8px - max(20px, (100vw - 1240px) / 2)); height:calc(100% - 24px - clamp(24px,2.6vw,38px)); box-sizing:border-box; border:2px solid var(--eg); border-radius:14px; pointer-events:none; } .ofc .rd { animation:rdr 5s linear infinite; } }      /* Dec 27 (James): hard edge like every other box, and the view moved left to show the sunrise */
 @keyframes rdr { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .ofc .rd { animation:none; } }
