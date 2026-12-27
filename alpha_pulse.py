@@ -261,7 +261,7 @@ def catch_up(now):
             continue
         last = (lt.get(a["url"]) or {}).get("last")
         idle = (now - last) / 86400 if last else None
-        if idle is None or idle < 2:
+        if idle is None or not 2 <= idle <= 7:       # Dec 27 (James): over a week without a trade is an abandoned price, not a gap
             continue
         best = None
         for s in ("polymarket", "kalshi"):
