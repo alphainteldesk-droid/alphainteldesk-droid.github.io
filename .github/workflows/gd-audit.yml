@@ -1,0 +1,17 @@
+name: News count audit (side copy only)
+on:
+  push:
+    branches: [gd-audit]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gd-audit }
+      - run: python3 gd_audit.py > audit.txt 2>&1 || true
+      - run: |
+          git config user.name t; git config user.email t@t
+          git add audit.txt; git commit -qm "audit output [skip ci]"; git push -q
