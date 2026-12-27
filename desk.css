@@ -77,7 +77,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @media (min-width:1600px) { .hmap text { font-size:7px; } }
 .hero > div { position:relative; max-width:1280px; margin:0 auto; padding:clamp(24px,2.6vw,38px) 20px 24px; }
 .hero h1 { margin:0; font-size:clamp(38px,4.4vw,62px); line-height:1.08; letter-spacing:-.02em; font-weight:700; } .hero h1 span { display:block; }
-.hero p { margin:14px 0 0; max-width:760px; font-size:18px; color:var(--tx2); } .hero-b { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+.hero p { margin:14px 0 0; max-width:760px; font-size:18px; color:var(--tx2); } .hero-b { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; } .dk .hero-b .al { border-color:#2cc7f2; color:#2cc7f2; } .dk .hero-b .al:hover { background:var(--sel); } .hero p.how { margin-top:12px; font-size:16px; }
 .home-top { display:flex; flex-direction:column; gap:14px; padding-top:0 !important; }
 .t4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .t4 a { display:flex; gap:16px; padding:16px; color:var(--tx); text-decoration:none; } .t4 a:hover { border-color:var(--ac); }
@@ -99,7 +99,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @media (max-width:1100px) { .t4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:759px) {
   .h2c > .pn { padding:18px 16px 8px; }
-  .hmap { width:100%; opacity:.3; } .hmap g { display:none; } .hero .w, .hero .btn2 { display:none; } .hero .btn1 { flex:1 1 100%; }
+  .hmap { width:100%; opacity:.3; } .hmap g { display:none; } .hero .w, .hero p.how { display:none; } .hero .btn1, .hero .btn2 { flex:1 1 100%; }
   .t4 { grid-template-columns:minmax(0,1fr); gap:12px; } .t4 a { gap:14px; border-radius:14px; } .t4 svg { width:54px; height:54px; padding:11px; border:1px solid var(--ln); border-radius:12px; }
   .t4 .tx { display:flex; flex-direction:column; } .t4 .n { font-size:20px; } .t4 .o { order:1; margin:0; font-size:15px; } .t4 .d { order:2; min-height:0; } .t4 .g { order:3; display:flex; justify-content:space-between; align-items:center; min-height:44px; margin-top:10px; padding:0 14px; border:1px solid var(--bd); border-radius:9px; font-weight:600; } .t4 .n { order:0; }
   .tg-p > div { border:0; padding:4px 8px 4px 0; } .tg-b { width:100%; } .tg-b > * { flex:1 1 auto; }

@@ -125,6 +125,7 @@ if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min
   Promise.all(['/motw.json', '/dossier.json', '/calendar.json'].map(function (f) { return A.get(f).catch(function () { return null; }); })).then(function (r) { put(H.week(r[0], r[1], r[2]));
     var c = r[2] && (r[2].items || []).filter(function (x) { var t = Date.parse(x.date) - Date.now(); return !x.allday && t > 0 && t < 864e5; }).sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || Date.parse(a.date) - Date.parse(b.date); })[0];
     DS.go.cal = c && { k: 'On the calendar in ', t: c.name, end: c.date, u: '/calendar.html' }; turn(); }).catch(no('week'));
+  A.$('go-al').addEventListener('click', function () { try { if (window.gtag) gtag('event', 'alpha_click', { where: 'homepage_top' }); } catch (e) {} });      // how many people the top button sends to Alpha Arcade
   A.ticker(A.$('tick'));
   var sel = null;
   function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; pulse('heat', d); put(H.hub(d));
