@@ -206,7 +206,7 @@
     document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     var nw = (w.hotspots || []).filter(function (h) { return h.baseline_days != null && h.baseline_days < 14; }),   // Dec 25: name the new area, the others are past day 14
         bd = Math.min.apply(null, nw.map(function (h) { return h.baseline_days; }).concat([99]));
-    document.getElementById('wr-ft').innerHTML = (nw.length ? '<b style="color:#2cc7f2">New area:</b> ' + nw.map(function (h) { return E(h.name.split(' & ')[0]); }).join(', ') + ', still learning its normal (day ' + bd + ' of 14). ' : '') +
+    document.getElementById('wr-ft').innerHTML = (nw.length ? '<b style="color:#2cc7f2">New area:</b> ' + nw.slice(0, 3).map(function (h) { return E(h.name.split(' & ')[0]); }).join(', ') + (nw.length > 3 ? ' and ' + (nw.length - 3) + ' more' : '') + ', still learning its normal (day ' + bd + ' of 14). ' : '') +
       '<span class="wr-ft-x">ELEVATED needs 2 signals well above normal, HOT needs 3. </span>' +
       'Click a dot for its evidence<span class="wr-ft-x"> and markets. White dots = new places where 2+ signals agree</span>.' + (w.updated ? ' Updated ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : '') + ' Not financial advice.';
   }

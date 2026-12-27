@@ -27,7 +27,13 @@ NAMES = {"nytimes.com": "New York Times", "washingtonpost.com": "Washington Post
          "lorientlejour.com": "L'Orient-Le Jour", "iranintl.com": "Iran International", "kyivindependent.com": "Kyiv Independent", "kyivpost.com": "Kyiv Post", "ukrinform.net": "Ukrinform", "themoscowtimes.com": "Moscow Times", "rferl.org": "Radio Free Europe",
          "dawn.com": "Dawn", "tribune.com.pk": "Express Tribune", "thehindu.com": "The Hindu", "hindustantimes.com": "Hindustan Times", "indianexpress.com": "Indian Express", "timesofindia.indiatimes.com": "Times of India", "ndtv.com": "NDTV",
          "scmp.com": "South China Morning Post", "taipeitimes.com": "Taipei Times", "focustaiwan.tw": "Focus Taiwan", "inquirer.net": "Inquirer", "rappler.com": "Rappler", "koreaherald.com": "Korea Herald", "koreatimes.co.kr": "Korea Times",
-         "japantimes.co.jp": "Japan Times", "miamiherald.com": "Miami Herald", "cibercuba.com": "CiberCuba", "14ymedio.com": "14ymedio", "diariodecuba.com": "Diario de Cuba"}
+         "japantimes.co.jp": "Japan Times", "miamiherald.com": "Miami Herald", "cibercuba.com": "CiberCuba", "14ymedio.com": "14ymedio", "diariodecuba.com": "Diario de Cuba",
+         "balkaninsight.com": "Balkan Insight", "sarajevotimes.com": "Sarajevo Times", "oc-media.org": "OC Media", "civil.ge": "Civil Georgia", "dailysabah.com": "Daily Sabah", "hurriyetdailynews.com": "Hurriyet Daily News", "news.err.ee": "ERR News",
+         "madamasr.com": "Mada Masr", "egyptindependent.com": "Egypt Independent", "libyaobserver.ly": "Libya Observer", "libyaherald.com": "Libya Herald", "al-monitor.com": "Al-Monitor", "sudantribune.com": "Sudan Tribune", "dabangasudan.org": "Radio Dabanga",
+         "addisstandard.com": "Addis Standard", "garoweonline.com": "Garowe Online", "hiiraan.com": "Hiiraan Online", "punchng.com": "Punch", "premiumtimesng.com": "Premium Times", "vanguardngr.com": "Vanguard", "dailytrust.com": "Daily Trust",
+         "clubofmozambique.com": "Club of Mozambique", "tolonews.com": "TOLOnews", "khaama.com": "Khaama Press", "thedailystar.net": "The Daily Star", "irrawaddy.com": "The Irrawaddy", "mizzima.com": "Mizzima", "bangkokpost.com": "Bangkok Post",
+         "nationthailand.com": "The Nation Thailand", "khmertimeskh.com": "Khmer Times", "philstar.com": "Philippine Star", "gmanetwork.com": "GMA News", "thejakartapost.com": "Jakarta Post", "mexiconewsdaily.com": "Mexico News Daily",
+         "borderreport.com": "Border Report", "haitiantimes.com": "Haitian Times", "allafrica.com": "AllAfrica", "eurasianet.org": "Eurasianet"}
 _UP = {"us", "uk", "un", "eu", "idf", "irgc", "nato", "uae", "isis", "ai", "fbi", "cia", "icc", "ap", "gop", "nyc", "uss", "usaf", "ii", "tv", "fm", "pm", "mps", "mp", "rsf", "iaea"}
 _LOW = {"a", "an", "the", "of", "in", "on", "at", "to", "for", "and", "or", "as", "by", "from", "with", "after", "over", "amid", "vs", "but", "near", "into"}
 
@@ -114,7 +120,8 @@ def _plain(s):
     return re.sub(r"[^a-z ]", "", (s or "").lower())
 
 
-def save(now, hotspots):
+def save(now, hotspots, show=None):
+    """show = the ids on the page (areas with an open market); the others only keep their reports in the state file."""
     try:
         st = json.load(open(STATE))
     except Exception:
@@ -135,6 +142,8 @@ def save(now, hotspots):
     st = {hid: {h: v for h, v in hs.items() if int(h) >= lim} for hid, hs in st.items() if hid in ids}
     areas = {}
     for hid, h in ids.items():
+        if show is not None and hid not in show:
+            continue
         tot = {}
         for places in (st.get(hid) or {}).values():
             for nm, (la, lo, n, u) in places.items():

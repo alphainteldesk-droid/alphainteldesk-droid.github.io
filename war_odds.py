@@ -30,7 +30,16 @@ def ok_label(label, title):
 
 
 def build(sites, now, out="war_odds.json"):
-    rows = []
+    rows, areas = [], {}
+    try:                                                   # Dec 27 (James): which areas have an open market (war_areas.py): the rest stay off the map
+        import war_areas
+        try:
+            cfg = json.load(open("warroom_config.json"))
+        except Exception:
+            cfg = {}
+        areas = war_areas.markets(sites, now, cfg)
+    except Exception as err:
+        print("  Area markets failed:", err)
     for site in ("polymarket", "kalshi"):
         for e in sites.get(site) or []:
             t = e.get("title") or ""
@@ -47,6 +56,7 @@ def build(sites, now, out="war_odds.json"):
                 rows.append({"site": site, "title": t, "label": "" if lab in ("Yes", t) or lab.rstrip("?") == t.rstrip("?") else lab, "price": p,
                              "end": round(end), "vol": round(e.get("volume") or 0), "url": e.get("url")})
     rows.sort(key=lambda r: -r["price"])
-    json.dump({"at": now, "rows": rows}, open(out, "w"), indent=1, ensure_ascii=False)
+    json.dump({"at": now, "rows": rows, "areas": areas}, open(out, "w"), indent=1, ensure_ascii=False)
     print("War odds: %d markets kept" % len(rows), [(r["title"][:50], r["label"], r["price"]) for r in rows[:12]])
+    print("Area markets:", {k: len(v) for k, v in areas.items()})
     return rows
