@@ -104,3 +104,7 @@ h2 small.chk { letter-spacing:0; text-transform:none; }
 /* Dec 26 (James): the same 2px edge as every section box; YES / NO keep their colored top line */
 body .wrap .px, .side, .pcard, .panel { border:2px solid #4f7499 !important; }
 .side.y { border-top:3px solid var(--yes) !important; } .side.n { border-top:3px solid var(--no) !important; }
+
+/* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
+:root body :is(.wrap .px,.pcard) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
+:root body .side { border-left-color:transparent !important; border-right-color:transparent !important; border-bottom-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }

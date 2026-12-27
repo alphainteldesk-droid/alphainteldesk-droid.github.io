@@ -1,6 +1,6 @@
 /* Alpha Intel Desk: the parts used on the homepage, Gap Scanner, Danger Zone, Intel Hub and Top Traders (Dec 26, 2026, James's redesign).
    Navy panels, thin lines, cyan for links and the selected tab, orange for the main button and the key number. New sections: use these classes, no one-off styles. */
-:root { --bg:#050b16; --pn:#0a1525; --eg:#4f7499; --ln:#22384f; --ac:#2cc7f2; --bt:#ff7a1a; --bx:#160a00; --nm:#ff8a33; --tx:#eef3f9; --tx2:#c9d4e2; --mu:#a6b4c6; --up:#3ddc97; --dn:#ff8f8f; --bd:#5b6f8a; --sel:#0d2a3b; }
+:root { --bg:#050b16; --pn:#0a1525; --eg:#3f86d8; --ln:#22384f; --ac:#2cc7f2; --bt:#ff7a1a; --bx:#160a00; --nm:#ff8a33; --tx:#eef3f9; --tx2:#c9d4e2; --mu:#a6b4c6; --up:#3ddc97; --dn:#ff8f8f; --bd:#5b6f8a; --sel:#0d2a3b; }
 body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-family:"Space Grotesk",system-ui,sans-serif; font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
 .dk *, .dk *::before, .dk *::after { box-sizing:border-box; }
 .dk [hidden] { display:none !important; }
@@ -126,3 +126,12 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @media (min-width:760px) { .hero .hmap { display:none; } .hero > div { width:calc(50% - 8px); max-width:none; margin:0; padding:34px clamp(20px,2.4vw,40px); box-sizing:border-box; text-align:center; } .hero h1, .hero p { max-width:620px; margin-left:auto; margin-right:auto; } .hero-b { justify-content:center; }      /* Dec 27 (James): the words stop where the photo starts */
   .ofc { display:block; position:absolute; top:0; right:0; width:calc(50% - 8px); height:100%; pointer-events:none; } .ofc .rd { animation:rdr 5s linear infinite; } }      /* Dec 27 (James): no frame and no fade: plain black beside the words, then the picture starts with a clean edge */
 @keyframes rdr { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .ofc .rd { animation:none; } }
+
+/* Dec 27 (James): ONE title color. Every section name on the site is orange (--nm); market names, dates and most numbers are white, gap sizes green */
+.dk main h2, .dk h2.h, .t4 .n { color:var(--nm) !important; }
+.t4 .o, .rec > p strong, .cs-g h3 { color:var(--tx) !important; }
+.tg-g > strong:first-child, .g-g:not(.in) strong { color:var(--up) !important; }
+.dk strong.nm { color:var(--up); } .dk strong.nm[style] { color:var(--tx); }
+/* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
+:root body :is(.pn,details.dp,.nw-n,.howpay,.fee-tbl,.gt,.ih-c,.card,.xt tbody tr,[id=x-how],[id=edge],.g-tb .gp:not(.best):not(.shared)) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
+:root body .hub1 .nw-n { background:#0a1525 !important; border-color:var(--ln) !important; }

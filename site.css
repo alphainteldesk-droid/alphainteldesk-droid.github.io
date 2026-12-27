@@ -217,7 +217,7 @@ b[style*="background:#f5a3a3"],b[style*="background:#5aa9ff"]{color:#050b16 !imp
 /* ==== Dec 26, 2026 (James's redesign): navy, cyan and orange on every page ====
    Navy panels with one 2px blue-gray line around each. Cyan = links, the selected tab, highlights. Orange = the main button and the key number.
    Green = up / YES / confirmed. Red = down / NO. Replaces the gray "Option A" scheme above. */
-:root { --navy:#050b16; --panel:#0a1525; --line:#22384f; --edge:#4f7499; --cyan:#c9d4e2; --amber:#2cc7f2; --alpha:#eef3f9; --text:#eef3f9; --muted:#a6b4c6;
+:root { --navy:#050b16; --panel:#0a1525; --line:#22384f; --edge:#3f86d8; --cyan:#c9d4e2; --amber:#2cc7f2; --alpha:#eef3f9; --text:#eef3f9; --muted:#a6b4c6;
   --yes:#3ddc97; --no:#ff8f8f; --link:#2cc7f2; --num:#ff8a33; --btn-bd:#5b6f8a; --btn-bg:transparent; }
 body { background:#050b16 !important; }
 main.wrap, main.wrap.motw, body > main { max-width:1280px !important; padding-left:20px; padding-right:20px; box-sizing:border-box; }
@@ -233,3 +233,8 @@ main p a:not([class]), main li a:not([class]), .qa a, .note a { color:#2cc7f2; }
 /* one orange button per group, the rest outlined */
 main a.btn ~ a.btn, main a.btn ~ button.btn, main button.btn, .mw-cta a ~ a { background:transparent !important; border:1px solid #5b6f8a !important; color:#eef3f9 !important; font-weight:600 !important; }
 
+
+/* Dec 27 (James): ONE title color, same as desk.css: every section name is orange */
+main h2 { color:var(--num) !important; }
+/* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
+:root body :is(.calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,[id=x-how],.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,[id=edge],.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,main:not(.motw) .cta,.mv,.mk) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
