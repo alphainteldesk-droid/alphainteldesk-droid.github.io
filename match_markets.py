@@ -1544,7 +1544,7 @@ def mover_cross(out, src, alpha, sites):
             if not m or s < 90 or om.get(key) is None:
                 continue
             p = m["outcomes"].get(om[key])
-            if p is not None:
+            if p is not None and not (other == "alpha" and p == 50):
                 r["also"][other] = p
                 r.setdefault("also_url", {})[other] = m["url"]
         found += bool(r["also"])
@@ -1559,6 +1559,9 @@ def movers(alpha, sites):
         if sporty(a) or a["end"] < soon or a["volume24h"] < MOVE_VOL["alpha"]:
             continue
         for k, c in (achg.get(a["id"]) or {}).items():
+            p = a["outcomes"][k]
+            if p is None or p == 50 or round(p - c, 1) == 50:
+                continue                                 # Dec 27 (James): 50.0c is Alpha's placeholder when nobody is quoting, not a move
             rows.append(("alpha", a, k, a["outcomes"][k], c, a["volume24h"]))
     for site in ("polymarket", "kalshi"):
         for e in sites[site]:
