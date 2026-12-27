@@ -303,6 +303,11 @@ for h in HOTSPOTS:
     for k, _ in note:
         kinds[k] = kinds.get(k, 0) + 1
     flights[h["id"]] = {"n": len(near), "notable": kinds, "w": w}
+    try:                                                 # Dec 27 (James): their positions, rounded and without identities, for the regional maps
+        import war_pts
+        war_pts.planes(h["id"], [[round(a["lat"], 1), round(a["lon"], 1), NOTABLE.get(a.get("t")) or "military plane"] for a in near if a.get("alt_baro") != "ground"][:40])
+    except Exception as err:
+        print("  Plane positions failed:", err)
 
 # ---------------------------------------------------------------- 1a. planes on station (Dec 19, 2026, James)
 # Tankers, spy planes, AWACS and big drones that STAY near an area (seen inside its boxes on 3+ updates spanning 40+ min
@@ -1242,4 +1247,8 @@ out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])
-
+try:                                                     # Dec 27 (James): regional maps (war_pts.json)
+    import war_pts
+    war_pts.save(NOW, HOTSPOTS)
+except Exception as err:
+    print("  Map points failed:", err)

@@ -1,0 +1,21 @@
+name: Map test (side copy only)
+on:
+  push:
+    branches: [regional-maps-test]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: regional-maps-test }
+      - run: |
+          python3 maptest.py 2>&1 | tee out.txt
+          timeout 400 python3 warroom.py --all 2>&1 | grep -v "^::" | tee -a out.txt
+        env:
+          FIRMS_KEY: ${{ secrets.FIRMS_KEY }}
+      - run: |
+          git config user.name t; git config user.email t@t
+          git checkout -q -- warroom.json warroom_hist.json || true
+          git add war_pts.json war_pts_state.json out.txt; git commit -qm "map test output [skip ci]"; git push -q
