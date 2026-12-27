@@ -209,7 +209,7 @@
 <link rel="stylesheet" href="/nav.css?v=12">
 <script src="/nav.js?v=9" defer></script>
 <link rel="stylesheet" href="/site.css?v=22">
-<link rel="stylesheet" href="/desk.css?v=22">
+<link rel="stylesheet" href="/desk.css?v=23">
 <script src="/sites.js?v=2" defer></script>
 <style>   /* Dec 26, 2026 (James's redesign) */
 .ih-2 { display:flex; flex-direction:column; gap:18px; margin-top:18px; } .ih-2 > section { border-radius:14px; padding:18px 20px 6px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px; margin:0 !important; min-width:0; }
@@ -304,7 +304,46 @@
       <div class="wh-c"><b>Our indicators</b><ul><li><a href="#k-alp">Lag Radar<small>Alpha vs the big sites</small></a></li><li><a href="#heat-map">Conflict heat scores<small>Every area we watch</small></a></li><li><a href="/gap-scanner.html">Price gaps<small>What is left after fees</small></a></li><li><a href="/expiry-returns.html">Danger Zone<small>Closing soon, graded</small></a></li></ul></div>
     </div>
   </section>
-  <div class="pn hub1 tkc"><div class="nw-n" id="tick" role="region" aria-label="News" hidden></div><div class="clk" id="clk" aria-label="World clocks"></div><div class="tape" id="tape" aria-label="US stock market and prices"></div></div>
+  <div class="pn hub1 tkc"><div class="nw-n" id="tick" role="region" aria-label="News" hidden></div><div class="clk" id="clk" aria-label="World clocks"></div><div class="tape"><div id="tape" aria-label="US stock market hours"></div>
+<!-- Live prices: TradingView free widget (James, Dec 27: the old ticker and symbols, back) -->
+<div class="tvtape" aria-label="Live market tape">
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[
+ {"proName":"COINBASE:BTCUSD","title":"BTC"},
+ {"proName":"COINBASE:ETHUSD","title":"ETH"},
+ {"proName":"COINBASE:SOLUSD","title":"SOL"},
+ {"proName":"COINBASE:XRPUSD","title":"XRP"},
+ {"proName":"COINBASE:ALGOUSD","title":"ALGO"},
+ {"proName":"COINBASE:ADAUSD","title":"ADA"},
+ {"proName":"FOREXCOM:DJI","title":"DOW"},
+ {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+ {"proName":"FOREXCOM:NSXUSD","title":"NASDAQ 100"},
+ {"proName":"CAPITALCOM:VIX","title":"VIX"},
+ {"proName":"OANDA:USB10YUSD","title":"US 10Y NOTE"},
+ {"proName":"CAPITALCOM:DXY","title":"DOLLAR"},
+ {"proName":"TVC:UKOIL","title":"BRENT"},
+ {"proName":"TVC:USOIL","title":"WTI"},
+ {"proName":"CAPITALCOM:NATURALGAS","title":"NAT GAS"},
+ {"proName":"TVC:GOLD","title":"GOLD"},
+ {"proName":"TVC:SILVER","title":"SILVER"},
+ {"proName":"FX:EURUSD","title":"EUR/USD"},
+ {"proName":"FX:USDJPY","title":"USD/JPY"},
+ {"proName":"INDEX:NKY","title":"NIKKEI"},
+ {"proName":"INDEX:DEU40","title":"DAX"},
+ {"proName":"FOREXCOM:UKXGBP","title":"FTSE"},
+ {"proName":"NASDAQ:HOOD","title":"ROBINHOOD"},
+ {"proName":"NASDAQ:COIN","title":"COINBASE"},
+ {"proName":"NASDAQ:DKNG","title":"DRAFTKINGS"},
+ {"proName":"NASDAQ:MSTR","title":"STRATEGY"},
+ {"proName":"NASDAQ:ANT","title":"ANTHROPIC"},
+ {"proName":"NASDAQ:SPCX","title":"SPACEX"},
+ {"proName":"NASDAQ:AMZN","title":"AMAZON"},
+ {"proName":"NYSE:GEV","title":"GE VERNOVA"},
+ {"proName":"NYSE:HD","title":"HOME DEPOT"},
+ {"proName":"NYSE:LOW","title":"LOWE'S"}],
+ "showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"en"}
+</script></div></div></div></div>
   <div class="ih-2" id="warroom">
     <section class="pn" id="k-alp" aria-label="Alpha Arcade live">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Alpha Arcade live</h2><span class="mu">Algorand&rsquo;s prediction market, next to the big sites</span></div>
@@ -376,7 +415,7 @@
   </div>
 </footer>
 <script src="/desk.js?v=7"></script>
-<script src="/hub.js?v=12"></script>
+<script src="/hub.js?v=13"></script>
 <script src="/alpha-desk.js?v=5"></script>
 <script src="/intel-hub.js?v=30"></script>
 <script src="/alpha-pulse.js?v=11"></script>
