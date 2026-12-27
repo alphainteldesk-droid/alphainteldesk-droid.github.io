@@ -22,6 +22,11 @@ import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 
+try:                      # Dec 27 (James): the towns behind the counts, for the regional maps
+    import war_pts
+except Exception:
+    war_pts = None
+
 BASE = "http://data.gdeltproject.org/"
 CONFLICT = {"15": "Show of military force", "18": "Assault / attack", "19": "Fighting", "20": "Mass violence"}
 MAX_FILES = 6            # 15-minute files per stream per run (a run every ~20 min needs 1-2)
@@ -131,6 +136,8 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
                 dom = _domain(f[5])
                 if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
                     out[h["id"]] += 1          # but they still show, labelled, in the local press list
+                    if war_pts and ts and not translated and len(r) >= 61 and not noise_url(f[5]):
+                        war_pts.event(h["id"], ts, r[51], lat, lon, f[2], f[5])
                 if keep_local is not None:
                     if dom and is_local(h["id"], dom, translated) and not noise_url(f[5]) and topic_ok(h["id"], dom, f[5]):
                         try:

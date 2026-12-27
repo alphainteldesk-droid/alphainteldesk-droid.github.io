@@ -52,7 +52,7 @@ def _fires(hotspots, get):
         return {}
     out = {}
     for h in hotspots:
-        n, ok = 0, False
+        n, ok, pts = 0, False, []
         for b in h["boxes"]:
             for src in ("VIIRS_NOAA20_NRT", "VIIRS_SNPP_NRT"):
                 if late():
@@ -72,8 +72,17 @@ def _fires(hotspots, get):
                         continue
                     if time.time() - t <= 86400 and (r.get("confidence") or "n").lower()[:1] != "l":
                         n += 1
+                        try:
+                            pts.append((float(r["latitude"]), float(r["longitude"])))
+                        except (KeyError, ValueError):
+                            pass
         if ok and not late():                 # a region cut short by the time budget keeps its last reading
             out[h["id"]] = {"n": n}
+            try:                              # Dec 27 (James): where they are, for the regional maps
+                import war_pts
+                war_pts.fires(h["id"], pts)
+            except Exception as err:
+                print("  XS fire positions failed:", err)
     return out
 
 
