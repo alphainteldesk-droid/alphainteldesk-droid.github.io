@@ -120,3 +120,9 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .cs { padding:18px 20px 4px; } .cs-g { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 0; } .cs-g > div { border-left:1px solid var(--ln); padding:0 16px; } .cs-g > div:first-child { border-left:0; padding-left:0; } .cs-g h3 { margin:0 0 6px; font-size:18px; line-height:1.3; color:var(--nm); } .cs-g p { margin:0 0 8px; line-height:1.4; } .cs-g p span { display:block; color:var(--mu); font-size:15px; }
 @media (max-width:1000px) { .cs-g { grid-template-columns:repeat(2,minmax(0,1fr)); } .cs-g > div:nth-child(odd) { border-left:0; padding-left:0; } }
 @media (max-width:640px) { .cs-g { grid-template-columns:minmax(0,1fr); gap:0; } .cs-g > div { border-left:0; border-top:1px solid var(--ln); padding:12px 0 4px; } }
+
+/* Dec 27 (James): the office over the city is back at the top of the homepage, on tablets and computers. Phones keep the dotted map */
+.ofc { display:none; }
+@media (min-width:760px) { .hero .hmap { display:none; } .ofc { display:block; position:absolute; right:0; top:0; width:56%; height:100%; pointer-events:none; -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 14%,#000 34%); mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 14%,#000 34%); } .ofc .rd { animation:rdr 5s linear infinite; } }
+@media (min-width:760px) and (max-width:1199px) { .ofc { opacity:.45; } }
+@keyframes rdr { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .ofc .rd { animation:none; } }
