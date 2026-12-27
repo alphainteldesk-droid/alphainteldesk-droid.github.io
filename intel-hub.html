@@ -209,7 +209,7 @@
 <link rel="stylesheet" href="/nav.css?v=12">
 <script src="/nav.js?v=9" defer></script>
 <link rel="stylesheet" href="/site.css?v=22">
-<link rel="stylesheet" href="/desk.css?v=21">
+<link rel="stylesheet" href="/desk.css?v=22">
 <script src="/sites.js?v=2" defer></script>
 <style>   /* Dec 26, 2026 (James's redesign) */
 .ih-2 { display:flex; flex-direction:column; gap:18px; margin-top:18px; } .ih-2 > section { border-radius:14px; padding:18px 20px 6px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px; margin:0 !important; min-width:0; }
@@ -294,8 +294,16 @@
 </header>
 
 <main class="pg">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px"><h1>Intel Hub</h1><span class="t2" style="border:1px solid var(--ln);border-radius:99px;padding:6px 16px" id="ih-u">Updated every 20 min</span></div>
-  <p class="ld">Alpha Arcade prices beside the big sites, and the live signals that move them.</p>
+  <section class="pn wh" aria-label="Welcome">
+    <div class="wh-t"><h1>Welcome to the Intel Hub</h1>
+      <p>Your Alpha Arcade trading hub. This is where our live signals and data feeds come in. We sort them, filter out the noise, and turn them into our own trading indicators.</p>
+      <span class="wh-u"><i></i><span id="ih-u">Updated every 20 min</span></span></div>
+    <div class="wh-f">
+      <div class="wh-c"><b>Feeds in</b><ul><li>Alpha Arcade prices</li><li>Polymarket &amp; Kalshi prices</li><li>World news</li><li>Military flights</li><li>Satellite heat spots</li><li>Stocks, oil, gold, crypto</li></ul></div><svg class="wh-w" viewBox="0 0 100 228" preserveAspectRatio="none" aria-hidden="true"><path d="M0 19C60 19 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-0.00s" d="M0 19C60 19 40 114 100 114"/><path d="M0 57C60 57 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-1.37s" d="M0 57C60 57 40 114 100 114"/><path d="M0 95C60 95 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-2.74s" d="M0 95C60 95 40 114 100 114"/><path d="M0 133C60 133 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-0.91s" d="M0 133C60 133 40 114 100 114"/><path d="M0 171C60 171 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-2.28s" d="M0 171C60 171 40 114 100 114"/><path d="M0 209C60 209 40 114 100 114"/><path class="zap" pathLength="100" style="animation-delay:-0.45s" d="M0 209C60 209 40 114 100 114"/></svg>
+      <div class="wh-m"><img src="/logo.svg" alt="" width="64" height="64"><span>Sort<br>Filter<br>Score</span></div><svg class="wh-w o" viewBox="0 0 100 228" preserveAspectRatio="none" aria-hidden="true"><path d="M0 114C60 114 40 28 100 28"/><path class="zap" pathLength="100" style="animation-delay:-0.00s" d="M0 114C60 114 40 28 100 28"/><path d="M0 114C60 114 40 86 100 86"/><path class="zap" pathLength="100" style="animation-delay:-1.37s" d="M0 114C60 114 40 86 100 86"/><path d="M0 114C60 114 40 142 100 142"/><path class="zap" pathLength="100" style="animation-delay:-2.74s" d="M0 114C60 114 40 142 100 142"/><path d="M0 114C60 114 40 200 100 200"/><path class="zap" pathLength="100" style="animation-delay:-0.91s" d="M0 114C60 114 40 200 100 200"/></svg>
+      <div class="wh-c"><b>Our indicators</b><ul><li><a href="#k-alp">Lag Radar<small>Alpha vs the big sites</small></a></li><li><a href="#heat-map">Conflict heat scores<small>Every area we watch</small></a></li><li><a href="/gap-scanner.html">Price gaps<small>What is left after fees</small></a></li><li><a href="/expiry-returns.html">Danger Zone<small>Closing soon, graded</small></a></li></ul></div>
+    </div>
+  </section>
   <div class="pn hub1 tkc"><div class="nw-n" id="tick" role="region" aria-label="News" hidden></div><div class="clk" id="clk" aria-label="World clocks"></div><div class="tape" id="tape" aria-label="US stock market and prices"></div></div>
   <div class="ih-2" id="warroom">
     <section class="pn" id="k-alp" aria-label="Alpha Arcade live">
