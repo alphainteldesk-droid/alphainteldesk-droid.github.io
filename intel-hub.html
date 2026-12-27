@@ -233,6 +233,9 @@
 .spk { position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; display:block; } .spk path.l { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; } .spk path.f { opacity:.2; }
 .dk .ptabs .tb { position:relative; overflow:hidden; padding-bottom:50px; } .dk .ptabs .tb[aria-selected="true"] { box-shadow:0 0 18px rgba(44,199,242,.25); } .ptabs .tb .mn { display:block; }
 .vb { display:flex; align-items:flex-end; gap:4px; height:130px; margin-top:8px; } .vb i { flex:1 1 0; min-width:2px; border-radius:3px 3px 0 0; background:linear-gradient(#2cc7f2,#0f5f86); transform-origin:bottom; animation:gr .7s ease-out both; } .vb i.t { background:linear-gradient(#ff8a33,#a84a10); } .vx { display:flex; justify-content:space-between; color:var(--mu); font-size:15px; margin-top:6px; }
+/* Dec 27 (James): a town's stories */
+.rg-d .ev { cursor:pointer; } .rg-n { pointer-events:none; } .rg-n button { pointer-events:auto; border:0; padding:0; background:none; color:inherit; font:inherit; text-shadow:inherit; cursor:pointer; } .rg-n button:hover b { text-decoration:underline; }
+.dk .rg-p { position:absolute; left:10px; bottom:10px; z-index:4; width:min(400px,calc(100% - 20px)); max-height:calc(100% - 20px); overflow:auto; padding:10px 14px; border:2px solid #ff6a58; border-radius:10px; background:rgba(5,11,22,.95); } .dk .rg-p[hidden] { display:none; } .rg-p > div { display:flex; align-items:center; gap:10px; } .rg-p > div strong { font-size:18px; } .rg-p > div button { margin-left:auto; width:36px; height:36px; border:0; background:none; color:var(--tx); font-size:24px; line-height:1; cursor:pointer; } .dk .rg-p a { display:block; padding:8px 0; border-top:1px solid var(--ln); color:var(--tx); text-decoration:none; line-height:1.35; } .dk .rg-p a:hover { color:var(--ac); } .dk .rg-p a span { display:block; font-size:14px; } .rg-p p { margin:0; padding:6px 0; }
 /* Dec 27 (James): detailed regional maps in place of the one world map */
 .rg { position:relative; display:block; width:100%; aspect-ratio:1.6; overflow:hidden; background:#071322; } .rg img, .rg-d { position:absolute; inset:0; width:100%; height:100%; display:block; } .rg-n { position:absolute; inset:0; }
 .rg-d .fi { fill:#ffb04d; opacity:.6; } .rg-d .ev { fill:#ff4d3d; fill-opacity:.26; stroke:#ff6a58; stroke-width:2; } .rg-d .ec { fill:#fff; } .rg-d .ac { fill:#7fe3ff; stroke:#04121f; stroke-width:1; } .rg-d .pu { fill:none; stroke:#ff6a58; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rgp 2.6s ease-out infinite; } @keyframes rgp { from { transform:scale(.6); opacity:.9; } to { transform:scale(1.9); opacity:0; } }
@@ -281,7 +284,7 @@
   <div class="nw-n" id="tick" role="region" aria-label="News" hidden></div>
   <div class="ih-2" id="warroom">
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap a small map to open it</span></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap a small map to open it, or a red circle for its stories</span></div>
       <div class="ih-m">
         <div><div class="hmx"><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div><div class="swp" aria-hidden="true"><i></i></div><button type="button" class="bs tour" id="tour" hidden>Pause the tour</button></div>
           <div class="rg-l" id="rg-k"></div></div>
