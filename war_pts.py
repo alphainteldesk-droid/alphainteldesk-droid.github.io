@@ -11,6 +11,7 @@ war_pts_state.json holds the last 24 h of reports between runs. Never raises: a 
 import json
 import re
 import time
+import urllib.parse
 
 OUT, STATE = "war_pts.json", "war_pts_state.json"
 KEEP = 24 * 3600
@@ -52,6 +53,7 @@ def outlet(url):
 def headline(url):
     """The story's headline, read from its web address (GDELT gives no titles). None when the address has no words in it."""
     best = []
+    url = urllib.parse.unquote(url or "").replace("\u2019", "")      # %e2%80%99 = an apostrophe
     for seg in re.sub(r"[?#].*", "", url or "").split("/")[3:]:
         seg = re.sub(r"\.(s?html?|php|aspx?|cms|ece|amp)$", "", seg.lower())
         w = [x for x in re.split(r"[-_]+", seg) if x]
@@ -67,11 +69,11 @@ def headline(url):
     return t[:150]
 
 
-def event(hid, ts, geo_type, lat, lon, place, url):
+def event(hid, ts, geo_type, lat, lon, place, url, key=None):
     """One conflict event from a 15-minute file. geo_type: 3 = US city, 4 = city elsewhere."""
-    if str(geo_type) not in ("3", "4") or not place or (hid, place, url) in _seen:
+    if str(geo_type) not in ("3", "4") or not place or (hid, place, key or url) in _seen:
         return
-    _seen.add((hid, place, url))
+    _seen.add((hid, place, key or url))
     hour = str(int(ts) // 3600)
     p = _new.setdefault(hid, {}).setdefault(hour, {}).setdefault(place.split(",")[0].strip(), [round(lat, 3), round(lon, 3), 0, []])
     p[2] += 1
@@ -126,6 +128,12 @@ def save(now, hotspots, show=None):
         st = json.load(open(STATE))
     except Exception:
         st = {}
+    if st.pop("_v", None) != 2:              # Dec 27: towns are counted in stories now (news_filter.py); start from the last day counted that way
+        try:
+            st = json.load(open("gd_pts_seed.json"))
+            st.pop("_v", None)
+        except Exception:
+            st = {}
     try:
         prev = json.load(open(OUT)).get("areas") or {}
     except Exception:
@@ -160,12 +168,12 @@ def save(now, hotspots, show=None):
                 y[4] += x[4]
             else:
                 m.append(x)
-        ev = sorted((x for x in m if x[3] >= 3), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
+        ev = sorted((x for x in m if x[3] >= 2), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
         ev = [[x[0], x[1], x[2], x[3], stories(x[4], x[0])] for x in ev]
         b = h["boxes"]
         fr = (min(x[0] for x in b), max(x[1] for x in b), min(x[2] for x in b), max(x[3] for x in b)) if b else (0, 1, 0, 1)
         fi = _group(_fires[hid], fr) if hid in _fires else (prev.get(hid) or {}).get("fi") or []
         areas[hid] = {"ev": ev, "fi": fi, "ac": _planes.get(hid) or []}
     json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "areas": areas}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
-    json.dump(st, open(STATE, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(dict(st, _v=2), open(STATE, "w"), ensure_ascii=False, separators=(",", ":"))
     print("WR map points:", {k: (len(v["ev"]), len(v["fi"]), len(v["ac"])) for k, v in areas.items()})
