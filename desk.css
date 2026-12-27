@@ -123,6 +123,13 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 
 /* Dec 27 (James): the office over the city is back at the top of the homepage, on tablets and computers. Phones keep the dotted map */
 .ofc { display:none; }
-@media (min-width:760px) { .hero .hmap { display:none; } .hero h1, .hero p, .hero-b { max-width:calc(50% - 16px) !important; }      /* Dec 27 (James): the words stop where the photo starts */
+@media (min-width:760px) { .hero .hmap { display:none; } .hero > div { width:calc(50% - 8px); max-width:none; margin:0; padding:34px clamp(20px,2.4vw,40px); box-sizing:border-box; text-align:center; } .hero h1, .hero p { max-width:620px; margin-left:auto; margin-right:auto; } .hero-b { justify-content:center; }      /* Dec 27 (James): the words stop where the photo starts */
   .ofc { display:block; position:absolute; top:0; right:0; width:calc(50% - 8px); height:100%; pointer-events:none; } .ofc .rd { animation:rdr 5s linear infinite; } }      /* Dec 27 (James): no frame and no fade: plain black beside the words, then the picture starts with a clean edge */
 @keyframes rdr { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .ofc .rd { animation:none; } }
+
+/* Dec 27 (James): ONE title color. Every section name on the site is orange (--nm); item names, dates and numbers are not. Breaking news turns red */
+.dk main h2, .dk h2.h, .t4 .n { color:var(--nm) !important; }
+.t4 .o, .rec > p strong, .cs-g h3 { color:var(--tx) !important; }
+.tg-g > strong:first-child, .g-g:not(.in) strong { color:var(--up) !important; }
+.dk .nw-n.hot > strong { background:#d3202f; color:#fff; }
+.dk strong.nm { color:var(--up); } .dk strong.nm[style] { color:var(--tx); }
