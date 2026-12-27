@@ -5,6 +5,7 @@
 body > header { position:sticky; top:0; z-index:40; padding:0; margin:0; background:#050b16 !important; border:0; border-bottom:1px solid #22384f; backdrop-filter:none; box-shadow:none; }
 .hd-b { max-width:1280px; margin:0 auto; padding:8px 20px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:0 34px; font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.5; }
 body > header .brand { display:flex; align-items:center; gap:10px; min-height:44px; margin:0; padding:0; color:#eef3f9 !important; font-weight:700; font-size:19px; letter-spacing:0; text-transform:none; text-decoration:none; white-space:nowrap; flex:none; }
+body > header .brand a { display:flex; border-radius:8px; }      /* only the picture links home; the words don't (James, Dec 27) */
 body > header .brand img { width:36px; height:36px; margin:0; }
 body > header nav { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:0 20px; margin:0; font-size:15px; }
 body > header nav a { display:flex; align-items:center; min-height:44px; padding:0; color:#eef3f9; text-decoration:none; white-space:nowrap; border:0; }
