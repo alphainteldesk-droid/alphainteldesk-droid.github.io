@@ -233,6 +233,15 @@
 .spk { position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; display:block; } .spk path.l { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; } .spk path.f { opacity:.2; }
 .dk .ptabs .tb { position:relative; overflow:hidden; padding-bottom:50px; } .dk .ptabs .tb[aria-selected="true"] { box-shadow:0 0 18px rgba(44,199,242,.25); } .ptabs .tb .mn { display:block; }
 .vb { display:flex; align-items:flex-end; gap:4px; height:130px; margin-top:8px; } .vb i { flex:1 1 0; min-width:2px; border-radius:3px 3px 0 0; background:linear-gradient(#2cc7f2,#0f5f86); transform-origin:bottom; animation:gr .7s ease-out both; } .vb i.t { background:linear-gradient(#ff8a33,#a84a10); } .vx { display:flex; justify-content:space-between; color:var(--mu); font-size:15px; margin-top:6px; }
+/* Dec 27 (James): detailed regional maps in place of the one world map */
+.rg { position:relative; display:block; width:100%; aspect-ratio:1.6; overflow:hidden; background:#071322; } .rg img, .rg-d { position:absolute; inset:0; width:100%; height:100%; display:block; } .rg-n { position:absolute; inset:0; }
+.rg-d .fi { fill:#ffb04d; opacity:.6; } .rg-d .ev { fill:#ff4d3d; fill-opacity:.26; stroke:#ff6a58; stroke-width:2; } .rg-d .ec { fill:#fff; } .rg-d .ac { fill:#7fe3ff; stroke:#04121f; stroke-width:1; } .rg-d .pu { fill:none; stroke:#ff6a58; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rgp 2.6s ease-out infinite; } @keyframes rgp { from { transform:scale(.6); opacity:.9; } to { transform:scale(1.9); opacity:0; } }
+.dk .rg-n span { position:absolute; display:block; white-space:nowrap; line-height:16px; font-size:13px; text-shadow:0 0 3px #050b16,0 0 3px #050b16,0 1px 5px #050b16; } .dk .rg-n .rg-e { font-size:15px; line-height:20px; color:#ffb3a8; font-weight:700; } .rg-n .rg-e b { color:#fff; } .dk .rg-n .rg-t { color:#c4d3e3; } .dk .rg-n .rg-c { color:#8ea6bf; font-size:12px; font-weight:600; letter-spacing:.14em; } .rg-n i { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background:#c4d3e3; }
+.rg-l { display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px; color:var(--tx2); font-size:15px; } .rg-l span { display:inline-flex; align-items:center; gap:8px; } .rg-l i { width:14px; height:14px; border-radius:50%; } .rg-l .k-e { background:rgba(255,77,61,.35); border:2px solid #ff6a58; } .rg-l .k-f { width:9px; height:9px; background:#ffb04d; }
+.dk .mv button.m { padding:0 0 10px; } .mv button.m > span:not(.rg) { padding:8px 12px 0; } .dk .mv button.m > strong { padding-left:12px; } .mv .rg-s { border-bottom:1px solid var(--ln); }
+.rg ~ .swp { opacity:.38; }
+@media (max-width:1000px) { .dk .mv button.m[aria-pressed="true"] { display:none; } .mv button.m:first-child { grid-column:auto; } }
+@media (prefers-reduced-motion:reduce) { .rg-d .pu { animation:none; } }
 @keyframes gr { from { transform:scaleY(0); } } @keyframes gw { from { width:0; } } .ab-b i b { animation:gw .6s ease-out; }
 @media (max-width:1000px) { .mv { grid-template-columns:repeat(2,minmax(0,1fr)); } .mv button:first-child { grid-column:1/-1; } } @media (max-width:759px) { .dk .hm-d.pl::before, .dk .hm-d.pl::after { width:14px; height:14px; margin:-7px 0 0 -7px; } .vb { gap:2px; } }
 @media (prefers-reduced-motion:reduce) { .swp { display:none; } .dk .hm-d.pl::before, .dk .hm-d.pl::after, .vb i, .ab-b i b { animation:none; } }
@@ -272,15 +281,15 @@
   <div class="nw-n" id="tick" role="region" aria-label="News" hidden></div>
   <div class="ih-2" id="warroom">
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">Tap an area for its brief</span></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap a small map to open it</span></div>
       <div class="ih-m">
         <div><div class="hmx"><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div><div class="swp" aria-hidden="true"><i></i></div><button type="button" class="bs tour" id="tour" hidden>Pause the tour</button></div>
-          <div class="hs" role="img" aria-label="Scale from 0, calm, to 100, hot"><span>Calm</span><div></div><span>Hot</span><p><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></p></div></div>
+          <div class="rg-l" id="rg-k"></div></div>
         <div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div>
       </div>
       <div class="mv" id="mv"></div>
       <div><details class="dd"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
-        <details class="dd"><summary id="ih-n">All areas, and how the score works</summary><div class="ddb"><div id="ab-all"></div><p class="t2" style="margin:14px 0 0">A score shows how <b>unusual</b> things are in an area right now, not how dangerous it is: a war zone can read CALM on a day that&rsquo;s quieter than its usual. Each score mixes military flights, conflict news, searches, Conflict Radar, market moves, shipping and oil, plus satellite fires, travel advisories, internet outages, Wikipedia readers and planes holding on station when they fire, each measured against that area&rsquo;s own normal. Strike odds (what traders pay for new military action there) add heat too, and at 15&cent; or more an area can&rsquo;t read CALM. The glow grows with the score. Not financial advice.</p></div></details></div>
+        <details class="dd"><summary id="ih-n">All areas, and how the score works</summary><div class="ddb"><div id="ab-all"></div><p class="t2" style="margin:14px 0 0">A score shows how <b>unusual</b> things are in an area right now, not how dangerous it is: a war zone can read CALM on a day that&rsquo;s quieter than its usual. Each score mixes military flights, conflict news, searches, Conflict Radar, market moves, shipping and oil, plus satellite fires, travel advisories, internet outages, Wikipedia readers and planes holding on station when they fire, each measured against that area&rsquo;s own normal. Strike odds (what traders pay for new military action there) add heat too, and at 15&cent; or more an area can&rsquo;t read CALM. On the maps, a red circle is a town named in news reports of conflict in the last 24 hours; the number is how many reports. They&rsquo;re read by computer (GDELT), so some are wrong, and a capital can stand in for its whole country. They aren&rsquo;t confirmed attacks. Maps: Natural Earth. Not financial advice.</p></div></details></div>
     </section>
     <section class="pn" id="panel" aria-label="Live data">
       <div class="ptabs" role="tablist" aria-label="Choose a topic"><button type="button" class="tb" role="tab" id="t-radar" aria-controls="v-radar" data-tab="radar" aria-selected="true"><span>Conflict Radar</span><strong id="n-radar">–</strong><small id="s-radar">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-gas" aria-controls="v-gas" data-tab="gas" aria-selected="false"><span>Gas</span><strong id="n-gas">–</strong><small id="s-gas">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-gpu" aria-controls="v-gpu" data-tab="gpu" aria-selected="false"><span>GPUs</span><strong id="n-gpu">–</strong><small id="s-gpu">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-bonds" aria-controls="v-bonds" data-tab="bonds" aria-selected="false"><span>Bonds</span><strong id="n-bonds">–</strong><small id="s-bonds">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-movies" aria-controls="v-movies" data-tab="movies" aria-selected="false"><span>Movies</span><strong id="n-movies">–</strong><small id="s-movies">&nbsp;</small></button></div>
@@ -332,7 +341,7 @@
   </div>
 </footer>
 <script src="/desk.js?v=4"></script>
-<script src="/hub.js?v=5"></script>
+<script src="/hub.js?v=6"></script>
 <script src="/intel-hub.js?v=28"></script>
 <script src="/alpha-pulse.js?v=11"></script>
 <script src="/movies.js?v=7"></script>

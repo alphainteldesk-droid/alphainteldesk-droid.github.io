@@ -71,7 +71,16 @@ def save(now, hotspots):
             for nm, (la, lo, n) in places.items():
                 x = tot.setdefault(nm, [nm, la, lo, 0])
                 x[3] += n
-        ev = sorted(tot.values(), key=lambda x: -x[3])[:16]
+        b0 = h["boxes"]
+        near = max(0.12, max((x[3] - x[2] for x in b0), default=4) / 50)      # Gaza and Gaza City, Delhi and New Delhi: one dot
+        m = []
+        for x in sorted(tot.values(), key=lambda x: -x[3]):
+            y = next((y for y in m if abs(y[1] - x[1]) < near and abs(y[2] - x[2]) < near), None)
+            if y:
+                y[3] += x[3]
+            else:
+                m.append(x)
+        ev = sorted((x for x in m if x[3] >= 3), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
         b = h["boxes"]
         fr = (min(x[0] for x in b), max(x[1] for x in b), min(x[2] for x in b), max(x[3] for x in b)) if b else (0, 1, 0, 1)
         fi = _group(_fires[hid], fr) if hid in _fires else (prev.get(hid) or {}).get("fi") or []
