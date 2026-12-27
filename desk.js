@@ -23,19 +23,21 @@
   A.ticker = function (box) {
     if (!box) return;
     box.innerHTML = '<strong>Latest</strong><div class="nw-v"><div class="nw-r"></div></div><button type="button" class="nw-p" aria-label="Pause the news ticker"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>';
-    var last = '', p = box.querySelector('.nw-p');
+    var last = '', when = [], p = box.querySelector('.nw-p');
+    /* Dec 27 (James): red only while a story is 30 minutes old or less; checked every 15 seconds, and a story with a time in the future never counts */
+    function label() { var hot = when.some(function (t) { var a = Date.now() - t; return a >= -6e4 && a <= 30 * 6e4; }); box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest'; }
     p.onclick = function () { var off = box.classList.toggle('off'); p.setAttribute('aria-label', off ? 'Play the news ticker' : 'Pause the news ticker'); p.querySelector('path').setAttribute('d', off ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'); };
     function load() {
       A.get('/desk.json').then(function (d) {
         var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);      // Dec 27 (James): headlines only here, no markets
         if (!n.length) return;
-        var hot = A.mins(n[0].time) <= 30; box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest';
+        when = n.map(function (x) { return Date.parse(x.time); }); label();
         var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
         var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
         box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; box.hidden = false;
       }).catch(function () { if (!last) box.hidden = true; });
     }
-    load(); setInterval(load, 5 * 60000);
+    load(); setInterval(load, 5 * 60000); setInterval(label, 15000);
   };
 
   /* ---- heat map: calm blue to hot red, 0 to 100. The scores come from warroom.json ---- */
