@@ -212,14 +212,12 @@
 <link rel="stylesheet" href="/desk.css?v=4">
 <script src="/sites.js?v=2" defer></script>
 <style>   /* Dec 26, 2026 (James's redesign) */
-.ih-2 { display:flex; flex-wrap:wrap; align-items:flex-start; gap:18px; margin-top:18px; } .ih-l { flex:999 1 640px; min-width:0; display:flex; flex-direction:column; gap:18px; } .ih-r { flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:14px; }
-.ih-l > section { border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px; margin:0 !important; } .ih-r > section { border-radius:14px; padding:16px 20px 2px; margin:0 !important; scroll-margin-top:72px; }
-.dk .ih-r h2 { margin:0; font-size:20px; line-height:1.3; } .k-h { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin-bottom:10px; } .k-h > span { border:1px solid var(--ln); border-radius:99px; padding:2px 12px; color:var(--tx2); font-size:15px; } .k-h > span:empty { display:none; }
-.c2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:10px; } .c2 > div > * { display:block; } .c2 strong { font-size:28px; line-height:1.2; }
-.k-b { width:100%; min-height:46px; padding:0; border:0; border-top:1px solid var(--ln); background:none; color:var(--ac); text-align:left; font:600 16px "Space Grotesk",sans-serif; cursor:pointer; } .k-b:hover { text-decoration:underline; text-underline-offset:3px; }
+.ih-2 { display:flex; flex-direction:column; gap:18px; margin-top:18px; } .ih-2 > section { border-radius:14px; padding:18px 20px 6px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px; margin:0 !important; min-width:0; }
+.ih-m { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:18px 28px; } .ih-m > * { min-width:0; } .ih-m .hs { margin-top:14px; } #ab { display:flex; flex-direction:column; gap:16px; }
 .hl { display:block; padding:7px 0; color:var(--tx); text-decoration:none; line-height:1.35; } .hl:hover { color:var(--ac); }
 .dk .ph { margin:0; font-size:22px; line-height:1.3; } .dk .ps { margin:6px 0 0; font-size:18px; line-height:1.35; }
-#panel [data-pane] > div { display:flex; flex-direction:column; gap:14px; } .ptabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; } .ptabs .tb { font-size:16px; padding:0 6px; }
+#panel [data-pane] > div { display:flex; flex-direction:column; gap:14px; } .ptabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; } .dk .ptabs .tb { text-align:left; padding:11px 14px; border-width:2px; border-color:var(--ln); color:var(--tx); min-width:0; } .ptabs .tb > * { display:block; } .ptabs .tb > span { font-size:16px; } .ptabs .tb strong { font-size:26px; line-height:1.25; } .ptabs .tb small { font-size:15px; font-weight:400; color:var(--tx2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dk .ptabs .tb:hover { border-color:var(--bd); }
+.hl2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; } .hl2 .hl { padding:12px 0; border-bottom:1px solid var(--ln); } .hl2 .hl span { display:block; margin-top:2px; }
 .f4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; } .bx2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; } .bx2 > div { background:var(--bg); border-radius:11px; padding:16px; } .bx2 strong { font-size:18px; } .bx2 p { margin:6px 0 0; color:var(--tx2); }
 .chips4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .chips4 button { text-align:left; padding:14px; border-radius:11px; border:2px solid var(--ln); background:transparent; color:var(--tx); font:400 15px/1.4 "Space Grotesk",sans-serif; display:flex; flex-direction:column; gap:2px; cursor:pointer; } .chips4 button[aria-pressed="true"] { border-color:var(--ac); background:var(--sel); } .chips4 strong { font-size:17px; } .chips4 .b { font-size:28px; line-height:1.15; } .chips4 span { color:var(--tx2); }
 .gb { display:flex; align-items:flex-end; gap:clamp(6px,1.4vw,18px); height:210px; } .gb > div { flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; text-align:center; } .gb strong { font-size:clamp(13px,1.3vw,18px); line-height:1.5; } .gb i { background:#1f7391; border-radius:5px 5px 0 0; } .gb span { color:var(--mu); font-size:15px; line-height:1.7; white-space:nowrap; }
@@ -227,10 +225,12 @@
 .ab-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px 32px; } .ab-b { display:grid; grid-template-columns:minmax(0,1fr) 90px 28px; gap:10px; align-items:center; margin-bottom:7px; } .ab-b i { height:8px; border-radius:4px; background:#1b2a3f; } .ab-b i b { display:block; height:100%; border-radius:4px; } .ab-b strong { text-align:right; }
 #ab-all { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0 32px; } .ab-r { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center; min-height:46px; padding:0; border:0; border-top:1px solid var(--ln); background:none; color:var(--tx); text-align:left; font:400 16px "Space Grotesk",sans-serif; cursor:pointer; } .ab-r strong { font-size:20px; } .ab-r:hover { color:var(--ac); }
 #ab-w ul { margin:0 0 14px; padding-left:20px; color:var(--tx2); } #ab-w li { margin:6px 0; max-width:none; } #ab-w a { color:var(--ac); }
-.dk.ih-page .dd .wr-pane { display:block; border:0 !important; padding:4px 0 12px !important; background:none !important; box-shadow:none !important; margin:0; min-height:0; container-type:inline-size; } .dk.ih-page .dd .wr-pane .ih-h, .dk.ih-page .dd .wr-pane .ih-use { display:none; }
+.dk.ih-page .dd .wr-pane, .dk.ih-page #panel .wr-pane { display:block; border:0 !important; padding:4px 0 12px !important; background:none !important; box-shadow:none !important; margin:0; min-height:0; container-type:inline-size; }
 .dk.ih-page .wr-det { top:80px; z-index:60; background:var(--pn); border:1px solid var(--ac); border-radius:12px; }
 .dk .ih-how { margin:0 !important; border:0 !important; padding:0 !important; background:none !important; }
-@media (max-width:640px) { .ih-l > section { padding:16px; } .ptabs { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:1000px) { .ih-m { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:860px) { .ptabs { grid-template-columns:repeat(2,minmax(0,1fr)); } .ptabs .tb:first-child { grid-column:1/-1; } .hl2 { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px) { .ih-2 > section { padding:16px 16px 4px; } }
 </style>
 </head>
 <body class="dk ih-page">
@@ -255,34 +255,32 @@
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px"><h1>Intel Hub</h1><span class="t2" style="border:1px solid var(--ln);border-radius:99px;padding:6px 16px" id="ih-u">Updated every 20 min</span></div>
   <p class="ld">Free live data that moves prediction markets.</p>
   <div class="nw-n" id="tick" role="region" aria-label="News" hidden></div>
-  <div class="ih-2">
-  <div class="ih-l">
+  <div class="ih-2" id="warroom">
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">Tap an area for its brief</span></div>
-      <div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div>
-      <div class="hs" role="img" aria-label="Scale from 0, calm, to 100, hot"><span>Calm</span><div></div><span>Hot</span><p><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></p></div>
-    </section>
-    <section class="pn" id="panel" aria-label="Details"><div id="warroom" style="display:flex;flex-direction:column;gap:16px">
-      <div class="ptabs" role="tablist" aria-label="Choose a chart"><button type="button" class="tb" role="tab" data-tab="area" aria-selected="true">Area brief</button><button type="button" class="tb" role="tab" data-tab="gas" aria-selected="false">Gas</button><button type="button" class="tb" role="tab" data-tab="gpu" aria-selected="false">GPUs</button><button type="button" class="tb" role="tab" data-tab="bonds" aria-selected="false">Bonds</button></div>
-      <div data-pane="area" role="tabpanel"><div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div>
-        <details class="dd" style="margin-top:14px"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
+      <div class="ih-m">
+        <div><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div>
+          <div class="hs" role="img" aria-label="Scale from 0, calm, to 100, hot"><span>Calm</span><div></div><span>Hot</span><p><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></p></div></div>
+        <div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div>
+      </div>
+      <div><details class="dd"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
         <details class="dd"><summary id="ih-n">All areas, and how the score works</summary><div class="ddb"><div id="ab-all"></div><p class="t2" style="margin:14px 0 0">A score shows how <b>unusual</b> things are in an area right now, not how dangerous it is: a war zone can read CALM on a day that&rsquo;s quieter than its usual. Each score mixes military flights, conflict news, searches, Conflict Radar, market moves, shipping and oil, plus satellite fires, travel advisories, internet outages, Wikipedia readers and planes holding on station when they fire, each measured against that area&rsquo;s own normal. Strike odds (what traders pay for new military action there) add heat too, and at 15&cent; or more an area can&rsquo;t read CALM. The glow grows with the score. Not financial advice.</p></div></details></div>
-      <div data-pane="gas" role="tabpanel" hidden><div id="p-gas"><p class="mu">Loading gas prices…</p></div><details class="dd" style="margin-top:14px"><summary>Prices by region, and the gas markets</summary><div class="wr-pane" data-w="fuel"><h2 class="ih-h">GAS PRICES</h2><p class="ih-use">What gas costs now and where traders think it&rsquo;s going.</p><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div></details></div>
-      <div data-pane="gpu" role="tabpanel" hidden><div id="p-gpu"><p class="mu">Loading GPU prices…</p></div><details class="dd" style="margin-top:14px"><summary>Every month, every site</summary><div class="wr-pane" data-w="gpu"><h2 class="ih-h">GPU PRICES</h2><p class="ih-use">What traders think it will cost to rent an AI chip, by month.</p><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div></details></div>
-      <div data-pane="bonds" role="tabpanel" hidden><div id="p-bond"><p class="mu">Loading the bond market…</p></div><details class="dd"><summary>The full bond picture</summary><div class="wr-pane" data-w="bond"><h2 class="ih-h">BONDS</h2><p class="ih-use">What bonds say about the economy, next to the last 100 years.</p><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div></details></div>
-      <div class="wr-det" id="wr-det" role="dialog" aria-label="Every signal, explained" hidden></div>
-      <div hidden><span class="wr-tabs"></span><span id="wr-upd"></span><svg><g id="wr-dots"></g></svg><div id="wr-sc-b"></div><div id="wr-top"></div><div id="wr-ft"></div></div>
-    </div></section>
-  </div>
-  <div class="ih-r">
-    <section class="pn" id="k-rad"><div class="k-h" style="margin:0"><h2>Conflict Radar</h2><strong class="up">Live</strong></div><div id="c-rad"></div><details class="dd"><summary>More headlines and top searches</summary><div class="wr-pane" data-w="news"><h2 class="ih-h">CONFLICT RADAR</h2><p class="ih-use">World conflict news, free to read. Big stories here often move markets first.</p><div class="wr-list" id="wr-news"></div>
-      <div class="ih-sub"><h3 class="ih-h2">WHAT PEOPLE ARE SEARCHING RIGHT NOW</h3><p class="ih-use">Top Google searches in the US and UK.</p><div class="wr-list" id="wr-trend"></div></div></div><a class="lk" href="/conflict-radar.html">The full Conflict Radar →</a></details></section>
-    <section class="pn"><div class="k-h"><h2>US gas prices</h2><span id="c-gas-t"></span></div><div id="c-gas"></div><button type="button" class="k-b" data-go="gas">Trend and expectations →</button></section>
-    <section class="pn"><div class="k-h"><h2>GPU rental prices</h2><span>per hour</span></div><div id="c-gpu"></div><button type="button" class="k-b" data-go="gpu">All four chips, by month →</button></section>
-    <section class="pn"><div class="k-h"><h2>Bond market</h2><span id="c-bond-t"></span></div><div id="c-bond"></div><button type="button" class="k-b" data-go="bonds">100-year chart, and what it means →</button></section>
-    <section class="pn" id="k-alp"><div class="k-h"><h2>Alpha &amp; Algorand</h2></div><div id="c-alp"></div><details class="dd"><summary>Daily volume, token and network</summary><div class="wr-pane" data-w="alpha"><h2 class="ih-h">ALPHA &amp; ALGORAND</h2><p class="ih-use">The token, the app and the network behind Alpha Arcade.</p><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></details></section>
-    <section class="pn" id="k-mov"><div class="k-h"><h2>Movies</h2><span>Rotten Tomatoes</span></div><div id="c-mov"></div><details class="dd"><summary>Every film, and the box office</summary><div class="wr-pane" data-w="movie"><h2 class="ih-h">MOVIES</h2><p class="ih-use">What traders expect for movie scores and the weekend box office.</p><div class="wr-list" id="wr-movie"><div class="wr-li"><small>Loading movies&hellip;</small></div></div></div></details></section>
-  </div>
+    </section>
+    <section class="pn" id="panel" aria-label="Live data">
+      <div class="ptabs" role="tablist" aria-label="Choose a topic"><button type="button" class="tb" role="tab" id="t-radar" aria-controls="v-radar" data-tab="radar" aria-selected="true"><span>Conflict Radar</span><strong id="n-radar">–</strong><small id="s-radar">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-gas" aria-controls="v-gas" data-tab="gas" aria-selected="false"><span>Gas</span><strong id="n-gas">–</strong><small id="s-gas">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-gpu" aria-controls="v-gpu" data-tab="gpu" aria-selected="false"><span>GPUs</span><strong id="n-gpu">–</strong><small id="s-gpu">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-bonds" aria-controls="v-bonds" data-tab="bonds" aria-selected="false"><span>Bonds</span><strong id="n-bonds">–</strong><small id="s-bonds">&nbsp;</small></button><button type="button" class="tb" role="tab" id="t-movies" aria-controls="v-movies" data-tab="movies" aria-selected="false"><span>Movies</span><strong id="n-movies">–</strong><small id="s-movies">&nbsp;</small></button></div>
+      <div data-pane="radar" id="v-radar" role="tabpanel" aria-labelledby="t-radar"><div id="p-radar"><p class="mu">Loading headlines…</p></div><a class="lk" href="/conflict-radar.html">The full Conflict Radar →</a><details class="dd"><summary>What people are searching right now</summary><div class="wr-pane" data-w="trend"><div class="wr-list" id="wr-trend"><div class="wr-li"><small>Loading searches&hellip;</small></div></div></div></details></div>
+      <div data-pane="gas" id="v-gas" role="tabpanel" aria-labelledby="t-gas" hidden><div id="p-gas"><p class="mu">Loading gas prices…</p></div><details class="dd"><summary>Prices by region, and the gas markets</summary><div class="wr-pane" data-w="fuel"><div class="wr-list" id="wr-fuel"><div class="wr-li"><small>Loading gas prices&hellip;</small></div></div></div></details></div>
+      <div data-pane="gpu" id="v-gpu" role="tabpanel" aria-labelledby="t-gpu" hidden><div id="p-gpu"><p class="mu">Loading GPU prices…</p></div><details class="dd"><summary>Every month, every site</summary><div class="wr-pane" data-w="gpu"><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div></details></div>
+      <div data-pane="bonds" id="v-bonds" role="tabpanel" aria-labelledby="t-bonds" hidden><div id="p-bond"><p class="mu">Loading the bond market…</p></div><details class="dd"><summary>The full bond picture</summary><div class="wr-pane" data-w="bond"><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div></details></div>
+      <div data-pane="movies" id="v-movies" role="tabpanel" aria-labelledby="t-movies" hidden><h2 class="ph">Movies: expected scores and box office</h2><div class="wr-pane" data-w="movie"><div class="wr-list" id="wr-movie"><div class="wr-li"><small>Loading movies&hellip;</small></div></div></div></div>
+    </section>
+    <section class="pn" id="k-alp" aria-label="Alpha and Algorand">
+      <div><h2 class="h" style="font-size:24px">Alpha &amp; Algorand</h2><p class="t2" style="margin:4px 0 0">The token, the app and the network behind Alpha Arcade.</p></div>
+      <div id="c-alp" class="f4"></div>
+      <details class="dd"><summary>Daily volume, biggest fills and network</summary><div class="wr-pane" data-w="alpha"><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></details>
+    </section>
+    <div class="wr-det" id="wr-det" role="dialog" aria-label="Every signal, explained" hidden></div>
+    <div hidden><span class="wr-tabs"></span><span id="wr-upd"></span><svg><g id="wr-dots"></g></svg><div id="wr-sc-b"></div><div id="wr-top"></div><div id="wr-ft"></div><div id="wr-news"></div></div>
   </div>
   <details class="dp" style="margin-top:18px"><summary>How the Intel Hub works</summary><div class="ddb">
   <section class="ih-how" id="how-it-works" aria-label="How the Intel Hub works">
@@ -317,7 +315,7 @@
   </div>
 </footer>
 <script src="/desk.js?v=1"></script>
-<script src="/hub.js?v=1"></script>
+<script src="/hub.js?v=3"></script>
 <script src="/intel-hub.js?v=28"></script>
 <script src="/alpha-pulse.js?v=10"></script>
 <script src="/movies.js?v=7"></script>

@@ -215,15 +215,18 @@
 <link rel="stylesheet" href="/desk.css?v=4">
 <script src="/desk.js?v=1"></script>
 <script src="/sites.js?v=2" defer></script>
-<style>   /* Dec 26, 2026 (James's redesign): the board as one table on desktop, one card per gap on phones */
+<style>   /* Dec 26, 2026 (James's redesign): one box per gap at every size, like the Danger Zone */
 .dk #board { margin-top:0; }
 .gh, .g-r { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,12fr) minmax(0,10fr) minmax(0,13fr) minmax(0,13fr) minmax(0,10fr) minmax(0,10fr); gap:0 14px; align-items:center; }
-.gh { padding:12px 16px; color:var(--mu); font-size:15px; border-bottom:1px solid var(--ln);
-  position:sticky; top:var(--gh-top, 126px); z-index:4; background:var(--pn); border-radius:10px 10px 0 0; } .gh.st { border-radius:0; border-bottom:2px solid var(--eg); color:var(--tx2); }   /* Dec 26 (James): the headings stay in view while the board scrolls */
+.gh { padding:10px 18px; color:var(--mu); font-size:15px; border:2px solid var(--ln); border-radius:12px; position:sticky; top:var(--gh-top, 126px); z-index:4; background:var(--pn); }
+.gh.st { border-radius:0 0 12px 12px; border-color:var(--eg); color:var(--tx2); box-shadow:0 8px 16px var(--bg); }   /* the headings stay in view while the boxes scroll under them */
 .gh > * { text-align:right; } .gh > :first-child { text-align:left; }
-.g-tb { background:var(--pn); border:2px solid var(--eg); border-radius:12px; }
-.dk .g-tb .gp { margin:0 !important; padding:13px 16px 0 !important; border:0 !important; border-bottom:1px solid var(--ln) !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; opacity:1; }
-.dk .g-tb .gp:last-child { border-bottom:0 !important; border-radius:0 0 10px 10px !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; } .dk .g-tb .gp.shared { box-shadow:inset 0 0 0 2px var(--ac) !important; }
+.g-tb { display:flex; flex-direction:column; gap:12px; }
+.dk .g-tb .gp { display:flex; flex-wrap:wrap; column-gap:28px; margin:0 !important; padding:15px 16px 0 !important; border:2px solid var(--eg) !important; border-radius:12px !important; background:var(--pn) !important; box-shadow:none !important; opacity:1; }
+.dk .g-tb .gp > * { flex:1 1 100%; min-width:0; } .dk .g-tb .gp.best { border-color:var(--nm) !important; } .dk .g-tb .gp.shared { border-color:var(--ac) !important; box-shadow:0 0 0 2px var(--ac) !important; }
+@media (min-width:900px) {   /* the two drop-downs sit side by side until one is opened */
+  .dk .g-tb .gp > details { flex:0 0 auto; } .dk .g-tb .gp > details[open] { flex:1 1 100%; } .g-r { padding-bottom:13px; border-bottom:1px solid var(--ln); }
+  .dk .g-tb .gp > .tk, .dk .g-tb .gp > .g-d, .dk .g-tb .gp .g-r + .g-d { border-top:0 !important; margin:0 !important; } }
 .g-r > div { text-align:right; min-width:0; } .g-r > .g-m { text-align:left; } .g-m strong { display:block; font-size:16px; line-height:1.35; } .g-m .bt { color:var(--nm); font-size:15px; } .g-m small { font-size:15px; color:var(--mu); }
 .g-p a, .g-p b { font-size:19px; font-weight:600; color:var(--tx); text-decoration:none; } .g-p a:hover { text-decoration:underline; } .g-p.lo a, .g-p.lo b { color:var(--ac); } .g-p.no b { color:var(--mu); } .g-p span { display:none; }
 .g-g strong { font-size:21px; color:var(--nm); display:block; line-height:1.3; } .g-g small { font-size:14px; color:var(--mu); } .g-g.in strong { color:var(--mu); font-size:17px; }
@@ -233,10 +236,9 @@
 .dk .gp .tk > summary > * { margin:0 !important; } .dk .gp .tk > summary::after { display:none !important; } .dk .gp .tk > summary b { background:none !important; padding:0 !important; border:0 !important; color:var(--ac); font:600 16px "Space Grotesk",sans-serif; letter-spacing:0; } .dk .gp .tk > summary span { color:var(--mu); font-size:15px; }
 .dk .gp .tk > summary::before { content:""; flex:none; width:8px; height:8px; margin:0 2px 0 2px; border:solid var(--ac); border-width:0 2px 2px 0; transform:rotate(-45deg); transition:transform .15s; } .dk .gp .tk[open] > summary::before { transform:rotate(45deg); }
 .dk .gp .tk-n { background:none !important; border:0 !important; padding:0 !important; } .dk .tk-held { margin:12px 0 0; padding:10px 0; border:0; border-top:1px solid var(--ln); background:none; color:var(--mu); font-size:15px; } .dk .tk-held span { color:var(--mu); }
-.dk .g-d .gp-px { display:none; } .dk .g-d .gp-fine, .dk .g-d .gp-fill, .dk .g-d .gp-math { margin:0 0 10px; line-height:1.7; }
+.dk .g-tb .g-e { height:13px; } .g-r:has(+ .g-e) { border-bottom:0; padding-bottom:0; } .dk .g-d .gp-px { display:none; } .dk .g-d .gp-fine, .dk .g-d .gp-fill, .dk .g-d .gp-math { margin:0 0 10px; line-height:1.7; }
 @media (max-width:899px) {
-  .gh { display:none; } .g-tb { border:0; background:none; border-radius:0; display:flex; flex-direction:column; gap:12px; overflow:visible; }
-  .dk .g-tb .gp, .dk .g-tb .gp:last-child { border:2px solid var(--eg) !important; border-radius:12px !important; background:var(--pn) !important; padding:16px 16px 0 !important; } .dk .g-tb .gp.best { background:#1d1a1c !important; }
+  .gh { display:none; }
   .g-r { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 8px; } .g-r > div { text-align:left; } .g-r > .g-m { grid-column:1/-1; } .g-m strong { font-size:18px; line-height:1.3; }
   .g-p span { display:block; font-size:14px; color:var(--mu); } .g-p a, .g-p b { font-size:20px; } .g-g strong { font-size:24px; } .g-v { display:none; } .g-u { text-align:right !important; align-self:center; } .g-g { grid-column:1/3; } .g-g small { font-size:15px; }
 }
@@ -585,7 +587,7 @@
         cell('polymarket') + cell('kalshi') + cell('alpha') +
         (g.inline ? '<div class="g-g in"><strong>In line</strong><small>no gap now</small></div>' : '<div class="g-g"><strong>' + AID.c(g.net) + '</strong><small>' + (usd(g) ? AID.usd(usd(g)) + ' fillable' : 'none to fill') + '</small></div>') +
         '<div class="g-u' + (g.checked && g.grade ? '' : ' w') + '">' + (g.checked && g.grade ? '<span class="sm" style="font-weight:500">Rules</span> ' + esc(g.grade) : '2nd pending') + '</div><div class="g-v">' + AID.usd(v24) + '</div></div>' +
-        (g.inline ? '<div style="height:13px"></div>' : (/^<div class="tk-held"/.test(ticket(g, i)) ? '' : ticket(g, i)) + '<details class="dd g-d"><summary>Price chart, fees and rules</summary><div class="ddb"><div class="gp-px"></div>' + finePrint(g) + fillLine(g) + (/^<div class="tk-held"/.test(ticket(g, i)) ? '<p class="mu sm" style="margin:0 0 10px">No trade ticket: ' + tkHeld(tkFill(g)) + '</p>' : '') + '<div class="gp-math">' + feeMath(g) + '. Lowest on ' + esc(g.low.name) + ', highest on ' + esc(g.high.name) + '.' +
+        (g.inline ? '<div class="g-e"></div>' : (/^<div class="tk-held"/.test(ticket(g, i)) ? '' : ticket(g, i)) + '<details class="dd g-d"><summary>Price chart, fees and rules</summary><div class="ddb"><div class="gp-px"></div>' + finePrint(g) + fillLine(g) + (/^<div class="tk-held"/.test(ticket(g, i)) ? '<p class="mu sm" style="margin:0 0 10px">No trade ticket: ' + tkHeld(tkFill(g)) + '</p>' : '') + '<div class="gp-math">' + feeMath(g) + '. Lowest on ' + esc(g.low.name) + ', highest on ' + esc(g.high.name) + '.' +
           (g.fair != null ? ' Fair price about ' + esc(g.fair.toFixed(1)) + '¢ (<a href="#fair">how we work it out</a>).' : '') + '</div><p class="mu sm" style="margin:0 0 12px">' + ageTag(g).replace(/<[^>]+>/g, '').trim().replace(/^CLOSES/, 'Closes').replace(/(DAYS?|MONTHS|YEARS| H)\b/, function (w) { return w.toLowerCase(); }).replace(' IN ', ' in ').replace(/ +(on the board|new on)/, ', $1') + '. ' + esc(volB) + '.</p><button type="button" class="bs gp-sh2" data-i="' + i + '">Share this gap</button></div></details>') + '</div>';
     }).join('') + '</div>';
     }

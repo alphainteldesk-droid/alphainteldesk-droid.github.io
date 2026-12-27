@@ -1,14 +1,16 @@
-/* The Intel Hub page (Dec 26, 2026, James's redesign): the big map, the tabs under it (Area brief, Gas, GPUs, Bonds) and the cards on the right.
+/* The Intel Hub page (Dec 26, 2026, James's redesign): the map with the area brief beside it, one box with a tab per topic
+   (Conflict Radar, Gas, GPUs, Bonds, Movies; each tab shows its key number) and Alpha & Algorand in a box of its own.
    Every number comes from the same files as before (warroom, gas, gpu, alpha_pulse, movies, desk). The longer tables still come from
    intel-hub.js, alpha-pulse.js and movies.js: they fill the drop-downs. */
 (function () {
-  var A = window.AID, E = A.esc, $ = A.$, HS = [], SEL = null, TAB = 'area', GPU = null, CHIP = 'H100';
+  var A = window.AID, E = A.esc, $ = A.$, HS = [], SEL = null, TAB = 'radar', GPU = null, CHIP = 'H100';
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station', odds: 'Strike odds' };
   var D = function (n, d) { return '$' + (+n).toFixed(d == null ? 2 : d); }, noon = function (d) { return new Date(d + (d.length === 7 ? '-15' : '') + 'T12:00:00Z'); };
   var fd = function (d, o) { return noon(d).toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); };
   var warn = function (n) { return function (e) { if (window.console) console.warn('Intel Hub: ' + n, e); }; };
   var fact = function (l, v, n) { return '<div class="fx1"><span>' + l + '</span><strong>' + v + '</strong><small>' + n + '</small></div>'; };
-  var pair = function (a) { return '<div class="c2">' + a.map(function (x) { return '<div><span class="mu sm">' + x[0] + '</span><strong>' + x[1] + '</strong><span class="t2 sm">' + x[2] + '</span></div>'; }).join('') + '</div>'; };
+  var key = function (k, v, n) { $('n-' + k).textContent = v; $('s-' + k).textContent = n; };   // the number on a tab
+  var ago = function (t) { var h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 24 ? Math.round(h) + ' h ago' : A.day(t); };
 
   /* ---- tabs ---- */
   function tab(t, jump) { TAB = t;
@@ -16,11 +18,11 @@
     [].forEach.call(document.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== t; });
     if (jump) $('panel').scrollIntoView({ block: 'start' });
     try { if (window.gtag) gtag('event', 'intel_hub_tab', { tab: t, where: 'page' }); } catch (e) {} }
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'), g = e.target.closest('[data-go]'), a = e.target.closest('[data-a]');
-    if (b) tab(b.getAttribute('data-tab')); if (g) tab(g.getAttribute('data-go'), 1); if (a) pick(a.getAttribute('data-a'), 1); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'), a = e.target.closest('[data-a]');
+    if (b) tab(b.getAttribute('data-tab')); if (a) pick(a.getAttribute('data-a'), 1); });
 
   /* ---- map and area brief ---- */
-  function pick(id, jump) { SEL = id; A.map($('hm'), HS, SEL, function (x) { pick(x); }); if (TAB !== 'area') tab('area'); brief(); if (jump) $('panel').scrollIntoView({ block: 'start' }); }
+  function pick(id, jump) { SEL = id; A.map($('hm'), HS, SEL, function (x) { pick(x); }); brief(); if (jump) $('heat-map').scrollIntoView({ block: 'start' }); }
   function brief() {
     var h = HS.filter(function (x) { return x.id === SEL; })[0]; if (!h) return;
     var p = Object.keys(h.parts || {}).filter(function (k) { return h.parts[k] > 0 && SIG[k]; }).sort(function (a, b) { return h.parts[b] - h.parts[a]; }).slice(0, 5), c = A.heat(h.score), m = h.markets || {}, mk = (m.alpha || []).slice(0, 2).concat((m.other || []).slice(0, 2)).filter(function (x) { return x.price != null; }).slice(0, 4);
@@ -36,8 +38,7 @@
   /* ---- gas ---- */
   function gas(g) {
     var s = ((g.eia || {}).series || {}).us || [], aaa = g.aaa || {}, now = aaa.price || (s.length && s[s.length - 1][1]), fc = (g.forecast || []).filter(function (f) { return Date.parse(f.close) > Date.now() && f.mid; }), last = fc[fc.length - 1], ago = ((g.eia || {}).year_ago || {}).us, wk = (g.eia || {}), w1 = wk.now && wk.week_ago ? Math.round((wk.now.us - wk.week_ago.us) * 100) : null;
-    $('c-gas').innerHTML = pair([['National average', D(now), aaa.price ? 'per gallon, AAA' : 'per gallon'], last ? ['Traders expect', D(last.mid), 'at the ' + last.name.toLowerCase()] : ['A year ago', D(ago), 'per gallon']]);
-    $('c-gas-t').textContent = w1 == null ? '' : w1 === 0 ? 'flat this week' : (w1 > 0 ? '+' : '−') + Math.abs(w1) + '¢ this week';
+    if (now) key('gas', D(now), w1 == null ? 'per gallon' : w1 === 0 ? 'flat this week' : (w1 > 0 ? '+' : '−') + Math.abs(w1) + '¢ this week');
     if (s.length < 8) return;
     var v = s.map(function (x) { return x[1]; }), n = v.length - 1, hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), ih = v.indexOf(hi), il = v.lastIndexOf(lo), dn = (1 - v[n] / hi) * 100, up = (v[n] / lo - 1) * 100, mo = function (i) { return fd(s[i][0], { month: 'long' }); }, day = function (i) { return fd(s[i][0], { month: 'short', day: 'numeric' }); };
     var line = dn >= 3 && (ih > il || dn >= up) ? 'Gas is down ' + Math.round(dn) + '% from its ' + mo(ih) + ' peak' : up >= 3 ? 'Gas is up ' + Math.round(up) + '% from its ' + mo(il) + ' low' : 'Gas has been steady for six months';
@@ -63,39 +64,43 @@
       '<div class="gb" role="img" aria-label="' + E(CHIP + ' expected price per hour: ' + g.map(function (r) { return ml(r.month) + ' ' + D(r.mid); }).join(', ')) + '">' + g.map(function (r, i) { return '<div><strong>' + D(r.mid) + '</strong><i style="height:' + Math.round(r.mid / mx * 72) + '%' + (i ? '' : ';background:var(--ac)') + '"></i><span>' + ms(r.month, i) + '</span></div>'; }).join('') + '</div>' +
       (g.length > 2 ? '<p class="t2" style="margin:0">The further out, the less certain: ' + ml(g[1].month) + ' could land between ' + D(g[1].lo) + ' and ' + D(g[1].hi) + ', and ' + ml(z.month) + ' between ' + D(z.lo) + ' and ' + D(z.hi) + '.</p>' : '');
     [].forEach.call($('p-gpu').querySelectorAll('[data-chip]'), function (b) { b.onclick = function () { CHIP = b.getAttribute('data-chip'); gpu(); var n = $('p-gpu').querySelector('[data-chip="' + CHIP + '"]'); if (n) n.focus(); }; });
-    var c = L.filter(function (x) { return x[0] === 'H100' || x[0] === 'B200'; }).slice(0, 2); $('c-gpu').innerHTML = pair(c.map(function (x) { return [x[0], D(x[1][0].mid), x[0] === 'H100' ? 'older workhorse' : 'newer, faster']; }));
+    key('gpu', D(L[0][1][0].mid), L[0][0] + ', per hour');
   }
 
   /* ---- bonds ---- */
   function bonds(b) {
     var n = b.now || {}, h = b.hist || {}, y = n.y10; if (y == null) return;
     var sg = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }, zone = { CALM: 'Calm', WATCH: 'Watch', WARNING: 'Warning', STRESS: 'Stress' }[b.zone] || String(b.zone || '').toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); });
-    $('c-bond').innerHTML = pair([['10-year Treasury', y.toFixed(2) + '%', (n.chg30 > 0 ? 'up ' : n.chg30 < 0 ? 'down ' : 'flat, ') + Math.abs(n.chg30 || 0).toFixed(2) + ' in 30 days'], ['10-year minus 2-year', sg(n.curve || 0), n.curve < 0 ? 'below zero: a warning' : 'below zero is a warning']]); $('c-bond-t').textContent = zone;
+    key('bonds', y.toFixed(2) + '%', '10-year, ' + zone.toLowerCase());
     var v = (h.v || []).slice(); if (v.length < 200) return; v.push(y);
     var y0 = +h.start.slice(0, 4), m0 = +h.start.slice(5) - 1, I = function (m) { return (+m.slice(0, 4) - y0) * 12 + (+m.slice(5) - 1) - m0; }, N = v.length - 1, top = v.indexOf(Math.max.apply(null, v)), T = function (i) { return y0 + Math.floor((i + m0) / 12); }, lw = v.indexOf(Math.min.apply(null, v.slice(-240)), v.length - 240), a = b.analogs || {}, ax = [];
     for (var yr = Math.ceil((y0 + 3) / 20) * 20 - 10; yr < T(N) - 4; yr += 20) if (yr > y0 + 3) ax.push({ i: I(yr + '-01'), t: String(yr) });
     var line = 'the 10-year yield today is ' + y.toFixed(2) + '%';
     $('p-bond').innerHTML = '<h2 class="ph">' + Math.round((N + 1) / 12 / 10) * 10 + ' years of bond yields: today is ' + y.toFixed(2) + '%</h2>' + A.line({ vals: v, lo: -2, hi: Math.ceil(v[top] + 2), h: 250, line: y, alt: 'US long-term government bond yield since ' + y0 + '; ' + line, bands: (h.rec || []).map(function (r) { return [Math.max(0, I(r[0])), Math.min(N, I(r[1]))]; }),
       marks: [{ i: I('1929-10'), t: '1929 crash', x: 0, below: 1 }, { i: top, t: T(top) + ': ' + v[top].toFixed(1) + '%' }, { i: I('2008-09'), t: '2008 crash', below: 1, x: -100 }, { i: lw, t: T(lw) + ': ' + v[lw].toFixed(1) + '%', below: 1, x: -100 }, { i: N, t: 'Today ' + y.toFixed(2) + '%', c: '#f3cf45' }], ax: ax }) +
-      '<p class="mu sm" style="margin:0">Gray bands are recessions. The dashed line is today’s level.</p><h3 class="ps">Bond prices and yields move in opposite directions</h3><div class="bx2"><div><strong>Yields up, bond prices down</strong><p>Usually means a hot economy, or worry about inflation or debt. Mortgages and loans cost more.</p></div><div><strong>Yields down, bond prices up</strong><p>Usually means investors want safety, or expect rate cuts. Borrowing gets cheaper.</p></div></div>' +
+      '<p class="mu sm" style="margin:0">Gray bands are recessions. The dashed line is today’s level.</p>' +
+      '<div class="f4">' + fact('10-year Treasury', y.toFixed(2) + '%', (n.chg30 > 0 ? 'up ' : n.chg30 < 0 ? 'down ' : 'flat, ') + Math.abs(n.chg30 || 0).toFixed(2) + ' in 30 days') + fact('10-year minus 2-year', sg(n.curve || 0), n.curve < 0 ? 'below zero: a warning' : 'below zero is a warning') + fact('Bond market mood', zone, 'Calm, Watch, Warning or Stress') + '</div>' +
+      '<h3 class="ps">Bond prices and yields move in opposite directions</h3><div class="bx2"><div><strong>Yields up, bond prices down</strong><p>Usually means a hot economy, or worry about inflation or debt. Mortgages and loans cost more.</p></div><div><strong>Yields down, bond prices up</strong><p>Usually means investors want safety, or expect rate cuts. Borrowing gets cheaper.</p></div></div>' +
       '<p class="t2" style="margin:0"><strong style="color:var(--tx)">Right now:</strong> yields are ' + (Math.abs(n.chg30 || 0) < .05 ? 'about flat over 30 days' : (n.chg30 > 0 ? 'up ' : 'down ') + Math.abs(n.chg30).toFixed(2) + ' points in 30 days') + (b.zone === 'CALM' ? ', a normal pace' : '') + '. A fast jump, or a 10-year yield below the 2-year' + (n.curve < 0 ? ' (true right now)' : '') + ', is the real warning.</p>' +
       (a.n_episodes ? '<details class="dd"><summary>What happened last time yields were here</summary><p class="t2" style="margin:0 0 12px">Yields have been this close to today’s level ' + a.n_episodes + ' times since ' + y0 + '. A recession was under way or came within a year ' + a.month_rate + '% of the time' + (a.base_rate != null ? ', ' + (a.month_rate < a.base_rate ? 'less often than' : a.month_rate > a.base_rate ? 'more often than' : 'the same as') + ' the normal ' + a.base_rate + '%' : '') + '.</p></details>' : '');
   }
 
-  /* ---- cards ---- */
-  function radar() { A.get('/desk.json').then(function (d) { var c = (d.conflict || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }), row = function (x) { return '<a class="hl" href="' + A.url(x.url) + '" target="_blank" rel="noopener">' + E(x.title) + ' <span class="mu sm">' + E(x.source) + '</span></a>'; };
-    $('c-rad').innerHTML = c.length ? c.slice(0, 2).map(row).join('') : '<p class="t2" style="margin:8px 0">No fresh conflict headlines right now.</p>'; }).catch(warn('radar')); }
-  function alpha() { A.get('/alpha_pulse.json').then(function (d) { var mo = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', timeZone: 'America/New_York' });
-    $('c-alp').innerHTML = pair([['Traded in ' + mo, '$' + (d.month >= 1e6 ? (d.month / 1e6).toFixed(1) + 'M' : (d.month / 1e3).toFixed(1) + 'K'), 'on Alpha Arcade'], ['Markets open', d.markets_live, 'right now']]); }).catch(warn('alpha')); }
-  function movies() { A.get('/movies.json').then(function (d) { var f = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; }).slice(0, 2);
-    $('c-mov').innerHTML = f.length ? pair(f.map(function (x) { var s = x.sites.kalshi || x.sites.polymarket || x.sites.alpha; return [E(x.film), s.mid, 'expected score, settles ' + A.day(x.close)]; })) : '<p class="t2" style="margin:8px 0">No open movie markets right now.</p>'; }).catch(warn('movies')); }
+  /* ---- headlines, movies, and the Alpha & Algorand box ---- */
+  function radar() { A.get('/desk.json').then(function (d) { var c = (d.conflict || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }), t = c.map(function (x) { return Date.parse(x.time); }).filter(Boolean);
+    c.sort(function (x, y) { return (Date.parse(y.time) || 0) - (Date.parse(x.time) || 0); });
+    key('radar', t.length ? ago(new Date(Math.max.apply(null, t))) : c.length || 'Quiet', c.length ? 'newest headline' : 'no fresh headlines');
+    $('p-radar').innerHTML = '<h2 class="ph">Conflict headlines that can move markets</h2>' + (c.length ? '<div class="hl2">' + c.slice(0, 8).map(function (x) { return '<a class="hl" href="' + A.url(x.url) + '" target="_blank" rel="noopener">' + E(x.title) + '<span class="mu sm">' + E(x.source) + (Date.parse(x.time) ? ', ' + ago(x.time) : '') + '</span></a>'; }).join('') + '</div>' : '<p class="t2" style="margin:0">No fresh conflict headlines right now.</p>'); }).catch(warn('radar')); }
+  function alpha() { A.get('/alpha_pulse.json').then(function (d) { var mo = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', timeZone: 'America/New_York' }), ok = function (x) { return x && x.at && Date.now() / 1000 - x.at < 86400; }, e = d.eco || {}, k = function (n) { return '$' + (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : (n / 1e3).toFixed(1) + 'K'); };   // a reading over a day old is left out
+    $('c-alp').innerHTML = fact('Traded in ' + mo, k(d.month), 'on Alpha Arcade') + fact('Markets open', d.markets_live, 'right now') + (ok(e.token) ? fact('ALPHA token', '$' + e.token.price.toFixed(5), k(e.token.liq) + ' in trading pools') : '') + (ok(d.holders) ? fact('Token holders', d.holders.n.toLocaleString('en-US'), 'wallets') : ''); }).catch(warn('alpha')); }
+  function movies() { A.get('/movies.json').then(function (d) { var f = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; })[0], s = f && (f.sites.kalshi || f.sites.polymarket || f.sites.alpha);
+    if (s) key('movies', s.mid, 'expected, ' + f.film); else key('movies', 'None', 'no open markets'); }).catch(warn('movies')); }
   function all() { war(); radar(); alpha(); movies(); A.get('/gas.json').then(gas).catch(warn('gas')); A.get('/gpu.json').then(function (d) { GPU = d; gpu(); }).catch(warn('gpu')); }
   A.ticker($('tick')); all(); setInterval(all, 5 * 60000); A.fresh(30);
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('wr-det').hidden = true; });
 
   /* ---- old links (#bonds, #gpu-prices, #movies...) open the right place ---- */
-  var OLD = { 'gas-prices': 'gas', gas: 'gas', 'gpu-prices': 'gpu', gpu: 'gpu', bonds: 'bonds', 'bond-market': 'bonds' }, CARD = { 'conflict-radar': 'k-rad', trending: 'k-rad', 'alpha-pulse': 'k-alp', alpha: 'k-alp', movies: 'k-mov' };
-  function hash() { var h = location.hash.slice(1).toLowerCase(); if (OLD[h]) tab(OLD[h], 1); else if (CARD[h]) { var k = $(CARD[h]), d = k.querySelector('details'); if (d) d.open = true; k.scrollIntoView({ block: 'start' }); } }
+  var OLD = { 'conflict-radar': 'radar', trending: 'radar', 'gas-prices': 'gas', gas: 'gas', 'gpu-prices': 'gpu', gpu: 'gpu', bonds: 'bonds', 'bond-market': 'bonds', movies: 'movies' };
+  function hash() { var h = location.hash.slice(1).toLowerCase(); if (OLD[h]) tab(OLD[h], 1); else if (h === 'alpha' || h === 'alpha-pulse') { $('k-alp').querySelector('details').open = true; $('k-alp').scrollIntoView({ block: 'start' }); } }
   addEventListener('hashchange', hash); hash();
 })();
