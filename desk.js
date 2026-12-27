@@ -39,6 +39,11 @@
     load(); setInterval(load, 5 * 60000); setInterval(label, 15000);
   };
 
+  /* ---- world clocks: list = [[city, time zone]]. Homepage, and under the news on the Intel Hub (James, Dec 27) ---- */
+  A.clocks = function (box, list) { if (!box) return;
+    function go() { box.innerHTML = list.map(function (z) { return '<span><span class="mu">' + z[0] + '</span> <strong>' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: z[1] }) + '</strong></span>'; }).join(''); }
+    go(); setInterval(go, 15000); };
+
   /* ---- heat map: calm blue to hot red, 0 to 100. The scores come from warroom.json ---- */
   var ST = [[0, 84, 160, 255], [25, 47, 195, 234], [50, 243, 207, 69], [75, 255, 138, 51], [100, 226, 44, 34]];
   A.heat = function (v, o) { v = Math.max(0, Math.min(100, v)); var i = 0; while (i < 3 && v > ST[i + 1][0]) i++;

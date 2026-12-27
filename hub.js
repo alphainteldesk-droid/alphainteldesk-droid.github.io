@@ -148,6 +148,7 @@
     var up = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; }).map(function (x) { var q = x.sites.kalshi || x.sites.polymarket || x.sites.alpha; return q && q.mid; }); mini('movies', spark(up, '#2cc7f2', 1));
     if (s) key('movies', s.mid, 'expected, ' + f.film); else key('movies', 'None', 'no open markets'); }).catch(warn('movies')); }
   function all() { war(); radar(); alpha(); movies(); A.get('/gas.json').then(gas).catch(warn('gas')); A.get('/gpu.json').then(function (d) { GPU = d; gpu(); }).catch(warn('gpu')); }
+  A.clocks($('clk'), [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Kyiv', 'Europe/Kyiv'], ['Tel Aviv', 'Asia/Jerusalem'], ['Tehran', 'Asia/Tehran'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo']]);      // the places on the heat map
   A.ticker($('tick')); all(); setInterval(all, 5 * 60000); A.fresh(30);
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('wr-det').hidden = true; });

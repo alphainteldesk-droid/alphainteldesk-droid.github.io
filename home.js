@@ -132,8 +132,7 @@ if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min
     var draw = function (id) { sel = id; A.map(A.$('hm'), hs.slice(0, 9), sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
   map(); setInterval(map, 5 * 60000);
   var TZ = [['Los Angeles', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
-  function clocks() { A.$('clk').innerHTML = TZ.map(function (z) { return '<span><span class="mu">' + z[0] + '</span> <strong>' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: z[1] }) + '</strong></span>'; }).join(''); }
-  clocks(); setInterval(clocks, 15000);
+  A.clocks(A.$('clk'), TZ);
   A.fresh(20);
   var OLD = { 'gpu-prices': 1, 'gas-prices': 1, bonds: 1, 'conflict-radar': 1, 'alpha-pulse': 1, movies: 1, trending: 1 }, hh = location.hash.slice(1);   // old homepage links into the Intel Hub tabs keep working
   if (OLD[hh]) location.replace('/intel-hub.html#' + hh);
