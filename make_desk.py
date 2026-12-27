@@ -245,6 +245,12 @@ NEWS_FEEDS = [
     ("The Guardian", "https://www.theguardian.com/business/rss"),
     ("DW", "https://rss.dw.com/xml/rss-en-world"),
 ]
+# Dec 26 (James): official releases, straight from the source. They skip the word filter: every one of them can move a market.
+OFFICIAL_FEEDS = [
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("BLS", "https://www.bls.gov/feed/bls_latest.rss"),
+]
 NEWS_SKIP = ("/pro/", "investingclub", "/select/", "/video/", "/sounds/", "/iplayer/", "/live/")
 # Only headlines about things prediction markets trade on (politics, economy, markets, crypto, conflict, big tech)
 NEWS_RELEVANT = re.compile(r"\b(" + "|".join([
@@ -264,7 +270,8 @@ def news(n=15, per_source=6):
     """Market-relevant headlines (free to read) for the LATEST line under the ticker. Newest first, last 24h."""
     from email.utils import parsedate_to_datetime
     items, seen = [], set()
-    for src, url in NEWS_FEEDS:
+    official = {u for _, u in OFFICIAL_FEEDS}
+    for src, url in OFFICIAL_FEEDS + NEWS_FEEDS:
         try:
             root = ET.fromstring(get(url, raw=True))
         except Exception as err:
@@ -278,7 +285,7 @@ def news(n=15, per_source=6):
             except Exception:
                 continue
             key = title.lower()
-            if not title or key in seen or any(x in link for x in NEWS_SKIP) or not NEWS_RELEVANT.search(title):
+            if not title or key in seen or any(x in link for x in NEWS_SKIP) or not (url in official or NEWS_RELEVANT.search(title)):
                 continue
             if (datetime.now(timezone.utc) - when).total_seconds() > 86400:
                 continue

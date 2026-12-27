@@ -47,6 +47,27 @@ def summary(st, now):
     return out
 
 
+def closed(st, now, n=5):
+    """Dec 26 (James): the last few gaps that closed, for the Gap Scanner page. Only gaps we can stand behind: rules confirmed on
+    both sites, still closed (within 2.5c), and not simply decided (both prices at 97c+ or 3c or less)."""
+    import private_topics, rules_check
+    ver, seed, out = rules_check.load(), 1797123817, []          # seed: Dec 12, when old history was loaded; a "closed" stamp from that minute isn't a real time
+    for r in sorted((x for x in list(st["open"].values()) + st["done"] if x.get("shut")), key=lambda x: -x["shut"]):
+        a, b = r.get("lp") or [None, None]
+        t, _, o = r["k"].partition("|")
+        if a is None or abs(r["shut"] - seed) < 60 or abs(a - b) > 2.5 or min(a, b) >= 97 or max(a, b) <= 3 or now - r["shut"] > 21 * 86400:
+            continue
+        if private_topics.is_private(t, o) or not rules_check.confirmed(t, o, r["s"], ver):
+            continue
+        pk = r.get("gs") or r.get("gmax") or 0
+        out.append({"title": t, "outcome": o, "sites": r["s"], "from": r["p0"], "to": [a, b], "net": r.get("net0"),
+                    "peak": pk if pk <= 2 * r["g0"] + 5 else None,    # a one-off price jump, not a gap anyone could trade
+                    "t0": int(r["t0"]), "shut": int(r["shut"])})
+        if len(out) >= n:
+            break
+    return out
+
+
 def main():
     now = time.time()
     try:
@@ -96,7 +117,7 @@ def main():
             if r.get("half") is None and gap <= r["g0"] / 2:
                 r["half"] = now
             if r.get("shut") is None and abs(gap) <= 2:
-                r["shut"] = now
+                r["shut"], r["gs"] = now, r["gmax"]                # gs: the widest it got before it closed
         c = ts(r.get("c") or "") or 0
         if c and now > c + 3600:                                # 3. closed: read the result from the last prices
             lp = r.get("lp") or r["p0"]
@@ -112,6 +133,10 @@ def main():
     st["done"] = st["done"][:KEEP_DONE]
     st["summary"] = summary(st, now)
     json.dump(st, open("gap_track.json", "w"), separators=(",", ":"))
+    try:
+        gj["closed"] = closed(st, now)
+    except Exception as err:
+        print("Gap track: closed list skipped -", err)
     gj["track"] = st["summary"]                                 # the page's "Did the gaps close?" box
     json.dump(gj, open("gaps.json", "w"), indent=1)
     s = st["summary"]

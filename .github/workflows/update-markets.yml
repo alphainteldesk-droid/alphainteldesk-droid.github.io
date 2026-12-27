@@ -47,6 +47,7 @@ jobs:
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
           FIRMS_KEY: ${{ secrets.FIRMS_KEY }}   # Dec 17: NASA FIRMS MAP_KEY (satellite fires); without it that signal is skipped
+      - run: python3 news_odds.py   # Dec 26 (James): the live odds beside each headline (after matches.json and warroom.json)
       - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (James): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
         continue-on-error: true
         env:

@@ -16,6 +16,9 @@
   A.vol = function (s, v) { v = +v || 0; var n = v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US'); return s === 'kalshi' ? n + ' contracts' : '$' + n; };
   A.dash = function (s) { return String(s).replace('-', '–') + '¢'; };
 
+  /* Dec 26 (James): the live odds beside a headline. Which market fits is worked out by news_odds.py */
+  A.odds = function (o, quiet) { return !o || o.p == null || !A.NM[o.site] ? '' : '<a class="od" href="' + A.url(o.url) + '" target="_blank" rel="noopener"' + (quiet ? ' tabindex="-1"' : '') + ' title="' + E(o.t + ' ' + Math.round(o.p) + '¢ on ' + A.NM[o.site]) + '">' + E(o.t) + ' <strong>' + Math.round(o.p) + '¢</strong></a>'; };
+
   /* ---- news ticker: "Breaking news" only while the newest story is 30 minutes old or less, "Latest" otherwise ---- */
   A.ticker = function (box) {
     if (!box) return;
@@ -24,11 +27,12 @@
     p.onclick = function () { var off = box.classList.toggle('off'); p.setAttribute('aria-label', off ? 'Play the news ticker' : 'Pause the news ticker'); p.querySelector('path').setAttribute('d', off ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'); };
     function load() {
       A.get('/desk.json').then(function (d) {
-        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);
+        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); });
         if (!n.length) return;
-        var hot = A.mins(n[0].time) <= 30; box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest';
-        var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
-        var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
+        var hot = A.mins(n[0].time) <= 30, top = hot ? n.filter(function (x) { return A.mins(x.time) <= 30; }) : [], rest = n.slice(top.length);   // breaking stories, then headlines with a market, then the others
+        n = top.concat(rest.filter(function (x) { return x.odds; }), rest.filter(function (x) { return !x.odds; })).slice(0, 12); box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest';
+        var k = n.map(function (x) { return x.url + (x.odds ? x.odds.p : ''); }).join(); if (k === last) return; last = k;
+        var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>' + A.odds(x.odds, t); }).join(''); };
         box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; box.hidden = false;
       }).catch(function () { if (!last) box.hidden = true; });
     }
