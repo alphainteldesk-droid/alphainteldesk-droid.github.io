@@ -1161,7 +1161,8 @@ def rule_traps(a, e):
         if wa and wb:
             clash = wa.group(1).lower() != wb.group(1).lower()
         else:
-            clash = len(rb if wa else ra) < RULES_CUT
+            side = e if wa else a                      # Dec 27 (James OK): the cut-off allowance is for Alpha's feed only;
+            clash = "alphaarcade.com" not in (side.get("url") or "") or len(rb if wa else ra) < RULES_CUT   # Cho Jung-tai (Kalshi) slipped through
         if clash:
             out.append("only one site needs the exit to take effect within %s months" % (wa or wb).group(1))
     if (RULE_INTENT.search(ra) and RULE_BINDING.search(rb)) or (RULE_INTENT.search(rb) and RULE_BINDING.search(ra)):
