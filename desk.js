@@ -40,9 +40,32 @@
   };
 
   /* ---- world clocks: list = [[city, time zone]]. Homepage, and under the news on the Intel Hub (James, Dec 27) ---- */
-  A.clocks = function (box, list) { if (!box) return;
-    function go() { box.innerHTML = list.map(function (z) { return '<span><span class="mu">' + z[0] + '</span> <strong>' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: z[1] }) + '</strong></span>'; }).join(''); }
-    go(); setInterval(go, 15000); };
+  /* list = [[city, time zone, longitude]], west to east. On wide screens the sun and moon ride above the cities (James's World Bar, back Dec 27):
+     the sun over the place where it is noon now, the moon over the place where it is overhead, drawn in its real phase. Phones get a small sun or moon per city */
+  A.clocks = function (box, list) { if (!box) return; box.classList.add('sky');
+    var SUN = '<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><g stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"><path d="M11 1.5v2.500M11 18v2.500M1.500 11H4M18 11h2.500M4.300 4.300l1.700 1.700M16 16l1.700 1.700M4.300 17.700L6 16M16 6l1.700-1.700"/></g><circle cx="11" cy="11" r="5" fill="#ffb703"/></svg>'.replace(/\.(\d)00/g, '.$1');
+    function moon(ph, z) { var c = Math.cos(2 * Math.PI * ph), rx = (9 * Math.abs(c)).toFixed(2), wax = ph < .5, inn = (c > 0) === wax ? 0 : 1, lit = (1 - c) / 2;
+      return '<svg viewBox="0 0 22 22" width="' + z + '" height="' + z + '" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#1e2a3a" stroke="#8ea6bf" stroke-width="1.2"/>' + (lit < .01 ? '' : lit > .99 ? '<circle cx="11" cy="11" r="9" fill="#e7eaf0"/>' : '<path fill="#e7eaf0" d="M11,2 A9,9 0 0 ' + (wax ? 1 : 0) + ' 11,20 A' + rx + ',9 0 0 ' + inn + ' 11,2Z"/>') + '</svg>'; }
+    function go() { var now = new Date(), sl = (12 - now.getUTCHours() - now.getUTCMinutes() / 60) * 15, ph = ((now - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530589 / 29.530589;
+      box.innerHTML = list.map(function (z) { var h = +now.toLocaleTimeString('en-GB', { timeZone: z[1], hour: '2-digit', hour12: false }).slice(0, 2), day = h >= 7 && h < 18;
+        return '<span><i class="dn">' + (day ? SUN : moon(ph, 16)) + '</i><span class="mu">' + z[0] + '</span> <strong>' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: z[1] }) + '</strong></span>'; }).join('') + '<em class="s1">' + SUN + '</em><em class="s2">' + moon(ph, 20) + '</em>';
+      var c = [].map.call(box.querySelectorAll(':scope > span'), function (e) { return e.offsetLeft + e.offsetWidth / 2; }), L = list.map(function (z) { return z[2]; }), n = L.length - 1, top = box.children[0].offsetTop, row = [].every.call(box.querySelectorAll(':scope > span'), function (e) { return e.offsetTop === top; });
+      box.classList.toggle('nosky', !row);      // the cities wrapped onto two lines: no line to ride on
+      function X(o) { o = ((o + 540) % 360 + 360) % 360 - 180; for (var i = 0; i < n; i++) if (o >= L[i] && o <= L[i + 1]) return c[i] + (c[i + 1] - c[i]) * (o - L[i]) / (L[i + 1] - L[i]);
+        var past = o > L[n] ? o - L[n] : o + 360 - L[n], f = past / (360 - L[n] + L[0]), e = 14; return f < .5 ? c[n] + (box.clientWidth - e - c[n]) * f * 2 : e + (c[0] - e) * (f - .5) * 2; }      // over the Pacific
+      var s = X(sl), m = X(sl - ph * 360); if (Math.abs(m - s) < 26) m = s + (ph < .5 ? -26 : 26); m = Math.max(12, Math.min(box.clientWidth - 12, m));
+      var a = box.querySelector('.s1'), b = box.querySelector('.s2'); a.style.left = s + 'px'; b.style.left = m + 'px'; a.title = 'It is about noon under the sun right now'; b.title = 'The moon, ' + Math.round((1 - Math.cos(2 * Math.PI * ph)) / 2 * 100) + '% lit'; }
+    go(); setInterval(go, 15000); addEventListener('resize', function () { clearTimeout(go.t); go.t = setTimeout(go, 200); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); };
+
+  /* US stock market, regular hours 9:30 AM to 4 PM ET. Holidays and early closes: NYSE's own 2026-2027 calendar (nyse.com). Add 2028 before Dec 2027 */
+  var OFF = '2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' '), HALF = ['2027-11-26'];
+  A.stocks = function (now) { now = now || new Date(); var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+    var t = +p.hour * 60 + +p.minute, d = new Date(p.year + '-' + p.month + '-' + p.day + 'T12:00:00Z'), k = function (x) { return x.toISOString().slice(0, 10); }, on = function (x) { var w = x.getUTCDay(); return w > 0 && w < 6 && OFF.indexOf(k(x)) < 0; }, end = HALF.indexOf(k(d)) >= 0 ? 780 : 960;
+    if (k(d) > '2027-12-31') return null;
+    if (on(d) && t >= 570 && t < end) return { open: true, min: end - t };
+    var m = 0; if (on(d) && t < 570) m = 570 - t; else { m = 1440 - t + 570; d.setUTCDate(d.getUTCDate() + 1); while (!on(d)) { m += 1440; d.setUTCDate(d.getUTCDate() + 1); } }
+    var utc = function (x) { return Math.round((new Date(x.toLocaleString('en-US', { timeZone: 'America/New_York' })) - new Date(x.toLocaleString('en-US', { timeZone: 'UTC' }))) / 6e4); };
+    return { open: false, min: m + utc(now) - utc(new Date(+now + m * 6e4)) }; };      // a clock change in between moves the bell by an hour
 
   /* ---- heat map: calm blue to hot red, 0 to 100. The scores come from warroom.json ---- */
   var ST = [[0, 84, 160, 255], [25, 47, 195, 234], [50, 243, 207, 69], [75, 255, 138, 51], [100, 226, 44, 34]];

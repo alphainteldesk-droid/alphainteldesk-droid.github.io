@@ -148,7 +148,17 @@
     var up = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; }).map(function (x) { var q = x.sites.kalshi || x.sites.polymarket || x.sites.alpha; return q && q.mid; }); mini('movies', spark(up, '#2cc7f2', 1));
     if (s) key('movies', s.mid, 'expected, ' + f.film); else key('movies', 'None', 'no open markets'); }).catch(warn('movies')); }
   function all() { war(); radar(); alpha(); movies(); A.get('/gas.json').then(gas).catch(warn('gas')); A.get('/gpu.json').then(function (d) { GPU = d; gpu(); }).catch(warn('gpu')); }
-  A.clocks($('clk'), [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Kyiv', 'Europe/Kyiv'], ['Tel Aviv', 'Asia/Jerusalem'], ['Tehran', 'Asia/Tehran'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo']]);      // the places on the heat map
+  A.clocks($('clk'), [['New York', 'America/New_York', -74], ['London', 'Europe/London', 0], ['Kyiv', 'Europe/Kyiv', 31], ['Tel Aviv', 'Asia/Jerusalem', 35], ['Tehran', 'Asia/Tehran', 51], ['Hong Kong', 'Asia/Hong_Kong', 114], ['Tokyo', 'Asia/Tokyo', 140]]);      // the places on the heat map
+  /* under the clocks: is the US stock market open, and the prices many of our markets follow (desk.json: Yahoo Finance, delayed; coins live) */
+  var TP = null;
+  function tape() { var s = A.stocks(), q = (TP || {}).quotes || {}, c = (TP || {}).crypto || {}, o = [], sg = function (v) { return v == null ? '' : ' <span class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : 'mu') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%</span>'; }, dur = function (m) { return m < 60 ? m + ' min' : m < 2880 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : Math.floor(m / 1440) + ' days'; };
+    if (s) o.push('<span class="tp-m' + (s.open ? ' on' : '') + '"><i></i>US stocks <strong>' + (s.open ? 'open' : 'closed') + '</strong>, ' + (s.open ? 'close' : 'open') + ' in ' + dur(s.min) + '</span>');
+    var put = function (n, x, f) { if (x && x.price) o.push('<span>' + n + ' <strong>' + f(x.price) + '</strong>' + sg(x.change) + '</span>'); }, us = function (k) { return function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: k, maximumFractionDigits: k }); }; };
+    if (TP && Date.now() - Date.parse(TP.updated) < 3 * 36e5) { put('Bitcoin', c.btc, us(0)); put('S&amp;P 500', q.sp500, function (v) { return Math.round(v).toLocaleString('en-US'); }); put('Oil (Brent)', q.brent, us(2)); put('Gold', q.gold, us(0)); put('VIX', q.vix, function (v) { return v.toFixed(1); });
+      var t = q.sp500 && Date.parse(q.sp500.time); if (t && Date.now() - t > 6 * 36e5) o.push('<span class="mu">Stocks, oil, gold: ' + new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) + ' prices</span>'); }
+    $('tape').innerHTML = o.join(''); }
+  function quotes() { A.get('/desk.json').then(function (d) { TP = d; tape(); }).catch(warn('prices')); }
+  tape(); quotes(); setInterval(tape, 15000); setInterval(quotes, 5 * 60000);
   A.ticker($('tick')); all(); setInterval(all, 5 * 60000); A.fresh(30);
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('wr-det').hidden = true; });

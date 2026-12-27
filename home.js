@@ -131,7 +131,7 @@ if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min
   function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; pulse('heat', d); put(H.hub(d));
     var draw = function (id) { sel = id; A.map(A.$('hm'), hs.slice(0, 9), sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
   map(); setInterval(map, 5 * 60000);
-  var TZ = [['Los Angeles', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
+  var TZ = [['Los Angeles', 'America/Los_Angeles', -118], ['New York', 'America/New_York', -74], ['London', 'Europe/London', 0], ['Dubai', 'Asia/Dubai', 55], ['Hong Kong', 'Asia/Hong_Kong', 114], ['Tokyo', 'Asia/Tokyo', 140], ['Sydney', 'Australia/Sydney', 151]];
   A.clocks(A.$('clk'), TZ);
   A.fresh(20);
   var OLD = { 'gpu-prices': 1, 'gas-prices': 1, bonds: 1, 'conflict-radar': 1, 'alpha-pulse': 1, movies: 1, trending: 1 }, hh = location.hash.slice(1);   // old homepage links into the Intel Hub tabs keep working
