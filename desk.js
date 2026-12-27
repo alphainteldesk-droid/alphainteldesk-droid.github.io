@@ -27,12 +27,11 @@
     p.onclick = function () { var off = box.classList.toggle('off'); p.setAttribute('aria-label', off ? 'Play the news ticker' : 'Pause the news ticker'); p.querySelector('path').setAttribute('d', off ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'); };
     function load() {
       A.get('/desk.json').then(function (d) {
-        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); });
+        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);      // Dec 27 (James): headlines only here, no markets
         if (!n.length) return;
-        var hot = A.mins(n[0].time) <= 30, top = hot ? n.filter(function (x) { return A.mins(x.time) <= 30; }) : [], rest = n.slice(top.length);   // breaking stories, then headlines with a market, then the others
-        n = top.concat(rest.filter(function (x) { return x.odds; }), rest.filter(function (x) { return !x.odds; })).slice(0, 12); box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest';
-        var k = n.map(function (x) { return x.url + (x.odds ? x.odds.p : ''); }).join(); if (k === last) return; last = k;
-        var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>' + A.odds(x.odds, t); }).join(''); };
+        var hot = A.mins(n[0].time) <= 30; box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest';
+        var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
+        var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
         box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; box.hidden = false;
       }).catch(function () { if (!last) box.hidden = true; });
     }
