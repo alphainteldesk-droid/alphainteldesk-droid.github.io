@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 make_desk.py > out.txt 2>&1 || true
+      - run: python3 bls_news.py --test >> out.txt 2>&1 || true
       - run: |
           python3 - >> out.txt 2>&1 <<'P'
           import re

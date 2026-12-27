@@ -249,7 +249,6 @@ NEWS_FEEDS = [
 OFFICIAL_FEEDS = [
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/speeches.xml"),
-    ("BLS", "https://www.bls.gov/feed/bls_latest.rss"),
 ]
 NEWS_SKIP = ("/pro/", "investingclub", "/select/", "/video/", "/sounds/", "/iplayer/", "/live/")
 # Only headlines about things prediction markets trade on (politics, economy, markets, crypto, conflict, big tech)
@@ -292,6 +291,11 @@ def news(n=15, per_source=6):
             seen.add(key)
             items.append({"title": title, "url": link.split("?")[0], "src": src,
                           "time": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    try:                                             # CPI and jobs numbers on release day (the BLS feed refuses robots; its data service doesn't)
+        import bls_news
+        items += bls_news.items()
+    except Exception as err:
+        print("BLS numbers skipped:", err)
     items.sort(key=lambda x: x["time"], reverse=True)
     out, count = [], {}
     for x in items:                                  # no single source takes over the line
