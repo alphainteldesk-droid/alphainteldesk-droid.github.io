@@ -53,14 +53,18 @@ def build(rows, alpha, sites, now=None, path="rules_text.json", board="gaps.json
         for s, x in r["sites"].items():
             lab = x.get("matched_outcome") or r.get("outcome")
             e = find(pools.get(s) or [], x, lab)
-            txt = ((e or {}).get("rr") or {}).get(lab) or (e or {}).get("rules") or ""
+            rr, own = (e or {}).get("rr") or {}, lab
+            if e and lab not in rr:                       # Dec 27: Kalshi calls "December 31, 2027" "Before 2028". The market id settles which one it is
+                tid = (x.get("book") or {}).get(lab)
+                own = next((k for k, t in (e.get("book") or {}).items() if tid and t == tid), lab)
+            txt = rr.get(own) or (e or {}).get("rules") or ""
             if not txt:
                 miss += 1
                 continue
             h = hashlib.sha1(txt.encode()).hexdigest()[:10]
             o = ((old.get(key) or {}).get("sites") or {}).get(s) or {}
             st[s] = {"title": (e or {}).get("title"), "outcome": lab, "url": x.get("url"), "rules": txt, "hash": h,
-                     "exact": bool(((e or {}).get("rr") or {}).get(lab)), "cut": s == "alpha" and len(txt) >= 1990,
+                     "exact": bool(rr.get(own)), "cut": s == "alpha" and len(txt) >= 1990,
                      "since": o.get("since", day) if o.get("hash", h) == h else day,
                      "changed": day if o and o.get("hash") != h else o.get("changed")}
         out[key] = {"sites": st}
