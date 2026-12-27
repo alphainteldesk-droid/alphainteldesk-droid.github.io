@@ -139,6 +139,27 @@ elif rows:
 # market with no trades can show the same "24 h" figure for days (US recession: $3,068 for 2 days, all-time total unchanged).
 # We now measure it ourselves: all-time volume now minus all-time volume 24 h ago, from a small tracker kept in this file
 # ("alpha_tot": slug -> [[time, total], ...], a point only when the total changes, pruned to the last 24 h + 1 point).
+def alpha_pick(m):
+    """Dec 27 (James): the option to show for an Alpha market: the busiest one with a real price. Exactly 50.0c is Alpha's
+    placeholder when nobody is quoting, and an option whose own date has passed is over. None = no price to show."""
+    end, best = float(m.get("endTs") or 0) / 1000 or NOW, None
+    for o in m.get("options") or []:
+        if not isinstance(o.get("yesProb"), (int, float)) or o["yesProb"] == 500000:
+            continue
+        lab, day = str(o.get("label") or "").strip(), None
+        for txt in (lab, "%s, %d" % (lab, datetime.fromtimestamp(end, timezone.utc).year)):      # "November 30" has no year: the market's own
+            try:
+                day = datetime.strptime(txt, "%B %d, %Y").replace(tzinfo=timezone.utc).timestamp() + 29 * 3600     # 11:59 PM ET
+                break
+            except ValueError:
+                pass
+        if day and day < NOW:
+            continue
+        if best is None or float(o.get("volume") or 0) > float(best.get("volume") or 0):
+            best = o
+    return best
+
+
 def alpha_total(m):
     return max(float(m.get("volume") or 0), sum(float(o.get("volume") or 0) for o in m.get("options") or []))
 try:
@@ -176,11 +197,10 @@ try:
     for v, m in al:
         if v < 1 or len(alpha_rows) >= 10:
             continue
-        opts = [o for o in m.get("options") or [] if isinstance(o.get("yesProb"), (int, float))]
-        o = max(opts, key=lambda x: x["yesProb"]) if opts else None
+        o = alpha_pick(m)
         alpha_rows.append({"title": m.get("title"), "vol24": round(v),
                            "lead": (o.get("label") if len(m.get("options") or []) > 1 else "Yes") if o else "",
-                           "price": round(o["yesProb"] / 1e4, 1) if o else 0,
+                           "price": round(o["yesProb"] / 1e4, 1) if o else None,
                            "url": "https://www.alphaarcade.com/market/" + urllib.parse.quote(str(m.get("slug") or ""))})
     out["alpha"] = alpha_rows
 except Exception as e:
