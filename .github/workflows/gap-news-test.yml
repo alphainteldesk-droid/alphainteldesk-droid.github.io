@@ -3,16 +3,16 @@ on:
   push:
     branches: [gap-news-test]
 permissions:
-  contents: read
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 make_desk.py 2>&1 | grep -i "news" || true
+      - run: python3 make_desk.py > out.txt 2>&1 || true
       - run: |
-          python3 - <<'P'
+          python3 - >> out.txt 2>&1 <<'P'
           import re
           s=open('make_desk.py').read(); ns={}
           exec(s[:s.index('# name shown on the desk')],ns)
@@ -22,4 +22,5 @@ jobs:
                   r=ET.fromstring(ns['get'](u,raw=True)); it=list(r.iter('item')); print('FEED',u,len(it),[(i.findtext('title'),i.findtext('pubDate')) for i in it[:3]])
               except Exception as e: print('FEED FAIL',u,e)
           P
-      - run: python3 news_odds.py && python3 gap_track.py && python3 -c "import json;print(len(json.load(open('gaps.json')).get('closed',[])),'closed')" && node bake.js
+      - run: (python3 news_odds.py && python3 gap_track.py && python3 -c "import json;print(len(json.load(open('gaps.json')).get('closed',[])),'closed')" && node bake.js) >> out.txt 2>&1
+      - run: git config user.name t && git config user.email t@t && git add -f out.txt && git commit -qm 'test output [skip ci]' && git push
