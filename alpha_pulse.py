@@ -21,6 +21,7 @@ STATE = "alpha_pulse_state.json"     # the tracker (market totals, hourly readin
 IDX = "https://mainnet-idx.algonode.cloud/v2"
 ALPHA_ASSET = 2726252423
 QF = base64.b64encode(b"quantity_filled").decode()
+SPORT = re.compile(r"\b(nfl|nba|wnba|nhl|mlb|mls|ncaa\w*|ufc|epl|premier league|champions league|la liga|serie a|bundesliga|ligue 1|fifa|super bowl|spreads?|golf|tennis|atp|wta|cricket|boxing|esports|vs\.?|@)\b|: O/U", re.I)
 UA = {"User-Agent": "AlphaIntelDesk/1.0 (+https://alphainteldesk.com)", "Accept": "application/json"}
 
 
@@ -162,8 +163,9 @@ def trades(st, now):
           % (len(fills), len(other), len(apps), ", %d failures" % failed if failed else ""))
     if failed and not fills:
         return None
+    bf = big_fills(big)
     return {"fills": len(fills), "other": len(other), "markets": len(apps), "at": round(now), "partial": bool(failed),
-            "big": big_fills(big)}
+            "big": bf[:5] if bf else bf, "wire": [x for x in bf or [] if not x["sp"]][:8]}
 
 
 def big_fills(txns):
@@ -213,10 +215,12 @@ def big_fills(txns):
                      "title": mk[0].get("title"), "outcome": mk[1], "url": "https://www.alphaarcade.com/market/" + (mk[0].get("slug") or ""),
                      "t": t.get("round-time"), "_own": own, "_snd": t.get("sender") or "", "_id": t.get("id")})
     rows.sort(key=lambda r: -r["usd"])
-    out = []
+    out, plain, looked = [], 0, 0      # Dec 27 (James): the 5 biggest of all, plus up to 8 non-sports ones for the Signal Wire
     for r in rows:
-        if len(out) >= 5:
-            break
+        r["sp"] = bool(SPORT.search(r["title"] or ""))
+        if len(out) >= 5 and (r["sp"] or plain >= 8 or looked >= 30):
+            continue
+        looked += 1
         w, ok = {r["_snd"]}, True
         for a, ow in list(r["_own"].items())[:6]:          # every order in the fill: whose was it?
             if ow is None:                                 # created before the window: read it from the chain
@@ -234,6 +238,7 @@ def big_fills(txns):
             continue
         print("  Alpha Pulse big fill: %s $%s" % ((r["title"] or "")[:60], r["usd"]))   # Dec 19 (Cato): no transaction id in the public log
         out.append({k: v for k, v in r.items() if not k.startswith("_")})
+        plain += not r["sp"]
     return out
 
 

@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intel Hub: Conflict, Gas, Alpha Arcade and GPU Data | Alpha Intel Desk</title>
-<meta name="description" content="Free live data that moves prediction markets: a conflict heat map, US gas price odds, Alpha Arcade trading activity, and GPU rental prices.">
+<meta name="description" content="Alpha Arcade prices next to Polymarket and Kalshi, live Alpha Arcade trading activity, a conflict heat map, US gas price odds and GPU rental prices.">
 <link rel="canonical" href="https://alphainteldesk.com/intel-hub.html">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta property="og:title" content="Intel Hub by Alpha Intel Desk">
@@ -233,6 +233,19 @@
 .spk { position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; display:block; } .spk path.l { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; } .spk path.f { opacity:.2; }
 .dk .ptabs .tb { position:relative; overflow:hidden; padding-bottom:50px; } .dk .ptabs .tb[aria-selected="true"] { box-shadow:0 0 18px rgba(44,199,242,.25); } .ptabs .tb .mn { display:block; }
 .vb { display:flex; align-items:flex-end; gap:4px; height:130px; margin-top:8px; } .vb i { flex:1 1 0; min-width:2px; border-radius:3px 3px 0 0; background:linear-gradient(#2cc7f2,#0f5f86); transform-origin:bottom; animation:gr .7s ease-out both; } .vb i.t { background:linear-gradient(#ff8a33,#a84a10); } .vx { display:flex; justify-content:space-between; color:var(--mu); font-size:15px; margin-top:6px; }
+/* Dec 27 (James): Alpha Arcade live (Lag Radar, money bars) and the Signal Wire */
+.al-s { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; } .al-s .fx1 { min-width:0; } .al-s small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .al-s a { color:var(--tx); text-decoration:none; } .al-s a:hover small { color:var(--ac); } .dk .al-s small.up { color:var(--up); } .dk .al-s small.dn { color:var(--dn); }
+.al-2 { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px 36px; padding-top:6px; } .al-2 > div { min-width:0; } .dk .al-2 h3.ps { margin:0; font-size:19px; } .al-n { margin:4px 0 12px; }
+.chp { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; } .chp button { min-height:36px; padding:0 12px; border:1px solid var(--bd); border-radius:9px; background:transparent; color:var(--tx); font:600 14px "Space Grotesk",sans-serif; cursor:pointer; } .chp button span { color:var(--mu); font-weight:500; } .chp button[aria-pressed="true"] { border-color:var(--ac); background:var(--sel); }
+.lg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,230px) 84px; gap:4px 18px; align-items:center; padding:11px 0; border-bottom:1px solid var(--ln); } .lg-t { min-width:0; } .lg-t a { display:block; color:var(--tx); font-weight:600; text-decoration:none; line-height:1.35; } .lg-t a:hover { color:var(--ac); } .lg-t > .mu { font-size:14px; } .lg-d { text-align:right; } .lg-d strong { display:block; font-size:19px; line-height:1.25; color:var(--tx2); } .lg-d strong.big { color:var(--up); } .lg-d strong.mid { color:var(--tx); } .lg-d .mu { font-size:14px; white-space:nowrap; }
+.lg-x { position:relative; height:16px; margin:0 7px; } .lg-x::before { content:""; position:absolute; left:-7px; right:-7px; top:7px; height:2px; border-radius:2px; background:#1b2a3f; } .lg-x i { position:absolute; transition:left .9s ease,width .9s ease; } .lg-x .ln { top:5px; height:6px; border-radius:3px; background:linear-gradient(90deg,rgba(61,220,151,.75),rgba(61,220,151,.75)); } .lg-x .a, .lg-x .b { top:1px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#2cc7f2; box-shadow:0 0 8px rgba(44,199,242,.6); } .lg-x .a { background:#ff8a33; box-shadow:0 0 8px rgba(255,138,51,.7); }
+.lg-p { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:14px; white-space:nowrap; } .dk .lg-p .pa { color:#ffa564; } .dk .lg-p .pb { color:var(--ac); text-decoration:none; } .lg-p b { color:var(--tx); } #lag-m { margin-top:12px; }
+.fl-c { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:12px; } .fl-c input { flex:1 1 120px; min-width:90px; accent-color:#ff8a33; height:28px; cursor:pointer; } #flow-w { flex:0 0 auto; min-width:150px; text-align:right; color:var(--tx2); } #flow-w strong { color:var(--tx); margin-left:6px; }
+#flow { position:relative; overflow:hidden; } .dk .fl { position:absolute; left:0; right:0; top:0; height:42px; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:20px 12px; gap:3px 12px; align-items:center; color:var(--tx); text-decoration:none; transition:transform .45s ease,opacity .4s ease; } .fl-t { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:15px; } .fl:hover .fl-t { color:var(--ac); } .fl strong { font-size:15px; text-align:right; } .fl-b { grid-column:1; grid-row:2; height:10px; border-radius:5px; background:#13233a; overflow:hidden; } .fl-b i { display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#0f7ba6,#2cc7f2); transition:width .42s ease,background .3s; } .fl.hit .fl-b i { background:linear-gradient(90deg,#0f7ba6,#ff8a33); } .fl em { grid-column:2; grid-row:2; min-width:62px; text-align:right; font-style:normal; font-size:13px; color:#ffa564; line-height:12px; }
+.sd { display:flex; flex-direction:column; gap:12px; } .sd-t { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .dk .sd-t .tb[aria-selected="true"] { border-color:var(--ac); background:var(--sel); } #wire { max-height:430px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4a68 transparent; } .dk .wi { display:block; padding:9px 4px 9px 12px; border-left:3px solid var(--k); border-bottom:1px solid var(--ln); color:var(--tx); text-decoration:none; font-size:15px; line-height:1.4; } .dk .wi:hover { background:var(--sel); } .wi span { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--mu); } .wi b { color:var(--k); font-weight:600; }
+@media (max-width:1000px) { .al-2 { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px) { .al-s { grid-template-columns:repeat(2,minmax(0,1fr)); } .lg { grid-template-columns:minmax(0,1fr) auto; } .lg-b { grid-column:1/-1; grid-row:2; } #flow-w { min-width:0; } }
+@media (prefers-reduced-motion:reduce) { .lg-x i, .dk .fl, .fl-b i { transition:none; } }
 /* Dec 27 (James): a town's stories */
 .rg-d .ev { cursor:pointer; } .rg-n { pointer-events:none; } .rg-n button { pointer-events:auto; border:0; padding:0; background:none; color:inherit; font:inherit; text-shadow:inherit; cursor:pointer; } .rg-n button:hover b { text-decoration:underline; }
 .dk .rg-p { position:absolute; left:10px; bottom:10px; z-index:4; width:min(400px,calc(100% - 20px)); max-height:calc(100% - 20px); overflow:auto; padding:10px 14px; border:2px solid #ff6a58; border-radius:10px; background:rgba(5,11,22,.95); } .dk .rg-p[hidden] { display:none; } .rg-p > div { display:flex; align-items:center; gap:10px; } .rg-p > div strong { font-size:18px; } .rg-p > div button { margin-left:auto; width:36px; height:36px; border:0; background:none; color:var(--tx); font-size:24px; line-height:1; cursor:pointer; } .dk .rg-p a { display:block; padding:8px 0; border-top:1px solid var(--ln); color:var(--tx); text-decoration:none; line-height:1.35; } .dk .rg-p a:hover { color:var(--ac); } .dk .rg-p a span { display:block; font-size:14px; } .rg-p p { margin:0; padding:6px 0; }
@@ -280,15 +293,30 @@
 
 <main class="pg">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px"><h1>Intel Hub</h1><span class="t2" style="border:1px solid var(--ln);border-radius:99px;padding:6px 16px" id="ih-u">Updated every 20 min</span></div>
-  <p class="ld">Free live data that moves prediction markets.</p>
+  <p class="ld">Alpha Arcade prices beside the big sites, and the live signals that move them.</p>
   <div class="nw-n" id="tick" role="region" aria-label="News" hidden></div>
   <div class="ih-2" id="warroom">
+    <section class="pn" id="k-alp" aria-label="Alpha Arcade live">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Alpha Arcade live</h2><span class="mu">Algorand&rsquo;s prediction market, next to the big sites</span></div>
+      <div id="al-s" class="al-s"></div>
+      <div class="al-2">
+        <div><h3 class="ps">Lag Radar: Alpha next to the bigger sites</h3><p class="t2 al-n">The same question on two sites. Orange is Alpha, blue is the bigger site. A green number means we read the rules on both.</p>
+          <div class="chp" id="lag-f" role="group" aria-label="Filter the Lag Radar"></div><div id="lag"><p class="mu">Loading Alpha prices&hellip;</p></div><button type="button" class="mbtn" id="lag-m" hidden>Show more</button>
+          <p class="mu sm" style="margin:10px 0 0">Before fees. Alpha prices reach us about every 20 minutes, and an old last trade can mean nobody is there to trade with. Check the order book first. Not financial advice.</p></div>
+        <div><h3 class="ps">Where the money went on Alpha</h3><p class="t2 al-n">Money traded per market in the last 24 hours. Press replay and watch it move.</p>
+          <div class="fl-c"><button type="button" class="bs" id="flow-p">&#9654; Replay</button><input type="range" id="flow-r" min="0" max="24" step="1" value="24" aria-label="Time of day"><span id="flow-w"></span></div>
+          <div id="flow"></div><p class="mu sm" style="margin:10px 0 0">No sports. Totals for each market, updated about every 20 minutes.</p></div>
+      </div>
+      <details class="dd"><summary>The last 30 days, the ALPHA token and the network</summary><div class="ddb"><div id="c-alp" class="f4"></div><div id="v-alp"></div><div class="wr-pane" data-w="alpha"><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></div></details>
+    </section>
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap a small map to open it, or a red circle for its stories</span></div>
       <div class="ih-m">
         <div><div class="hmx"><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div><div class="swp" aria-hidden="true"><i></i></div><button type="button" class="bs tour" id="tour" hidden>Pause the tour</button></div>
           <div class="rg-l" id="rg-k"></div></div>
-        <div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div>
+        <div class="sd"><div class="sd-t" role="tablist" aria-label="Beside the map"><button type="button" class="tb" role="tab" id="sb-wire" aria-controls="sd-wire" aria-selected="true">Signal Wire</button><button type="button" class="tb" role="tab" id="sb-area" aria-controls="sd-area" aria-selected="false">Area brief</button></div>
+          <div id="sd-wire" role="tabpanel" aria-labelledby="sb-wire"><div class="chp" id="wire-f" role="group" aria-label="Filter the Signal Wire"></div><div id="wire" tabindex="0" aria-label="Signals, newest first"><p class="mu">Listening&hellip;</p></div></div>
+          <div id="sd-area" role="tabpanel" aria-labelledby="sb-area" hidden><div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div></div></div>
       </div>
       <div class="mv" id="mv"></div>
       <div><details class="dd"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
@@ -301,12 +329,6 @@
       <div data-pane="gpu" id="v-gpu" role="tabpanel" aria-labelledby="t-gpu" hidden><div id="p-gpu"><p class="mu">Loading GPU prices…</p></div><details class="dd"><summary>Every month, every site</summary><div class="wr-pane" data-w="gpu"><div class="wr-list" id="wr-gpu"><div class="wr-li"><small>Loading GPU prices&hellip;</small></div></div></div></details></div>
       <div data-pane="bonds" id="v-bonds" role="tabpanel" aria-labelledby="t-bonds" hidden><div id="p-bond"><p class="mu">Loading the bond market…</p></div><details class="dd"><summary>The full bond picture</summary><div class="wr-pane" data-w="bond"><div class="wr-list" id="wr-bond"><div class="wr-li"><small>Loading the bond market&hellip;</small></div></div></div></details></div>
       <div data-pane="movies" id="v-movies" role="tabpanel" aria-labelledby="t-movies" hidden><h2 class="ph">Movies: expected scores and box office</h2><div class="wr-pane" data-w="movie"><div class="wr-list" id="wr-movie"><div class="wr-li"><small>Loading movies&hellip;</small></div></div></div></div>
-    </section>
-    <section class="pn" id="k-alp" aria-label="Alpha and Algorand">
-      <div><h2 class="h" style="font-size:24px">Alpha &amp; Algorand</h2><p class="t2" style="margin:4px 0 0">The token, the app and the network behind Alpha Arcade.</p></div>
-      <div id="c-alp" class="f4"></div>
-      <div id="v-alp"></div>
-      <details class="dd"><summary>Daily volume, biggest fills and network</summary><div class="wr-pane" data-w="alpha"><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></details>
     </section>
     <div class="wr-det" id="wr-det" role="dialog" aria-label="Every signal, explained" hidden></div>
     <div hidden><span class="wr-tabs"></span><span id="wr-upd"></span><svg><g id="wr-dots"></g></svg><div id="wr-sc-b"></div><div id="wr-top"></div><div id="wr-ft"></div><div id="wr-news"></div></div>
@@ -344,7 +366,8 @@
   </div>
 </footer>
 <script src="/desk.js?v=4"></script>
-<script src="/hub.js?v=6"></script>
+<script src="/hub.js?v=7"></script>
+<script src="/alpha-desk.js?v=1"></script>
 <script src="/intel-hub.js?v=28"></script>
 <script src="/alpha-pulse.js?v=11"></script>
 <script src="/movies.js?v=7"></script>

@@ -53,6 +53,8 @@ jobs:
         env:
           TRADERS_EXCLUDE: ${{ secrets.TRADERS_EXCLUDE }}           # owner's wallets: kept out of BIGGEST ALPHA FILLS (list stays off without one)
           ALPHA_PULSE_EXCLUDE: ${{ secrets.ALPHA_PULSE_EXCLUDE }}
+      - run: python3 alpha_desk.py   # Dec 27 (James): Lag Radar and money flow for the Intel Hub (after make_gaps.py and alpha_pulse.py)
+        continue-on-error: true
       - run: python3 gap_chart.py   # Nov 21: Live Gap Chart (real 7-day price history for every gap)
         continue-on-error: true
       - run: python3 week_gaps.py   # Nov 22: 8-day log of listed gaps for the Sunday weekly recap (recap.py)
@@ -112,6 +114,7 @@ jobs:
           [ -f movies.json ] && git add movies.json    # Dec 23: Intel Hub MOVIES (movies.py, run by match_markets.py)
           [ -f rules_text.json ] && git add rules_text.json   # Dec 23: full rules of the pairs we compare (rules_text.py)
           [ -f most_traded.json ] && git add most_traded.json
+          [ -f alpha_desk.json ] && git add alpha_desk.json
           [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
           git add index.html gap-scanner.html expiry-returns.html   # Dec 26: bake.js
           [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json index.html gap-scanner.html
