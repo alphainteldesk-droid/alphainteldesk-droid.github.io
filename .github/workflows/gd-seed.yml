@@ -1,0 +1,17 @@
+name: News recount (side copy only)
+on:
+  push:
+    branches: [newscount]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: newscount }
+      - run: python3 gd_seed.py > seed.txt 2>&1 || true
+      - run: |
+          git config user.name t; git config user.email t@t
+          git add seed.txt gd_seed.json || git add seed.txt; git commit -qm "recount output [skip ci]"; git push -q

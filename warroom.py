@@ -934,7 +934,7 @@ hot = []
 MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (James): 75% of each signal = unusual for THIS region
 RANK, TH = ["CALM", "ACTIVE", "ELEVATED", "HOT"], [0, 25, 50, 75]
 PREVH = {x.get("id"): x for x in (prev.get("watch") or []) + (prev.get("hotspots") or [])}
-FLOOR = dict({"flights": 12, "news": 300, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4, "airspace": 60}, **(CFG.get("floor") or {}))   # "a lot" for each signal
+FLOOR = dict({"flights": 12, "news": 60, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4, "airspace": 60}, **(CFG.get("floor") or {}))   # "a lot" for each signal
 maxv = {k: max([cur[i].get(k, 0) for i in cur if i in CORE_IDS] + [FLOOR[k]]) for k in SIG}   # Dec 27: measured on the core areas, so adding areas never shifts their scores
 for h in HOTSPOTS:
     i, c = h["id"], cur[h["id"]]
@@ -984,6 +984,11 @@ for h in HOTSPOTS:
     learn = (sky.get(i) or {}).get("learning", True)
     wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) * (0 if k == "airspace" and learn else 1) for k in parts}
     score = round(sum(parts[k] * wt[k] for k in parts) / sum(wt.values())) if parts and sum(wt.values()) else 0
+    # Dec 27 (James: "more accurate and realistic"): heat seen from space is mostly farm burning and gas flares (1,405 spots kept Taiwan's box hot
+    # over burning fields in Vietnam). A jump counts only while conflict news in the area is above its normal too.
+    fx = (xs.get(i) or {}).get("fires")
+    if fx and (fx["u"] or 0) >= 0.3 and not (i in news and (news[i]["day"] + 5) / (news[i]["normal"] + 5) >= 1.3):
+        fx["u"], fx["t"] = 0.0, fx["t"] + " · no extra conflict news with it, so not counted (often farm burning)"
     for k, v in (xs.get(i) or {}).items():                  # Dec 17: extra signals (see above)
         if v["u"] is None:
             calib.append(k); continue
@@ -1012,7 +1017,7 @@ for h in HOTSPOTS:
                     "u": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5" % SKY[i]["circles"][0][:2]})
     if i in news:
         r = (news[i]["day"] + 5) / (news[i]["normal"] + 5)
-        why.append({"k": "news", "t": ("%s conflict events reported in the area in the last day" if news[i].get("src") == "files"
+        why.append({"k": "news", "t": ("%s different news stories about fighting here in the last 24 h" if news[i].get("src") == "files"
                                        else "%s conflict stories in the last day") % format(news[i]["day"], ",") + ", %s" % (
                     ("%.1f× normal" % r) if r >= 1.3 else ("about normal" if r > 0.77 else "below normal"))})
     if trends.get(i):

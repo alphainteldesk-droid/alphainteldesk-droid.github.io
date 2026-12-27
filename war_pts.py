@@ -67,11 +67,11 @@ def headline(url):
     return t[:150]
 
 
-def event(hid, ts, geo_type, lat, lon, place, url):
+def event(hid, ts, geo_type, lat, lon, place, url, key=None):
     """One conflict event from a 15-minute file. geo_type: 3 = US city, 4 = city elsewhere."""
-    if str(geo_type) not in ("3", "4") or not place or (hid, place, url) in _seen:
+    if str(geo_type) not in ("3", "4") or not place or (hid, place, key or url) in _seen:
         return
-    _seen.add((hid, place, url))
+    _seen.add((hid, place, key or url))
     hour = str(int(ts) // 3600)
     p = _new.setdefault(hid, {}).setdefault(hour, {}).setdefault(place.split(",")[0].strip(), [round(lat, 3), round(lon, 3), 0, []])
     p[2] += 1
@@ -160,7 +160,7 @@ def save(now, hotspots, show=None):
                 y[4] += x[4]
             else:
                 m.append(x)
-        ev = sorted((x for x in m if x[3] >= 3), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
+        ev = sorted((x for x in m if x[3] >= 2), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
         ev = [[x[0], x[1], x[2], x[3], stories(x[4], x[0])] for x in ev]
         b = h["boxes"]
         fr = (min(x[0] for x in b), max(x[1] for x in b), min(x[2] for x in b), max(x[3] for x in b)) if b else (0, 1, 0, 1)
