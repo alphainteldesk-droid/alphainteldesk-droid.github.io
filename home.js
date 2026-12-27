@@ -77,23 +77,34 @@
   var IDS = { 'wk-m': 'market-of-the-week', 'wk-d': 'dossier', 'wk-c': 'cs-g' };
   var put = function (o) { Object.keys(o).forEach(function (k) { var el = A.$(IDS[k] || k); if (el) el.innerHTML = o[k]; }); };
   var no = function (x) { return function (e) { if (window.console) console.warn(x, e); }; };
-  /* Dec 27 (James): the neon sign on the photo. Lit = prices under 90 minutes old. Its bottom line takes turns: gaps, biggest move, hottest area */
+  /* Dec 27 (James): the neon sign on the photo. Lit = prices under 90 minutes old. Under it, the most urgent things that pass the strict filters, taking turns:
+     dz  = the Danger Zone contract closing soonest that is grade A, low flip risk, no warning tags, $100+ to fill
+     gap = the gap closing soonest that is grade A, rules confirmed on both sites, $25+ to fill (left out when none passes)
+     cal = the biggest calendar event in the next 24 hours */
   var DS = { at: 0, go: {}, i: 0, hold: false }, ds = A.$('ds');
+  function left(t) { var m = Math.round((Date.parse(t) - Date.now()) / 60000); return m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h' + (m < 360 && m % 60 ? ' ' + m % 60 + ' min' : '') : m < 2880 ? '1 day' : Math.floor(m / 1440) + ' days'; }
   function sign() { if (!DS.at) return; var m = A.mins(DS.at), out = m > 90; ds.classList.toggle('out', out);
     A.$('ds-t').textContent = out ? 'Desk is updating' : 'The desk is open';
     A.$('ds-c').textContent = out ? 'Last price check: ' + (m < 120 ? m + ' min' : Math.round(m / 60) + ' h') + ' ago' : m < 1 ? 'Prices checked just now' : 'Prices checked ' + m + ' min ago'; }
-  function turn(step) { var l = ['gap', 'move', 'area'].filter(function (k) { return DS.go[k]; }); if (!l.length || (step && DS.hold)) return; if (step) DS.i++; var x = DS.go[l[DS.i % l.length]]; A.$('ds-g').textContent = x[0] + ' →'; ds.href = x[1]; }
+  /* a price more than 90 minutes old is never shown */
+  function turn(step) { var l = ['dz', 'gap', 'cal'].filter(function (k) { var x = DS.go[k]; return x && Date.parse(x.end) > Date.now() + 6e4 && (k === 'cal' || A.mins(x.at) <= 90); }); if (step && DS.hold) return; if (step === 1) DS.i++;
+    if (!l.length) { ds.classList.remove('now'); A.$('ds-k').textContent = ds.classList.contains('out') ? 'Check both sites for live prices' : 'Fees included'; A.$('ds-g').textContent = 'See the price gaps →'; ds.href = '/gap-scanner.html'; return; }
+    var x = DS.go[l[DS.i % l.length]]; ds.classList.toggle('now', Date.parse(x.end) - Date.now() < 864e5);
+    A.$('ds-k').textContent = x.k + left(x.end); A.$('ds-g').textContent = x.t + ' →'; ds.href = x.u; }
+  var soon = function (a, b) { return Date.parse(a.close) - Date.parse(b.close); }, txt = function (s) { var e = document.createElement('i'); e.innerHTML = s; return e.textContent; };
+  H.signDz = function (d) { return (d.rows || []).filter(function (x) { var z = x.dz || {}; return z.g === 'A' && z.flip && z.flip.lvl === 'LOW' && !z.flip.falling && !(z.watch || []).length && ((x.ex || {}).usd || 0) >= 100 && Date.parse(x.close) > Date.now(); }).sort(soon)[0]; };
+  H.signGap = function (d) { return (d.gaps || []).filter(function (g) { return !g.inline && g.grade === 'A' && g.checked && ((g.fill || {}).usd || 0) >= 25 && Date.parse(g.close) > Date.now(); }).sort(soon)[0]; };
   ['mouseenter', 'focus'].forEach(function (e) { ds.addEventListener(e, function () { DS.hold = true; }); }); ['mouseleave', 'blur'].forEach(function (e) { ds.addEventListener(e, function () { DS.hold = false; }); });
-  setInterval(sign, 15000); setInterval(function () { turn(1); }, 6000);
-  function gaps() { A.get('/gaps.json').then(function (d) { put(H.gaps(d)); DS.at = d.updated; var gn = (d.gaps || []).length; DS.go.gap = gn ? ['See ' + gn + ' price gap' + (gn > 1 ? 's' : ''), '/gap-scanner.html'] : null; sign(); turn(); var g = H.top(d), m = A.mins(d.updated), s = A.$('tg-s');
+  setInterval(sign, 15000); setInterval(function () { turn(1); }, 7000);
+  function gaps() { A.get('/gaps.json').then(function (d) { put(H.gaps(d)); DS.at = d.updated; var sg = H.signGap(d); DS.go.gap = sg && { k: 'Grade A gap, closes in ', t: A.c(sg.net) + ' after fees: ' + txt(q(sg)), end: sg.close, at: d.updated, u: '/gap-scanner.html#g=' + A.key(sg) }; sign(); turn(); var g = H.top(d), m = A.mins(d.updated), s = A.$('tg-s');
     if (m > 90) A.$('tg-t').innerHTML = '<span class="nm">Prices are ' + Math.round(m / 60) + ' h old: check both sites</span>';
     if (s) s.onclick = function () { window.aidShare('Price gap after est. fees: ' + g.net.toFixed(1) + '¢ on "' + g.title + '" (' + g.outcome + '): ' + g.low.name + ' ' + Math.round(g.low.price) + '¢ vs ' + g.high.name + ' ' + Math.round(g.high.price) + '¢. Check each site\'s rules. via @alphainteldesk', 'https://alphainteldesk.com/gap-scanner.html#g=' + A.key(g), s); };
   }).catch(no('gaps')); }
   gaps(); setInterval(gaps, 5 * 60000);
   A.get('/track.json').then(function (d) { put(H.track(d)); }).catch(no('track'));
-  function moves() { A.get('/movers.json').then(function (d) { var o = H.movers(d); put(o); DS.go.move = o['t-mo'] ? [o['t-mo'].replace('Top move', 'Biggest move in 24h:'), '/momentum-scanner.html'] : null; turn(); }).catch(no('movers')); }
-  moves(); setInterval(moves, 5 * 60000);
-  A.get('/expiry.json').then(function (d) { put(H.dz(d)); }).catch(no('expiry'));
+  A.get('/movers.json').then(function (d) { put(H.movers(d)); }).catch(no('movers'));
+  function urgent() { A.get('/expiry.json').then(function (d) { put(H.dz(d)); var x = H.signDz(d); DS.go.dz = x && { k: 'Danger Zone grade A, closes in ', t: x.side.toUpperCase() + ' ' + Math.round(x.ask) + '¢: ' + (/_{2,}/.test(x.title) ? txt(q(x)) : x.title) + (x.outcome && x.outcome !== 'Yes' && !/_{2,}/.test(x.title) ? ', ' + x.outcome.toLowerCase() : ''), end: x.close, at: d.updated, u: '/expiry-returns.html#c=' + H.dzKey(x) }; turn(); }).catch(no('expiry')); }
+  urgent(); setInterval(urgent, 10 * 60000);
   Promise.all([A.get('/most_traded.json'), A.get('/traders.json').catch(function () { return {}; })]).then(function (r) {
     var GO = { alpha: 'https://www.alphaarcade.com/?utm_source=alphainteldesk&utm_medium=homepage', polymarket: 'https://polymarket.com/', kalshi: 'https://kalshi.com/' };
     var show = function (s) { put(H.most(r[0], r[1], s)); var a = A.$('mt-go'); a.href = GO[s]; a.textContent = 'Trade on ' + A.NM[s] + ' →';
@@ -101,10 +112,12 @@
     A.$('mt-t').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b) show(b.getAttribute('data-s')); };
     show('alpha');
   }).catch(no('most traded'));
-  Promise.all(['/motw.json', '/dossier.json', '/calendar.json'].map(function (f) { return A.get(f).catch(function () { return null; }); })).then(function (r) { put(H.week(r[0], r[1], r[2])); }).catch(no('week'));
+  Promise.all(['/motw.json', '/dossier.json', '/calendar.json'].map(function (f) { return A.get(f).catch(function () { return null; }); })).then(function (r) { put(H.week(r[0], r[1], r[2]));
+    var c = r[2] && (r[2].items || []).filter(function (x) { var t = Date.parse(x.date) - Date.now(); return !x.allday && t > 0 && t < 864e5; }).sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || Date.parse(a.date) - Date.parse(b.date); })[0];
+    DS.go.cal = c && { k: 'On the calendar in ', t: c.name, end: c.date, u: '/calendar.html' }; turn(); }).catch(no('week'));
   A.ticker(A.$('tick'));
   var sel = null;
-  function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; put(H.hub(d)); DS.go.area = ['Hottest area: ' + hs[0].name.split(/,| &/)[0] + ', ' + hs[0].score + ' of 100', '/intel-hub.html']; turn();
+  function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; put(H.hub(d));
     var draw = function (id) { sel = id; A.map(A.$('hm'), hs, sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
   map(); setInterval(map, 5 * 60000);
   var TZ = [['Los Angeles', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
