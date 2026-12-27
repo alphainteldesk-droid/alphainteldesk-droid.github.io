@@ -25,15 +25,17 @@
     box.innerHTML = '<strong>Latest</strong><div class="nw-v"><div class="nw-r"></div></div>';
     var last = '', when = [];
     /* Dec 27 (James): red only while a story is 30 minutes old or less; checked every 15 seconds, and a story with a time in the future never counts */
-    function label() { var hot = when.some(function (t) { var a = Date.now() - t; return a >= -6e4 && a <= 30 * 6e4; }); box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest'; }
+    function fresh(t) { var a = Date.now() - t; return a >= -6e4 && a <= 30 * 6e4; }
+    function label() { var hot = when.some(fresh); [].forEach.call(box.querySelectorAll('.nw-r a'), function (a) { a.classList.toggle('hot', fresh(+a.getAttribute('data-t'))); });      // the breaking story itself is red too
+      box.classList.toggle('hot', hot); box.querySelector('strong').textContent = hot ? 'Breaking news' : 'Latest'; }
     function load() {
       A.get('/desk.json').then(function (d) {
         var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);      // Dec 27 (James): headlines only here, no markets
         if (!n.length) return;
         when = n.map(function (x) { return Date.parse(x.time); }); label();
         var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
-        var row = function (t) { return n.map(function (x) { return '<a href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
-        box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; box.hidden = false;
+        var row = function (t) { return n.map(function (x) { return '<a data-t="' + (Date.parse(x.time) || 0) + '" href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
+        box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; label(); box.hidden = false;
       }).catch(function () { if (!last) box.hidden = true; });
     }
     load(); setInterval(load, 5 * 60000); setInterval(label, 15000);
