@@ -12,6 +12,22 @@
   var key = function (k, v, n) { $('n-' + k).textContent = v; $('s-' + k).textContent = n; };   // the number on a tab
   var ago = function (t) { var h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 24 ? Math.round(h) + ' h ago' : A.day(t); };
 
+  /* Dec 27 (James): a small chart along the bottom of a tile. Lines and bars are scaled to their own range: they show the shape, the number above gives the value */
+  function spark(v, c, bars) { v = (v || []).filter(function (x) { return x != null && isFinite(x); }); if (v.length < 2) return '';
+    var hi = Math.max.apply(null, v), lo = bars ? 0 : Math.min.apply(null, v), r = hi - lo || 1, n = v.length, Y = function (x) { return (40 - (x - lo) / r * 34).toFixed(1); };
+    if (bars) return '<svg class="spk" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">' + v.map(function (x, i) { var w = 100 / n; return '<rect x="' + (i * w + w * .14).toFixed(2) + '" y="' + Y(x) + '" width="' + (w * .72).toFixed(2) + '" height="' + (44 - Y(x)).toFixed(1) + '" fill="' + c + '" opacity="' + (i ? .45 : .9) + '"/>'; }).join('') + '</svg>';
+    var p = v.map(function (x, i) { return (i ? 'L' : 'M') + (i / (n - 1) * 100).toFixed(2) + ' ' + Y(x); }).join('');
+    return '<svg class="spk" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="' + p + 'L100 44L0 44Z" fill="' + c + '"/><path class="l" d="' + p + '" stroke="' + c + '"/></svg>'; }
+  var mini = function (k, h) { var b = $('t-' + k), m = b.querySelector('.mn'); if (!m) { m = document.createElement('span'); m.className = 'mn'; b.appendChild(m); } m.innerHTML = h; };
+
+  /* ---- the tour: the map steps through the areas by itself until someone touches it (wide screens only) ---- */
+  var TOUR = null, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function stop() { clearInterval(TOUR); TOUR = null; $('ab').setAttribute('aria-live', 'polite'); $('tour').textContent = 'Tour the map'; }
+  function tour() { stop(); $('ab').setAttribute('aria-live', 'off'); $('tour').textContent = 'Pause the tour';
+    TOUR = setInterval(function () { if (document.hidden || innerWidth <= 1000 || !HS.length || $('heat-map').querySelector('details[open]') || $('heat-map').matches(':hover')) return;
+      var t = HS.slice(0, 5), i = t.map(function (h) { return h.id; }).indexOf(SEL); pick(t[(i + 1) % t.length].id); }, 6000); }
+  $('tour').onclick = function () { if (TOUR) stop(); else tour(); };
+
   /* ---- tabs ---- */
   function tab(t, jump) { TAB = t;
     [].forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === t ? 'true' : 'false'); });
@@ -19,10 +35,13 @@
     if (jump) $('panel').scrollIntoView({ block: 'start' });
     try { if (window.gtag) gtag('event', 'intel_hub_tab', { tab: t, where: 'page' }); } catch (e) {} }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'), a = e.target.closest('[data-a]');
-    if (b) tab(b.getAttribute('data-tab')); if (a) pick(a.getAttribute('data-a'), 1); });
+    if (b) tab(b.getAttribute('data-tab')); if (a) { stop(); pick(a.getAttribute('data-a'), !a.closest('#mv')); } });
 
   /* ---- map and area brief ---- */
-  function pick(id, jump) { SEL = id; A.map($('hm'), HS, SEL, function (x) { pick(x); }); brief(); if (jump) $('heat-map').scrollIntoView({ block: 'start' }); }
+  function draw() { A.map($('hm'), HS, SEL, function (x) { stop(); pick(x); });
+    [].forEach.call($('hm').querySelectorAll('.hm-d'), function (b) { var h = HS.filter(function (x) { return x.id === b.getAttribute('data-h'); })[0]; if (h && h.score >= 25) { b.classList.add('pl'); b.style.setProperty('--s', (3.2 - h.score / 50).toFixed(1) + 's'); } });      // Active and up: they pulse, faster when hotter
+    $('mv').innerHTML = HS.slice(0, 5).map(function (h) { var t = h.trend || {}, d = t.d1, c = A.heat(h.score); return '<button type="button" data-a="' + E(h.id) + '" aria-pressed="' + (h.id === SEL) + '" style="--c:' + c + '"><span>' + E(h.name) + '</span><strong>' + h.score + '</strong><small' + (d > 2 ? ' class="u"' : d < -2 ? ' class="d"' : '') + '>' + (d == null ? 'new' : Math.abs(d) <= 2 ? 'steady today' : (d > 0 ? '▲ ' : '▼ ') + Math.abs(d) + ' in 24h') + '</small>' + spark(t.spark, c) + '</button>'; }).join(''); }
+  function pick(id, jump) { SEL = id; draw(); brief(); if (jump) $('heat-map').scrollIntoView({ block: 'start' }); }
   function brief() {
     var h = HS.filter(function (x) { return x.id === SEL; })[0]; if (!h) return;
     var p = Object.keys(h.parts || {}).filter(function (k) { return h.parts[k] > 0 && SIG[k]; }).sort(function (a, b) { return h.parts[b] - h.parts[a]; }).slice(0, 5), c = A.heat(h.score), m = h.markets || {}, mk = (m.alpha || []).slice(0, 2).concat((m.other || []).slice(0, 2)).filter(function (x) { return x.price != null; }).slice(0, 4);
@@ -32,7 +51,7 @@
     $('ab-w').innerHTML = '<ul>' + (h.why || []).map(function (w) { return '<li>' + (/^https?:/.test(w.u || '') ? '<a href="' + A.url(w.u) + '" target="_blank" rel="noopener">' + E(w.t) + '</a>' : E(w.t)) + '</li>'; }).join('') + '</ul><button type="button" class="bs" data-h="' + E(h.id) + '">Every signal, explained</button>';
     $('ab-all').innerHTML = HS.map(function (x) { var d = (x.trend || {}).d1; return '<button type="button" class="ab-r" data-a="' + E(x.id) + '"' + (x.id === SEL ? ' aria-current="true"' : '') + '><strong style="color:' + A.heat(x.score) + '">' + x.score + '</strong><span>' + E(x.name) + '</span><span class="mu">' + (d == null ? 'New area' : d > 0 ? '+' + d : d < 0 ? '−' + -d : 'steady') + '</span></button>'; }).join('');
   }
-  function war() { A.get('/warroom.json').then(function (d) { HS = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (HS.length) { if (!HS.some(function (h) { return h.id === SEL; })) SEL = HS[0].id; A.map($('hm'), HS, SEL, function (x) { pick(x); }); brief(); $('ih-n').textContent = 'All ' + HS.length + ' areas, and how the score works'; }
+  function war() { A.get('/warroom.json').then(function (d) { HS = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (HS.length) { if (!HS.some(function (h) { return h.id === SEL; })) SEL = HS[0].id; draw(); brief(); if (!$('tour').dataset.on) { $('tour').dataset.on = 1; $('tour').hidden = innerWidth <= 1000; if (!still) tour(); else stop(); } $('ih-n').textContent = 'All ' + HS.length + ' areas, and how the score works'; }
     if (d.updated) $('ih-u').textContent = 'Updated ' + A.time(d.updated); if (d.bonds) bonds(d.bonds); }).catch(warn('map')); }
 
   /* ---- gas ---- */
@@ -40,6 +59,7 @@
     var s = ((g.eia || {}).series || {}).us || [], aaa = g.aaa || {}, now = aaa.price || (s.length && s[s.length - 1][1]), fc = (g.forecast || []).filter(function (f) { return Date.parse(f.close) > Date.now() && f.mid; }), last = fc[fc.length - 1], ago = ((g.eia || {}).year_ago || {}).us, wk = (g.eia || {}), w1 = wk.now && wk.week_ago ? Math.round((wk.now.us - wk.week_ago.us) * 100) : null;
     if (now) key('gas', D(now), w1 == null ? 'per gallon' : w1 === 0 ? 'flat this week' : (w1 > 0 ? '+' : '−') + Math.abs(w1) + '¢ this week');
     if (s.length < 8) return;
+    mini('gas', spark(s.map(function (x) { return x[1]; }), '#2cc7f2'));
     var v = s.map(function (x) { return x[1]; }), n = v.length - 1, hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), ih = v.indexOf(hi), il = v.lastIndexOf(lo), dn = (1 - v[n] / hi) * 100, up = (v[n] / lo - 1) * 100, mo = function (i) { return fd(s[i][0], { month: 'long' }); }, day = function (i) { return fd(s[i][0], { month: 'short', day: 'numeric' }); };
     var line = dn >= 3 && (ih > il || dn >= up) ? 'Gas is down ' + Math.round(dn) + '% from its ' + mo(ih) + ' peak' : up >= 3 ? 'Gas is up ' + Math.round(up) + '% from its ' + mo(il) + ' low' : 'Gas has been steady for six months';
     var mk = [], end = { i: n, t: D(v[n]) + ', ' + day(n), below: v[n] - lo < (hi - lo) * .5 }; if (n - ih > 2) mk.push({ i: ih, t: 'Peak ' + D(hi) + ', ' + day(ih) }); if (n - il > 4 && il > 1 && up >= 3) mk.push({ i: il, t: 'Low ' + D(lo) + ', ' + day(il), below: 1 }); mk.push(end);
@@ -64,7 +84,7 @@
       '<div class="gb" role="img" aria-label="' + E(CHIP + ' expected price per hour: ' + g.map(function (r) { return ml(r.month) + ' ' + D(r.mid); }).join(', ')) + '">' + g.map(function (r, i) { return '<div><strong>' + D(r.mid) + '</strong><i style="height:' + Math.round(r.mid / mx * 72) + '%' + (i ? '' : ';background:var(--ac)') + '"></i><span>' + ms(r.month, i) + '</span></div>'; }).join('') + '</div>' +
       (g.length > 2 ? '<p class="t2" style="margin:0">The further out, the less certain: ' + ml(g[1].month) + ' could land between ' + D(g[1].lo) + ' and ' + D(g[1].hi) + ', and ' + ml(z.month) + ' between ' + D(z.lo) + ' and ' + D(z.hi) + '.</p>' : '');
     [].forEach.call($('p-gpu').querySelectorAll('[data-chip]'), function (b) { b.onclick = function () { CHIP = b.getAttribute('data-chip'); gpu(); var n = $('p-gpu').querySelector('[data-chip="' + CHIP + '"]'); if (n) n.focus(); }; });
-    key('gpu', D(L[0][1][0].mid), L[0][0] + ', per hour');
+    key('gpu', D(L[0][1][0].mid), L[0][0] + ', per hour'); mini('gpu', spark(L[0][1].map(function (r) { return r.mid; }), '#2cc7f2', 1));
   }
 
   /* ---- bonds ---- */
@@ -72,7 +92,7 @@
     var n = b.now || {}, h = b.hist || {}, y = n.y10; if (y == null) return;
     var sg = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }, zone = { CALM: 'Calm', WATCH: 'Watch', WARNING: 'Warning', STRESS: 'Stress' }[b.zone] || String(b.zone || '').toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); });
     key('bonds', y.toFixed(2) + '%', '10-year, ' + zone.toLowerCase());
-    var v = (h.v || []).slice(); if (v.length < 200) return; v.push(y);
+    var v = (h.v || []).slice(); if (v.length < 200) return; v.push(y); mini('bonds', spark(v.slice(-120), '#2cc7f2'));
     var y0 = +h.start.slice(0, 4), m0 = +h.start.slice(5) - 1, I = function (m) { return (+m.slice(0, 4) - y0) * 12 + (+m.slice(5) - 1) - m0; }, N = v.length - 1, top = v.indexOf(Math.max.apply(null, v)), T = function (i) { return y0 + Math.floor((i + m0) / 12); }, lw = v.indexOf(Math.min.apply(null, v.slice(-240)), v.length - 240), a = b.analogs || {}, ax = [];
     for (var yr = Math.ceil((y0 + 3) / 20) * 20 - 10; yr < T(N) - 4; yr += 20) if (yr > y0 + 3) ax.push({ i: I(yr + '-01'), t: String(yr) });
     var line = 'the 10-year yield today is ' + y.toFixed(2) + '%';
@@ -89,10 +109,14 @@
   function radar() { A.get('/desk.json').then(function (d) { var c = (d.conflict || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }), t = c.map(function (x) { return Date.parse(x.time); }).filter(Boolean);
     c.sort(function (x, y) { return !!y.odds - !!x.odds || (Date.parse(y.time) || 0) - (Date.parse(x.time) || 0); });
     key('radar', t.length ? ago(new Date(Math.max.apply(null, t))) : c.length || 'Quiet', c.length ? 'newest headline' : 'no fresh headlines');
+    var hr = [0, 0, 0, 0, 0, 0, 0, 0]; t.forEach(function (x) { var i = Math.floor((Date.now() - x) / 108e5); if (i >= 0 && i < 8) hr[i]++; }); mini('radar', t.length ? spark(hr, '#2cc7f2', 1) : '');      // headlines per 3 hours, newest on the left
     $('p-radar').innerHTML = '<h2 class="ph">Conflict headlines that can move markets</h2>' + (c.length ? '<div class="hl2">' + c.slice(0, 8).map(function (x) { return '<div><a class="hl" href="' + A.url(x.url) + '" target="_blank" rel="noopener">' + E(x.title) + '<span class="mu sm">' + E(x.source) + (Date.parse(x.time) ? ', ' + ago(x.time) : '') + '</span></a>' + (x.odds ? '<p>' + A.odds(x.odds) + '</p>' : '') + '</div>'; }).join('') + '</div>' : '<p class="t2" style="margin:0">No fresh conflict headlines right now.</p>'); }).catch(warn('radar')); }
   function alpha() { A.get('/alpha_pulse.json').then(function (d) { var mo = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', timeZone: 'America/New_York' }), ok = function (x) { return x && x.at && Date.now() / 1000 - x.at < 86400; }, e = d.eco || {}, k = function (n) { return '$' + (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : (n / 1e3).toFixed(1) + 'K'); };   // a reading over a day old is left out
-    $('c-alp').innerHTML = fact('Traded in ' + mo, k(d.month), 'on Alpha Arcade') + fact('Markets open', d.markets_live, 'right now') + (ok(e.token) ? fact('ALPHA token', '$' + e.token.price.toFixed(5), k(e.token.liq) + ' in trading pools') : '') + (ok(d.holders) ? fact('Token holders', d.holders.n.toLocaleString('en-US'), 'wallets') : ''); }).catch(warn('alpha')); }
+    $('c-alp').innerHTML = fact('Traded in ' + mo, k(d.month), 'on Alpha Arcade') + fact('Markets open', d.markets_live, 'right now') + (ok(e.token) ? fact('ALPHA token', '$' + e.token.price.toFixed(5), k(e.token.liq) + ' in trading pools') : '') + (ok(d.holders) ? fact('Token holders', d.holders.n.toLocaleString('en-US'), 'wallets') : '');
+    var dv = (d.daily || []).slice(-30), mx = Math.max.apply(null, dv.map(function (x) { return x[1]; })), b = dv.filter(function (x) { return x[1] === mx; })[0];
+    if (dv.length > 6) $('v-alp').innerHTML = '<p style="margin:4px 0 0"><strong>Alpha Arcade volume, last ' + dv.length + ' days</strong> <span class="t2">Biggest day: ' + k(mx) + ' on ' + fd(b[0], { month: 'short', day: 'numeric' }) + '</span></p><div class="vb" role="img" aria-label="Alpha Arcade volume per day for ' + dv.length + ' days. Biggest: ' + k(mx) + '">' + dv.map(function (x, i) { return '<i' + (x[1] === mx ? ' class="t"' : '') + ' style="height:' + Math.max(2, x[1] / mx * 100).toFixed(1) + '%;animation-delay:' + i * 18 + 'ms" title="' + fd(x[0], { month: 'short', day: 'numeric' }) + ': ' + k(x[1]) + '"></i>'; }).join('') + '</div><div class="vx"><span>' + fd(dv[0][0], { month: 'short', day: 'numeric' }) + '</span><span>Today so far</span></div>'; }).catch(warn('alpha')); }
   function movies() { A.get('/movies.json').then(function (d) { var f = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; })[0], s = f && (f.sites.kalshi || f.sites.polymarket || f.sites.alpha);
+    var up = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; }).map(function (x) { var q = x.sites.kalshi || x.sites.polymarket || x.sites.alpha; return q && q.mid; }); mini('movies', spark(up, '#2cc7f2', 1));
     if (s) key('movies', s.mid, 'expected, ' + f.film); else key('movies', 'None', 'no open markets'); }).catch(warn('movies')); }
   function all() { war(); radar(); alpha(); movies(); A.get('/gas.json').then(gas).catch(warn('gas')); A.get('/gpu.json').then(function (d) { GPU = d; gpu(); }).catch(warn('gpu')); }
   A.ticker($('tick')); all(); setInterval(all, 5 * 60000); A.fresh(30);

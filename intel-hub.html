@@ -221,8 +221,23 @@
 .f4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; } .bx2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; } .bx2 > div { background:var(--bg); border-radius:11px; padding:16px; } .bx2 strong { font-size:18px; } .bx2 p { margin:6px 0 0; color:var(--tx2); }
 .chips4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .chips4 button { text-align:left; padding:14px; border-radius:11px; border:2px solid var(--ln); background:transparent; color:var(--tx); font:400 15px/1.4 "Space Grotesk",sans-serif; display:flex; flex-direction:column; gap:2px; cursor:pointer; } .chips4 button[aria-pressed="true"] { border-color:var(--ac); background:var(--sel); } .chips4 strong { font-size:17px; } .chips4 .b { font-size:28px; line-height:1.15; } .chips4 span { color:var(--tx2); }
 .gb { display:flex; align-items:flex-end; gap:clamp(6px,1.4vw,18px); height:210px; } .gb > div { flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; text-align:center; } .gb strong { font-size:clamp(13px,1.3vw,18px); line-height:1.5; } .gb i { background:#1f7391; border-radius:5px 5px 0 0; } .gb span { color:var(--mu); font-size:15px; line-height:1.7; white-space:nowrap; }
+/* Dec 27 (James): livelier. Radar sweep, pulsing areas, a tour of the map, small charts on every tile. All of it stops for people who ask for less motion */
+.hmx { position:relative; border-radius:10px; overflow:hidden; } .swp { position:absolute; inset:0; overflow:hidden; pointer-events:none; mix-blend-mode:screen; } .swp i { position:absolute; left:50%; top:50%; width:125%; aspect-ratio:1; margin:-62.5% 0 0 -62.5%; border-radius:50%; background:conic-gradient(from 0deg,rgba(44,199,242,0) 0 292deg,rgba(44,199,242,.05) 310deg,rgba(44,199,242,.34) 359deg,rgba(150,232,255,.75) 360deg); animation:swp 9s linear infinite; }
+@keyframes swp { to { transform:rotate(360deg); } }
+.dk .hm-d.pl::before, .dk .hm-d.pl::after { content:""; position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%; border:2px solid var(--c); opacity:0; animation:png var(--s,2.6s) ease-out infinite; } .dk .hm-d.pl::after { animation-delay:calc(var(--s,2.6s) / 2); }
+@keyframes png { 0% { transform:scale(1); opacity:.9; } 100% { transform:scale(3.1); opacity:0; } }
+.dk .hm-d[aria-pressed="true"] i { box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 22px var(--c); }
+.dk .tour { position:absolute; right:10px; bottom:10px; z-index:3; min-height:36px; padding:4px 14px; background:rgba(5,11,22,.85); }
+.mv { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; } .dk .mv button { position:relative; overflow:hidden; text-align:left; padding:11px 14px 46px; border:2px solid var(--ln); border-radius:10px; background:var(--bg); color:var(--tx); font:400 15px/1.35 "Space Grotesk",sans-serif; cursor:pointer; transition:border-color .2s,transform .2s; } .dk .mv button:hover { transform:translateY(-2px); border-color:var(--c); } .dk .mv button[aria-pressed="true"] { border-color:var(--c) !important; }
+.mv span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .dk .mv button strong { font-size:28px; line-height:1.2; color:var(--c) !important; } .mv small { font-size:15px; margin-left:8px; color:var(--tx2); } .mv small.u { color:#ff8a33; } .mv small.d { color:#3ddc97; }
+.spk { position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; display:block; } .spk path.l { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; } .spk path.f { opacity:.2; }
+.dk .ptabs .tb { position:relative; overflow:hidden; padding-bottom:50px; } .dk .ptabs .tb[aria-selected="true"] { box-shadow:0 0 18px rgba(44,199,242,.25); } .ptabs .tb .mn { display:block; }
+.vb { display:flex; align-items:flex-end; gap:4px; height:130px; margin-top:8px; } .vb i { flex:1 1 0; min-width:2px; border-radius:3px 3px 0 0; background:linear-gradient(#2cc7f2,#0f5f86); transform-origin:bottom; animation:gr .7s ease-out both; } .vb i.t { background:linear-gradient(#ff8a33,#a84a10); } .vx { display:flex; justify-content:space-between; color:var(--mu); font-size:15px; margin-top:6px; }
+@keyframes gr { from { transform:scaleY(0); } } @keyframes gw { from { width:0; } } .ab-b i b { animation:gw .6s ease-out; }
+@media (max-width:1000px) { .mv { grid-template-columns:repeat(2,minmax(0,1fr)); } .mv button:first-child { grid-column:1/-1; } } @media (max-width:759px) { .dk .hm-d.pl::before, .dk .hm-d.pl::after { width:14px; height:14px; margin:-7px 0 0 -7px; } .vb { gap:2px; } }
+@media (prefers-reduced-motion:reduce) { .swp { display:none; } .dk .hm-d.pl::before, .dk .hm-d.pl::after, .vb i, .ab-b i b { animation:none; } }
 .ab-h { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; } .ab-h > strong { font-size:52px; line-height:1.1; } .ab-h div { flex:1 1 240px; } .ab-h div strong { font-size:21px; line-height:1.3; display:block; }
-.ab-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px 32px; } .ab-b { display:grid; grid-template-columns:minmax(0,1fr) 90px 28px; gap:10px; align-items:center; margin-bottom:7px; } .ab-b i { height:8px; border-radius:4px; background:#1b2a3f; } .ab-b i b { display:block; height:100%; border-radius:4px; } .ab-b strong { text-align:right; }
+.ab-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px 32px; } .ab-b { display:grid; grid-template-columns:minmax(0,1fr) 90px 32px; gap:10px; align-items:center; margin-bottom:7px; } .ab-b i { height:8px; border-radius:4px; background:#1b2a3f; } .ab-b i b { display:block; height:100%; border-radius:4px; } .ab-b strong { text-align:right; }
 #ab-all { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0 32px; } .ab-r { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center; min-height:46px; padding:0; border:0; border-top:1px solid var(--ln); background:none; color:var(--tx); text-align:left; font:400 16px "Space Grotesk",sans-serif; cursor:pointer; } .ab-r strong { font-size:20px; } .ab-r:hover { color:var(--ac); }
 #ab-w ul { margin:0 0 14px; padding-left:20px; color:var(--tx2); } #ab-w li { margin:6px 0; max-width:none; } #ab-w a { color:var(--ac); }
 .dk.ih-page .dd .wr-pane, .dk.ih-page #panel .wr-pane { display:block; border:0 !important; padding:4px 0 12px !important; background:none !important; box-shadow:none !important; margin:0; min-height:0; container-type:inline-size; }
@@ -259,10 +274,11 @@
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">Tap an area for its brief</span></div>
       <div class="ih-m">
-        <div><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div>
+        <div><div class="hmx"><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div><div class="swp" aria-hidden="true"><i></i></div><button type="button" class="bs tour" id="tour" hidden>Pause the tour</button></div>
           <div class="hs" role="img" aria-label="Scale from 0, calm, to 100, hot"><span>Calm</span><div></div><span>Hot</span><p><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></p></div></div>
         <div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div>
       </div>
+      <div class="mv" id="mv"></div>
       <div><details class="dd"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
         <details class="dd"><summary id="ih-n">All areas, and how the score works</summary><div class="ddb"><div id="ab-all"></div><p class="t2" style="margin:14px 0 0">A score shows how <b>unusual</b> things are in an area right now, not how dangerous it is: a war zone can read CALM on a day that&rsquo;s quieter than its usual. Each score mixes military flights, conflict news, searches, Conflict Radar, market moves, shipping and oil, plus satellite fires, travel advisories, internet outages, Wikipedia readers and planes holding on station when they fire, each measured against that area&rsquo;s own normal. Strike odds (what traders pay for new military action there) add heat too, and at 15&cent; or more an area can&rsquo;t read CALM. The glow grows with the score. Not financial advice.</p></div></details></div>
     </section>
@@ -277,6 +293,7 @@
     <section class="pn" id="k-alp" aria-label="Alpha and Algorand">
       <div><h2 class="h" style="font-size:24px">Alpha &amp; Algorand</h2><p class="t2" style="margin:4px 0 0">The token, the app and the network behind Alpha Arcade.</p></div>
       <div id="c-alp" class="f4"></div>
+      <div id="v-alp"></div>
       <details class="dd"><summary>Daily volume, biggest fills and network</summary><div class="wr-pane" data-w="alpha"><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></details>
     </section>
     <div class="wr-det" id="wr-det" role="dialog" aria-label="Every signal, explained" hidden></div>
@@ -315,7 +332,7 @@
   </div>
 </footer>
 <script src="/desk.js?v=3"></script>
-<script src="/hub.js?v=4"></script>
+<script src="/hub.js?v=5"></script>
 <script src="/intel-hub.js?v=28"></script>
 <script src="/alpha-pulse.js?v=11"></script>
 <script src="/movies.js?v=7"></script>
