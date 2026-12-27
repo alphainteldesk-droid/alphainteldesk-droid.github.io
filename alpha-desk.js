@@ -70,7 +70,9 @@
   $('wire-f').onclick = function (e) { var b = e.target.closest('[data-wf]'); if (b) { WF = b.getAttribute('data-wf'); wire(); $('wire-f').querySelector('[aria-pressed="true"]').focus(); } };
   function side(w) { ['wire', 'area'].forEach(function (k) { $('sd-' + k).hidden = k !== w; $('sb-' + k).setAttribute('aria-selected', k === w ? 'true' : 'false'); }); if (w === 'area' && window.hubRoom) window.hubRoom(); }
   $('sb-wire').onclick = function () { side('wire'); }; $('sb-area').onclick = function () { side('area'); };
-  document.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest('#mv [data-a], #ab-all [data-a]')) side('area'); });
+  /* an area was picked: open its brief, and bring it into view when it is below the screen. Runs first, because hub.js redraws the boxes */
+  document.addEventListener('click', function (e) { if (!e.isTrusted || !e.target.closest('#mv [data-a], #ab-all [data-a]')) return; side('area');
+    setTimeout(function () { var r = $(innerWidth > 1000 ? 'sd-area' : 'hm').getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) $('mv').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }, 60); }, true);
 
   function all() {
     A.get('/alpha_desk.json').then(function (d) { D = d; lag(); if (!PLAY) flow(); }).catch(warn('desk'));

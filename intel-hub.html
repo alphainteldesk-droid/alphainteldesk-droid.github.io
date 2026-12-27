@@ -242,7 +242,7 @@
 .lg-p { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:14px; white-space:nowrap; } .dk .lg-p .pa { color:#ffa564; } .dk .lg-p .pb { color:var(--ac); text-decoration:none; } .lg-p b { color:var(--tx); } #lag-m { margin-top:12px; }
 .fl-c { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:12px; } .fl-c input { flex:1 1 120px; min-width:90px; accent-color:#ff8a33; height:28px; cursor:pointer; } #flow-w { flex:0 0 auto; min-width:150px; text-align:right; color:var(--tx2); } #flow-w strong { color:var(--tx); margin-left:6px; }
 #flow { position:relative; overflow:hidden; } .dk .fl { position:absolute; left:0; right:0; top:0; height:42px; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:20px 12px; gap:3px 12px; align-items:center; color:var(--tx); text-decoration:none; transition:transform .45s ease,opacity .4s ease; } .fl-t { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:15px; } .fl:hover .fl-t { color:var(--ac); } .fl strong { font-size:15px; text-align:right; } .fl-b { grid-column:1; grid-row:2; height:10px; border-radius:5px; background:#13233a; overflow:hidden; } .fl-b i { display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#0f7ba6,#2cc7f2); transition:width .42s ease,background .3s; } .fl.hit .fl-b i { background:linear-gradient(90deg,#0f7ba6,#ff8a33); } .fl em { grid-column:2; grid-row:2; min-width:62px; text-align:right; font-style:normal; font-size:13px; color:#ffa564; line-height:12px; }
-.sd { display:flex; flex-direction:column; gap:12px; } .sd-t { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .dk .sd-t .tb[aria-selected="true"] { border-color:var(--ac); background:var(--sel); } #wire { max-height:430px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4a68 transparent; } .dk .wi { display:block; padding:9px 4px 9px 12px; border-left:3px solid var(--k); border-bottom:1px solid var(--ln); color:var(--tx); text-decoration:none; font-size:15px; line-height:1.4; } .dk .wi:hover { background:var(--sel); } .wi span { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--mu); } .wi b { color:var(--k); font-weight:600; }
+#mv { scroll-margin-top:76px; } .sd { display:flex; flex-direction:column; gap:12px; } .sd-t { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .dk .sd-t .tb[aria-selected="true"] { border-color:var(--ac); background:var(--sel); } #wire { max-height:430px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4a68 transparent; } .dk .wi { display:block; padding:9px 4px 9px 12px; border-left:3px solid var(--k); border-bottom:1px solid var(--ln); color:var(--tx); text-decoration:none; font-size:15px; line-height:1.4; } .dk .wi:hover { background:var(--sel); } .wi span { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--mu); } .wi b { color:var(--k); font-weight:600; }
 @media (max-width:1000px) { .al-2 { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:640px) { .al-s { grid-template-columns:repeat(2,minmax(0,1fr)); } .lg { grid-template-columns:minmax(0,1fr) auto; } .lg-b { grid-column:1/-1; grid-row:2; } #flow-w { min-width:0; } }
 @media (prefers-reduced-motion:reduce) { .lg-x i, .dk .fl, .fl-b i { transition:none; } }
@@ -254,9 +254,10 @@
 .rg-d .fi { fill:#ffb04d; opacity:.6; } .rg-d .ev { fill:#ff4d3d; fill-opacity:.26; stroke:#ff6a58; stroke-width:2; } .rg-d .ec { fill:#fff; } .rg-d .ac { fill:#7fe3ff; stroke:#04121f; stroke-width:1; } .rg-d .pu { fill:none; stroke:#ff6a58; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rgp 2.6s ease-out infinite; } @keyframes rgp { from { transform:scale(.6); opacity:.9; } to { transform:scale(1.9); opacity:0; } }
 .dk .rg-n span { position:absolute; display:block; white-space:nowrap; line-height:16px; font-size:13px; text-shadow:0 0 3px #050b16,0 0 3px #050b16,0 1px 5px #050b16; } .dk .rg-n .rg-e { font-size:15px; line-height:20px; color:#ffb3a8; font-weight:700; } .rg-n .rg-e b { color:#fff; } .dk .rg-n .rg-t { color:#c4d3e3; } .dk .rg-n .rg-c { color:#8ea6bf; font-size:12px; font-weight:600; letter-spacing:.14em; } .rg-n i { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background:#c4d3e3; }
 .rg-l { display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px; color:var(--tx2); font-size:15px; } .rg-l span { display:inline-flex; align-items:center; gap:8px; } .rg-l i { width:14px; height:14px; border-radius:50%; } .rg-l .k-e { background:rgba(255,77,61,.35); border:2px solid #ff6a58; } .rg-l .k-f { width:9px; height:9px; background:#ffb04d; }
-.dk .mv button.m { padding:0 0 10px; } .mv button.m > span:not(.rg) { padding:8px 12px 0; } .dk .mv button.m > strong { padding-left:12px; } .mv .rg-s { border-bottom:1px solid var(--ln); }
+.dk .mv button.m { padding:0 0 10px; } .mv .rg-s { aspect-ratio:2.5; } .mv .rg-s img { object-fit:cover; } .mv button.m > span:not(.rg) { padding:8px 12px 0; } .dk .mv button.m > strong { padding-left:12px; } .mv .rg-s { border-bottom:1px solid var(--ln); }
 .rg ~ .swp { opacity:.38; }
-@media (max-width:1000px) { .dk .mv button.m[aria-pressed="true"] { display:none; } .mv button.m:first-child { grid-column:auto; } }
+/* Dec 27 (James): the area boxes sit above the map, so the map and brief open right under them. Phones: one row to swipe */
+@media (max-width:1000px) { .mv { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding:3px 0 5px; scrollbar-width:thin; scrollbar-color:#2f4a68 transparent; } .dk .mv button.m { flex:0 0 158px; scroll-snap-align:start; } .mv button.m small { display:block; margin:0; padding:0 12px; } }
 @media (prefers-reduced-motion:reduce) { .rg-d .pu { animation:none; } }
 @keyframes gr { from { transform:scaleY(0); } } @keyframes gw { from { width:0; } } .ab-b i b { animation:gw .6s ease-out; }
 @media (max-width:1000px) { .mv { grid-template-columns:repeat(2,minmax(0,1fr)); } .mv button:first-child { grid-column:1/-1; } } @media (max-width:759px) { .dk .hm-d.pl::before, .dk .hm-d.pl::after { width:14px; height:14px; margin:-7px 0 0 -7px; } .vb { gap:2px; } }
@@ -310,7 +311,8 @@
       <details class="dd"><summary>The last 30 days, the ALPHA token and the network</summary><div class="ddb"><div id="c-alp" class="f4"></div><div id="v-alp"></div><div class="wr-pane" data-w="alpha"><div class="wr-list" id="wr-alpha"><div class="wr-li"><small>Loading Alpha Arcade&hellip;</small></div></div></div></div></details>
     </section>
     <section class="pn" id="heat-map" aria-label="Conflict heat map">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap a small map to open it, or a red circle for its stories</span></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px"><h2 class="h" style="font-size:24px">Conflict heat map</h2><span class="mu">The five hottest areas. Tap one to open its map and brief, or a red circle for its stories</span></div>
+      <div class="mv" id="mv"></div>
       <div class="ih-m">
         <div><div class="hmx"><div class="hm" id="hm" role="group" aria-label="Heat map of the areas we watch"></div><div class="swp" aria-hidden="true"><i></i></div><button type="button" class="bs tour" id="tour" hidden>Pause the tour</button></div>
           <div class="rg-l" id="rg-k"></div></div>
@@ -318,7 +320,6 @@
           <div id="sd-wire" role="tabpanel" aria-labelledby="sb-wire"><div class="chp" id="wire-f" role="group" aria-label="Filter the Signal Wire"></div><div id="wire" tabindex="0" aria-label="Signals, newest first"><p class="mu">Listening&hellip;</p></div></div>
           <div id="sd-area" role="tabpanel" aria-labelledby="sb-area" hidden><div id="ab" aria-live="polite"><p class="mu">Reading the signals…</p></div></div></div>
       </div>
-      <div class="mv" id="mv"></div>
       <div><details class="dd"><summary>The evidence, with sources</summary><div class="ddb" id="ab-w"></div></details>
         <details class="dd"><summary id="ih-n">All areas, and how the score works</summary><div class="ddb"><div id="ab-all"></div><p class="t2" style="margin:14px 0 0">A score shows how <b>unusual</b> things are in an area right now, not how dangerous it is: a war zone can read CALM on a day that&rsquo;s quieter than its usual. Each score mixes military flights, conflict news, searches, Conflict Radar, market moves, shipping and oil, plus satellite fires, travel advisories, internet outages, Wikipedia readers and planes holding on station when they fire, each measured against that area&rsquo;s own normal. Strike odds (what traders pay for new military action there) add heat too, and at 15&cent; or more an area can&rsquo;t read CALM. On the maps, a red circle is a town named in news reports of conflict in the last 24 hours; the number is how many reports. They&rsquo;re read by computer (GDELT), so some are wrong, and a capital can stand in for its whole country. They aren&rsquo;t confirmed attacks. Maps: Natural Earth. Not financial advice.</p></div></details></div>
     </section>
@@ -366,9 +367,9 @@
   </div>
 </footer>
 <script src="/desk.js?v=4"></script>
-<script src="/hub.js?v=7"></script>
-<script src="/alpha-desk.js?v=1"></script>
-<script src="/intel-hub.js?v=28"></script>
+<script src="/hub.js?v=8"></script>
+<script src="/alpha-desk.js?v=2"></script>
+<script src="/intel-hub.js?v=29"></script>
 <script src="/alpha-pulse.js?v=11"></script>
 <script src="/movies.js?v=7"></script>
 </body>
