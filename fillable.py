@@ -206,7 +206,7 @@ def add_fillable(gaps, matches):
     for g in gaps:
         try:
             lo, hi = g["low"]["site"], g["high"]["site"]
-            row = rows.get((g["title"], g.get("close")))
+            row = rows.get((g["title"], g.get("row_close") or g.get("close")))   # Dec 27: a by-date outcome has its own date; the row has the last one
             if not row:
                 continue
             tl = _book_id(row, lo, g["outcome"], g["low"].get("url"))

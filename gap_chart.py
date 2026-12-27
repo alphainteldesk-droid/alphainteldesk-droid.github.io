@@ -153,7 +153,7 @@ def main():
 
 
 def chart_one(g, rows, hist, alive, ahist):
-    row = rows.get((g["title"], g.get("close"))) or {}
+    row = rows.get((g["title"], g.get("row_close") or g.get("close"))) or {}
     sites = row.get("sites") or {}
     series = {}
     for s in ("polymarket", "kalshi", "alpha"):

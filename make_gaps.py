@@ -322,7 +322,7 @@ def gaps(matches, alpha_fresh):
             if (datetime.strptime(end, f).replace(tzinfo=timezone.utc) - n).total_seconds() / 3600 < MIN_HOURS_LEFT:
                 continue                               # Dec 27: this option settles too soon, whatever the event's own date says
             if net >= MIN_NET_GAP and (best is None or (three, net) > (best["all3"], best["net"])):
-                best = {"title": row["title"], "outcome": o, "close": end,
+                best = {"title": row["title"], "outcome": o, "close": end, "row_close": row["close"],   # row_close = the whole market's date: finds its row in matches.json
                         "prices": {s: ps.get(s) for s in ("polymarket", "kalshi", "alpha")},
                         "low": {"site": lo, "name": NAMES[lo], "price": ps[lo], "url": row["sites"][lo]["url"]},
                         "high": {"site": hi, "name": NAMES[hi], "price": ps[hi], "url": row["sites"][hi]["url"]},
