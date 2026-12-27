@@ -66,6 +66,7 @@
     $('mv').innerHTML = HS.slice(0, 5).map(function (h) { var t = h.trend || {}, d = t.d1, c = A.heat(h.score), m = RG && RG[h.id]; return '<button type="button" data-a="' + E(h.id) + '" aria-pressed="' + (h.id === SEL) + '" style="--hc:' + c + '"' + (m ? ' class="m"' : '') + '>' + (m ? '<span class="rg rg-s"><img src="/regions/' + E(h.id) + '.svg?v=1" alt="">' + dots(h.id, 1) + '</span>' : '') + '<span>' + E(h.name) + '</span><strong>' + h.score + '</strong><small' + (d > 2 ? ' class="u"' : d < -2 ? ' class="d"' : '') + '>' + (d == null ? 'new' : Math.abs(d) <= 2 ? 'steady today' : (d > 0 ? '▲ ' : '▼ ') + Math.abs(d) + ' in 24h') + '</small>' + (m ? '' : spark(t.spark, c)) + '</button>'; }).join(''); }
   function room() { var b = $('ab'), keep = SEL, mx = 0; b.style.minHeight = ''; if (innerWidth <= 1000) { brief(); return; }      // keep room for the longest brief, so nothing below moves during the tour
     HS.slice(0, 5).forEach(function (x) { SEL = x.id; brief(); mx = Math.max(mx, b.offsetHeight); }); SEL = keep; brief(); b.style.minHeight = mx + 'px'; }
+  window.hubRoom = room;
   addEventListener('resize', function () { clearTimeout(room.t); room.t = setTimeout(function () { room(); draw(); }, 200); });
   function pick(id, jump) { SEL = id; draw(); brief(); if (jump) $('heat-map').scrollIntoView({ block: 'start' }); }
   function brief() {
