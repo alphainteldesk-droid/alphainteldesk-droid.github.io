@@ -116,8 +116,7 @@ jobs:
           [ -f most_traded.json ] && git add most_traded.json
           [ -f alpha_desk.json ] && git add alpha_desk.json
           [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
-          git add index.html gap-scanner.html expiry-returns.html   # Dec 26: bake.js
-          [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json index.html gap-scanner.html
+          [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json
           [ -f alpha_hist.json ] && git add alpha_hist.json
           [ -f indexnow_state.json ] && git add indexnow_state.json
           [ -f fine_watch.json ] && git add fine_watch.json
@@ -133,4 +132,4 @@ jobs:
           [ -f rules.json ] && git add rules.json
           [ -f motw.json ] && git add motw.json sitemap.xml
           [ -d motw ] && git add motw
-          git diff --cached --quiet || (git commit -m "Update markets" && git pull --rebase -X theirs -q && git push)   # if another run pushed meanwhile, keep this run's fresher files
+          bash save_run.sh   # Dec 27: data first, then the numbers into the newest pages, so a page edit made during a run is never undone
