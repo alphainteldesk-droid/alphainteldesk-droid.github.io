@@ -25,6 +25,8 @@
     box.innerHTML = '<strong>Latest</strong><div class="nw-v"><div class="nw-r"></div></div>';
     var last = '';
     /* Dec 27 (James): red only while a story is 30 minutes old or less; checked every 15 seconds, and a story with a time in the future never counts */
+    /* Dec 27: CNBC sent out a Dec 23 story again as new. An address dated 2+ days ago is never "breaking" */
+    function again(u) { var m = /\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(u || ''); return !!m && Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3]) > 2 * 864e5; }
     function fresh(t) { var a = Date.now() - t; return a >= -6e4 && a <= 30 * 6e4; }
     function label() { [].forEach.call(box.querySelectorAll('.nw-r a'), function (a) { a.classList.toggle('hot', fresh(+a.getAttribute('data-t'))); });      // Dec 27 (James): as on the old site, only the word BREAKING is red, in a small tag in front of its own story
       }
@@ -34,7 +36,7 @@
         if (!n.length) return;
         label();
         var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
-        var row = function (t) { return n.map(function (x) { return '<a data-t="' + (Date.parse(x.time) || 0) + '" href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b><i>BREAKING &middot; </i>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
+        var row = function (t) { return n.map(function (x) { return '<a data-t="' + (again(x.url) ? 0 : Date.parse(x.time) || 0) + '" href="' + A.url(x.url) + '" target="_blank" rel="noopener"' + (t ? ' tabindex="-1"' : '') + '><b><i>BREAKING &middot; </i>' + E(x.src) + '</b>' + E(x.title) + '</a>'; }).join(''); };
         box.querySelector('.nw-r').innerHTML = '<span>' + row(0) + '</span><span aria-hidden="true">' + row(1) + '</span>'; label(); box.hidden = false;
       }).catch(function () { if (!last) box.hidden = true; });
     }
