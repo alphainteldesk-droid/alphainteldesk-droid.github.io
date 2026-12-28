@@ -59,7 +59,7 @@
   var NEXT = null, P = null;
   function strip() { if (!P) return; var e = P.eco || {}, al = e.algo || {}, tk = e.token || {}, tr = P.trades || {}, k = function (n) { return n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? '$' + (n / 1e3).toFixed(1) + 'K' : usd(n); }, ok = function (x) { return x && x.at && Date.now() / 1000 - x.at < 86400; }, wk = P.vol7 ? P.vol7 / 7 : 0;
     var c = function (l, v, n, cl) { return '<div class="fx1"><span>' + l + '</span><strong>' + v + '</strong><small' + (cl ? ' class="' + cl + '"' : '') + '>' + n + '</small></div>'; }, h = '';
-    if (ok(al)) h += c('ALGO', '$' + al.price.toFixed(3), (al.ch24 > 0 ? '+' : al.ch24 < 0 ? '−' : '') + Math.abs(al.ch24).toFixed(1) + '% in 24 h', al.ch24 > 0 ? 'up' : al.ch24 < 0 ? 'dn' : '');
+    if (ok(al)) h += c('ALGO', '$' + al.price.toFixed(3), 'Algorand coin', '');
     h += c('Traded on Alpha, 24 h', k(P.vol24), wk ? '7-day average ' + k(wk) : 'all markets');
     if (tr.fills != null && ok(tr)) h += c('Trades, 24 h', tr.fills, 'across ' + P.markets_traded24 + ' markets');
     if (ok(tk)) h += c('ALPHA token', '$' + tk.price.toFixed(5), P.holders && P.holders.n ? P.holders.n.toLocaleString('en-US') + ' holders' : 'in trading pools');

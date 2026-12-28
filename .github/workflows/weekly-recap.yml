@@ -12,6 +12,9 @@ on:
         description: "Post to Telegram and send the X draft? (unticked = preview only)"
         type: boolean
         default: false
+concurrency:
+  group: weekly-recap
+  cancel-in-progress: false
 permissions:
   contents: write
   issues: write
@@ -22,7 +25,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Skip if this week's recap is already out (scheduled runs only)
+        id: guard
+        # Dec 27 (James): a Claude task starts this job on time (Sun ~5 PM ET); GitHub's own late run must not post again.
+        run: |
+          skip=$(python3 -c "import json,time; print('true' if time.time() - (json.load(open('recap_state.json')).get('last_post') or 0) < 3*86400 else 'false')")
+          [ "${{ github.event_name }}" = "schedule" ] || skip=false
+          echo "skip=$skip" | tee -a "$GITHUB_OUTPUT"
       - name: Build the recap (and post it to Telegram)
+        if: steps.guard.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
@@ -33,10 +44,11 @@ jobs:
             python3 recap.py
           fi
       - name: Preview on the run's Summary page
+        if: steps.guard.outputs.skip != 'true'
         run: |
           [ -f recap_x.md ] && cat recap_x.md >> "$GITHUB_STEP_SUMMARY" || echo "No recap this time (see the log)." >> "$GITHUB_STEP_SUMMARY"
       - name: Send James the X draft (GitHub issue = phone/email alert)
-        if: github.event_name == 'schedule' || inputs.post
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.post)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -45,7 +57,7 @@ jobs:
           for n in $(gh issue list --label weekly-recap --state open --json number -q '.[].number'); do gh issue close "$n"; done
           gh issue create --title "📣 Weekly recap ready for X ($(TZ=America/New_York date '+%a %b %-d'))" --label weekly-recap --body-file recap_x.md
       - name: Save the week's baseline
-        if: github.event_name == 'schedule' || inputs.post
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.post)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
