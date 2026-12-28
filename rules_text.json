@@ -209,6 +209,32 @@
 }
 }
 },
+"Bank of England Decision in February?|25 bps increase": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "79f362785e",
+"outcome": "Hike 1-25bps",
+"rules": "If the Bank of England takes the action of hike 1-25bps at its February Monetary Policy Committee meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
+"since": "2026-12-28",
+"title": "Bank of England rate decision in February",
+"url": "https://kalshi.com/markets/kxcbdecisionengland"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "fd98c7620e",
+"outcome": "25 bps increase",
+"rules": "This market will resolve according to the change in basis points in the Bank Rate resulting from the February 2027 meeting of the Bank of England’s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its February 2027 Monetary Policy Committee meeting, scheduled for February 4, 2027, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's February 2027 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+"since": "2026-12-28",
+"title": "Bank of England Decision in February?",
+"url": "https://polymarket.com/event/bank-of-england-decision-in-february-2027"
+}
+}
+},
 "Bitcoin all time high this year?|Yes": {
 "sites": {
 "alpha": {
@@ -599,15 +625,15 @@
 }
 }
 },
-"FY2027 NDAA becomes law by...?|February 28, 2027": {
+"FY2027 NDAA becomes law by...?|January 31, 2027": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "92c34ce14b",
-"outcome": "February 28, 2027",
-"rules": "If legislation designated as, or substantively serving as, the National Defense Authorization Act for Fiscal Year 2027 by authorizing national defense programs or defense policy for that fiscal year has become law after Issuance and before Mar 1, 2027 (ET), then the market resolves to Yes.",
+"hash": "e55c792947",
+"outcome": "January 31, 2027",
+"rules": "If legislation designated as, or substantively serving as, the National Defense Authorization Act for Fiscal Year 2027 by authorizing national defense programs or defense policy for that fiscal year has become law after Issuance and before Feb 1, 2027 (ET), then the market resolves to Yes.",
 "since": "2026-12-28",
 "title": "When will the FY2027 NDAA become law?",
 "url": "https://kalshi.com/markets/kxndaa"
@@ -617,7 +643,7 @@
 "cut": false,
 "exact": true,
 "hash": "c6289c87cd",
-"outcome": "February 28, 2027",
+"outcome": "January 31, 2027",
 "rules": "This market will resolve to \"Yes\" if legislation becomes law by the specified date, 11:59 PM ET, that authorizes appropriations for fiscal year 2027 for the military activities of the Department of Defense and for military construction (the annual national defense authorization). Otherwise, this market will resolve to \"No\".\n\nAny legislative vehicle containing such an authorization will qualify, regardless of its title or bill number. This includes H.R.8800 and S.4784 (each titled the \"National Defense Authorization Act for Fiscal Year 2027\"), any successor or substitute bill, and enactment as a division or title of a larger legislative package. Legislation that only extends specific expiring authorities, or that appropriates funds without authorizing fiscal year 2027 Department of Defense military activities, will not qualify.\n\nThe legislation must become law by the specified date, 11:59 PM ET, whether by the President's signature, by becoming law without the President's signature pursuant to Article I, Section 7 of the U.S. Constitution, or by a veto override by both chambers. The date the legislation becomes law will govern, regardless of when it is reflected on official trackers.\n\nThe primary resolution source is Congress.gov and other official information from the government of the United States; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-28",
 "title": "FY2027 NDAA becomes law by...?",
@@ -1416,32 +1442,6 @@
 }
 }
 },
-"NFL: Will the Jaguars beat the Cowboys?|Jaguars": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "b9c3229f52",
-"outcome": "Jaguars",
-"rules": "On AlphaArcade, \"Yes\" means Jaguars and \"No\" means Cowboys.\n\nIn the upcoming NFL football game between Jaguars and Cowboys, originally scheduled for Sunday, December 27, 2026 at 8:20 PM ET (as of creation of the first market related to the event):\nThis market will resolve to \"Yes\" if Jaguars win the game.\nThis market will resolve to \"No\" if Cowboys win the game.\nOvertime is included if played.\nIf the game ends in a tie, this market will resolve 50-50.\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 29, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
-"since": "2026-12-27",
-"title": "NFL: Will the Jaguars beat the Cowboys?",
-"url": "https://www.alphaarcade.com/market/nfl-jaguars-cowboys-2026-12-27"
-},
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "65349d1f5b",
-"outcome": "Jacksonville",
-"rules": "If Jacksonville wins the Jacksonville vs Dallas Pro Football game originally scheduled for Dec 27, 2026, then the market resolves to Yes.\n\nThe following market refers to the team who wins the Jacksonville vs Dallas Pro Football game originally scheduled for Dec 27, 2026. If the game ends in a tie, the market will resolve to $0.50 for each team. If the game is postponed but begins within 48 hours from its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is not started within 48 hours, the market will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-27",
-"title": "Jacksonville vs Dallas",
-"url": "https://kalshi.com/markets/kxnflgame"
-}
-}
-},
 "NHL: 2027 Champion|Edmonton Oilers": {
 "sites": {
 "alpha": {
@@ -1621,32 +1621,6 @@
 "since": "2026-12-28",
 "title": "Oscars 2027: Best Actress Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-actress-winner-20260727174350980"
-}
-}
-},
-"Oscars 2027: Best Cinematography Winner|Project Hail Mary": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "bb0b02137c",
-"outcome": "Project Hail Mary",
-"rules": "If Project Hail Mary has won Best Cinematography at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-28",
-"title": "Oscar Winner: Best Cinematography",
-"url": "https://kalshi.com/markets/kxoscarcine"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "c56a369025",
-"outcome": "Project Hail Mary",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Cinematography.\n\nIf a film is not officially nominated for the Academy Award for Best Cinematography when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-28",
-"title": "Oscars 2027: Best Cinematography Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-cinematography-winner-1754500000000"
 }
 }
 },
@@ -2337,29 +2311,29 @@
 }
 }
 },
-"Trump declares a national emergency by...?|Yes": {
+"Tesla Roadster delivered by...?|December 31, 2027": {
 "sites": {
 "kalshi": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "0ffbcf8bf9",
-"outcome": "Before Jan 1, 2027",
-"rules": "If Donald Trump has taken any executive action declaring a national emergency after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nThe qualifying action must be of the specific type designated (executive order, presidential memorandum, proclamation, directive, determination, or finding), be signed, issued, or promulgated by the President personally during the specified time period, and explicitly address the topic in the document's operative provisions, title, or official White House summary. Actions must have legal or policy effect - ceremonial proclamations without policy impact do not qualify unless specifically included. Actions that only incidentally mention the topic, statements, speeches, or remarks without accompanying formal action, actions by cabinet members, legislative proposals without executive action, and signing statements do not qualify. The action must be publicly announced, published, or documented by at least one Source Agency before expiration.",
+"hash": "abe871b0f8",
+"outcome": "Before 2028",
+"rules": "If the Tesla Roadster begins delivery before Jan 1, 2028, the market resolves to Yes.",
 "since": "2026-12-28",
-"title": "Will Trump declare a national emergency?",
-"url": "https://kalshi.com/markets/kxnatlemergency"
+"title": "Tesla Roadster delivery",
+"url": "https://kalshi.com/markets/kxteslaroadster"
 },
 "polymarket": {
 "changed": null,
 "cut": false,
 "exact": true,
-"hash": "478dbf5ce0",
-"outcome": "Yes",
-"rules": "This market will resolve to \"Yes\" if President Donald Trump formally declares a national emergency pursuant to the National Emergencies Act between market creation and the listed date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA qualifying declaration must include formal language stating that a national emergency exists and must be issued under the National Emergencies Act (50 U.S.C. § 1621 et seq.). Statements, speeches, social media posts, draft orders, announcements of an intention to declare a national emergency, executive orders that do not formally declare a national emergency under the National Emergencies Act, or other actions that do not declare a national emergency will not qualify.\n\nRenewals, continuations, or extensions of previously existing national emergencies will not qualify. Amendments to or expansions of previously existing national emergencies will also not qualify unless they formally declare a new national emergency.\n\nThe primary resolution source will be the Federal Register and official White House publications; however, a consensus of credible reporting may also be used.",
+"hash": "196e9b5894",
+"outcome": "December 31, 2027",
+"rules": "This market will resolve to \"Yes\" if it is confirmed that Tesla has delivered at least one Roadster to a qualifying customer by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\n\"Roadster\" refers to the next-generation Tesla Roadster unveiled on November 16, 2017, in any trim or edition, including the Founders Series, or a clearly designated successor product marketed by Tesla as the Roadster. The original Tesla Roadster produced from 2008 to 2012 will not qualify.\n\nA delivery means the physical handover of a production vehicle to a qualifying customer, in any region. A qualifying customer must be a member of the general public, including a reservation holder, who has purchased the vehicle in a bona fide retail transaction under publicly available terms. Deliveries to Tesla or SpaceX employees, executives, directors, or their family members, to subsidiaries or internal entities, or for promotional, testing, demonstration, or internal fleet purposes will not qualify. A single handover to a recipient selected by Tesla outside its public order or reservation process (for example a celebrity delivery ahead of deliveries to reservation holders) will not qualify.\n\nUnveilings, demonstrations, test rides, prototype displays, announced delivery dates, and production announcements will not qualify on their own; a completed delivery meeting the above criteria must occur within this market's timeframe.\n\nConfirmation of the delivery must occur within this market's timeframe.\n\nThe primary resolution source for this market will be official information from Tesla; however, a consensus of credible reporting may also be used.",
 "since": "2026-12-28",
-"title": "Trump declares a national emergency by...?",
-"url": "https://polymarket.com/event/trump-declares-a-national-emergency-byptptpt-20261027"
+"title": "Tesla Roadster delivered by...?",
+"url": "https://polymarket.com/event/tesla-roadster-delivered-byptptpt"
 }
 }
 },
@@ -2824,32 +2798,6 @@
 "since": "2026-12-27",
 "title": "What price will Dogecoin hit in 2026?",
 "url": "https://polymarket.com/event/what-price-will-dogecoin-hit-before-2027"
-}
-}
-},
-"What price will XRP hit December 21-27?|↓ 0.60": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "4addb3d81d",
-"outcome": "Below $0.60",
-"rules": "If the price of XRP after issuance and through 11:59 PM ET on Dec 31, 2026 is ever below $0.60, then the market resolves to Yes.\n\nAt each minute throughout the market duration, a settlement value is calculated using every minute-by-minute CF XRPUSD_RTI price for XRP. For each of these individual minute-by-minute checks, the top 20% and bottom 20% of the cumulative dataset are removed before calculating the average of the remaining values. If the trimmed mean associated with any single minute during the period is below the threshold, the market resolves to Yes. This methodology reduces the impact of extreme price spikes or drops. The measurement period runs from when the market is issued until the specified end time. If CF Benchmarks data is unavailable or incomplete at the expiration time, affected strikes resolve to No. For cryptocurrencies with multiple versions, the Exchange will specify which version or ticker is being tracked.",
-"since": "2026-12-28",
-"title": "How low will XRP get in December?",
-"url": "https://kalshi.com/markets/kxxrpminmon"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "49523d7680",
-"outcome": "↓ 0.60",
-"rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP (XRP/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT \"Low\" prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-"since": "2026-12-28",
-"title": "What price will XRP hit December 21-27?",
-"url": "https://polymarket.com/event/what-price-will-xrp-hit-december-21-27-2026"
 }
 }
 },
@@ -3462,6 +3410,32 @@
 }
 }
 },
+"Will Zelenskyy speak to Putin by...?|June 30, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "45b7665f97",
+"outcome": "June 30, 2027",
+"rules": "If Volodymyr Zelenskyy and Vladimir Putin  meet (including phone calls) after Issuance and before Jul 1, 2027 (ET), then the market resolves to Yes.\n\nFor the purposes of this market, a meeting must be direct and in real time. In-person encounters where both parties are physically present in the same location will count. Virtual meetings or calls where both parties speak directly to each other will also count. However, simply being present at the same event without direct interaction will not count. Exchanging written correspondences, communicating through intermediaries, or other asynchronous communication will not count. Cancelled meetings and near-misses will not count.",
+"since": "2026-12-28",
+"title": "Will Zelenskyy and Putin speak?",
+"url": "https://kalshi.com/markets/kxzelenskyputin"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "119c09db5c",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to \"Yes\" if Volodymyr Zelenskyy speaks with Vladimir Putin between market creation and the specified date, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nSpeaking is defined as any verbal interaction between Volodymyr Zelenskyy and Vladimir Putin, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be credible media reporting. However, in the absence of definitive or in the case of contradictory media reporting, statements by either of the specified individuals or their official representatives will also be considered.\n\nStatements by the specified individuals or their official representatives will only be considered conclusive if the claims explicitly, or in context unambiguously, indicate that a qualifying talk occurred within the specified timeframe and took place via verbal communication, and provided that such claims are not contradicted by the other specified individual, their representatives, or credible media reporting by the end of the third calendar date (ET) following the statement in question.\n\nThis market will resolve at the earlier of i) a qualifying verbal interaction being confirmed under the above rules or ii) 11:59 PM ET on the third calendar day following this market's above-specified timeframe.\n\nIf the date and time of a qualifying talk cannot be confirmed by a consensus of credible reporting by 11:59 PM ET on the third calendar day following this market's above-specified timeframe, it will resolve to \"No\" regardless of whether it was later confirmed to have taken place.",
+"since": "2026-12-28",
+"title": "Will Zelenskyy speak to Putin by...?",
+"url": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt"
+}
+}
+},
 "Will nothing happen in 2026?|Yes": {
 "sites": {
 "alpha": {
@@ -3485,58 +3459,6 @@
 "since": "2026-12-24",
 "title": "Nothing Ever Happens: 2026",
 "url": "https://polymarket.com/event/nothing-ever-happens-2026"
-}
-}
-},
-"Will the 76ers beat the Clippers?|76ers": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "bd842d198c",
-"outcome": "76ers",
-"rules": "For the NBA game on Sunday, December 27, 2026 at 9:00 PM ET, the market will resolve to \"Yes\" if the 76ers win and \"No\" if the Clippers win. If the game is postponed, the market will stay open until it is played and completed. However, if the game is canceled with no rescheduled matchup, the market will resolve evenly at 50-50.",
-"since": "2026-12-28",
-"title": "Will the 76ers beat the Clippers?",
-"url": "https://www.alphaarcade.com/market/nba-76ers-clippers-2026-12-27"
-},
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "a06759eee4",
-"outcome": "Philadelphia",
-"rules": "If Philadelphia wins the Philadelphia vs Los Angeles C Pro Basketball game originally scheduled for Dec 27, 2026, then the market resolves to Yes.\n\nIf the Philadelphia vs Los Angeles C game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-28",
-"title": "Philadelphia vs Los Angeles C",
-"url": "https://kalshi.com/markets/kxnbagame"
-}
-}
-},
-"Will the Grizzlies beat the Lakers?|Grizzlies": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "4659037090",
-"outcome": "Grizzlies",
-"rules": "For the NBA game on Sunday, December 27, 2026 at 9:00 PM ET, the market will resolve to \"Yes\" if the Grizzlies win and \"No\" if the Lakers win. If the game is postponed, the market will stay open until it is played and completed. However, if the game is canceled with no rescheduled matchup, the market will resolve evenly at 50-50.",
-"since": "2026-12-28",
-"title": "Will the Grizzlies beat the Lakers?",
-"url": "https://www.alphaarcade.com/market/nba-grizzlies-lakers-2026-12-27"
-},
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b8b6080aa6",
-"outcome": "Memphis",
-"rules": "If Memphis wins the Memphis vs Los Angeles L Pro Basketball game originally scheduled for Dec 27, 2026, then the market resolves to Yes.\n\nIf the Memphis vs Los Angeles L game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-28",
-"title": "Memphis vs Los Angeles L",
-"url": "https://kalshi.com/markets/kxnbagame"
 }
 }
 },
@@ -3645,5 +3567,5 @@
 }
 }
 },
-"updated": "2026-12-28T04:29:37Z"
+"updated": "2026-12-28T04:50:41Z"
 }
