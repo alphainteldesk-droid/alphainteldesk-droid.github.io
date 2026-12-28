@@ -93,6 +93,11 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .tt1 { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:48px; padding:8px 14px; margin-top:4px; color:var(--tx); text-decoration:none; line-height:1.4; } .tt1 span { min-width:0; overflow-wrap:anywhere; }
 .hub1 { overflow:hidden; border-radius:14px !important; } .hub1 .nw-n { border:0; border-bottom:1px solid var(--ln); border-radius:0; }
 .hub1-m { display:flex; flex-wrap:wrap; align-items:center; gap:22px; padding:clamp(16px,2.2vw,28px); } .hub1-m > :first-child { flex:1 1 260px; min-width:0; } .hub1-m > :last-child { flex:999 1 600px; min-width:0; }
+/* James, Dec 27: a current runs around the homepage's "Open the full Intel Hub" button */
+.dk a.zapb { position:relative; margin-top:16px; display:inline-block; padding:12px 22px; border:1px solid #24405f; border-radius:10px; background:#0a1525; color:var(--ac); font-weight:700; text-decoration:none; box-shadow:0 0 18px rgba(44,199,242,.22); } .dk a.zapb:hover { background:#10233a; text-decoration:none; }
+.zapb::before { content:''; position:absolute; inset:-2px; padding:3px; border-radius:12px; pointer-events:none; background:conic-gradient(from var(--dsa),transparent 0 25%,#2cc7f2 43%,#e8fbff 49%,transparent 50% 75%,#ff8a33 93%,#ffe3c9 99%,transparent); filter:drop-shadow(0 0 5px rgba(44,199,242,.9));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); animation:ds-a 4s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .zapb::before { animation:none; } }
 /* Intel Hub welcome (James, Dec 27): feeds run down live wires into the desk and come out as our indicators; a current runs around the box */
 .dk .wh { position:relative; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:20px 40px; align-items:center; margin:0 0 18px; padding:24px 28px; box-shadow:0 0 26px rgba(44,199,242,.16); }
 .wh::before { content:''; position:absolute; inset:-2px; padding:3px; border-radius:12px; pointer-events:none; background:conic-gradient(from var(--dsa),transparent 0 30%,#2cc7f2 44%,#e8fbff 49%,transparent 50% 80%,#ff8a33 94%,#ffe3c9 99%,transparent); filter:drop-shadow(0 0 6px rgba(44,199,242,.9));
