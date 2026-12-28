@@ -74,7 +74,7 @@
   A.heat = function (v, o) { v = Math.max(0, Math.min(100, v)); var i = 0; while (i < 3 && v > ST[i + 1][0]) i++;
     var p = ST[i], q = ST[i + 1], k = (v - p[0]) / (q[0] - p[0]); return 'rgba(' + [1, 2, 3].map(function (j) { return Math.round(p[j] + (q[j] - p[j]) * k); }).join(',') + ',' + (o == null ? 1 : +o.toFixed(3)) + ')'; };
   A.level = function (h) { return ({ CALM: 'Calm', ACTIVE: 'Active', ELEVATED: 'Elevated', HOT: 'Hot' })[h.level] || (h.score >= 75 ? 'Hot' : h.score >= 50 ? 'Elevated' : h.score >= 25 ? 'Active' : 'Calm'); };
-  var SHORT = { ukraine: ['Ukraine & Russia', 'r'], korea: ['Korea', 'l'], levant: ['Israel & Gaza', 'l'], caribbean: ['Venezuela', 'r'], cuba: ['Cuba', 'r'], gulf: ['Iran & Gulf', 'b'], taiwan: ['Taiwan', 'l'], southasia: ['India & Pakistan', 'r'], redsea: ['Red Sea & Yemen', 'l'] };
+  var SHORT = { ukraine: ['Ukraine & Russia', 'r'], korea: ['Korea', 'l'], levant: ['Israel & Gaza', 'l'], caribbean: ['Venezuela', 'r'], cuba: ['Cuba', 'r'], gulf: ['Iran & Gulf', 'b'], taiwan: ['Taiwan', 'l'], southasia: ['India & Pakistan', 'r'], redsea: ['Red Sea & Yemen', 'r'], horn: ['Sudan', 'l'], nigeria: ['Nigeria', 'l'] };
   A.map = function (box, hs, sel, pick) {
     var glow = function (v, k) { return 'radial-gradient(closest-side,' + A.heat(v * 1.12, .96 * k) + ' 0%,' + A.heat(v, .82 * k) + ' 24%,' + A.heat(v * .68, .6 * k) + ' 48%,' + A.heat(v * .36, .32 * k) + ' 72%,' + A.heat(0, 0) + ' 100%)'; };
     var pts = hs.map(function (h) { return { h: h, v: h.score, x: ((h.lon + 180) / 360 * 1000 - 150) / 7.8, y: ((80 - h.lat) / 138 * 383 + 8) / 4.28 }; }), bl = [];
