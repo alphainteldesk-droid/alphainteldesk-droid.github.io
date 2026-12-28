@@ -781,7 +781,7 @@ SOURCES = [
     ("BLS", "gov", r"bureau of labor statistics|\bbls\b"), ("BEA", "gov", r"bureau of economic analysis|\bbea\b"),
     ("Federal Reserve", "gov", r"federal reserve|\bfomc\b"), ("US Treasury", "gov", r"treasury"),
     ("Census Bureau", "gov", r"census bureau"), ("Congress", "gov", r"congress\.gov|clerk of the house|senate\.gov|library of congress|resolution source: (?:the )?us senate|resolution source:[^.]*united states congress|office of the senate (?:republican|democratic|majority|minority) leader"),
-    ("Federal Register", "gov", r"federal register"), ("NOAA / NWS", "gov", r"\bnoaa\b|national weather service|national oceanic and atmospheric|aviationweather|aviation weather center"),
+    ("Federal Register", "gov", r"federal register"), ("NOAA / NWS", "gov", r"\bnoaa\b|national weather service|national oceanic and atmospheric|aviationweather|aviation weather center|\bnws\b"),
     ("Binance", "crypto", r"binance"), ("Coinbase", "crypto", r"coinbase"), ("CoinGecko", "crypto", r"coingecko"),
     ("CoinMarketCap", "crypto", r"coinmarketcap"), ("Kraken", "crypto", r"kraken"), ("Chainlink", "crypto", r"chainlink"),
     ("Pyth", "crypto", r"\bpyth\b"), ("Yahoo Finance", "data", r"yahoo finance"),
@@ -805,7 +805,7 @@ SOURCES = [
     ("Anthropic", "data", r"resolution source: anthropic|official (?:information|announcements?) from anthropic"),
     ("SpaceX", "data", r"resolution source: spacex|official (?:information|announcements?) from spacex|resolution source:[^.]*\bspacex"),
     ("LMArena", "data", r"lm ?arena|resolution source for (?:this market|these markets) is the arena"),
-    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|elections? commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es|election management commission|electoral committee|electoral administration"),
+    ("Trading Economics", "data", r"trading economics"), ("Election authority", "election", r"board of elections|board of election commissioners|electoral commission|elections? commission\b|clerk of the crown|c[aá]mara nacional electoral|national electoral chamber|central electoral board|comiss[aã]o nacional de elei[cç][oõ]es|election management commission|electoral committee|electoral administration|junta electoral|department of elections"),
     ("BBC", "news", r"\bbbc\b"), ("Prime Minister's Office", "gov", r"prime minister's office|resolution source: prime minister of"),
     ("Office of the Presidency", "election", r"office of the presidency"),
     ("SEC EDGAR", "gov", r"\bedgar\b|securities and exchange commission"),
@@ -874,6 +874,8 @@ SOURCES = [
     # Dec 20 grade check (James approved): Bitcoin dominance, Canadian jobs, trade press
     ("TradingView", "data", r"tradingview"), ("Statistics Canada", "gov", r"statistics canada"),
     ("Variety / THR", "news", r"resolution source:[^.]*\b(?:variety|hollywood reporter)\b"),
+    # Dec 27 grade check (James approved): Cloudflare outages, Nasdaq prices
+    ("Cloudflare Radar", "data", r"cloudflare radar"), ("Nasdaq", "data", r"resolution source[^.]*\bnasdaq\b(?! private)"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair)(?: market)? price"   # Dec 14: Kalshi death clause; Dec 17: "last fair market price"
 RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
@@ -951,6 +953,7 @@ def fine_print(ra, rb):
           or set(a.values()) | set(b.values()) <= {"news", "election"}   # Nov 20: news call vs official election body
           or set(a) | set(b) <= {"Congress", "White House", "Federal Register", "National Archives"}   # Dec 3: same US law, official records
           or set(a) | set(b) <= {"INEGI", "Trading Economics"}   # Dec 17: Trading Economics republishes INEGI's figure
+          or set(a) | set(b) <= {"Statistics Canada", "Trading Economics"}   # Dec 27: and Statistics Canada's rate
           or set(a) | set(b) <= {"Company earnings materials", "SEC EDGAR"}   # Dec 20: the earnings release is filed on EDGAR
           or "Credible reporting" in a or "Credible reporting" in b):                                   # sources = similar
         src = "similar"                                  # different news outlets calling the same result; "a consensus of
@@ -1131,6 +1134,9 @@ RULE_INTENT = re.compile(r"(?i)announced (?:that )?it is taking|announced it wil
 RULE_BINDING = re.compile(r"(?i)binding (?:acquisition )?agreement|completed (?:qualifying )?acquisition")
 RULE_MERGE_ABC = re.compile(r"(?i)merge[^.]{0,250}?alphabetical")
 RULE_MERGE_ORD = re.compile(r"(?i)merge[^.]{0,250}?in the order")
+# Dec 27 (James approved): Balearic PP - Kalshi counts a joint list only if the party is named first, Polymarket any joint list
+RULE_JOINT_FIRST = re.compile(r"(?i)joint list[^.]{0,160}named first")
+RULE_JOINT_ANY = re.compile(r"(?i)joint candidate list")
 # Dec 26 (James approved): "Who will Trump pardon": Kalshi counts only grants "in 2027 (ET)", Polymarket from market creation,
 # so a late-2026 grant settles them differently (only while that year hasn't started). 2028 president: Kalshi pays on the
 # next person inaugurated, Polymarket/Alpha on the AP/Fox/NBC race call.
@@ -1152,7 +1158,9 @@ def rule_traps(a, e):
         out.append("Kalshi settles on an announcement")
     if "length" in tick and not re.search(r"(?i)how long|length|days", a["title"]):
         out.append("Kalshi market is about how long it lasts")
-    if bool(RULE_SANCTION.search(ra)) != bool(RULE_SANCTION.search(rb)):
+    lack = e if RULE_SANCTION.search(ra) else a        # Dec 27 (James OK): no flag when the side without the word is Alpha's cut-off feed
+    if bool(RULE_SANCTION.search(ra)) != bool(RULE_SANCTION.search(rb)) and not (
+            "alphaarcade.com" in (lack.get("url") or "") and len(lack.get("rules") or "") >= RULES_CUT):
         out.append("one site requires sanctions relief")
     if bool(RULE_DEATH.search(ra)) != bool(RULE_DEATH.search(rb)):
         out.append("one site excludes leaving through death")
@@ -1169,6 +1177,9 @@ def rule_traps(a, e):
         out.append("one site pays on an announced plan, the other needs a binding deal")
     if (RULE_MERGE_ABC.search(ra) and RULE_MERGE_ORD.search(rb)) or (RULE_MERGE_ABC.search(rb) and RULE_MERGE_ORD.search(ra)):
         out.append("merger tie-break differs (alphabetical vs listed order)")
+    if (RULE_JOINT_FIRST.search(ra) and RULE_JOINT_ANY.search(rb) and not RULE_JOINT_FIRST.search(rb)) or \
+       (RULE_JOINT_FIRST.search(rb) and RULE_JOINT_ANY.search(ra) and not RULE_JOINT_FIRST.search(ra)):
+        out.append("joint lists counted differently")
     ya, yb, fa, fb = RULE_INYEAR.search(ra), RULE_INYEAR.search(rb), RULE_FROMOPEN.search(ra), RULE_FROMOPEN.search(rb)
     y = (ya if ya and fb and ya.group(1) == fb.group(1) else None) or (yb if yb and fa and yb.group(1) == fa.group(1) else None)
     if y and datetime.now(timezone.utc).year < int(y.group(1)):
