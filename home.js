@@ -65,7 +65,7 @@
     if (m && +m[2] < 1) m = null;
     return '<strong style="display:block;font-size:20px;line-height:1.3">' + E(h.name) + '</strong><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:' + c + '"><strong style="font-size:56px;line-height:1.1">' + h.score + '</strong><strong>' + A.level(h) + '</strong>' + (d ? '<span class="t2">' + (d > 0 ? '▲ ' : '▼ ') + Math.abs(d) + ' in 24 h</span>' : '') + '</div>' +
       '<div class="wy"><p class="wy-h">What’s driving it</p>' + (k.length ? k.map(function (x) { return '<div class="wy-b"><span>' + SIG[x] + '</span><i><b style="width:' + Math.min(100, P[x]) + '%;background:' + c + '"></b></i></div>'; }).join('') : '<p class="t2">Every signal is at or below normal.</p>') +
-      (n ? '<p class="wy-n"><strong>' + n + '</strong> ' + (n === 1 ? 'story' : 'stories') + ' about fighting in 24 h</p>' : '') +
+      (n ? '<p class="wy-n"><strong>' + n + '</strong> ' + (n === 1 ? 'story' : 'stories') + ' on fighting, 24 h</p>' : '') +
       (m ? '<a class="wy-o" href="' + A.url(w.u) + '" target="_blank" rel="noopener"><strong>' + m[2] + '¢</strong><span>' + E(m[1].replace(/\.\.\.\?(?: \([^)]*\))? · (.+)$/, ' $1?')) + '<small>Highest odds here, ' + E(m[3]) + '</small></span></a>' : '') + '</div>'; };
   H.week = function (mw, ds, cal) { var o = {}, c = mw && mw.current, L = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' };
     if (c) { var now = c.confirmed || c.last_read || c.prices || {}, p0 = c.picked_prices || {}, k = Object.keys(now).filter(function (s) { return now[s] != null; }), k0 = Object.keys(p0).filter(function (s) { return p0[s] != null; });
