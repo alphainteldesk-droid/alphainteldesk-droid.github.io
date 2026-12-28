@@ -134,9 +134,9 @@ if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min
     var c = r[2] && (r[2].items || []).filter(function (x) { var t = Date.parse(x.date) - Date.now(); return !x.allday && t > 0 && t < 864e5; }).sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || Date.parse(a.date) - Date.parse(b.date); })[0];
     DS.go.cal = c && { k: 'On the calendar in ', t: c.name, end: c.date, u: '/calendar.html' }; turn(); }).catch(no('week'));
   A.ticker(A.$('tick'));
-  var sel = null;
+  var sel = null, picked = 0;      // the box follows the hottest area until someone taps another one
   function map() { A.get('/warroom.json').then(function (d) { var hs = (d.hotspots || []).slice().sort(function (a, b) { return b.score - a.score; }); if (!hs.length) return; pulse('heat', d); put(H.hub(d));
-    var draw = function (id) { sel = id; A.map(A.$('hm'), hs.slice(0, 9), sel, draw); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(sel || hs[0].id); }).catch(no('map')); }
+    var draw = function (id) { sel = id; A.map(A.$('hm'), hs.slice(0, 9), sel, function (x) { picked = 1; draw(x); }); A.$('hm-c').innerHTML = H.area(hs.filter(function (h) { return h.id === sel; })[0] || hs[0]); }; draw(picked && hs.slice(0, 9).some(function (x) { return x.id === sel; }) ? sel : hs[0].id); }).catch(no('map')); }
   map(); setInterval(map, 5 * 60000);
   var TZ = [['Los Angeles', 'America/Los_Angeles', -118], ['New York', 'America/New_York', -74], ['London', 'Europe/London', 0], ['Dubai', 'Asia/Dubai', 55], ['Hong Kong', 'Asia/Hong_Kong', 114], ['Tokyo', 'Asia/Tokyo', 140], ['Sydney', 'Australia/Sydney', 151]];
   A.clocks(A.$('clk'), TZ);
