@@ -1120,9 +1120,10 @@ STAGE_TRAPS = [
 # merely announcing"), Rubio (Kalshi ticker KXRUBIOANNOUNCEOUT), Avengers ("officially announced" vs "not in wide release"),
 # shutdown (Kalshi KXGOVTSHUTLENGTH is a length ladder), Iran deal (Kalshi alone needs sanctions relief), Cabinet (Kalshi
 # alone excludes death).
-RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:he|she|they|it) will|is officially announced|"
+RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:that )?(?:he|she|they|it) will|is officially announced|"
                            r"regardless of (?:the effective date|whether|when the specified person)")
-RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release")
+RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release|"
+                         r"ceases? to hold\b|announcements? of a future departure do(?:es)? not qualify")   # Dec 28 (James OK): Lisa Cook
 RULE_SANCTION = re.compile(r"(?i)\bsanction")
 RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|will) not count")
 # Dec 23 (James approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
@@ -1144,6 +1145,8 @@ RULE_INYEAR = re.compile(r"(?i)\bin (20\d\d) \(ET\)")
 RULE_FROMOPEN = re.compile(r"(?i)between market creation and [A-Z][a-z]+ \d{1,2}, (20\d\d)")
 RULE_INAUG = re.compile(r"(?i)next person inaugurated")
 RULE_CALL = re.compile(r"(?i)call the race")
+# Dec 28 (James OK): visits - Kalshi says a stop where the person stays aboard is not a visit (Lai Ching-te, Pahlavi)
+RULE_STAYABOARD = re.compile(r"(?i)remains? (?:in|aboard) (?:an|the) (?:airplane|aircraft)|remaining aboard")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1186,6 +1189,8 @@ def rule_traps(a, e):
         out.append("one site counts only from Jan 1, the other from market creation")
     if (RULE_INAUG.search(ra) and RULE_CALL.search(rb)) or (RULE_INAUG.search(rb) and RULE_CALL.search(ra)):
         out.append("one site pays on inauguration, the other on the media call")
+    if "visit" in ra.lower() and "visit" in rb.lower() and bool(RULE_STAYABOARD.search(ra)) != bool(RULE_STAYABOARD.search(rb)):
+        out.append("only one site excludes stops where the person stays aboard")
     return out
 
 
