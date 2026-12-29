@@ -391,16 +391,16 @@
 }
 }
 },
-"Cloudflare CEO's encryption warning: what was found?|RSA weakness": {
+"Cloudflare CEO's encryption warning: what was found?|Post-quantum cryptography weakness": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": true,
 "exact": false,
 "hash": "293328d392",
-"outcome": "RSA weakness",
+"outcome": "Post-quantum cryptography weakness",
 "rules": "These markets will resolve to 'Yes' if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nOn December 2, 2026, Cloudflare CEO Matthew Prince posted on X (https://x.com/eastdakota/status/2128329678633287903): 'Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.' In a reply in the same thread (https://x.com/eastdakota/status/2128333858798186982), he wrote: 'Assume anything that uses RSA or Elliptic Curve cryptography.'\nIn these rules, 'the briefing' means the information Cloudflare was briefed on, as referred to in these posts. Results publicly announced before December 2, 2026, including those in Anthropic's lattice cryptography papers of November 30, 2026, will not count as a subject of the briefing; a new or follow-up result first announced on or after that date will count if it is confirmed as a subject of the briefing, even if it builds on earlier work.\nThe findings are defined as follows:\n- Elliptic-curve weakness: a method run on classical (non-quantum) computers that solves the elliptic-curve discrete logarithm problem, or otherwise breaks elliptic-curve cryptography (e.g. ECDSA, ECDH, or EdDSA), faster than the best previously known classical method for at least one curve in standard use (e.g. P-256, secp256k1, or Curve25519).\n- RSA weakness: a method run on classical (non-quantum) computers that factors RSA moduli, or otherwise breaks RSA, faster than the best previously known classical method for at least one key size in standard use (e.g. RSA-2048).\n- Post-quantum cryptography weakness: a method, run on classical or quantum computers, that breaks a post-quantum algorithm standardized or selected by NIST (",
-"since": "2026-12-25",
+"since": "2026-12-29",
 "title": "Cloudflare CEO's encryption warning: what was found?",
 "url": "https://www.alphaarcade.com/market/cloudflare-ceos-encryption-warning-what-was-found"
 },
@@ -409,37 +409,11 @@
 "cut": false,
 "exact": true,
 "hash": "841fc2ffe4",
-"outcome": "RSA weakness",
+"outcome": "Post-quantum cryptography weakness",
 "rules": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOn December 2, 2026, Cloudflare CEO Matthew Prince posted on X (https://x.com/eastdakota/status/2128329678633287903): \"Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.\" In a reply in the same thread (https://x.com/eastdakota/status/2128333858798186982), he wrote: \"Assume anything that uses RSA or Elliptic Curve cryptography.\"\n\nIn these rules, \"the briefing\" means the information Cloudflare was briefed on, as referred to in these posts. Results publicly announced before December 2, 2026, including those in Anthropic's lattice cryptography papers of November 30, 2026, will not count as a subject of the briefing; a new or follow-up result first announced on or after that date will count if it is confirmed as a subject of the briefing, even if it builds on earlier work.\n\nThe findings are defined as follows:\n- Elliptic-curve weakness: a method run on classical (non-quantum) computers that solves the elliptic-curve discrete logarithm problem, or otherwise breaks elliptic-curve cryptography (e.g. ECDSA, ECDH, or EdDSA), faster than the best previously known classical method for at least one curve in standard use (e.g. P-256, secp256k1, or Curve25519).\n- RSA weakness: a method run on classical (non-quantum) computers that factors RSA moduli, or otherwise breaks RSA, faster than the best previously known classical method for at least one key size in standard use (e.g. RSA-2048).\n- Post-quantum cryptography weakness: a method, run on classical or quantum computers, that breaks a post-quantum algorithm standardized or selected by NIST (e.g. ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC), or solves a mathematical problem it relies on, faster than the best previously known method for at least one parameter set standardized by NIST.\n- Quantum computing advance: an advance in quantum hardware, quantum error correction, or quantum algorithms that reduces the estimated quantum resources (e.g. qubits, gates, or runtime) needed to break RSA or elliptic-curve cryptography, or increases the quantum computing resources available for that purpose. Any attack on RSA or elliptic-curve cryptography that requires a quantum computer counts only for this option.\n- Implementation flaw: a flaw in specific software, hardware, protocols, or key generation that use RSA, elliptic-curve, or post-quantum cryptography (e.g. a bug in a widely used cryptographic library, a side-channel attack, or weak random number generation) that allows private keys to be recovered or the cryptography to be bypassed.\n\nElliptic-curve weakness, RSA weakness, and Post-quantum cryptography weakness must lie in the cryptographic algorithm or the mathematical problem it relies on; flaws in specific software, hardware, protocols, or key generation count only as Implementation flaw. Improvements that apply only to nonstandard, deliberately weakened, or toy-sized parameters will not count as any of these findings. The finding does not need to be practical or demonstrated against systems in use, and a claim by the party that made the finding that its method is faster than the best previously known method will suffice without independent verification. A statement will qualify for Elliptic-curve weakness or RSA weakness only if it makes clear that the method does not require a quantum computer, and for Quantum computing advance only if it makes clear that it does. If the briefing concerned more than one finding, each confirmed finding will count. A statement that identifies the type of finding will qualify even if it gives no further details, but a statement that does not identify the type of finding (e.g. \"AI-discovered advances in cryptanalysis\") will not qualify.\n\nThe subject of the briefing must be confirmed by Matthew Prince, Cloudflare, or a party that made or disclosed the finding, in a statement that identifies it as the subject of the briefing, or by a consensus of credible reporting, including reporting that relies on unnamed sources. A single report, speculation, reporting that presents a finding as one of several possibilities, statements that present a finding as likely or possible rather than confirmed, and statements that describe the briefing only in general terms will not qualify. The posts quoted above, and restatements of them, will not qualify on their own. Reporting that repeats or attributes another outlet’s report counts as part of that single report. Statements or reporting about briefings given to several companies will qualify only if they state that Cloudflare was among those briefed.\n\nThe resolution source for this market will be official information from Matthew Prince, Cloudflare, and the parties that made or disclosed the finding; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-25",
+"since": "2026-12-29",
 "title": "Cloudflare CEO's encryption warning: what was found?",
 "url": "https://polymarket.com/event/cloudflare-ceos-encryption-warning-what-was-found"
-}
-}
-},
-"Critics Choice Awards 2027: Best Director Winner|Nathan Fielder or Lance Oppenheim": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "9ed63d176e",
-"outcome": "Nathan Fielder or Lance Oppenheim",
-"rules": "If Nathan Fielder, Lance Oppenheim has won Best Director at the 32nd Critics Choice Awards, then the market resolves to Yes.\n\nThe 32nd Critics Choice Awards are expected to be held on January 03, 2027.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the 32nd Critics Choice Awards. All trademarks, logos, and brand names are the property of their respective owners.",
-"since": "2026-12-29",
-"title": "Critics Choice Awards: Best Director",
-"url": "https://kalshi.com/markets/kxcriticsdir"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "303cd40251",
-"outcome": "Nathan Fielder or Lance Oppenheim",
-"rules": "The Critics Choice Awards are presented annually by the Critics Choice Association to honor outstanding artistic and technical achievements in film. For the 32nd Critics Choice Awards in 2027, nominations are scheduled to be announced on December 4, 2026, followed by the ceremony on January 3, 2027.\n\nThis market will resolve according to the listed director who wins the 32nd Critics Choice Award for Best Director. \n\nIn case of a tie for the winner, this market will resolve in favor of the nominated director whose listed last name comes first in alphabetical order. Where an option lists more than one director, if one of the listed directors wins individually, or both listed options win jointly, that option will resolve to \"Yes\". If only one of the jointly listed directors is a joint winner with another individual (e.g., tied with a director from another option), only the winning listed director's last names will be considered for the purposes of alphabetical ordering. If both jointly listed directors win alongside one or more directors not listed in that option, all winning listed directors last names will be considered for the purposes of alphabetical ordering.\n\nIf, for any reason, no winner is declared by April 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Critics Choice Awards and the Critics Choice Association, including data from their website (e.g., https://www.criticschoice.com/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-29",
-"title": "Critics Choice Awards 2027: Best Director Winner",
-"url": "https://polymarket.com/event/critics-choice-awards-2027-best-director-winner"
 }
 }
 },
@@ -1416,32 +1390,6 @@
 }
 }
 },
-"NVIDIA resumes China AI chip shipments by...?|June 30, 2027": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "4b6278dc5c",
-"outcome": "June 30, 2027",
-"rules": "These markets will resolve to 'Yes' if NVIDIA or its authorized distributors resume shipping any Qualifying Chip to customers in mainland China or Hong Kong between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nQualifying Chips are NVIDIA's Hopper (H100, H200, H800, H20, GH200), Blackwell (B200, B300, GB200, GB300, and China-specific Blackwell variants), and Vera Rubin (including Rubin Ultra) data center GPUs, and any future NVIDIA GPU designed primarily for use in data centers. Gaming, consumer, and workstation GPUs do not qualify. China-specific Blackwell variants marketed under NVIDIA’s RTX PRO brand, such as the RTX PRO 6000D/B40, do not qualify.\nA resumption requires at least one shipment of a Qualifying Chip by NVIDIA or one of its distributors to a customer in mainland China or Hong Kong after market creation and before the specified date. Export license approvals, import approvals, orders, contracts, announced plans, or chips awaiting customs clearance will not alone qualify; Qualifying Chips must have been delivered to or shipped to the customer.\nThe delivery of shipments already in Hong-Kong as of market creation, to mainland China, will not qualify.\nThe re-sale of Nvidia chips by entities not authorized by Nvidia will not qualify.\nA qualifying resumption must be confirmed by the specified date, 11:59 PM ET.\nThe resolution source for these markets will be official information from NVIDIA (including SEC filings, earnings calls, and press releases); however, a consensus of credible reporting will also be used.",
-"since": "2026-12-29",
-"title": "NVIDIA resumes China AI chip shipments by...?",
-"url": "https://www.alphaarcade.com/market/nvidia-resumes-china-ai-chip-shipments-by"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8453a2d78c",
-"outcome": "June 30, 2027",
-"rules": "This market will resolve to “Yes” if NVIDIA or its authorized distributors resume shipping any Qualifying Chip to customers in mainland China or Hong Kong between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nQualifying Chips are NVIDIA's Hopper (H100, H200, H800, H20, GH200), Blackwell (B200, B300, GB200, GB300, and China-specific Blackwell variants), and Vera Rubin (including Rubin Ultra) data center GPUs, and any future NVIDIA GPU designed primarily for use in data centers. Gaming, consumer, and workstation GPUs do not qualify. China-specific Blackwell variants marketed under NVIDIA’s RTX PRO brand, such as the RTX PRO 6000D/B40, do not qualify.\n\nA resumption requires at least one shipment of a Qualifying Chip by NVIDIA or one of its distributors to a customer in mainland China or Hong Kong after market creation and before the specified date. Export license approvals, import approvals, orders, contracts, announced plans, or chips awaiting customs clearance will not alone qualify; Qualifying Chips must have been delivered to or shipped to the customer.\n\nThe delivery of shipments already in Hong-Kong as of market creation, to mainland China, will not qualify.\n\nThe re-sale of Nvidia chips by entities not authorized by Nvidia will not qualify.\n\nA qualifying resumption must be confirmed by the specified date, 11:59 PM ET.\n\nThe resolution source for this market will be official information from NVIDIA (including SEC filings, earnings calls, and press releases); however, a consensus of credible reporting will also be used.",
-"since": "2026-12-29",
-"title": "NVIDIA resumes China AI chip shipments by...?",
-"url": "https://polymarket.com/event/nvidia-resumes-china-ai-chip-shipments-by"
-}
-}
-},
 "NVIDIA resumes China AI chip shipments by...?|March 31, 2027": {
 "sites": {
 "alpha": {
@@ -1676,6 +1624,32 @@
 }
 }
 },
+"Oscars 2027: Best International Feature Film Winner|Fatherland": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "67319a671c",
+"outcome": "Fatherland",
+"rules": "If Fatherland has won Best International Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-29",
+"title": "Oscar Winner: Best International Feature Film",
+"url": "https://kalshi.com/markets/kxoscarintlfilm"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "8ac3fb0ed8",
+"outcome": "Fatherland",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best International Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best International Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-29",
+"title": "Oscars 2027: Best International Feature Film Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
+}
+}
+},
 "Oscars 2027: Best International Feature Film Winner|La Bola Negra": {
 "sites": {
 "kalshi": {
@@ -1699,6 +1673,32 @@
 "since": "2026-12-27",
 "title": "Oscars 2027: Best International Feature Film Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Makeup and Hairstyling Winner|Michael": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "a6cfd91554",
+"outcome": "Michael",
+"rules": "If Michael has won Best Makeup and Hairstyling at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-29",
+"title": "Oscar Winner: Best Makeup and Hairstyling",
+"url": "https://kalshi.com/markets/kxoscarmah"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "74efa4a2a7",
+"outcome": "Michael",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Makeup and Hairstyling.\n\nIf a film is not officially nominated for the Academy Award for Best Makeup and Hairstyling when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-29",
+"title": "Oscars 2027: Best Makeup and Hairstyling Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
 }
 }
 },
@@ -1751,6 +1751,32 @@
 "since": "2026-12-29",
 "title": "Oscars 2027: Best Original Screenplay Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Supporting Actor Winner|John Leguizamo": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "8bdfa380b2",
+"outcome": "John Leguizamo",
+"rules": "If John Leguizamo has won Best Supporting Actor at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-29",
+"title": "Oscar winner: Best Supporting Actor",
+"url": "https://kalshi.com/markets/kxoscarsupacto"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "dc951131f1",
+"outcome": "John Leguizamo",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed actor that wins the 99th Academy Award for Best Supporting Actor.\n\nIf an actor is not officially nominated for the Academy Award for Best Supporting Actor when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated actor whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-29",
+"title": "Oscars 2027: Best Supporting Actor Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-supporting-actor-winner-1754500000000"
 }
 }
 },
@@ -3358,32 +3384,6 @@
 }
 }
 },
-"Will Trump talk to Mojtaba Khamenei by...?|Yes": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "01a760655c",
-"outcome": "Before Jan 1, 2027",
-"rules": "If Donald Trump and Mojtaba Khamenei meet (including phone calls) after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.\n\nA meeting is defined as any of the following:\n\nAn in-person encounter where both parties are physically present in the same location\nA virtual meeting via video conference where both parties can see and hear each other in real-time\nA phone call where both parties speak directly to each other\nAny combination of the above where the parties interact directly in real-time\n\nThe following qualify as meetings (though this list is not exhaustive):\n\nFormal bilateral meetings, summits, or conferences\nInformal encounters at multilateral events if documented by Source Agencies\nWorking dinners, lunches, or other meal meetings\nPull-aside meetings or corridor conversations if documented\nHome visits or meetings at non-official locations\n\nThe following do NOT qualify as meetings:\n\nBeing present at the same event without direct interaction\nExchanging written correspondence\nCommunication through intermediaries without direct contact\nPre-recorded messages or asynchronous communication\nMeetings cancelled after being scheduled\nNear-misses where parties were scheduled to meet but did not",
-"since": "2026-12-29",
-"title": "Will Trump talk to Mojtaba Khamenei?",
-"url": "https://kalshi.com/markets/kxtrumpmojtaba"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "e1dfb2d243",
-"outcome": "Yes",
-"rules": "This market will resolve to \"Yes\" if Mojtaba Khamenei talks with Donald Trump by December 31, 2026, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nA talk is defined as any interaction between Mojtaba Khamenei and Donald Trump, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be a consensus of credible reporting.",
-"since": "2026-12-29",
-"title": "Will Trump talk to Mojtaba Khamenei by...?",
-"url": "https://polymarket.com/event/will-trump-talk-to-mojtaba-khamenei-by-march-31"
-}
-}
-},
 "Will Trump veto another bill by February 1, 2027?|Yes": {
 "sites": {
 "alpha": {
@@ -3433,32 +3433,6 @@
 "since": "2026-12-24",
 "title": "Will Trump veto the chip export bill?",
 "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
-}
-}
-},
-"Will USD/BRL hit __ in 2026?|↑6.25": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "51a4ca9093",
-"outcome": "6.25 or above",
-"rules": "If the USD/BRL rises above 6.2499 before Dec 31, 2026, then the market resolves to Yes.",
-"since": "2026-12-29",
-"title": "USD/BRL high in 20​26",
-"url": "https://kalshi.com/markets/kxusdbrlmax"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "93253ac327",
-"outcome": "↑6.25",
-"rules": "This market will resolve to “Yes” if the Investing.com high price (“H”) for any USD/BRL hourly candle for an hour between market creation and December 31, 2026, 11:59 PM ET is equal to or above the listed price. Otherwise, this market will resolve to “No”.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized USD/BRL hourly candle high price is equal to or above the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market’s resolution will be based solely on information from the “H” figure located at the top of the USD/BRL Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/usd-brl-chart).",
-"since": "2026-12-29",
-"title": "Will USD/BRL hit __ in 2026?",
-"url": "https://polymarket.com/event/will-usdbrl-hit-in-2026"
 }
 }
 },
@@ -3775,5 +3749,5 @@
 }
 }
 },
-"updated": "2026-12-29T23:16:27Z"
+"updated": "2026-12-29T23:37:01Z"
 }
