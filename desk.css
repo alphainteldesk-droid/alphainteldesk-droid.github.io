@@ -163,21 +163,19 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 :root body :is(.pn,details.dp,.nw-n,.howpay,.fee-tbl,.gt,.ih-c,.card,.xt tbody tr,[id=x-how],[id=edge],.g-tb .gp:not(.best):not(.shared)) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
 :root body .hub1 .nw-n { background:#0a1525 !important; border-color:var(--ln) !important; }
 
-/* Dec 27 (James): the neon sign is back, on the office photo. Red = the color with the best evidence for catching the eye.
-   It works: lit only while the prices are under 90 minutes old, and it shows the most urgent things that pass our strictest filters (rules in home.js). Two dips per cycle, far below the 3-flashes-a-second safety limit */
+/* Dec 29 (James): a small sign at the top of the window: THE DESK IS OPEN flashes (once every 2 seconds, far below the 3-a-second safety limit), then only when things were last updated.
+   Lit only while the prices are under 90 minutes old (home.js) */
 .ds { display:none; }
 @media (min-width:760px) {
-  .ds { display:block; position:absolute; z-index:2; top:10px; left:min(calc(83% + 3px),calc(100% - 192px)); transform:translateX(-50%); box-sizing:border-box; width:min(356px,calc(50% - 48px)); padding:9px 13px 8px; text-align:center; text-decoration:none; line-height:1.4;
+  .ds { display:block; position:absolute; z-index:2; top:10px; left:max(calc(59% + 6px),calc(50% + 136px)); transform:translateX(-50%); box-sizing:border-box; width:236px; padding:6px 8px 5px; text-align:center; text-decoration:none; line-height:1.4;
     border:3px solid transparent; border-radius:12px; background:rgba(5,11,22,.84) padding-box; color:var(--tx); box-shadow:0 0 20px rgba(63,111,216,.45); }
   /* the site's blue-to-orange border, chasing itself around the sign (James, Dec 27) */
   .ds::before { content:''; position:absolute; inset:-3px; padding:3px; border-radius:12px; pointer-events:none; background:conic-gradient(from var(--dsa),#2cc7f2,#3f6fd8 22%,#16294a 34%,#ff8a33 48%,#ffc48f 50%,#2b2a3a 60%,#3f6fd8 78%,#9be8fb 98%,#2cc7f2);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); animation:ds-a 5s linear infinite; }
-  .ds strong { display:block; font-size:clamp(19px,1.8vw,25px); line-height:1.25; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; color:#ff6354; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); animation:ds-t 7s ease-in-out infinite; }
-  .ds span { display:block; font-size:14px; color:var(--tx2); } .ds span i { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--up); vertical-align:1px; animation:ds-p 1.6s ease-in-out infinite; } @keyframes ds-p { 50% { opacity:.25; } } .ds .go { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; height:2.6em; font-size:15px; line-height:1.3; font-weight:600; color:var(--ac); } .ds:hover .go { text-decoration:underline; }
-  .ds b { display:block; margin-top:4px; padding-top:4px; border-top:1px solid var(--ln); font-size:15px; line-height:1.35; font-weight:700; color:var(--nm); white-space:nowrap; } .ds.out b { border-color:var(--ln); }
-  .ds.now strong { animation-duration:3.6s; } .ds.now::before { animation-duration:2.5s; }      /* under 24 hours left: the sign beats and chases faster */
+  .ds strong { display:block; font-size:16px; line-height:1.35; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#ff6354; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); animation:ds-t 2s ease-in-out infinite; }
+  .ds span { display:block; font-size:14px; white-space:nowrap; color:var(--tx2); } .ds span i { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--up); vertical-align:1px; animation:ds-p 1.6s ease-in-out infinite; } @keyframes ds-p { 50% { opacity:.25; } }
   .ds.out { box-shadow:none; } .ds.out::before { background:var(--bd); animation:none; } .ds.out strong { color:var(--mu); text-shadow:none; animation:none; }
 }
-@keyframes ds-t { 0%,40%,100% { opacity:1; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); } 20%,60% { opacity:.9; text-shadow:0 0 4px rgba(255,60,45,.6),0 0 10px rgba(255,45,32,.35); } 80% { opacity:1; } 81.5% { opacity:.3; } 83% { opacity:1; } 88% { opacity:1; } 89.5% { opacity:.42; } 91% { opacity:1; } }
+@keyframes ds-t { 0%,45%,100% { opacity:1; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); } 65%,80% { opacity:.25; text-shadow:none; } }
 @property --dsa { syntax:'<angle>'; inherits:false; initial-value:0deg; } @keyframes ds-a { to { --dsa:360deg; } }
 @media (prefers-reduced-motion:reduce) { .ds strong, .ds::before, .ds span i { animation:none !important; } }

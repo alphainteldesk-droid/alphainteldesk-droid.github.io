@@ -96,15 +96,12 @@
   function sign() { if (!DS.at) return; var m = A.mins(DS.at), out = m > 90; ds.classList.toggle('out', out);
     A.$('ds-t').textContent = out ? 'Desk is updating' : 'The desk is open';
 if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min' : Math.round(m / 60) + ' h') + ' ago'; return; }
-    var F = [['px', 'Prices on all 3 sites checked'], ['news', 'Headlines updated'], ['heat', 'Conflict map updated'], ['dz', 'Danger Zone updated'], ['mo', 'Odds moves updated'], ['mt', 'Most traded updated']].filter(function (f) { return DS.feed[f[0]] && A.mins(DS.feed[f[0]]) <= 90; }), f = F[DS.p % F.length], n = A.mins(DS.feed[f[0]]);
+    var F = [['px', 'Prices checked'], ['news', 'Headlines updated'], ['heat', 'Conflict map updated'], ['dz', 'Danger Zone updated'], ['mo', 'Odds moves updated'], ['mt', 'Most traded updated']].filter(function (f) { return DS.feed[f[0]] && A.mins(DS.feed[f[0]]) <= 90; }), f = F[DS.p % F.length], n = A.mins(DS.feed[f[0]]);
     A.$('ds-c').innerHTML = '<i></i>' + f[1] + (n < 1 ? ' just now' : ' ' + n + ' min ago'); }
   function pulse(k, d) { if (d && d.updated) DS.feed[k] = d.updated; }
   setInterval(function () { if (!DS.hold) { DS.p++; sign(); } }, 5000);
   /* a price more than 90 minutes old is never shown */
-  function turn(step) { var l = ['dz', 'mta', 'gap', 'mtp', 'cal', 'mtk'].filter(function (k) { var x = DS.go[k]; return x && (x.end ? Date.parse(x.end) > Date.now() + 6e4 && (k === 'cal' || A.mins(x.at) <= 90) : A.mins(x.at) <= 150); }); if (step && DS.hold) return; if (step === 1) DS.i++;
-    if (!l.length) { ds.classList.remove('now'); A.$('ds-k').textContent = ds.classList.contains('out') ? 'Check both sites for live prices' : 'Fees included'; A.$('ds-g').textContent = 'See the price gaps →'; ds.href = '/gap-scanner.html'; ds.target = ''; return; }
-    var x = DS.go[l[DS.i % l.length]]; ds.classList.toggle('now', !!x.end && Date.parse(x.end) - Date.now() < 864e5);
-    A.$('ds-k').textContent = x.k + (x.end ? left(x.end) : ''); A.$('ds-g').textContent = x.t + ' →'; ds.href = x.u; ds.target = /^http/.test(x.u) ? '_blank' : ''; ds.rel = 'noopener'; }
+  function turn() {}      // Dec 29 (James): the sign shows the last updates only, no picks
   var soon = function (a, b) { return Date.parse(a.close) - Date.parse(b.close); }, txt = function (s) { var e = document.createElement('i'); e.innerHTML = s; return e.textContent; };
   H.signDz = function (d) { return (d.rows || []).filter(function (x) { var z = x.dz || {}; return z.g === 'A' && z.flip && z.flip.lvl === 'LOW' && !z.flip.falling && !(z.watch || []).length && ((x.ex || {}).usd || 0) >= 100 && Date.parse(x.close) > Date.now(); }).sort(soon)[0]; };
   H.signGap = function (d) { return (d.gaps || []).filter(function (g) { return !g.inline && g.grade === 'A' && g.checked && ((g.fill || {}).usd || 0) >= 25 && Date.parse(g.close) > Date.now(); }).sort(soon)[0]; };
