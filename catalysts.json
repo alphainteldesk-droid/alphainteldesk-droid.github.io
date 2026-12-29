@@ -2,171 +2,6 @@
  "about": "Hand-kept list of dated events for the 2-week Catalyst Calendar. Times in UTC (8:30 AM ET = 13:30 UTC, 2:00 PM ET = 19:00 UTC in winter). allday = no set time. end = last day of a multi-day event. est = date expected, not yet confirmed. impact: 1 low, 2 medium, 3 high. cat: econ, fed, earnings, politics, world, markets, fyi. find = word-sets that pick each site's own market for the event (a title must hold every word of one set; the market settling closest to the event wins). not = words that rule a market out. settle_days = optional longer window (days) for markets that close well after the event, e.g. year-end culture markets. keys = words that link an event to prediction markets (empty = no market link). Sources: BLS, BEA, Census, federalreserve.gov, company IR pages, UNFCCC, APEC, OPEC, state election offices. Add new events monthly.",
  "events": [
   {
-   "date": "2026-12-21T20:50:00Z",
-   "cat": "fyi",
-   "name": "Winter solstice",
-   "note": "Shortest day of the year in the Northern Hemisphere.",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-12-22T15:00:00Z",
-   "cat": "econ",
-   "name": "Consumer confidence (Dec)",
-   "note": "Conference Board survey, 10 AM ET. Out a week early for the holidays. A read on how households feel about jobs and spending.",
-   "impact": 2,
-   "keys": [
-    "consumer confidence"
-   ],
-   "find": [
-    [
-     "consumer confidence",
-     "conference board"
-    ],
-    [
-     "consumer confidence"
-    ]
-   ],
-   "not": [
-    "michigan",
-    "sentiment",
-    "china",
-    "canada",
-    "euro",
-    "uk ",
-    "japan"
-   ]
-  },
-  {
-   "date": "2026-12-23T13:30:00Z",
-   "cat": "econ",
-   "name": "Durable goods orders (Nov)",
-   "source": "Census",
-   "note": "Factory orders for long-lasting goods, 8:30 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "durable goods",
-     "nov"
-    ]
-   ],
-   "not": [
-    "china",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-23T13:30:00Z",
-   "cat": "econ",
-   "name": "PCE inflation (Nov) + GDP (Q3, final)",
-   "source": "BEA",
-   "note": "Fed's preferred inflation gauge, right before Christmas.",
-   "keys": [
-    "gdp",
-    "pce"
-   ],
-   "impact": 3,
-   "find": [
-    [
-     "core pce",
-     "nov"
-    ],
-    [
-     "pce",
-     "nov"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-23T15:00:00Z",
-   "cat": "econ",
-   "name": "New home sales (Nov)",
-   "source": "Census",
-   "note": "Sales of newly built homes, 10 AM ET.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "new home sales",
-     "nov"
-    ]
-   ],
-   "not": [
-    "canada",
-    "uk ",
-    "china"
-   ]
-  },
-  {
-   "date": "2026-12-24T01:28:00Z",
-   "cat": "fyi",
-   "name": "Full Cold Moon",
-   "note": "Last full moon of 2026, a supermoon (8:28 PM ET on Dec 23).",
-   "keys": [],
-   "impact": 1
-  },
-  {
-   "date": "2026-12-24T13:30:00Z",
-   "est": true,
-   "cat": "econ",
-   "name": "Weekly jobless claims (week to Dec 19)",
-   "source": "Department of Labor",
-   "note": "Scheduled for Thursday as usual; the Labor Department lists no shift, but a Christmas Eve day off could move it.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "jobless claims",
-     "dec"
-    ],
-    [
-     "initial claims",
-     "dec"
-    ]
-   ],
-   "not": [
-    "continuing",
-    "canada",
-    "uk "
-   ]
-  },
-  {
-   "date": "2026-12-24T18:00:00Z",
-   "allday": true,
-   "cat": "markets",
-   "name": "Christmas Eve: stocks close at 1 PM ET",
-   "source": "NYSE",
-   "note": "Shortened session.",
-   "keys": [],
-   "impact": 2
-  },
-  {
-   "date": "2026-12-25T14:00:00Z",
-   "allday": true,
-   "cat": "fyi",
-   "name": "Christmas Day: snow markets settle",
-   "note": "'Where will it snow on Christmas?' markets on Polymarket and Kalshi settle on today's weather.",
-   "keys": [],
-   "impact": 1,
-   "find": [
-    [
-     "snow",
-     "christmas"
-    ]
-   ]
-  },
-  {
-   "date": "2026-12-25T14:00:00Z",
-   "allday": true,
-   "cat": "markets",
-   "name": "Christmas: US markets closed",
-   "source": "NYSE",
-   "note": "Stock and bond markets shut.",
-   "keys": [],
-   "impact": 2
-  },
-  {
    "date": "2026-12-28T13:30:00Z",
    "cat": "econ",
    "name": "Advance economic indicators (Nov): goods trade, inventories",
@@ -420,7 +255,26 @@
     "uk ",
     "canada",
     "japan",
-    "euro"
+    "euro",
+    "indonesia",
+    "mexico",
+    "germany",
+    "australia",
+    "india",
+    "korea",
+    "brazil",
+    "turkey",
+    "malaysia",
+    "philippines",
+    "vietnam",
+    "thailand",
+    "singapore",
+    "taiwan",
+    "south africa",
+    "swiss",
+    "switzerland",
+    "new zealand",
+    "hong kong"
    ]
   },
   {
@@ -515,7 +369,16 @@
     "japan",
     "australia",
     "india",
-    "indian"
+    "indian",
+    "mexico",
+    "brazil",
+    "spain",
+    "italy",
+    "france",
+    "turkey",
+    "south africa",
+    "new zealand",
+    "hong kong"
    ]
   },
   {
@@ -643,11 +506,9 @@
   },
   {
    "date": "2027-01-14T06:00:00Z",
-   "allday": true,
-   "est": true,
    "cat": "earnings",
    "name": "TSMC earnings (Q4)",
-   "note": "The world's biggest chipmaker; a read on AI demand. Date expected (TSMC usually confirms in December).",
+   "note": "The world's biggest chipmaker; a read on AI demand. Earnings call 2 PM Taiwan time (1 AM ET).",
    "keys": [],
    "impact": 2,
    "find": [
@@ -807,6 +668,15 @@
     "china",
     "canada"
    ]
+  },
+  {
+   "date": "2027-01-15T13:30:00Z",
+   "cat": "econ",
+   "name": "Empire State manufacturing survey (Jan)",
+   "source": "New York Fed",
+   "note": "First factory read of the month from the New York Fed, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1
   },
   {
    "date": "2027-01-15T14:15:00Z",
@@ -987,6 +857,24 @@
    "keys": []
   },
   {
+   "date": "2027-01-21T13:30:00Z",
+   "cat": "econ",
+   "name": "Philadelphia Fed manufacturing index (Jan)",
+   "source": "Philadelphia Fed",
+   "note": "Mid-Atlantic factory survey, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1
+  },
+  {
+   "date": "2027-01-21T15:00:00Z",
+   "cat": "econ",
+   "name": "Leading Economic Index (Dec)",
+   "source": "Conference Board",
+   "note": "Conference Board's recession-warning index, 10 AM ET.",
+   "impact": 1,
+   "keys": []
+  },
+  {
    "date": "2027-01-21T21:01:00Z",
    "cat": "earnings",
    "name": "Netflix earnings",
@@ -1073,16 +961,6 @@
    "keys": []
   },
   {
-   "date": "2027-01-22T15:00:00Z",
-   "cat": "econ",
-   "name": "Leading Economic Index (Dec)",
-   "source": "Conference Board",
-   "note": "Conference Board's recession-warning index, 10 AM ET.",
-   "impact": 1,
-   "est": true,
-   "keys": []
-  },
-  {
    "date": "2027-01-26T14:00:00Z",
    "cat": "econ",
    "name": "Case-Shiller home prices (Nov)",
@@ -1125,9 +1003,18 @@
     "canada",
     "euro",
     "uk ",
-    "japan"
-   ],
-   "est": true
+    "japan",
+    "turkey",
+    "korea",
+    "australia",
+    "germany",
+    "france",
+    "new zealand",
+    "mexico",
+    "brazil",
+    "india",
+    "indonesia"
+   ]
   },
   {
    "date": "2027-01-27T06:00:00Z",
@@ -1310,7 +1197,29 @@
     "india",
     "korea",
     "australia",
-    "hong kong"
+    "hong kong",
+    "malaysia",
+    "philippines",
+    "indonesia",
+    "singapore",
+    "taiwan",
+    "thailand",
+    "vietnam",
+    "turkey",
+    "south africa",
+    "nigeria",
+    "russia",
+    "spain",
+    "italy",
+    "france",
+    "new zealand",
+    "switzerland",
+    "swiss",
+    "chile",
+    "colombia",
+    "argentina",
+    "israel",
+    "saudi"
    ],
    "keys": []
   },
@@ -1377,6 +1286,15 @@
    "keys": []
   },
   {
+   "date": "2027-01-29T14:45:00Z",
+   "cat": "econ",
+   "name": "Chicago PMI (Jan)",
+   "source": "ISM-Chicago / MNI",
+   "note": "Midwest business survey, 9:45 AM ET; an early hint for the ISM report.",
+   "keys": [],
+   "impact": 1
+  },
+  {
    "date": "2027-02-01T15:00:00Z",
    "cat": "econ",
    "source": "ISM",
@@ -1414,11 +1332,10 @@
   },
   {
    "date": "2027-02-01T20:00:00Z",
-   "est": true,
    "cat": "econ",
    "source": "US Treasury",
    "name": "Treasury borrowing estimates (Q1-Q2)",
-   "note": "How much the Treasury plans to borrow; usually 3 PM ET on the Monday of refunding week.",
+   "note": "How much the Treasury plans to borrow; Treasury lists Feb 1 (usually 3 PM ET).",
    "keys": [],
    "impact": 1
   },
@@ -1584,7 +1501,26 @@
     "uk ",
     "canada",
     "japan",
-    "euro"
+    "euro",
+    "indonesia",
+    "mexico",
+    "germany",
+    "australia",
+    "india",
+    "korea",
+    "brazil",
+    "turkey",
+    "malaysia",
+    "philippines",
+    "vietnam",
+    "thailand",
+    "singapore",
+    "taiwan",
+    "south africa",
+    "swiss",
+    "switzerland",
+    "new zealand",
+    "hong kong"
    ]
   },
   {
@@ -1689,8 +1625,27 @@
     "japan",
     "australia",
     "india",
-    "indian"
+    "indian",
+    "mexico",
+    "brazil",
+    "spain",
+    "italy",
+    "france",
+    "turkey",
+    "south africa",
+    "new zealand",
+    "hong kong"
    ]
+  },
+  {
+   "date": "2027-02-06T12:00:00Z",
+   "allday": true,
+   "cat": "world",
+   "source": "INEC Nigeria",
+   "name": "Nigeria governorship and state assembly elections",
+   "note": "Second round of Nigeria's general election: governors and state assemblies.",
+   "keys": [],
+   "impact": 1
   },
   {
    "date": "2027-02-06T14:00:00Z",
@@ -1784,6 +1739,30 @@
    ]
   },
   {
+   "date": "2027-02-11T13:30:00Z",
+   "cat": "econ",
+   "name": "Weekly jobless claims (week to Feb 6)",
+   "source": "Department of Labor",
+   "note": "New unemployment claims, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "jobless claims",
+     "feb"
+    ],
+    [
+     "initial claims",
+     "feb"
+    ]
+   ],
+   "not": [
+    "continuing",
+    "canada",
+    "uk "
+   ]
+  },
+  {
    "date": "2027-02-12T13:30:00Z",
    "cat": "econ",
    "name": "Producer prices, PPI (Jan)",
@@ -1835,6 +1814,97 @@
    ]
   },
   {
+   "date": "2027-02-14T20:00:00Z",
+   "allday": true,
+   "cat": "fyi",
+   "name": "Super Bowl LXI (SoFi Stadium)",
+   "note": "The NFL title game, on Valentine's Day this year; one of the biggest trading events of the year on prediction markets.",
+   "keys": [],
+   "impact": 2
+  },
+  {
+   "date": "2027-02-15T14:00:00Z",
+   "allday": true,
+   "cat": "markets",
+   "name": "Presidents' Day: US markets closed",
+   "note": "Washington's Birthday. Stock and bond markets closed; no data releases.",
+   "keys": [],
+   "impact": 2
+  },
+  {
+   "date": "2027-02-17T13:30:00Z",
+   "cat": "econ",
+   "name": "Retail sales (Jan)",
+   "source": "Census",
+   "note": "How much shoppers spent in January, 8:30 AM ET.",
+   "keys": [],
+   "impact": 2,
+   "find": [
+    [
+     "us retail sales",
+     "jan"
+    ],
+    [
+     "retail sales",
+     "jan"
+    ]
+   ],
+   "not": [
+    "uk ",
+    "china",
+    "canada"
+   ]
+  },
+  {
+   "date": "2027-02-17T15:00:00Z",
+   "cat": "econ",
+   "name": "Pending home sales (Jan)",
+   "source": "NAR",
+   "note": "Contracts signed on existing homes, 10 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "pending home sales",
+     "jan"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk "
+   ]
+  },
+  {
+   "date": "2027-02-17T19:00:00Z",
+   "est": true,
+   "cat": "fed",
+   "name": "Fed minutes (Jan meeting)",
+   "source": "Federal Reserve",
+   "note": "Detailed notes from the Jan 26-27 meeting, 2 PM ET. Date expected: minutes come out three weeks after each decision.",
+   "keys": [],
+   "impact": 2
+  },
+  {
+   "date": "2027-02-18T13:30:00Z",
+   "cat": "econ",
+   "name": "Housing starts (Jan)",
+   "source": "Census",
+   "note": "New homes started, 8:30 AM ET.",
+   "keys": [],
+   "impact": 1,
+   "find": [
+    [
+     "housing starts",
+     "jan"
+    ]
+   ],
+   "not": [
+    "canada",
+    "uk ",
+    "china"
+   ]
+  },
+  {
    "date": "2027-02-23T15:00:00Z",
    "cat": "econ",
    "name": "Consumer confidence (Feb)",
@@ -1859,7 +1929,17 @@
     "canada",
     "euro",
     "uk ",
-    "japan"
+    "japan",
+    "turkey",
+    "korea",
+    "australia",
+    "germany",
+    "france",
+    "new zealand",
+    "mexico",
+    "brazil",
+    "india",
+    "indonesia"
    ],
    "est": true
   }
