@@ -144,6 +144,8 @@ async def rect(pg, sel):
                              "return [b.x+b.width/2,b.y+b.height/2,b.y+window.scrollY,b.height]}", sel)
 
 
+NO_BTN = [W / 2, 560, 560, 40]   # Dec 29: where the cursor rests when a page no longer has the button we look for: skip the click, never crash
+
 CTA_HTML = """<!doctype html><meta charset=utf-8><style>
   body{margin:0;height:100vh;background:radial-gradient(circle at 50% 38%,#12324a 0,#0b1420 60%);color:#e8eef5;
        display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;text-align:center}
@@ -184,14 +186,18 @@ async def main():
 
         # ---- 1. homepage: hook, then click Gap Scanner (0 - 3.2 s)
         await go("index.html")
-        gs = await rect(pg, '.hero a[href="/gap-scanner.html"]' if g else '.t4 a[href="/expiry-returns.html"]')   # Dec 26: the big button / the Danger Zone card (the menu is folded on phones). No confirmed gap: straight to the Danger Zone
+        gs_ok = await rect(pg, '.t4 a[href="/gap-scanner.html"]' if g else '.t4 a[href="/expiry-returns.html"]')   # Dec 29: the homepage tool boxes (the hero buttons were removed Dec 27). No confirmed gap: straight to the Danger Zone
+        gs = gs_ok or NO_BTN
+        if not gs_ok: print("WARNING: homepage button not found, click skipped")
         cap1 = "Same question.<br><b>%.1f¢ apart</b> after fees." % g["net"] if g else "80¢+ contracts.<br><b>One wrong call</b> can cost it all."
         def s1(t, s):
+            if not gs_ok:
+                return [-99, -99, 1, 0, 0, 0, cap1, min(1, s / 0.3), 0, None]
             x, y = lerp(300, gs[0], (s - 0.8) / 1.5), lerp(560, gs[1], (s - 0.8) / 1.5)
             pr = 0.85 if 2.55 <= s < 2.75 else 1
             rp = (s - 2.6) / 0.5 if 2.6 <= s < 3.1 else 0
             return [x, y, pr, rp, gs[0], gs[1], cap1, min(1, s / 0.3), 0, None]
-        clicks.append(n[0] / FPS + 2.6)
+        if gs_ok: clicks.append(n[0] / FPS + 2.6)
         await shoot(3.2, s1)
 
         # ---- 2. Gap Scanner: scroll to the board, hover the top gap, click Danger Zone (3.2 - 8.6 s)
@@ -202,7 +208,9 @@ async def main():
                               "document.querySelectorAll('#board .gp').forEach(e=>e.id='');if(c)c.id='aid-pick';else document.querySelector('#board .gp').id='aid-pick'}",
                               g["title"][:40] if g else "")
             bd = await rect(pg, "#aid-pick")
-            dz = await rect(pg, '.hd-m')   # Dec 26: the menu button in the sticky header
+            dz_ok = await rect(pg, '.hd-m')   # Dec 26: the menu button in the sticky header
+            dz = dz_ok or NO_BTN
+            if not dz_ok: print("WARNING: menu button not found, click skipped")
             sy = max(0, bd[2] - 100)
             bd[1] = bd[2] + 40              # point at the card's title line
             cap2 = "<b>Gap Scanner</b><small>%s<br>%s%s</small>" % (G_TITLE, GAP, "<br>" + G_NOTE if G_NOTE else "")
@@ -214,6 +222,7 @@ async def main():
                     x, y = lerp(W * 0.55, dz[0], (s - 3.6) / 1.0), lerp(bd[1] - sy, dz[1], (s - 3.6) / 1.0)
                 pr = 0.85 if 4.75 <= s < 4.95 else 1
                 rp = (s - 4.8) / 0.5 if 4.8 <= s < 5.3 else 0
+                if not dz_ok: pr, rp = 1, 0
                 hi = "#aid-pick" if 2.0 <= s < 3.7 else None
                 return [x, y, pr, rp, dz[0], dz[1], cap2 if s > 1.6 else "", min(1, max(0, (s - 1.6) / 0.3)), scr, hi]
             tk = None
@@ -224,7 +233,7 @@ async def main():
                                        ["%.1f¢" % TK["buy"]["yes"], "%.1f¢" % TK["sell"]["no"], _NM[TK["buy"]["site"]], _NM[TK["sell"]["site"]]])
                 tk = tk and await rect(pg, "#aid-tks")
             if not tk:
-                clicks.append(n[0] / FPS + 4.8)
+                if dz_ok: clicks.append(n[0] / FPS + 4.8)
                 await shoot(5.4, s2)
             else:
                 # 2a. hover the card, then click TRADE TICKET (3.6 s)
@@ -253,8 +262,9 @@ async def main():
                         x, y = lerp(W * 0.5, dz[0], (s - 2.8) / 0.9), lerp(tb[2] - sy2 + 120, dz[1], (s - 2.8) / 0.9)
                     pr = 0.85 if 3.75 <= s < 3.95 else 1
                     rp = (s - 3.8) / 0.5 if 3.8 <= s < 4.3 else 0
+                    if not dz_ok: pr, rp = 1, 0
                     return [x, y, pr, rp, dz[0], dz[1], TK_CAP if s > 0.5 else "", min(1, max(0, (s - 0.5) / 0.3)), scr, "#aid-tk" if 0.9 <= s < 3.0 else None]
-                clicks.append(n[0] / FPS + 3.8)
+                if dz_ok: clicks.append(n[0] / FPS + 3.8)
                 await shoot(4.4, s2b)
                 SHOWN_TK = True
 
@@ -268,7 +278,7 @@ async def main():
                           [d["title"][:40], d["outcome"][:20], dz_link.ckey(d)])
         tw = await rect(pg, "#aid-row td:nth-child(4)") or await rect(pg, "#x-rows") or [W / 2, 400, 400, 40]   # never crash on a missing row
         sy3 = max(0, tw[2] - 200)
-        dz2 = await rect(pg, '.hd-m')
+        dz2 = await rect(pg, '.hd-m') or NO_BTN
         cap3 = "<b>Danger Zone</b> · closes %s<small>%s<br>%s at %.0f¢ · %+.1f%% if right</small>" % (
             D_WHEN, D_TITLE, d["side"].upper(), d["ask"], d["ret"])
         def s3(t, s):
