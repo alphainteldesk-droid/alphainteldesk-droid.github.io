@@ -15,7 +15,11 @@ body > header nav a[href$="guides.html"] { color:#2cc7f2; font-weight:600; }
 /* Follow: X, YouTube, Telegram (James, Dec 27). Pictures only up to 1439px wide, with names above that and in the phone menu */
 .hd-f { display:flex; align-items:center; gap:8px; } .hd-f > span { color:#a6b4c6; }
 body > header nav a.hd-x { justify-content:center; gap:7px; border:1px solid #5b6f8a; border-radius:8px; padding:0; width:42px; min-height:42px; box-sizing:border-box; }
-body > header nav a.hd-x:hover { border-color:#2cc7f2; }
+/* Dec 29 (James): the follow boxes get the same moving blue-to-orange border as THE DESK IS OPEN sign, so people see them */
+@property --dsa { syntax:'<angle>'; inherits:false; initial-value:0deg; } @keyframes ds-a { to { --dsa:360deg; } }
+body > header nav a.hd-x { border:2px solid transparent; color:#fff; background:linear-gradient(#0a1525,#0a1525) padding-box,conic-gradient(from var(--dsa),#2cc7f2,#3f6fd8 22%,#16294a 34%,#ff8a33 48%,#ffc48f 50%,#2b2a3a 60%,#3f6fd8 78%,#9be8fb 98%,#2cc7f2) border-box; animation:ds-a 5s linear infinite; }
+body > header nav a.hd-x:hover { background:linear-gradient(#14304a,#14304a) padding-box,linear-gradient(120deg,#2cc7f2,#ff8a33) border-box; }
+@media (prefers-reduced-motion:reduce) { body > header nav a.hd-x { animation:none; } }
 .hd-x b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); font-weight:400; } .hd-x svg { flex:none; width:20px !important; height:20px !important; }
 @media (min-width:1440px) { body > header nav a.hd-x { width:auto; padding:0 12px; } .hd-x:not([href*="x.com"]) b { position:static; width:auto; height:auto; clip-path:none; } }
 .hd-m { display:none; align-items:center; justify-content:center; min-width:48px; min-height:44px; padding:0; border:1px solid #5b6f8a; border-radius:8px; background:transparent; color:#eef3f9; cursor:pointer; }
@@ -27,7 +31,7 @@ body > header nav a.hd-x:hover { border-color:#2cc7f2; }
   body > header nav a { min-height:48px; border-top:1px solid #22384f; }
   body > header nav a.on { box-shadow:none; }
   .hd-f { flex-wrap:wrap; margin-top:12px; border-top:1px solid #22384f; padding-top:12px; } .hd-f > span { flex-basis:100%; }
-  body > header nav a.hd-x { flex:1 1 90px; width:auto; padding:0 8px; border:1px solid #5b6f8a; } .hd-x:not([href*="x.com"]) b { position:static; width:auto; height:auto; clip-path:none; }
+  body > header nav a.hd-x { flex:1 1 90px; width:auto; padding:0 8px; border:2px solid transparent; } .hd-x:not([href*="x.com"]) b { position:static; width:auto; height:auto; clip-path:none; }
 }
 body > footer { margin:40px 0 0; padding:0; border:0; border-top:1px solid #22384f; background:none; color:#a6b4c6; font-size:15px; }
 .ft-b { max-width:1280px; margin:0 auto; padding:20px 20px 36px; box-sizing:border-box; line-height:1.55; }
