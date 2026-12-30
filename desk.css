@@ -173,7 +173,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
   .ds::before { content:''; position:absolute; inset:-3px; padding:3px; border-radius:12px; pointer-events:none; background:conic-gradient(from var(--dsa),#2cc7f2,#3f6fd8 22%,#16294a 34%,#ff8a33 48%,#ffc48f 50%,#2b2a3a 60%,#3f6fd8 78%,#9be8fb 98%,#2cc7f2);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); animation:ds-a 5s linear infinite; }
   .ds strong { display:block; font-size:16px; line-height:1.35; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#ff6354; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); animation:ds-t 2s ease-in-out infinite; }
-  .ds span { display:block; font-size:14px; white-space:nowrap; color:var(--tx2); } .ds span i { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--up); vertical-align:1px; animation:ds-p 1.6s ease-in-out infinite; } @keyframes ds-p { 50% { opacity:.25; } }
+  .ds span { display:block; font-size:14px; color:var(--tx2); } .ds span i { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--up); vertical-align:1px; animation:ds-p 1.6s ease-in-out infinite; } @keyframes ds-p { 50% { opacity:.25; } }
   .ds.out { box-shadow:none; } .ds.out::before { background:var(--bd); animation:none; } .ds.out strong { color:var(--mu); text-shadow:none; animation:none; }
 }
 @keyframes ds-t { 0%,45%,100% { opacity:1; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); } 65%,80% { opacity:.25; text-shadow:none; } }
