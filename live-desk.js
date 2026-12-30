@@ -1,7 +1,7 @@
 /* Dec 29, 2026 (James): the activity dial at the top of the homepage: "something with the amount and frequency of updates", and a different design from the Intel Hub's.
    A 24-hour clock (Eastern time). Every mark is one real update of the site, from desk_log.json (desk_log.py adds a line at the end of each run).
    Six rings = six feeds. Pick a feed: its ring becomes bars (longer = more came in) and the box shows its newest reading. Point at any mark, or use the arrow keys: that update's own numbers.
-   Replay runs the last 24 hours in 5 seconds. Computers and tablets only. Loads before home.js. */
+   It loops by itself. Computers and tablets only. Loads before home.js. */
 (function () {
   var A = window.AID, box = document.getElementById('ld'); if (!A) return;
   /* home.js reads many of the same files: share one download for 30 seconds (each reader gets its own copy) */
@@ -28,7 +28,7 @@
     air: function () { var d = ok('war'); if (!d || d.aircraft == null) return; var h = d.hotspots.slice().sort(function (a, b) { return ((b.flights || {}).n || 0) - ((a.flights || {}).n || 0); })[0], n = h && (h.flights || {}).n; return ['Military aircraft right now', '<b>' + d.aircraft + '</b> tracked worldwide', n ? 'Most near a watched area: ' + E(h.name) + ', ' + n : 'None near the areas we watch', '/intel-hub.html#heat-map', 'See the areas']; },
     sat: function () { var s = sats(), x = s.filter(function (y) { return y.on > 0 && y.n > y.u; }).sort(function (a, b) { return b.on - a.on; })[0]; if (!s.length) return; return x ? ['Furthest above normal from space', E(x.h.name) + ': <b>' + x.n.toLocaleString('en-US') + '</b> heat spots in 24 hours', 'Normally about ' + x.u.toLocaleString('en-US') + '. Many are ordinary fires', '/intel-hub.html#heat-map', 'See the areas'] : ['Heat spots seen from space', 'No area we watch is counting above normal', 'Last 24 hours, NASA satellites', '/intel-hub.html#heat-map', 'See the areas']; },
     mk: function () { var d = ok('desk'); if (!d) return; var q = d.quotes || {}, c = d.crypto || {}, r = []; if (q.sp500) r.push('S&amp;P 500 ' + pct(q.sp500.change)); if (q.brent) r.push('Brent oil <b>$' + q.brent.price.toFixed(2) + '</b>'); if (q.gold) r.push('Gold ' + pct(q.gold.change)); if (c.btc) r.push('Bitcoin ' + pct(c.btc.change)); return r.length && ['Markets, change on the day', r.join(' <i>·</i> '), 'Oil and the VIX fear gauge can lift the conflict scores', '/intel-hub.html', 'Open the Intel Hub']; } };
-  var svg = box.querySelector('.ld-d'), out = box.querySelector('.ld-r'), nx = box.querySelector('.ld-n'), pb = box.querySelector('.ld-p'), G = {};
+  var svg = box.querySelector('.ld-d'), out = box.querySelector('.ld-r'), nx = box.querySelector('.ld-n'), G = {};
   ['rings', 'bars', 'hand', 'c1', 'c2', 'c3'].forEach(function (k) { G[k] = svg.querySelector('.' + k); });
   var day = function (t) { var p = new Date(t * 1000).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }).split(':'); return (p[0] % 24) * 3600 + p[1] * 60 + +p[2]; };
   var ang = function (t) { return day(t) / 86400 * 2 * Math.PI; }, P = function (a, r) { return (r * Math.sin(a)).toFixed(2) + ' ' + (-r * Math.cos(a)).toFixed(2); };
@@ -41,7 +41,8 @@
       return '<circle r="' + r + '"/><path d="' + old + '"/><path class="n" d="' + now + '"/>'; }).join('');
     var i = K.indexOf(feed); svg.classList.toggle('one', i >= 0);
     if (i >= 0) { var l = fresh(i), mx = Math.max.apply(null, l.map(F[i][1]).concat(1)), o = '', w = ''; l.forEach(function (x) { if (x[0] > end) return; var a = ang(x[0]), d = 'M' + P(a, 58) + 'L' + P(a, 58 + 42 * F[i][1](x) / mx); if (x === R[L] || x === R[run]) w += d; else o += d; }); G.bars.innerHTML = '<circle r="58"/><path d="' + o + '"/><path class="n" d="' + w + '"/>'; }
-    var t = play || (run >= 0 ? R[run][0] : Date.now() / 1000), a2 = ang(t); G.hand.setAttribute('d', 'M' + P(a2, 50) + 'L' + P(a2, 104)); }
+    hand(); }
+  function hand() { var a = ang(play || (run >= 0 ? R[run][0] : Date.now() / 1000)); G.hand.setAttribute('d', 'M' + P(a, 50) + 'L' + P(a, 104)); }
   function mid(a, b, c) { G.c1.textContent = a; G.c2.textContent = b; G.c3.textContent = c; }
   /* ---- words ---- */
   function text() {
@@ -49,7 +50,6 @@
     var l = R.filter(function (r) { return !play || r[0] <= play; }), tot = l.reduce(function (s, r) { return s + checks(r); }, 0), i = K.indexOf(feed), ev = every(R), late = Math.max(0, Math.round(Date.now() / 60000 - R[R.length - 1][0] / 60)), h;
     K.forEach(function (k, j) { var b = box.querySelector('[data-k="' + k + '"]'), f = fresh(j), last = f.filter(function (r) { return r[0] <= (play || (run >= 0 ? R[run][0] : Infinity)); }).pop(); b.setAttribute('aria-pressed', k === feed); b.querySelector('strong').textContent = last ? n0(F[j][1](last)) : '–'; });
     nx.textContent = late > 45 ? 'Last update ' + (late < 120 ? late + ' min' : Math.round(late / 60) + ' h') + ' ago' : late >= ev ? 'Next update any minute' : 'Next update in about ' + (ev - late) + ' min';
-    pb.innerHTML = play ? 'Playing' : '&#9654; Replay 24 hours';
     if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][4] : 'market checks', clock(x[0]));
       h = ['Update at ' + clock(x[0]) + ' ET' + (run === R.length - 1 ? ', the newest' : ''), '<b>' + n0(x[2] + x[3]) + '</b> Polymarket and Kalshi, <b>' + n0(x[1]) + '</b> Alpha Arcade', n0(x[4]) + ' stories <i>·</i> ' + n0(x[5]) + ' aircraft <i>·</i> ' + n0(x[6]) + ' heat spots', '', '']; }
     else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][4], 'right now'); h = s.slice(); h[5] = 'Used in ' + F[i][3].slice(0, 3).join(', '); }
@@ -67,13 +67,21 @@
   svg.addEventListener('click', function (e) { if (play) return; var j = hit(e); lock = j >= 0 && !(lock && j === run); run = lock ? j : -1; draw(); });
   svg.addEventListener('keydown', function (e) { var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (e.key === 'Escape') { run = -1; lock = false; draw(); return; } if (!d || !R.length || play) return; e.preventDefault(); run = Math.max(0, Math.min(R.length - 1, (run < 0 ? R.length : run) + d)); lock = true; draw(); });
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || play) return; var k = b.getAttribute('data-k'); feed = feed === k ? '' : k; run = -1; lock = false; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
-  pb.onclick = function () { replay(); };
-  function replay() { if (play || R.length < 2) return; feed = ''; run = -1; lock = false; var t0 = performance.now(), a = R[0][0] - 60, z = R[R.length - 1][0], N = 5000;
-    (function step(t) { var q = Math.min(1, (t - t0) / N); play = q < 1 ? a + (z - a) * q : 0; draw(); if (q < 1) requestAnimationFrame(step); })(t0); }
+  /* ---- the loop (James, Dec 29: "make it on a loop no replay"): 24 hours in 8 s, 6 s of rest on the live numbers, again.
+     It waits while someone points at it, for 20 s after a pick, and when it is off screen. With "less motion" set it stays still ---- */
+  var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 300, SWEEP = 8000, REST = 6000;
+  if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!seen) stop(); }).observe(svg);
+  function stop() { if (play) { play = 0; draw(); } wait = Date.now() + REST; }
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { over = true; stop(); } }); box.addEventListener('pointerleave', function () { over = false; wait = Date.now() + 2500; });
+  box.addEventListener('focusin', function () { if (box.querySelector(':focus-visible')) { over = true; stop(); } }); box.addEventListener('focusout', function () { over = false; });
+  box.addEventListener('pointerdown', function () { stop(); wait = Date.now() + 20000; }, true);
+  function sweep() { var t0 = performance.now(), a = R[0][0] - 60, z = R[R.length - 1][0], n = -1; feed = ''; run = -1; lock = false; play = a;
+    (function step(t) { if (!play) return; var q = (t - t0) / SWEEP; if (q >= 1 || document.hidden) { stop(); return; } play = a + (z - a) * Math.max(0, q);
+      var c = 0; while (c < R.length && R[c][0] <= play) c++; if (c !== n) { n = c; draw(); } else hand(); requestAnimationFrame(step); })(t0); }
+  setInterval(function () { if (!still && !play && !over && seen && !document.hidden && R.length > 1 && Date.now() >= wait) sweep(); }, 250);
   /* ---- data ---- */
-  var first = true;
   function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0; R = l.filter(function (r) { return r[0] > end - 86400; }); if (!lock) run = -1; else if (run >= R.length) { run = -1; lock = false; }
-      if (first && !still) { first = false; replay(); } else if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
+      if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
     Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
   load(); setInterval(load, 2 * 60000); setInterval(function () { if (!play && !document.hidden) draw(); }, 30000);
 })();
