@@ -68,13 +68,16 @@
   svg.addEventListener('keydown', function (e) { var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (e.key === 'Escape') { run = -1; lock = false; draw(); return; } if (!d || !R.length || play) return; e.preventDefault(); run = Math.max(0, Math.min(R.length - 1, (run < 0 ? R.length : run) + d)); lock = true; draw(); });
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || play) return; var k = b.getAttribute('data-k'); feed = feed === k ? '' : k; run = -1; lock = false; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
   /* ---- the loop (James, Dec 29: "make it on a loop no replay"): 24 hours in 8 s, 6 s of rest on the live numbers, again.
-     It waits while someone points at it, for 20 s after a pick, and when it is off screen. With "less motion" set it stays still ---- */
+     It waits while someone points at it and when it is off screen. A pick (a feed or a mark) shows for 5 seconds, then the overall numbers come back (James);
+     only a mouse resting on the reading itself keeps it open, so its links can be clicked. With "less motion" set it stays still ---- */
   var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 300, SWEEP = 8000, REST = 6000;
   if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!seen) stop(); }).observe(svg);
   function stop() { if (play) { play = 0; draw(); } wait = Date.now() + REST; }
   box.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { over = true; stop(); } }); box.addEventListener('pointerleave', function () { over = false; wait = Date.now() + 2500; });
   box.addEventListener('focusin', function () { if (box.querySelector(':focus-visible')) { over = true; stop(); } }); box.addEventListener('focusout', function () { over = false; });
-  box.addEventListener('pointerdown', function () { stop(); wait = Date.now() + 20000; }, true);
+  var back = 0, reading = false; out.addEventListener('pointerenter', function (e) { reading = e.pointerType !== 'touch'; }); out.addEventListener('pointerleave', function () { reading = false; if (back) back = Math.max(back, Date.now() + 1000); });
+  box.addEventListener('pointerdown', function () { stop(); }, true); box.addEventListener('click', function () { back = feed || lock ? Date.now() + 5000 : 0; }); svg.addEventListener('keydown', function () { back = lock ? Date.now() + 5000 : 0; });
+  setInterval(function () { if (!back || Date.now() < back || reading || out.contains(document.activeElement)) return; back = 0; feed = ''; run = -1; lock = false; over = false; wait = Date.now() + 2500; draw(); }, 200);
   function sweep() { var t0 = performance.now(), a = R[0][0] - 60, z = R[R.length - 1][0], n = -1; feed = ''; run = -1; lock = false; play = a;
     (function step(t) { if (!play) return; var q = (t - t0) / SWEEP; if (q >= 1 || document.hidden) { stop(); return; } play = a + (z - a) * Math.max(0, q);
       var c = 0; while (c < R.length && R[c][0] <= play) c++; if (c !== n) { n = c; draw(); } else hand(); requestAnimationFrame(step); })(t0); }
