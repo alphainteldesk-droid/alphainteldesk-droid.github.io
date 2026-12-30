@@ -4,6 +4,7 @@
 
 First step of "Update markets". Reads the public on-chain order book of every Alpha answer that has a price (fillable._alpha_yes, about
 15 seconds, no Alpha API call) and cleans alpha_live.json FOR THIS RUN ONLY, so every page follows without a rule of its own:
+  - the answer's own date has passed ("November 7")                    -> no price
   - no order on either side (read twice)                              -> no price
   - orders on one side only, and the price is 10c+ away from them     -> no price
   - orders on both sides, 20c+ apart                                  -> no price
@@ -11,9 +12,11 @@ First step of "Update markets". Reads the public on-chain order book of every Al
 A book that can't be read keeps its price. If over 20% can't be read, nothing is changed. save_run.sh puts the original file back.
 Prints counts and prices only. Nothing about who placed an order is read or kept."""
 import json
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 FAR, WIDE, OUT = 10.0, 20.0, 5.0      # cents. FAR is the Gap Scanner's own "within 10 cents"
 
@@ -29,6 +32,22 @@ def judge(p, bid, ask):
     if p < bid - OUT or p > ask + OUT:
         return round((bid + ask) / 2, 2), "moved to the real orders"
     return p, None
+
+
+def over(label, made, now):
+    """True when the answer is a date that has passed. No year in it: the first such date after the market was made."""
+    x = re.fullmatch(r"([A-Z][a-z]+ \d{1,2})(?:, (\d{4}))?", str(label or "").strip())
+    if not x:
+        return False
+    y = datetime.fromtimestamp(made or now, timezone.utc).year
+    for yr in ([int(x[2])] if x[2] else [y, y + 1]):
+        try:
+            t = datetime.strptime("%s, %d" % (x[1], yr), "%B %d, %Y").replace(tzinfo=timezone.utc).timestamp() + 29 * 3600      # 11:59 PM ET
+        except ValueError:
+            return False
+        if x[2] or t >= (made or now):
+            return t < now
+    return False
 
 
 def read(app):
@@ -60,7 +79,7 @@ def clean(d, read=read, now=None):
         if g == "failed":
             continue
         old = o["yesProb"] / 1e4
-        new, why = judge(old, *g)
+        new, why = (None, "its date has passed") if over(o.get("label"), (m.get("createdAt") or 0) / 1000, now) else judge(old, *g)
         if not why:
             continue
         n[why] = n.get(why, 0) + 1
