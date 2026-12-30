@@ -1,6 +1,7 @@
 /* Dec 29, 2026 (James): the live flow at the top of the homepage. "Use the same animation as the Intel Hub page, but add a new section to it, the front part ... the times and frequency
    we collect the data from our news sources, and then that transfers into the feeds part". So: where we look and how often (24 hours, one mark per collection) -> the logo, Collect Check Update -> the feeds.
-   The Intel Hub page carries on from the feeds: Sort Filter Score is ITS middle, never used here (James). The orange lines are the checks we run on every update. Every pulse is a real collection from desk_log.json (desk_log.py adds a row per update). It loops: 24 hours in 16 seconds, then rests on the totals.
+   The Intel Hub page carries on from the feeds: Sort Filter Score is ITS middle, never used here (James). The orange lines are the checks we run on every update. The marks and numbers are real collections from desk_log.json (desk_log.py adds a row per update). It loops: 24 hours in 32 seconds, then rests on the totals.
+   The lights on the lines run exactly like the Intel Hub's: one per line, 3.2 seconds to cross (James, Dec 30: "slow down the animation to the same speed as the one in the Intel hub page").
    A pick stays 5 seconds, then the overall view comes back. Computers and tablets only. Loads before home.js. */
 (function () {
   var A = window.AID, box = document.getElementById('ld'); if (!A) return;
@@ -8,7 +9,7 @@
   var C = {}; A.get = function (f) { var n = Date.now(); if (!C[f] || n - C[f].t > 3e4) { C[f] = { t: n, p: fetch(f + '?v=' + n).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); }) }; C[f].p.catch(function () { delete C[f]; }); } return C[f].p.then(JSON.parse); };
   if (!box || innerWidth < 760) return;
   var E = A.esc, D = {}, R = [], NOTE = {}, feed = '', run = -1, play = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var FILE = { desk: 'desk', war: 'warroom', gap: 'gaps', dz: 'expiry' }, NS = 'http://www.w3.org/2000/svg', $ = function (q) { return box.querySelector(q); };
+  var FILE = { desk: 'desk', war: 'warroom', gap: 'gaps', dz: 'expiry' }, $ = function (q) { return box.querySelector(q); };
   var say = function (m) { return m < 1 ? 'just now' : m <= 90 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }, ok = function (k) { return D[k] && A.mins(D[k].updated) <= 90 ? D[k] : null; };
   var n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, big = function (v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + ' million' : n0(v); }, clock = function (t) { return A.time(t * 1000).replace(' ET', ''); };
   var sum = function (l, f) { return l.reduce(function (t, r) { return t + (f(r) || 0); }, 0); }, col = function (i) { return function (r) { return r[i]; }; };
@@ -34,10 +35,8 @@
   function wire() { var o = wires.getBoundingClientRect(), at = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, x: (b.left + b.right) / 2 - o.left, y: (b.top + b.bottom) / 2 - o.top }; }, h = at($('.lf-h img')), rows = box.querySelectorAll('.lf-r'), cells = box.querySelectorAll('.lf-c a'), low = at($('.lf-h span')).b + 5; W1 = []; W2 = []; W3 = [];
     rows.forEach(function (r) { var s = at(r.querySelector('.lf-l')), f = at(r.querySelector('button')), m = s.r + 4 + (h.l - s.r) / 2, k = h.r + (f.l - h.r) / 2; W1.push('M' + (s.r + 4) + ' ' + s.y + 'C' + m + ' ' + s.y + ' ' + m + ' ' + h.y + ' ' + (h.l - 2) + ' ' + h.y); W2.push('M' + (h.r + 2) + ' ' + h.y + 'C' + k + ' ' + h.y + ' ' + k + ' ' + f.y + ' ' + f.l + ' ' + f.y); });
     cells.forEach(function (c) { var q = at(c), y = q.t - 12, g = q.x < h.x ? -1 : 1, e = Math.min(8, Math.abs(h.x - q.x) / 2); W3.push('M' + h.x + ' ' + low + 'V' + (y - e) + 'Q' + h.x + ' ' + y + ' ' + (h.x + g * e) + ' ' + y + 'H' + (q.x - g * e) + 'Q' + q.x + ' ' + y + ' ' + q.x + ' ' + (y + e) + 'V' + q.t); });
-    wires.innerHTML = W1.concat(W2).map(function (d) { return '<path d="' + d + '"/>'; }).join('') + W3.map(function (d) { return '<path class="o" d="' + d + '"/>'; }).join('') + '<g></g>'; }
-  function pulse(d, ms, wait, orange) { if (still || document.hidden || !d) return; var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', 100); p.setAttribute('class', orange ? 'zp o' : 'zp'); wires.lastChild.appendChild(p); if (!p.animate) { p.remove(); return; }
-    var a = p.animate([{ strokeDashoffset: 26, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: ms, delay: wait, fill: 'both' }); a.onfinish = a.oncancel = function () { p.remove(); }; }
-  function send(r, i) { if (!(r[8] >> i & 1)) return; pulse(W1[i], 560, 0); pulse(W2[i], 560, 500); }
+    var late = [0, 1.37, 2.74, .91, 2.28, .45], line = function (d, n, o) { return '<path' + (o ? ' class="o"' : '') + ' d="' + d + '"/><path class="zp' + (o ? ' o' : '') + '" pathLength="100" style="animation-delay:-' + late[n] + 's" d="' + d + '"/>'; };      // the Hub's own stagger
+    var html = W1.concat(W2).map(function (d, n) { return line(d, n % 6); }).join('') + W3.map(function (d, n) { return line(d, n, true); }).join(''); if (wires.getAttribute('data-n') !== '' + html.length + html.slice(0, 80)) { wires.setAttribute('data-n', '' + html.length + html.slice(0, 80)); wires.innerHTML = html; } }      // same lines: leave the lights running
   /* ---- the marks: one per collection, taller = more came in ---- */
   function marks() { F.forEach(function (f, i) { var l = R.filter(function (r) { return r[8] >> i & 1; }), mx = Math.max.apply(null, l.map(function (r) { return f.n(r) || 0; }).concat(1)), o = '', w = ''; l.forEach(function (r) { var x = X(r[0]).toFixed(2), h = 5 + 19 * (f.n(r) || 0) / mx, d = 'M' + x + ' 25V' + (25 - h).toFixed(1); if (seenAt ? r[0] > seenAt : r === R[R.length - 1]) w += d; else o += d; });
       box.querySelector('.lf-r[data-i="' + i + '"] .lf-s').innerHTML = '<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="' + o + '"/><path class="n" d="' + w + '"/></svg>'; }); }
@@ -61,7 +60,7 @@
   var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 1200, back = 0, drag = false, reading = false, id = 0;
   function hit(e) { var b = $('.lf-s').getBoundingClientRect(), x = (e.clientX - b.left) / b.width, s = span(), t = s[0] + x * 86400, best = -1, m = 1e9; if (x < -.03 || x > 1.03) return -1; R.forEach(function (r, j) { var g = Math.abs(r[0] - t); if (g < m) { m = g; best = j; } }); return best; }
   function halt() { id++; play = 0; }
-  function pick(j) { if (j === run) return; run = j; if (j >= 0) F.forEach(function (f, i) { send(R[j], i); }); draw(); }
+  function pick(j) { if (j === run) return; run = j; draw(); }
   strip.addEventListener('pointerdown', function (e) { if (e.target.closest('button,a') || !R.length) return; var j = hit(e); if (j < 0) return; halt(); feed = ''; drag = true; try { strip.setPointerCapture(e.pointerId); } catch (x) { } pick(j); });
   strip.addEventListener('pointermove', function (e) { if (!R.length || !drag && (back || e.pointerType === 'touch' || e.target.closest('button,a'))) return; var j = hit(e); if (j < 0) { if (!drag && run >= 0) pick(-1); return; } halt(); feed = ''; pick(j); });
   ['pointerup', 'pointercancel'].forEach(function (n) { strip.addEventListener(n, function () { if (drag) { drag = false; back = Date.now() + 5000; } }); });
@@ -72,12 +71,12 @@
   box.addEventListener('focusin', function () { if ($(':focus-visible')) over = true; }); box.addEventListener('focusout', function () { over = false; });
   out.addEventListener('pointerenter', function (e) { reading = e.pointerType !== 'touch'; }); out.addEventListener('pointerleave', function () { reading = false; });
   if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!seen && play) { halt(); draw(); } }).observe(box);
-  /* ---- the loop: 24 hours in 16 seconds, 7 seconds of rest. While it rests, feeds take turns sending the newest reading ---- */
+  /* ---- the loop: 24 hours in 32 seconds, 7 seconds of rest ---- */
   function sweep() { var my = ++id, t0 = performance.now(), s = span(), n = 0; feed = ''; run = -1; play = s[0]; text();
-    (function step(t) { if (my !== id) return; var q = Math.max(0, (t - t0) / 16000); if (q >= 1 || document.hidden) { halt(); wait = Date.now() + 7000; draw(); return; } play = s[0] + 86400 * q; var ch = false;
-      while (n < R.length && R[n][0] <= play) { F.forEach(function (f, i) { send(R[n], i); }); pulse(W3[n % 4], 700, 540, true); n++; ch = true; } head(); if (ch) text(); requestAnimationFrame(step); })(t0); }
-  var tick = 0; setInterval(function () { var n = Date.now(); if (back) { if (n >= back && !drag && !reading) { back = 0; feed = ''; run = -1; over = false; wait = n + 2500; draw(); } return; }
-    if (still || !seen || document.hidden || R.length < 2 || play) return; if (++tick % 3 === 0 && run < 0) { var i = tick / 3 % 6; send(R[R.length - 1], i); if (i % 2) pulse(W3[(i - 1) / 2 + (tick / 18 | 0) % 2], 700, 540, true); }
+    (function step(t) { if (my !== id) return; var q = Math.max(0, (t - t0) / 32000); if (q >= 1 || document.hidden) { halt(); wait = Date.now() + 7000; draw(); return; } play = s[0] + 86400 * q; var ch = false;
+      while (n < R.length && R[n][0] <= play) { n++; ch = true; } head(); if (ch) text(); requestAnimationFrame(step); })(t0); }
+  setInterval(function () { var n = Date.now(); if (back) { if (n >= back && !drag && !reading) { back = 0; feed = ''; run = -1; over = false; wait = n + 2500; draw(); } return; }
+    if (still || !seen || document.hidden || R.length < 2 || play) return;
     if (!over && n >= wait) sweep(); }, 200);
   /* ---- data ---- */
   function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0, was = run >= 0 && R[run][0]; NOTE = d; R = l.filter(function (r) { return r[0] > end - 86400; }); run = was ? R.map(function (r) { return r[0]; }).indexOf(was) : -1; marks(); wire(); if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
