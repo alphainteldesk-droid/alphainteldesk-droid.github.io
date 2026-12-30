@@ -1,68 +1,79 @@
-/* Dec 29, 2026 (James): the live desk at the top of the homepage, in place of the office photo. Computers and tablets only.
-   Feeds on the left, our indicators on the right, every number read from the same files as the rest of the site.
-   Pick a feed: the wires show which indicators use it, and the box below shows its newest reading. Pick an indicator: its feeds light up, with its top result.
-   It tours by itself every 6 s until someone picks something; the logo in the middle starts and stops the tour. A file over 90 minutes old shows "–". Loads before home.js. */
+/* Dec 29, 2026 (James): the activity dial at the top of the homepage: "something with the amount and frequency of updates", and a different design from the Intel Hub's.
+   A 24-hour clock (Eastern time). Every mark is one real update of the site, from desk_log.json (desk_log.py adds a line at the end of each run).
+   Six rings = six feeds. Pick a feed: its ring becomes bars (longer = more came in) and the box shows its newest reading. Point at any mark, or use the arrow keys: that update's own numbers.
+   Replay runs the last 24 hours in 5 seconds. Computers and tablets only. Loads before home.js. */
 (function () {
   var A = window.AID, box = document.getElementById('ld'); if (!A) return;
   /* home.js reads many of the same files: share one download for 30 seconds (each reader gets its own copy) */
   var C = {}; A.get = function (f) { var n = Date.now(); if (!C[f] || n - C[f].t > 3e4) { C[f] = { t: n, p: fetch(f + '?v=' + n).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); }) }; C[f].p.catch(function () { delete C[f]; }); } return C[f].p.then(JSON.parse); };
   if (!box || innerWidth < 760) return;
-  var E = A.esc, D = {}, sel = 'gap', tour = true, over = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches; if (still) tour = false;
-  var FILE = { pulse: 'alpha_pulse', lag: 'alpha_desk', desk: 'desk', war: 'warroom', gap: 'gaps', dz: 'expiry', mt: 'most_traded' };
-  var FEED = ['al', 'pk', 'nw', 'air', 'sat', 'mk'], OUT = ['lag', 'heat', 'gap', 'dz'];
-  var USES = { lag: ['al', 'pk'], heat: ['pk', 'nw', 'air', 'sat', 'mk'], gap: ['al', 'pk'], dz: ['al', 'pk'] };
-  var ORDER = ['gap', 'nw', 'heat', 'al', 'lag', 'air', 'dz', 'pk', 'sat', 'mk'], at = 0;
+  var E = A.esc, D = {}, R = [], feed = '', run = -1, lock = false, play = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var FILE = { mt: 'most_traded', desk: 'desk', war: 'warroom' };
   var ok = function (k) { return D[k] && A.mins(D[k].updated) <= 90 ? D[k] : null; };
   var ago = function (t) { var m = A.mins(t); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
   var pct = function (v) { return '<span class="' + (v < 0 ? 'dn' : 'up') + '">' + (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '%</span>'; };
   var ask = function (t, o) { t = String(t || ''); o = o && String(o).replace(/^(Above|Below|At least|Between|Over|Under)\b/, function (m) { return m.toLowerCase(); }); return /_{2,}/.test(t) && o ? t.replace(/_{2,}/, o) : t.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; }) + (o && !/^yes$/i.test(o) ? (/\.\.\.\??$/.test(t) ? ' ' : /\?$/.test(t) ? ' ' : ', ') + o : ''); };
   var utm = function (u) { return /alphaarcade\.com/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=alphainteldesk&utm_medium=homepage' : u; };
-  var sum = function (f) { return D.war.hotspots.reduce(function (s, h) { return s + (f(h) || 0); }, 0); };
-  var heat = function () { var w = ok('war'); return w && w.hotspots.slice().sort(function (a, b) { return b.score - a.score; })[0]; };
-  var lag = function () { var d = ok('lag'); if (!d) return null; var add = A.mins(d.updated); return (d.lag || []).filter(function (x) { return x.ok && x.idle + add <= 1440 && Math.abs(x.d) >= 1; }).sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); })[0]; };
   var sats = function () { var w = ok('war'); return w ? w.hotspots.map(function (h) { var y = (h.why || []).filter(function (x) { return x.k === 'fires'; })[0], m = y && /^(\d+) .*normally ~(\d+)/.exec(y.t); return m && { h: h, n: +m[1], u: +m[2], on: (h.parts || {}).fires || 0 }; }).filter(Boolean) : []; };
-  /* the short number in each box */
-  var VAL = {
-    al: function () { var d = ok('pulse'); return d && d.markets_live + ' live'; },
-    pk: function () { var d = ok('gap'); return d && ago(d.updated).replace(' ago', ''); },
-    nw: function () { var d = ok('desk'), n = d && (d.news || [])[0]; return n && ago(n.time).replace(' ago', ''); },
-    air: function () { var d = ok('war'); return d && d.aircraft != null && d.aircraft + ' up'; },
-    sat: function () { var s = sats(); return s.length && s.reduce(function (a, x) { return a + x.n; }, 0).toLocaleString('en-US'); },
-    mk: function () { var d = ok('desk'), q = d && (d.quotes || {}).sp500; return q && pct(q.change); },
-    lag: function () { var x = lag(); return x && Math.abs(x.d).toFixed(1) + '¢'; },
-    heat: function () { var h = heat(); return h && '<span style="color:' + A.heat(h.score) + '">' + h.score + '</span>'; },
-    gap: function () { var d = ok('gap'), g = d && A.best(d.gaps); return g && '<span class="up">' + A.c(g.net) + '</span>'; },
-    dz: function () { var d = ok('dz'); return d && d.rows.length; } };
-  /* the box below: [heading, line, small line, link, link text] */
+  /* each feed: its count in a row of the log, the unit, and the tools that use it */
+  var GAP = '<a href="/gap-scanner.html">Price gaps</a>', LAG = '<a href="/intel-hub.html#k-alp">Lag Radar</a>', DZ = '<a href="/expiry-returns.html">Danger Zone</a>', HEAT = '<a href="/intel-hub.html#heat-map">Conflict heat</a>';
+  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', [GAP, LAG, DZ], 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', [GAP, LAG, DZ, HEAT], 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', [HEAT], 'stories'],
+    ['air', function (r) { return r[5]; }, 'military aircraft', [HEAT], 'aircraft'], ['sat', function (r) { return r[6]; }, 'heat spots in 24 h', [HEAT], 'heat spots'], ['mk', function (r) { return r[7]; }, 'market prices', [HEAT], 'prices']];
+  var K = F.map(function (f) { return f[0]; }), n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, checks = function (r) { return r[1] + r[2] + r[3]; };
   var OFF = ['This feed is updating', 'The last reading is more than 90 minutes old, so we don’t show it.', '', '', ''];
   var SAY = {
-    al: function () { var d = ok('mt'), m = d && (d.alpha || [])[0]; return m && ['Most traded on Alpha Arcade today', E(ask(m.title, /_{2,}/.test(m.title) ? m.lead : '')) + ' <b>' + A.c(m.price) + '</b>', A.usd(m.vol24) + ' traded in 24 hours', utm(m.url), 'Open on Alpha Arcade']; },
-    pk: function () { var d = ok('mt'); if (!d) return; var s = (((d.polymarket || [])[0] || {}).vol24 || 0) >= (((d.kalshi || [])[0] || {}).vol24 || 0) ? 'polymarket' : 'kalshi', m = (d[s] || [])[0]; return m && ['Most traded on Polymarket and Kalshi today', E(m.title) + (m.lead ? ' <b>' + E(m.lead) + ', ' + A.c(m.price) + '</b>' : ''), A.usd(m.vol24) + ' traded on ' + A.NM[s] + ' in 24 hours', m.url, 'Open on ' + A.NM[s]]; },
+    al: function () { var d = ok('mt'), m = d && (d.alpha || [])[0]; return m && ['Busiest on Alpha Arcade today', E(ask(m.title, /_{2,}/.test(m.title) ? m.lead : '')) + ' <b>' + A.c(m.price) + '</b>', A.usd(m.vol24) + ' traded in 24 hours', utm(m.url), 'Open on Alpha Arcade']; },
+    pk: function () { var d = ok('mt'); if (!d) return; var s = (((d.polymarket || [])[0] || {}).vol24 || 0) >= (((d.kalshi || [])[0] || {}).vol24 || 0) ? 'polymarket' : 'kalshi', m = (d[s] || [])[0]; return m && ['Busiest on the big two today', E(m.title) + (m.lead ? ' <b>' + E(m.lead) + ', ' + A.c(m.price) + '</b>' : ''), A.usd(m.vol24) + ' traded on ' + A.NM[s] + ' in 24 hours', m.url, 'Open on ' + A.NM[s]]; },
     nw: function () { var d = ok('desk'), n = d && (d.news || [])[0]; return n && ['Newest headline', E(n.title), E(n.src) + ', ' + ago(n.time), n.url, 'Read the story']; },
-    air: function () { var d = ok('war'); if (!d || d.aircraft == null) return; var h = d.hotspots.slice().sort(function (a, b) { return ((b.flights || {}).n || 0) - ((a.flights || {}).n || 0); })[0], n = h && (h.flights || {}).n; return ['Military aircraft we can see right now', '<b>' + d.aircraft + '</b> broadcasting their position worldwide', n ? 'Most near an area we watch: ' + E(h.name) + ', ' + n : 'None near the areas we watch', '/intel-hub.html#heat-map', 'See the areas']; },
+    air: function () { var d = ok('war'); if (!d || d.aircraft == null) return; var h = d.hotspots.slice().sort(function (a, b) { return ((b.flights || {}).n || 0) - ((a.flights || {}).n || 0); })[0], n = h && (h.flights || {}).n; return ['Military aircraft right now', '<b>' + d.aircraft + '</b> tracked worldwide', n ? 'Most near a watched area: ' + E(h.name) + ', ' + n : 'None near the areas we watch', '/intel-hub.html#heat-map', 'See the areas']; },
     sat: function () { var s = sats(), x = s.filter(function (y) { return y.on > 0 && y.n > y.u; }).sort(function (a, b) { return b.on - a.on; })[0]; if (!s.length) return; return x ? ['Furthest above normal from space', E(x.h.name) + ': <b>' + x.n.toLocaleString('en-US') + '</b> heat spots in 24 hours', 'Normally about ' + x.u.toLocaleString('en-US') + '. Many are ordinary fires', '/intel-hub.html#heat-map', 'See the areas'] : ['Heat spots seen from space', 'No area we watch is counting above normal', 'Last 24 hours, NASA satellites', '/intel-hub.html#heat-map', 'See the areas']; },
-    mk: function () { var d = ok('desk'); if (!d) return; var q = d.quotes || {}, c = d.crypto || {}, r = []; if (q.sp500) r.push('S&amp;P 500 ' + pct(q.sp500.change)); if (q.brent) r.push('Brent oil <b>$' + q.brent.price.toFixed(2) + '</b>'); if (q.gold) r.push('Gold ' + pct(q.gold.change)); if (c.btc) r.push('Bitcoin ' + pct(c.btc.change)); return r.length && ['Markets, change on the day', r.join(' <i>·</i> '), 'Oil and the VIX fear gauge can lift the conflict scores', '/intel-hub.html', 'Open the Intel Hub']; },
-    lag: function () { var d = ok('lag'), x = lag(); if (!d) return; return x ? ['Lag Radar: furthest apart right now', E(ask(x.t, x.o)), 'Alpha <b>' + A.c(x.a) + '</b>, ' + A.NM[x.s] + ' <b>' + A.c(x.p) + '</b>, before fees', '/intel-hub.html#k-alp', 'Open the Lag Radar'] : ['Lag Radar', 'Alpha is within 1¢ of the bigger sites on every confirmed match', 'Alpha trades from the last 24 hours only', '/intel-hub.html#k-alp', 'Open the Lag Radar']; },
-    heat: function () { var h = heat(), S = { flights: 'military flights', news: 'conflict news', radar: 'top headlines', markets: 'market moves', fires: 'satellite heat', wiki: 'Wikipedia readers', advisory: 'travel advisories', odds: 'strike odds', station: 'planes on station', netout: 'internet outages', trends: 'searches' }; if (!h) return; var P = h.parts || {}, k = Object.keys(P).filter(function (x) { return S[x] && P[x] > 0; }).sort(function (a, b) { return P[b] - P[a]; }).slice(0, 2).map(function (x) { return S[x]; }); return ['Hottest area right now', E(h.name) + ' <b style="color:' + A.heat(h.score) + '">' + h.score + ' of 100, ' + A.level(h).toLowerCase() + '</b>', k.length ? 'Driven by ' + (k.length > 1 ? k.slice(0, -1).join(', ') + ' and ' : '') + k[k.length - 1] : 'Every signal is near normal', '/intel-hub.html#heat-map', 'Open the heat map']; },
-    gap: function () { var d = ok('gap'), g = d && A.best(d.gaps); if (!d) return; return g ? ['Biggest confirmed gap', E(ask(g.title, g.outcome)) + ' <b class="up">' + A.c(g.net) + ' after fees</b>', A.NM[g.low.site] + ' ' + A.c(g.low.price) + ', ' + A.NM[g.high.site] + ' ' + A.c(g.high.price) + '. About ' + A.usd(g.fill.usd) + ' to fill', '/gap-scanner.html#g=' + A.key(g), 'See this gap'] : ['Price gaps', 'No confirmed gap with $100 or more to fill right now', 'We check about every 20 minutes', '/gap-scanner.html', 'Open the Gap Scanner']; },
-    dz: function () { var d = ok('dz'), H = window.HOME || {}, x = d && H.signDz && H.signDz(d); if (!d) return; return x ? ['Danger Zone: grade A, closing soonest', E(ask(x.title, x.outcome)) + ' <b>' + E(String(x.side).toUpperCase()) + ' ' + A.c(x.ask) + '</b>', 'Closes ' + A.day(x.close) + '. If you’re wrong, you lose what you paid', '/expiry-returns.html' + (H.dzKey ? '#c=' + H.dzKey(x) : ''), 'See its grade'] : ['Danger Zone', '<b>' + d.rows.length + '</b> contracts at 80¢ or more, graded', 'If you’re wrong, you lose what you paid', '/expiry-returns.html', 'Open the Danger Zone']; } };
-  var $$ = function (q) { return [].slice.call(box.querySelectorAll(q)); }, out = box.querySelector('.ld-r'), mid = box.querySelector('.ld-m');
-  function lit(k) { return USES[k] ? USES[k].concat(k) : OUT.filter(function (o) { return USES[o].indexOf(k) >= 0; }).concat(k); }
-  function draw() {
-    var L = lit(sel);
-    $$('[data-k]').forEach(function (b) { var k = b.getAttribute('data-k'), v = VAL[k] && VAL[k](), i = b.querySelector('em');
-      if (b.tagName.toLowerCase() === 'g') { b.setAttribute('class', L.indexOf(k) >= 0 ? 'on' : ''); return; }
-      if (i) { var h = v || '–'; if (i.innerHTML !== String(h)) i.innerHTML = h; }
-      b.setAttribute('aria-pressed', k === sel); b.classList.toggle('lit', L.indexOf(k) >= 0); });
-    var known = Object.keys(D).length, s = SAY[sel]() || (known > 6 ? OFF : ['Reading the feeds…', '', '', '', '']), ext = /^http/.test(s[3]);
-    var h = '<strong>' + s[0] + '</strong><p>' + s[1] + '</p><div><span>' + s[2] + '</span>' + (s[3] ? '<a href="' + (ext ? A.url(s[3]) : E(s[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s[4] + ' →</a>' : '') + '</div>';
-    if (out.getAttribute('data-h') !== h) { out.setAttribute('data-h', h); out.innerHTML = h; if (!still) { out.classList.remove('in'); void out.offsetWidth; out.classList.add('in'); } }
-    out.setAttribute('aria-live', tour ? 'off' : 'polite'); mid.setAttribute('aria-label', tour ? 'Pause the tour' : 'Play the tour'); mid.querySelector('span').textContent = tour ? 'Pause' : 'Play'; mid.classList.toggle('go', tour); }
-  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b === mid) { tour = !tour; draw(); return; } sel = b.getAttribute('data-k'); at = ORDER.indexOf(sel); tour = false; draw();
-    if (window.gtag) gtag('event', 'live_desk', { pick: sel }); });
-  box.addEventListener('mouseenter', function () { over = true; }); box.addEventListener('mouseleave', function () { over = false; });
-  box.addEventListener('focusin', function () { over = true; }); box.addEventListener('focusout', function () { over = false; });
-  setInterval(function () { if (!tour || over || document.hidden) return; at = (at + 1) % ORDER.length; sel = ORDER[at]; draw(); }, 6000);
-  function load() { Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; draw(); }).catch(function (e) { D[k] = D[k] || {}; if (window.console) console.warn('live desk', k, e); draw(); }); }); }
-  load(); setInterval(load, 5 * 60000); setInterval(draw, 60000); draw();
+    mk: function () { var d = ok('desk'); if (!d) return; var q = d.quotes || {}, c = d.crypto || {}, r = []; if (q.sp500) r.push('S&amp;P 500 ' + pct(q.sp500.change)); if (q.brent) r.push('Brent oil <b>$' + q.brent.price.toFixed(2) + '</b>'); if (q.gold) r.push('Gold ' + pct(q.gold.change)); if (c.btc) r.push('Bitcoin ' + pct(c.btc.change)); return r.length && ['Markets, change on the day', r.join(' <i>·</i> '), 'Oil and the VIX fear gauge can lift the conflict scores', '/intel-hub.html', 'Open the Intel Hub']; } };
+  var svg = box.querySelector('.ld-d'), out = box.querySelector('.ld-r'), nx = box.querySelector('.ld-n'), pb = box.querySelector('.ld-p'), G = {};
+  ['rings', 'bars', 'hand', 'c1', 'c2', 'c3'].forEach(function (k) { G[k] = svg.querySelector('.' + k); });
+  var day = function (t) { var p = new Date(t * 1000).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }).split(':'); return (p[0] % 24) * 3600 + p[1] * 60 + +p[2]; };
+  var ang = function (t) { return day(t) / 86400 * 2 * Math.PI; }, P = function (a, r) { return (r * Math.sin(a)).toFixed(2) + ' ' + (-r * Math.cos(a)).toFixed(2); };
+  var clock = function (t) { return A.time(t * 1000).replace(' ET', ''); };
+  var fresh = function (i) { return R.filter(function (r) { return r[8] >> i & 1; }); };
+  var every = function (l) { var g = l.slice(1).map(function (r, i) { return (r[0] - l[i][0]) / 60; }).sort(function (a, b) { return a - b; }); return g.length ? Math.round(g[g.length >> 1]) : 0; };
+  /* ---- the dial ---- */
+  function dial() { var L = R.length - 1, end = play ? play : Infinity;
+    G.rings.innerHTML = F.map(function (f, i) { var r = 97 - i * 7.2, old = '', now = ''; R.forEach(function (x, j) { if (!(x[8] >> i & 1) || x[0] > end) return; var a = ang(x[0]), d = 'M' + P(a - .021, r) + 'A' + r + ' ' + r + ' 0 0 1 ' + P(a + .021, r); if (j === L || j === run) now += d; else old += d; });
+      return '<circle r="' + r + '"/><path d="' + old + '"/><path class="n" d="' + now + '"/>'; }).join('');
+    var i = K.indexOf(feed); svg.classList.toggle('one', i >= 0);
+    if (i >= 0) { var l = fresh(i), mx = Math.max.apply(null, l.map(F[i][1]).concat(1)), o = '', w = ''; l.forEach(function (x) { if (x[0] > end) return; var a = ang(x[0]), d = 'M' + P(a, 58) + 'L' + P(a, 58 + 42 * F[i][1](x) / mx); if (x === R[L] || x === R[run]) w += d; else o += d; }); G.bars.innerHTML = '<circle r="58"/><path d="' + o + '"/><path class="n" d="' + w + '"/>'; }
+    var t = play || (run >= 0 ? R[run][0] : Date.now() / 1000), a2 = ang(t); G.hand.setAttribute('d', 'M' + P(a2, 50) + 'L' + P(a2, 104)); }
+  function mid(a, b, c) { G.c1.textContent = a; G.c2.textContent = b; G.c3.textContent = c; }
+  /* ---- words ---- */
+  function text() {
+    if (!R.length) { mid('–', '', ''); return; }
+    var l = R.filter(function (r) { return !play || r[0] <= play; }), tot = l.reduce(function (s, r) { return s + checks(r); }, 0), i = K.indexOf(feed), ev = every(R), late = Math.max(0, Math.round(Date.now() / 60000 - R[R.length - 1][0] / 60)), h;
+    K.forEach(function (k, j) { var b = box.querySelector('[data-k="' + k + '"]'), f = fresh(j), last = f.filter(function (r) { return r[0] <= (play || (run >= 0 ? R[run][0] : Infinity)); }).pop(); b.setAttribute('aria-pressed', k === feed); b.querySelector('strong').textContent = last ? n0(F[j][1](last)) : '–'; });
+    nx.textContent = late > 45 ? 'Last update ' + (late < 120 ? late + ' min' : Math.round(late / 60) + ' h') + ' ago' : late >= ev ? 'Next update any minute' : 'Next update in about ' + (ev - late) + ' min';
+    pb.innerHTML = play ? 'Playing' : '&#9654; Replay 24 hours';
+    if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][4] : 'market checks', clock(x[0]));
+      h = ['Update at ' + clock(x[0]) + ' ET' + (run === R.length - 1 ? ', the newest' : ''), '<b>' + n0(x[2] + x[3]) + '</b> Polymarket and Kalshi, <b>' + n0(x[1]) + '</b> Alpha Arcade', n0(x[4]) + ' stories <i>·</i> ' + n0(x[5]) + ' aircraft <i>·</i> ' + n0(x[6]) + ' heat spots', '', '']; }
+    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][4], 'right now'); h = s.slice(); h[5] = 'Used in ' + F[i][3].join(', '); }
+    else { var gp = R.slice(1).map(function (r, j) { return (r[0] - R[j][0]) / 60; }); mid(String(l.length), 'updates', 'in 24 hours');
+      h = ['<span class="ld-big">' + (tot >= 1e6 ? (tot / 1e6).toFixed(2) + ' million' : n0(tot)) + '</span> market checks in 24 hours', 'All six feeds, read again about every ' + ev + ' minutes', 'Longest wait today: ' + Math.round(Math.max.apply(null, gp.concat(0))) + ' minutes. Point at any mark to see it', '', '']; }
+    var ext = /^http/.test(h[3]), html = '<h2>' + h[0] + '</h2><p>' + h[1] + '</p><div><span>' + h[2] + '</span>' + (h[3] ? '<a href="' + (ext ? A.url(h[3]) : E(h[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + h[4] + ' →</a>' : '') + '</div>' + (h[5] ? '<div class="u"><span>' + h[5] + '</span></div>' : '');
+    if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); out.innerHTML = html; }
+    svg.setAttribute('aria-valuemax', R.length); svg.setAttribute('aria-valuenow', run < 0 ? R.length : run + 1); svg.setAttribute('aria-valuetext', run < 0 ? R.length + ' updates in the last 24 hours' : 'Update at ' + clock(R[run][0]) + ', ' + n0(checks(R[run])) + ' market checks'); }
+  function draw() { dial(); text(); }
+  /* ---- touch it ---- */
+  function hit(e) { var b = svg.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, d = Math.hypot(x, y) / (Math.min(b.width, b.height) / 220); if (d < 46 || d > 110 || !R.length) return -1;
+    var a = (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI), best = -1, m = .16; R.forEach(function (r, j) { var g = Math.abs(ang(r[0]) - a); g = Math.min(g, 2 * Math.PI - g); if (g <= m) { m = g; best = j; } }); return best; }
+  svg.addEventListener('pointermove', function (e) { if (play || lock || e.pointerType === 'touch') return; var j = hit(e); if (j !== run) { run = j; draw(); } });
+  svg.addEventListener('pointerleave', function () { if (!lock && !play && run >= 0) { run = -1; draw(); } });
+  svg.addEventListener('click', function (e) { if (play) return; var j = hit(e); lock = j >= 0 && !(lock && j === run); run = lock ? j : -1; draw(); });
+  svg.addEventListener('keydown', function (e) { var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (e.key === 'Escape') { run = -1; lock = false; draw(); return; } if (!d || !R.length || play) return; e.preventDefault(); run = Math.max(0, Math.min(R.length - 1, (run < 0 ? R.length : run) + d)); lock = true; draw(); });
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || play) return; var k = b.getAttribute('data-k'); feed = feed === k ? '' : k; run = -1; lock = false; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
+  pb.onclick = function () { replay(); };
+  function replay() { if (play || R.length < 2) return; feed = ''; run = -1; lock = false; var t0 = performance.now(), a = R[0][0] - 60, z = R[R.length - 1][0], N = 5000;
+    (function step(t) { var q = Math.min(1, (t - t0) / N); play = q < 1 ? a + (z - a) * q : 0; draw(); if (q < 1) requestAnimationFrame(step); })(t0); }
+  /* ---- data ---- */
+  var first = true;
+  function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0; R = l.filter(function (r) { return r[0] > end - 86400; }); if (!lock) run = -1; else if (run >= R.length) { run = -1; lock = false; }
+      if (first && !still) { first = false; replay(); } else if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
+    Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
+  load(); setInterval(load, 2 * 60000); setInterval(function () { if (!play && !document.hidden) draw(); }, 30000);
 })();

@@ -6,6 +6,7 @@ main() {
   local P="index.html gap-scanner.html expiry-returns.html" a b i
   a=$(grep -o 'card\.jpg?v=[0-9A-Za-z]*' index.html | head -1); b=$(grep -o 'card-gaps\.jpg?v=[0-9A-Za-z]*' gap-scanner.html | head -1)   # this run's share pictures (make_card.py)
   git reset -q -- $P; git checkout -q -- $P
+  python3 desk_log.py || true; [ -f desk_log.json ] && git add desk_log.json      # Dec 29: one line per update, for the dial at the top of the homepage
   git diff --cached --quiet || git commit -q -m "Update markets"
   for i in 1 2 3 4; do
     git pull --rebase -X theirs -q || { git rebase --abort 2>/dev/null; sleep 5; continue; }      # data: keep this run's fresher files
