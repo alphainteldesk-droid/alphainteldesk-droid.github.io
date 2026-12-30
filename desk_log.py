@@ -28,7 +28,7 @@ def odds(get):
         return {}, 0
     ms = m.get("matches") or []
     two = sum(1 for x in ms for o in {k for v in x["sites"].values() for k in v.get("outcomes") or {}} if sum((v.get("outcomes") or {}).get(o) is not None for v in x["sites"].values()) > 1)
-    return {(v["url"], o, k): p for x in ms for k, v in x["sites"].items() if v.get("url") for o, p in (v.get("outcomes") or {}).items()}, two
+    return {(v["url"], o, k): p for x in ms for k, v in x["sites"].items() if v.get("url") for o, p in (v.get("outcomes") or {}).items() if p is not None}, two      # Dec 30: a price that is hidden or comes back (alpha_books.py) is not an odds change
 
 
 def heads(get):
