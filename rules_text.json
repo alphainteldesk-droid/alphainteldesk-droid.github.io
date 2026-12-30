@@ -287,32 +287,6 @@
 }
 }
 },
-"Bank of England Decision in February?|25 bps increase": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "79f362785e",
-"outcome": "Hike 1-25bps",
-"rules": "If the Bank of England takes the action of hike 1-25bps at its February Monetary Policy Committee meeting, then the market resolves to Yes.\n\nThe market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"Maintain current rate\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings.",
-"since": "2026-12-30",
-"title": "Bank of England rate decision in February",
-"url": "https://kalshi.com/markets/kxcbdecisionengland"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "fd98c7620e",
-"outcome": "25 bps increase",
-"rules": "This market will resolve according to the change in basis points in the Bank Rate resulting from the February 2027 meeting of the Bank of England’s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its February 2027 Monetary Policy Committee meeting, scheduled for February 4, 2027, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's February 2027 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of “Increase” or “Decrease” will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the “No Change” bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-"since": "2026-12-30",
-"title": "Bank of England Decision in February?",
-"url": "https://polymarket.com/event/bank-of-england-decision-in-february-2027"
-}
-}
-},
 "Bitcoin all time high this year?|Yes": {
 "sites": {
 "alpha": {
@@ -599,6 +573,32 @@
 }
 }
 },
+"Cuba nationwide internet/power outage by...?|December 31, 2026": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "895276805a",
+"outcome": "December 31, 2026",
+"rules": "These markets will resolve to 'Yes' if Cloudflare reports a Nationwide internet outage in Cuba, caused by a power outage, which begins any time between market creation and the specified date, 11:59 PM UTC. Otherwise, these markets will resolve to 'No'.\nA qualifying outage must be labeled by Cloudflare on its Cuba page (https://radar.cloudflare.com/traffic/cu), under the Internet Outages section with Type 'Nationwide' and Cause 'Power Outage'. However, if Cloudflare changes its reporting terminology or organization, an entry with equivalent labels indicating a nationwide internet outage caused by a power outage will qualify.\nA qualifying outage must begin, per Cloudflare's reported start time, by the specified date, 11:59 PM UTC. However, the qualifying label need not be published by then: if Cloudflare reports an outage or internet disruption which is ongoing or has ended within the previous 48 hours at 11:59 PM UTC on the listed date, these markets will remain open until 11:59 PM UTC on the third calendar day following the specified date to allow for confirmation of whether the incident qualifies. If no potentially qualifying outage has been reported by Cloudflare by the specified date, 11:59 PM UTC, these markets will resolve to 'No' at that time.\nThese markets will resolve to 'Yes' as soon as Cloudflare reports a qualifying outage within the applicable resolution period, including an outage whose labels are revised to qualify within that period.\nThe resolution source for these markets will be Cloudflare Radar (https://radar.cloudflare.com/traffic/cu).\nNote: these markets does not require Cuba's internet traffic volume to fall below any specific threshold. ",
+"since": "2026-12-30",
+"title": "Cuba nationwide internet/power outage by...?",
+"url": "https://www.alphaarcade.com/market/cuba-nationwide-internetpower-outage-by-dec-31-jan-31"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "903deaee95",
+"outcome": "December 31",
+"rules": "This market will resolve to “Yes” if Cloudflare reports a Nationwide internet outage in Cuba, caused by a power outage, which begins any time between market creation and the specified date, 11:59 PM UTC. Otherwise, this market will resolve to “No”.\n\nA qualifying outage must be labeled by Cloudflare on its Cuba page (https://radar.cloudflare.com/traffic/cu), under the Internet Outages section with Type “Nationwide” and Cause “Power Outage”. However, if Cloudflare changes its reporting terminology or organization, an entry with equivalent labels indicating a nationwide internet outage caused by a power outage will qualify.\n\nA qualifying outage must begin, per Cloudflare's reported start time, by the specified date, 11:59 PM UTC. However, the qualifying label need not be published by then: if Cloudflare reports an outage or internet disruption which is ongoing or has ended within the previous 48 hours at 11:59 PM UTC on the listed date, this market will remain open until 11:59 PM UTC on the third calendar day following the specified date to allow for confirmation of whether the incident qualifies. If no potentially qualifying outage has been reported by Cloudflare by the specified date, 11:59 PM UTC, this market will resolve to “No” at that time.\n\nThis market will resolve to 'Yes' as soon as Cloudflare reports a qualifying outage within the applicable resolution period, including an outage whose labels are revised to qualify within that period.\n\nThe resolution source for this market will be Cloudflare Radar (https://radar.cloudflare.com/traffic/cu).\n\nNote: this market does not require Cuba's internet traffic volume to fall below any specific threshold. ",
+"since": "2026-12-30",
+"title": "Cuba nationwide internet/power outage by...?",
+"url": "https://polymarket.com/event/cuba-nationwide-internetpower-outage-by-dec-31-jan-31"
+}
+}
+},
 "Cuba nationwide internet/power outage by...?|January 31, 2027": {
 "sites": {
 "alpha": {
@@ -617,7 +617,7 @@
 "cut": false,
 "exact": true,
 "hash": "903deaee95",
-"outcome": "January 31",
+"outcome": "January 31, 2027",
 "rules": "This market will resolve to “Yes” if Cloudflare reports a Nationwide internet outage in Cuba, caused by a power outage, which begins any time between market creation and the specified date, 11:59 PM UTC. Otherwise, this market will resolve to “No”.\n\nA qualifying outage must be labeled by Cloudflare on its Cuba page (https://radar.cloudflare.com/traffic/cu), under the Internet Outages section with Type “Nationwide” and Cause “Power Outage”. However, if Cloudflare changes its reporting terminology or organization, an entry with equivalent labels indicating a nationwide internet outage caused by a power outage will qualify.\n\nA qualifying outage must begin, per Cloudflare's reported start time, by the specified date, 11:59 PM UTC. However, the qualifying label need not be published by then: if Cloudflare reports an outage or internet disruption which is ongoing or has ended within the previous 48 hours at 11:59 PM UTC on the listed date, this market will remain open until 11:59 PM UTC on the third calendar day following the specified date to allow for confirmation of whether the incident qualifies. If no potentially qualifying outage has been reported by Cloudflare by the specified date, 11:59 PM UTC, this market will resolve to “No” at that time.\n\nThis market will resolve to 'Yes' as soon as Cloudflare reports a qualifying outage within the applicable resolution period, including an outage whose labels are revised to qualify within that period.\n\nThe resolution source for this market will be Cloudflare Radar (https://radar.cloudflare.com/traffic/cu).\n\nNote: this market does not require Cuba's internet traffic volume to fall below any specific threshold. ",
 "since": "2026-12-30",
 "title": "Cuba nationwide internet/power outage by...?",
@@ -778,32 +778,6 @@
 "since": "2026-12-24",
 "title": "EPL: 2027 Champion",
 "url": "https://polymarket.com/event/epl-2027-champion-20260701200428749"
-}
-}
-},
-"Estonia Parliamentary Election Winner|Centre Party": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "c2728f0697",
-"outcome": "Centre Party",
-"rules": "If the Centre Party wins the 2027 Estonian parliamentary election, then the market resolves to Yes.\n\nFor parliamentary/legislative elections, the winner is the party, coalition, or alliance winning the most seats in the specified chamber. If two or more parties have the same number of seats, the one with the higher share of the vote will resolve to Yes and all others to No.\n\nSeats are counted as awarded by the National Electoral Committee in the 101-seat Riigikogu, including personal, district and compensation mandates.\n\nThis market is eligible for accelerated resolution by a consensus of media calls. See full rules for details.",
-"since": "2026-12-30",
-"title": "Estonia parliamentary election winner?",
-"url": "https://kalshi.com/markets/kxestoniaparli"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "d4656acd17",
-"outcome": "Centre Party",
-"rules": "Parliamentary elections to elect the Riigikogu of Estonia are scheduled to take place on March 7, 2027.\n\nThis market will resolve to the political party that wins the greatest number of seats in the Riigikogu as a result of this election.\n\nIf the results of the specified election are not definitively known by December 31, 2027, this market will resolve to \"Other\".\n\nParties will be primarily ranked by the number of seats won in the specified election. If two or more parties are tied on seats, ties will be broken by the total number of valid votes received, with higher vote totals ranking higher. If parties remain tied, ties will be broken by alphabetical order of the listed party names. This market will resolve to the party that occupies the highest finishing position after applying this ranking.\n\nThis market's resolution will be based solely on the number of seats won by the named party.\n\nThe following rules govern the merging, joint contention, and splitting of listed parties:\n\n- If a listed party merges with, or contests the election as part of a joint candidate list with, one or more unlisted parties prior to the election, the option corresponding to the listed party will represent all seats won by the merged party or joint candidate list. If a listed party merges with, or contests the election as part of a joint candidate list with, one or more other listed parties prior to the election, the option corresponding to the party which held the most seats in the prior Riigikogu will represent all seats won by the merged party/joint candidate list. If these rules do not adequately determine which option represents a merged party or joint candidate list, the listed party whose name, as listed in this market, comes first in alphabetical order, will represent all seats won by the merged party or joint candidate list.\n\n- If a listed party splits into multiple parties prior to the election, the option corresponding to the listed party will represent the resulting party that holds the greatest number of seats in the Riigikogu as a result of the split. If these rules do not adequately determine which party represents a listed option after a split, the listed option will represent all seats won by the party resulting from the split whose primary English name comes first in alphabetical order.\n\nThis market will resolve based on the results of the elections, as indicated by a consensus of credible reporting. In the case of ambiguity, this market will resolve solely based on the results as reported by the Estonian State Electoral Office (https://www.valimised.ee/).",
-"since": "2026-12-30",
-"title": "Estonia Parliamentary Election Winner",
-"url": "https://polymarket.com/event/estonia-parliamentary-election-winner"
 }
 }
 },
@@ -1609,32 +1583,6 @@
 }
 }
 },
-"Next Premier of Taiwan before 2028?|Chen Chi-mai": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8a2372cc2a",
-"outcome": "Chen Chi-mai",
-"rules": "If Chen Chi-mai formally holds the position of Premier of Taiwan before Jan 1, 2028 (ET), and is the first such subject to do so after Issuance, then the market resolves to Yes.\n\nThe holder of the position at the time of Issuance is excluded.\n\nFor the purposes of this Contract, only a subject who holds the position in a permanent, confirmed, elected, or otherwise non-acting and non-temporary capacity, as formally designated by the body or organization at which the position is held, is treated as formally holding the position; assumption of the role solely in an acting, interim, transitional, provisional, caretaker, pro tempore, or otherwise temporary capacity does not, by itself, satisfy the Payout Criterion.\n\n\"No new person\" resolves to Yes only if no new person formally holds the position in a permanent capacity before Jan 1, 2028; in that case every other market resolves to No.",
-"since": "2026-12-30",
-"title": "Who will be the next Premier of Taiwan?",
-"url": "https://kalshi.com/markets/kxtwpremier"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "1a958067d9",
-"outcome": "Chen Chi-mai",
-"rules": "Cho Jung-tai has served as Premier of Taiwan since May 20, 2024.\n\nThis market will resolve to the next individual, other than Cho Jung-tai, who formally assumes the office of Premier of Taiwan between market creation and December 31, 2027, 11:59 PM ET.\n\nTo count, the individual must be appointed Premier by the President of Taiwan and the appointment must take effect within this market's timeframe. An announcement or nomination alone will not count. Any acting or caretaker Premier will not count toward the resolution of this market.\n\nIf no such individual assumes office within this market's timeframe, this market will resolve to “No Next Premier before 2028”.\n\nThe primary resolution source for this market will be official information from the Office of the President and the Executive Yuan of Taiwan; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-30",
-"title": "Next Premier of Taiwan before 2028?",
-"url": "https://polymarket.com/event/next-premier-of-taiwan-before-2028"
-}
-}
-},
 "Next UK general election held by...?|December 31, 2027": {
 "sites": {
 "kalshi": {
@@ -1762,58 +1710,6 @@
 "since": "2026-12-30",
 "title": "Oscars 2027: Best International Feature Film Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
-}
-}
-},
-"Oscars 2027: Best International Feature Film Winner|La Bola Negra": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "eca150e06e",
-"outcome": "La Bola Negra",
-"rules": "If La Bola Negra has won Best International Feature Film at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-30",
-"title": "Oscar Winner: Best International Feature Film",
-"url": "https://kalshi.com/markets/kxoscarintlfilm"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8ac3fb0ed8",
-"outcome": "La Bola Negra",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best International Feature Film.\n\nIf a film is not officially nominated for the Academy Award for Best International Feature Film when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-30",
-"title": "Oscars 2027: Best International Feature Film Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-international-feature-film-winner-1754500000000"
-}
-}
-},
-"Oscars 2027: Best Makeup and Hairstyling Winner|Wicker": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "7943ecab96",
-"outcome": "Wicker",
-"rules": "If Wicker has won Best Makeup and Hairstyling at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-30",
-"title": "Oscar Winner: Best Makeup and Hairstyling",
-"url": "https://kalshi.com/markets/kxoscarmah"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "74efa4a2a7",
-"outcome": "Wicker",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Makeup and Hairstyling.\n\nIf a film is not officially nominated for the Academy Award for Best Makeup and Hairstyling when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-30",
-"title": "Oscars 2027: Best Makeup and Hairstyling Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
 }
 }
 },
@@ -3551,32 +3447,6 @@
 }
 }
 },
-"Will Zelenskyy speak to Putin by...?|December 31, 2027": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "9a1547bb8a",
-"outcome": "Before Jan 1, 2028",
-"rules": "If Volodymyr Zelenskyy and Vladimir Putin  meet (including phone calls) after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.\n\nFor the purposes of this market, a meeting must be direct and in real time. In-person encounters where both parties are physically present in the same location will count. Virtual meetings or calls where both parties speak directly to each other will also count. However, simply being present at the same event without direct interaction will not count. Exchanging written correspondences, communicating through intermediaries, or other asynchronous communication will not count. Cancelled meetings and near-misses will not count.",
-"since": "2026-12-28",
-"title": "Will Zelenskyy and Putin speak?",
-"url": "https://kalshi.com/markets/kxzelenskyputin"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "119c09db5c",
-"outcome": "December 31, 2027",
-"rules": "This market will resolve to \"Yes\" if Volodymyr Zelenskyy speaks with Vladimir Putin between market creation and the specified date, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nSpeaking is defined as any verbal interaction between Volodymyr Zelenskyy and Vladimir Putin, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be credible media reporting. However, in the absence of definitive or in the case of contradictory media reporting, statements by either of the specified individuals or their official representatives will also be considered.\n\nStatements by the specified individuals or their official representatives will only be considered conclusive if the claims explicitly, or in context unambiguously, indicate that a qualifying talk occurred within the specified timeframe and took place via verbal communication, and provided that such claims are not contradicted by the other specified individual, their representatives, or credible media reporting by the end of the third calendar date (ET) following the statement in question.\n\nThis market will resolve at the earlier of i) a qualifying verbal interaction being confirmed under the above rules or ii) 11:59 PM ET on the third calendar day following this market's above-specified timeframe.\n\nIf the date and time of a qualifying talk cannot be confirmed by a consensus of credible reporting by 11:59 PM ET on the third calendar day following this market's above-specified timeframe, it will resolve to \"No\" regardless of whether it was later confirmed to have taken place.",
-"since": "2026-12-28",
-"title": "Will Zelenskyy speak to Putin by...?",
-"url": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt"
-}
-}
-},
 "Will nothing happen in 2026?|Yes": {
 "sites": {
 "alpha": {
@@ -3901,5 +3771,5 @@
 }
 }
 },
-"updated": "2026-12-30T14:20:29Z"
+"updated": "2026-12-30T14:41:33Z"
 }
