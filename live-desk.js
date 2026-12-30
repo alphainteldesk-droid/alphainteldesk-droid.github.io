@@ -18,10 +18,9 @@
   var ask = function (t, o) { t = String(t || ''); o = o && String(o).replace(/^(Above|Below|At least|Between|Over|Under)\b/, function (m) { return m.toLowerCase(); }); return /_{2,}/.test(t) && o ? t.replace(/_{2,}/, o) : t.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; }) + (o && !/^yes$/i.test(o) ? (/\.\.\.\??$/.test(t) ? ' ' : /\?$/.test(t) ? ' ' : ', ') + o : ''); };
   var utm = function (u) { return /alphaarcade\.com/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=alphainteldesk&utm_medium=homepage' : u; };
   var sats = function () { var w = ok('war'); return w ? w.hotspots.map(function (h) { var y = (h.why || []).filter(function (x) { return x.k === 'fires'; })[0], m = y && /^(\d+) .*normally ~(\d+)/.exec(y.t); return m && { h: h, n: +m[1], u: +m[2], on: (h.parts || {}).fires || 0 }; }).filter(Boolean) : []; };
-  /* each feed: its count in a row of the log, the unit, and the tools that use it */
-  var GAP = '<a href="/gap-scanner.html">Price gaps</a>', LAG = '<a href="/intel-hub.html#k-alp">Lag Radar</a>', DZ = '<a href="/expiry-returns.html">Danger Zone</a>', HEAT = '<a href="/intel-hub.html#heat-map">Conflict heat</a>';
-  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', [GAP, LAG, DZ], 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', [GAP, LAG, HEAT], 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', [HEAT], 'stories'],
-    ['air', function (r) { return r[5]; }, 'military aircraft', [HEAT], 'aircraft'], ['sat', function (r) { return r[6]; }, 'heat spots in 24 h', [HEAT], 'heat spots'], ['mk', function (r) { return r[7]; }, 'market prices', [HEAT], 'prices']];
+  /* each feed: its count in a row of the log, and its unit */
+  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', 'stories'],
+    ['air', function (r) { return r[5]; }, 'military aircraft', 'aircraft'], ['sat', function (r) { return r[6]; }, 'heat spots in 24 h', 'heat spots'], ['mk', function (r) { return r[7]; }, 'market prices', 'prices']];
   var K = F.map(function (f) { return f[0]; }), n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, checks = function (r) { return r[1] + r[2] + r[3]; };
   var OFF = ['This feed is updating', 'The last reading is more than 90 minutes old, so we don’t show it.', '', '', ''];
   var SAY = {
@@ -52,12 +51,12 @@
     var l = R.filter(function (r) { return !play || r[0] <= play; }), tot = l.reduce(function (s, r) { return s + checks(r); }, 0), i = K.indexOf(feed), h;
     K.forEach(function (k, j) { var b = box.querySelector('[data-k="' + k + '"]'), f = fresh(j), last = f.filter(function (r) { return r[0] <= (play || (run >= 0 ? R[run][0] : Infinity)); }).pop(); b.setAttribute('aria-pressed', k === feed); b.querySelector('strong').textContent = last ? n0(F[j][1](last)) : '–'; var mi = mins(k); b.querySelector('small').textContent = mi == null ? '' : say(mi); });
     var up = K.map(function (k) { return mins(k); }).filter(function (m) { return m != null; }); nx.textContent = up.length ? 'Updated ' + say(Math.min.apply(null, up)) : '';
-    if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][4] : 'market checks', clock(x[0]));
+    if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][3] : 'market checks', clock(x[0]));
       h = ['Update at ' + clock(x[0]) + ' ET' + (run === R.length - 1 ? ', the newest' : ''), '<b>' + n0(x[2] + x[3]) + '</b> Polymarket and Kalshi, <b>' + n0(x[1]) + '</b> Alpha Arcade', n0(x[4]) + ' stories <i>·</i> ' + n0(x[5]) + ' aircraft <i>·</i> ' + n0(x[6]) + ' heat spots', '', '']; }
-    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][4], 'right now'); h = s.slice(); h[5] = 'Used in ' + F[i][3].slice(0, 3).join(', '); }
+    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][3], 'right now'); h = s.slice(); }
     else { mid(String(l.length), 'updates', 'in 24 hours');
-      h = ['<span class="ld-big">' + (tot >= 1e6 ? (tot / 1e6).toFixed(2) + ' million' : n0(tot)) + '</span> market checks in 24 hours', (up.length === 6 ? 'All six feeds updated in the last ' + Math.max(1, Math.max.apply(null, up)) + (Math.max.apply(null, up) > 1 ? ' minutes' : ' minute') : ''), 'Point at any mark on the dial to see that update', '', '']; }
-    var ext = /^http/.test(h[3]), html = '<h2>' + h[0] + '</h2><p>' + h[1] + '</p><div><span>' + h[2] + '</span>' + (h[3] ? '<a href="' + (ext ? A.url(h[3]) : E(h[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + h[4] + ' →</a>' : '') + '</div>' + (h[5] ? '<div class="u"><span>' + h[5] + '</span></div>' : '');
+      h = ['<span class="ld-big">' + (tot >= 1e6 ? (tot / 1e6).toFixed(2) + ' million' : n0(tot)) + '</span> market checks in 24 hours', (up.length === 6 ? 'All six feeds updated in the last ' + Math.max(1, Math.max.apply(null, up)) + (Math.max.apply(null, up) > 1 ? ' minutes' : ' minute') : ''), 'Point at a mark to see that update', '', '']; }
+    var ext = /^http/.test(h[3]), html = '<h2>' + h[0] + '</h2><p>' + h[1] + '</p><div><span>' + h[2] + '</span>' + (h[3] ? '<a href="' + (ext ? A.url(h[3]) : E(h[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + h[4] + ' →</a>' : '') + '</div>';
     if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); out.innerHTML = html; }
     svg.setAttribute('aria-valuemax', R.length); svg.setAttribute('aria-valuenow', run < 0 ? R.length : run + 1); svg.setAttribute('aria-valuetext', run < 0 ? R.length + ' updates in the last 24 hours' : 'Update at ' + clock(R[run][0]) + ', ' + n0(checks(R[run])) + ' market checks'); }
   function draw() { dial(); text(); }
