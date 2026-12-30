@@ -17,7 +17,7 @@
   var sats = function () { var w = ok('war'); return w ? w.hotspots.map(function (h) { var y = (h.why || []).filter(function (x) { return x.k === 'fires'; })[0], m = y && /^(\d+) .*normally ~(\d+)/.exec(y.t); return m && { h: h, n: +m[1], u: +m[2], on: (h.parts || {}).fires || 0 }; }).filter(Boolean) : []; };
   /* each feed: its count in a row of the log, the unit, and the tools that use it */
   var GAP = '<a href="/gap-scanner.html">Price gaps</a>', LAG = '<a href="/intel-hub.html#k-alp">Lag Radar</a>', DZ = '<a href="/expiry-returns.html">Danger Zone</a>', HEAT = '<a href="/intel-hub.html#heat-map">Conflict heat</a>';
-  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', [GAP, LAG, DZ], 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', [GAP, LAG, DZ, HEAT], 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', [HEAT], 'stories'],
+  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', [GAP, LAG, DZ], 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', [GAP, LAG, HEAT], 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', [HEAT], 'stories'],
     ['air', function (r) { return r[5]; }, 'military aircraft', [HEAT], 'aircraft'], ['sat', function (r) { return r[6]; }, 'heat spots in 24 h', [HEAT], 'heat spots'], ['mk', function (r) { return r[7]; }, 'market prices', [HEAT], 'prices']];
   var K = F.map(function (f) { return f[0]; }), n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, checks = function (r) { return r[1] + r[2] + r[3]; };
   var OFF = ['This feed is updating', 'The last reading is more than 90 minutes old, so we don’t show it.', '', '', ''];
@@ -52,7 +52,7 @@
     pb.innerHTML = play ? 'Playing' : '&#9654; Replay 24 hours';
     if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][4] : 'market checks', clock(x[0]));
       h = ['Update at ' + clock(x[0]) + ' ET' + (run === R.length - 1 ? ', the newest' : ''), '<b>' + n0(x[2] + x[3]) + '</b> Polymarket and Kalshi, <b>' + n0(x[1]) + '</b> Alpha Arcade', n0(x[4]) + ' stories <i>·</i> ' + n0(x[5]) + ' aircraft <i>·</i> ' + n0(x[6]) + ' heat spots', '', '']; }
-    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][4], 'right now'); h = s.slice(); h[5] = 'Used in ' + F[i][3].join(', '); }
+    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][4], 'right now'); h = s.slice(); h[5] = 'Used in ' + F[i][3].slice(0, 3).join(', '); }
     else { var gp = R.slice(1).map(function (r, j) { return (r[0] - R[j][0]) / 60; }); mid(String(l.length), 'updates', 'in 24 hours');
       h = ['<span class="ld-big">' + (tot >= 1e6 ? (tot / 1e6).toFixed(2) + ' million' : n0(tot)) + '</span> market checks in 24 hours', 'All six feeds, read again about every ' + ev + ' minutes', 'Longest wait today: ' + Math.round(Math.max.apply(null, gp.concat(0))) + ' minutes. Point at any mark to see it', '', '']; }
     var ext = /^http/.test(h[3]), html = '<h2>' + h[0] + '</h2><p>' + h[1] + '</p><div><span>' + h[2] + '</span>' + (h[3] ? '<a href="' + (ext ? A.url(h[3]) : E(h[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + h[4] + ' →</a>' : '') + '</div>' + (h[5] ? '<div class="u"><span>' + h[5] + '</span></div>' : '');
