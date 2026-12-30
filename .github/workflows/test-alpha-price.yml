@@ -1,0 +1,21 @@
+name: Test Alpha prices (no posting, no publishing)
+on:
+  push:
+    branches: [test-alpha-price]
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { way: [before, after] }
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.way == 'after'
+        run: timeout 150 python3 alpha_books.py
+      - run: |
+          for s in make_desk match_markets exit_grade make_gaps most_traded warroom news_odds alpha_pulse alpha_desk; do echo "== $s"; timeout 420 python3 $s.py > /tmp/$s.log 2>&1 || echo "$s exit $?"; grep -i "traceback\|error:" /tmp/$s.log | head -5; done
+          mkdir -p out && cp /tmp/*.log out/ && cp desk.json matches.json expiry.json gaps.json most_traded.json warroom.json alpha_pulse.json alpha_desk.json movers.json gas.json gpu.json movies.json alpha_live.json out/ || true
+          cd out && git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm out
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/test-out-${{ matrix.way }}
