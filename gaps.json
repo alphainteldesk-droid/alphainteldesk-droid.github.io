@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:59:36Z",
+ "updated": "2026-12-30T06:18:56Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "top": "Cuban regime falls by...?|June 30, 2027",
@@ -28,7 +28,7 @@
   "checked": "2026-12-26",
   "check_note": null,
   "usd": 182,
-  "seen": "2026-12-30T05:59:36Z"
+  "seen": "2026-12-30T06:18:56Z"
  },
  "gaps": [
   {
@@ -59,11 +59,11 @@
    },
    "volumes": {
     "alpha": 4588,
-    "polymarket": 5461630
+    "polymarket": 5461795
    },
    "volumes24": {
     "alpha": 413,
-    "polymarket": 588687
+    "polymarket": 587203
    },
    "raw": 11.2,
    "fees": 1.6,
@@ -108,7 +108,7 @@
     "usd": 182,
     "shares": 200,
     "exec": 9.0,
-    "t": 1798610382,
+    "t": 1798611543,
     "buy": {
      "site": "polymarket",
      "yes": 23.0,
@@ -135,7 +135,7 @@
      "usd": 182,
      "shares": 200,
      "exec": 9.0,
-     "t": 1798610382,
+     "t": 1798611543,
      "buy": {
       "site": "polymarket",
       "yes": 23.0,
@@ -163,52 +163,50 @@
     "alpha",
     "polymarket"
    ],
-   "chg": {
-    "polymarket": 0.5
-   },
+   "chg": {},
    "first": 1798273432
   },
   {
-   "title": "Will Zelenskyy speak to Putin by...?",
+   "title": "Will any Republican rep vote to impeach Trump by...?",
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "row_close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 22.5,
-    "kalshi": 16.5,
+    "polymarket": 52.5,
+    "kalshi": 45.0,
     "alpha": null
    },
    "low": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 16.5,
-    "url": "https://kalshi.com/markets/kxzelenskyputin"
+    "price": 45.0,
+    "url": "https://kalshi.com/markets/kxgopimpeachtrump"
    },
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 22.5,
-    "url": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt"
+    "price": 52.5,
+    "url": "https://polymarket.com/event/will-any-republican-rep-vote-to-impeach-trump-by"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt",
-    "kalshi": "https://kalshi.com/markets/kxzelenskyputin"
+    "polymarket": "https://polymarket.com/event/will-any-republican-rep-vote-to-impeach-trump-by",
+    "kalshi": "https://kalshi.com/markets/kxgopimpeachtrump"
    },
    "volumes": {
-    "polymarket": 10548,
-    "kalshi": 331747
+    "polymarket": 5330,
+    "kalshi": 6402
    },
    "volumes24": {
-    "polymarket": 969,
-    "kalshi": 2331
+    "polymarket": 40,
+    "kalshi": 1038
    },
-   "raw": 6.0,
-   "fees": 1.0,
-   "net": 5.0,
+   "raw": 7.5,
+   "fees": 2.0,
+   "net": 5.5,
    "all3": false,
-   "fee_low": 0.96,
-   "fee_high": 0.0,
-   "fair": 17.5,
+   "fee_low": 1.73,
+   "fee_high": 0.25,
+   "fair": 49.9,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -218,22 +216,23 @@
      "CBS",
      "CNN"
     ],
-    "void": "check"
+    "void": "check",
+    "note": "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
    },
    "rate_low": 0.07,
-   "rate_high": 0.0,
-   "category": "putin",
+   "rate_high": 0.01,
+   "category": "Trump",
    "pairs": [
     {
      "buy": "kalshi",
      "sell": "polymarket",
-     "raw": 6.0,
-     "fees": 1.0,
-     "net": 5.0,
-     "fee_low": 0.96,
-     "fee_high": 0.0,
+     "raw": 7.5,
+     "fees": 2.0,
+     "net": 5.5,
+     "fee_low": 1.73,
+     "fee_high": 0.25,
      "rate_low": 0.07,
-     "rate_high": 0.0,
+     "rate_high": 0.01,
      "grade": "B",
      "fine": {
       "src": "similar",
@@ -243,26 +242,27 @@
        "CBS",
        "CNN"
       ],
-      "void": "check"
+      "void": "check",
+      "note": "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
      }
     }
    ],
    "fill": {
-    "usd": 11,
-    "shares": 11,
+    "usd": 2,
+    "shares": 2,
     "exec": 2.0,
-    "t": 1798610382,
+    "t": 1798611543,
     "buy": {
      "site": "kalshi",
-     "yes": 18.0,
-     "fee": 1.03
+     "yes": 47.0,
+     "fee": 1.74
     },
     "sell": {
      "site": "polymarket",
-     "no": 79.0,
-     "fee": 0.0
+     "no": 49.0,
+     "fee": 0.25
     },
-    "avg": 2.0,
+    "avg": 1.0,
     "profit": 0,
     "ladder": [],
     "ok": true,
@@ -270,34 +270,31 @@
    },
    "pair_fills": {
     "kalshi>polymarket": {
-     "usd": 11,
-     "shares": 11,
+     "usd": 2,
+     "shares": 2,
      "exec": 2.0,
-     "t": 1798610382,
+     "t": 1798611543,
      "buy": {
       "site": "kalshi",
-      "yes": 18.0,
-      "fee": 1.03
+      "yes": 47.0,
+      "fee": 1.74
      },
      "sell": {
       "site": "polymarket",
-      "no": 79.0,
-      "fee": 0.0
+      "no": 49.0,
+      "fee": 0.25
      },
-     "avg": 2.0,
+     "avg": 1.0,
      "profit": 0,
      "ladder": [],
      "ok": true,
      "why": null
     }
    },
-   "checked": "2026-12-28",
-   "checked_sites": [
-    "kalshi",
-    "polymarket"
-   ],
-   "chg": {},
-   "first": 1798397575
+   "chg": {
+    "kalshi": -0.5
+   },
+   "first": 1798505730
   },
   {
    "title": "Trump meets with Putin by...?",
@@ -384,7 +381,7 @@
     "usd": 74,
     "shares": 77,
     "exec": 2.7,
-    "t": 1798610383,
+    "t": 1798611544,
     "buy": {
      "site": "kalshi",
      "yes": 25.0,
@@ -406,7 +403,7 @@
      "usd": 74,
      "shares": 77,
      "exec": 2.7,
-     "t": 1798610383,
+     "t": 1798611544,
      "buy": {
       "site": "kalshi",
       "yes": 25.0,
@@ -460,7 +457,7 @@
    },
    "volumes": {
     "polymarket": 21265,
-    "kalshi": 88753
+    "kalshi": 88758
    },
    "volumes24": {
     "polymarket": 149,
@@ -511,7 +508,7 @@
     "usd": 43,
     "shares": 44,
     "exec": 1.6,
-    "t": 1798610384,
+    "t": 1798611545,
     "buy": {
      "site": "polymarket",
      "yes": 4.9,
@@ -533,7 +530,7 @@
      "usd": 43,
      "shares": 44,
      "exec": 1.6,
-     "t": 1798610384,
+     "t": 1798611545,
      "buy": {
       "site": "polymarket",
       "yes": 4.9,
@@ -556,9 +553,7 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {
-    "polymarket": 0.5
-   },
+   "chg": {},
    "first": 1798500764
   },
   {
@@ -638,7 +633,7 @@
     "usd": 192,
     "shares": 200,
     "exec": 2.5,
-    "t": 1798610384,
+    "t": 1798611545,
     "buy": {
      "site": "polymarket",
      "yes": 60.0,
@@ -665,7 +660,7 @@
      "usd": 192,
      "shares": 200,
      "exec": 2.5,
-     "t": 1798610384,
+     "t": 1798611545,
      "buy": {
       "site": "polymarket",
       "yes": 60.0,
@@ -779,7 +774,7 @@
     "usd": 46,
     "shares": 47,
     "exec": 1.8,
-    "t": 1798610385,
+    "t": 1798611546,
     "buy": {
      "site": "kalshi",
      "yes": 19.0,
@@ -801,7 +796,7 @@
      "usd": 46,
      "shares": 47,
      "exec": 1.8,
-     "t": 1798610385,
+     "t": 1798611546,
      "buy": {
       "site": "kalshi",
       "yes": 19.0,
@@ -828,46 +823,46 @@
    "first": 1798280646
   },
   {
-   "title": "Will any Republican rep vote to impeach Trump by...?",
+   "title": "Will Zelenskyy speak to Putin by...?",
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "row_close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 52.5,
-    "kalshi": 45.5,
+    "polymarket": 22.5,
+    "kalshi": 16.5,
     "alpha": null
    },
    "low": {
     "site": "kalshi",
     "name": "Kalshi",
-    "price": 45.5,
-    "url": "https://kalshi.com/markets/kxgopimpeachtrump"
+    "price": 16.5,
+    "url": "https://kalshi.com/markets/kxzelenskyputin"
    },
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 52.5,
-    "url": "https://polymarket.com/event/will-any-republican-rep-vote-to-impeach-trump-by"
+    "price": 22.5,
+    "url": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt"
    },
    "urls": {
-    "polymarket": "https://polymarket.com/event/will-any-republican-rep-vote-to-impeach-trump-by",
-    "kalshi": "https://kalshi.com/markets/kxgopimpeachtrump"
+    "polymarket": "https://polymarket.com/event/will-zelenskyy-speak-to-putin-byptptpt",
+    "kalshi": "https://kalshi.com/markets/kxzelenskyputin"
    },
    "volumes": {
-    "polymarket": 5330,
-    "kalshi": 6402
+    "polymarket": 10548,
+    "kalshi": 331755
    },
    "volumes24": {
-    "polymarket": 40,
-    "kalshi": 1038
+    "polymarket": 969,
+    "kalshi": 2340
    },
-   "raw": 7.0,
-   "fees": 2.0,
+   "raw": 6.0,
+   "fees": 1.0,
    "net": 5.0,
    "all3": false,
-   "fee_low": 1.74,
-   "fee_high": 0.25,
-   "fair": 50.0,
+   "fee_low": 0.96,
+   "fee_high": 0.0,
+   "fair": 17.5,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -877,23 +872,22 @@
      "CBS",
      "CNN"
     ],
-    "void": "check",
-    "note": "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
+    "void": "check"
    },
    "rate_low": 0.07,
-   "rate_high": 0.01,
-   "category": "Trump",
+   "rate_high": 0.0,
+   "category": "putin",
    "pairs": [
     {
      "buy": "kalshi",
      "sell": "polymarket",
-     "raw": 7.0,
-     "fees": 2.0,
+     "raw": 6.0,
+     "fees": 1.0,
      "net": 5.0,
-     "fee_low": 1.74,
-     "fee_high": 0.25,
+     "fee_low": 0.96,
+     "fee_high": 0.0,
      "rate_low": 0.07,
-     "rate_high": 0.01,
+     "rate_high": 0.0,
      "grade": "B",
      "fine": {
       "src": "similar",
@@ -903,25 +897,24 @@
        "CBS",
        "CNN"
       ],
-      "void": "check",
-      "note": "both settle on the House passing articles of impeachment; Kalshi also needs him still in office at the vote"
+      "void": "check"
      }
     }
    ],
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": 0.0,
-    "t": 1798610382,
+    "exec": 1.0,
+    "t": 1798611543,
     "buy": {
      "site": "kalshi",
-     "yes": 49.0,
-     "fee": 1.75
+     "yes": 18.0,
+     "fee": 1.03
     },
     "sell": {
      "site": "polymarket",
-     "no": 49.0,
-     "fee": 0.25
+     "no": 80.0,
+     "fee": 0.0
     },
     "ok": true,
     "why": null
@@ -930,24 +923,29 @@
     "kalshi>polymarket": {
      "usd": 0,
      "shares": 0,
-     "exec": 0.0,
-     "t": 1798610382,
+     "exec": 1.0,
+     "t": 1798611543,
      "buy": {
       "site": "kalshi",
-      "yes": 49.0,
-      "fee": 1.75
+      "yes": 18.0,
+      "fee": 1.03
      },
      "sell": {
       "site": "polymarket",
-      "no": 49.0,
-      "fee": 0.25
+      "no": 80.0,
+      "fee": 0.0
      },
      "ok": true,
      "why": null
     }
    },
+   "checked": "2026-12-28",
+   "checked_sites": [
+    "kalshi",
+    "polymarket"
+   ],
    "chg": {},
-   "first": 1798505730
+   "first": 1798397575
   },
   {
    "title": "2027 Minnesota Senate Republican Nominee",
@@ -981,7 +979,7 @@
    },
    "volumes24": {
     "polymarket": 392,
-    "kalshi": 37
+    "kalshi": 35
    },
    "raw": 5.2,
    "fees": 0.9,
@@ -1032,7 +1030,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.1,
-    "t": 1798610383,
+    "t": 1798611544,
     "buy": {
      "site": "polymarket",
      "yes": 7.3,
@@ -1051,7 +1049,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.1,
-     "t": 1798610383,
+     "t": 1798611544,
      "buy": {
       "site": "polymarket",
       "yes": 7.3,
@@ -1080,14 +1078,14 @@
    "close": "2028-01-01T04:59:00Z",
    "row_close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 25.5,
+    "polymarket": 26.0,
     "kalshi": 31.5,
     "alpha": null
    },
    "low": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 25.5,
+    "price": 26.0,
     "url": "https://polymarket.com/event/peoples-sexiest-man-alive-2027"
    },
    "high": {
@@ -1108,13 +1106,13 @@
     "polymarket": 9,
     "kalshi": 77
    },
-   "raw": 6.0,
+   "raw": 5.5,
    "fees": 1.7,
-   "net": 4.3,
+   "net": 3.8,
    "all3": false,
    "fee_low": 0.19,
    "fee_high": 1.51,
-   "fair": 28.7,
+   "fair": 28.9,
    "grade": "B",
    "fine": {
     "src": "similar",
@@ -1131,9 +1129,9 @@
     {
      "buy": "polymarket",
      "sell": "kalshi",
-     "raw": 6.0,
+     "raw": 5.5,
      "fees": 1.7,
-     "net": 4.3,
+     "net": 3.8,
      "fee_low": 0.19,
      "fee_high": 1.51,
      "rate_low": 0.01,
@@ -1153,7 +1151,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.7,
-    "t": 1798610383,
+    "t": 1798611545,
     "buy": {
      "site": "polymarket",
      "yes": 30.0,
@@ -1172,7 +1170,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.7,
-     "t": 1798610383,
+     "t": 1798611545,
      "buy": {
       "site": "polymarket",
       "yes": 30.0,
@@ -1192,7 +1190,9 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {},
+   "chg": {
+    "polymarket": 0.5
+   },
    "first": 1798250362
   },
   {
@@ -1201,20 +1201,20 @@
    "close": "2027-04-01T03:59:00Z",
    "row_close": "2027-04-01T03:59:00Z",
    "prices": {
-    "polymarket": 9.3,
+    "polymarket": 9.4,
     "kalshi": null,
-    "alpha": 5.1
+    "alpha": 5.9
    },
    "low": {
     "site": "alpha",
     "name": "Alpha Arcade",
-    "price": 5.1,
+    "price": 5.9,
     "url": "https://www.alphaarcade.com/market/will-trump-veto-the-chip-export-bill"
    },
    "high": {
     "site": "polymarket",
     "name": "Polymarket",
-    "price": 9.3,
+    "price": 9.4,
     "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
    },
    "urls": {
@@ -1223,19 +1223,19 @@
    },
    "volumes": {
     "alpha": 5699,
-    "polymarket": 627683
+    "polymarket": 632224
    },
    "volumes24": {
     "alpha": 2008,
-    "polymarket": 99081
+    "polymarket": 103623
    },
-   "raw": 4.2,
-   "fees": 0.4,
-   "net": 3.8,
+   "raw": 3.5,
+   "fees": 0.5,
+   "net": 3.0,
    "all3": false,
-   "fee_low": 0.34,
-   "fee_high": 0.08,
-   "fair": 9.3,
+   "fee_low": 0.39,
+   "fee_high": 0.09,
+   "fair": 9.4,
    "grade": "A",
    "fine": {
     "src": "match",
@@ -1253,11 +1253,11 @@
     {
      "buy": "alpha",
      "sell": "polymarket",
-     "raw": 4.2,
-     "fees": 0.4,
-     "net": 3.8,
-     "fee_low": 0.34,
-     "fee_high": 0.08,
+     "raw": 3.5,
+     "fees": 0.5,
+     "net": 3.0,
+     "fee_low": 0.39,
+     "fee_high": 0.09,
      "rate_low": 0.07,
      "rate_high": 0.01,
      "grade": "A",
@@ -1275,17 +1275,17 @@
    "fill": {
     "usd": 0,
     "shares": 0,
-    "exec": -1.6,
-    "t": 1798610384,
+    "exec": -0.9,
+    "t": 1798611545,
     "buy": {
      "site": "alpha",
-     "yes": 7.8,
-     "fee": 0.5
+     "yes": 9.5,
+     "fee": 0.6
     },
     "sell": {
      "site": "polymarket",
-     "no": 93.3,
-     "fee": 0.06
+     "no": 90.7,
+     "fee": 0.08
     },
     "ok": true,
     "why": null
@@ -1294,17 +1294,17 @@
     "alpha>polymarket": {
      "usd": 0,
      "shares": 0,
-     "exec": -1.6,
-     "t": 1798610384,
+     "exec": -0.9,
+     "t": 1798611545,
      "buy": {
       "site": "alpha",
-      "yes": 7.8,
-      "fee": 0.5
+      "yes": 9.5,
+      "fee": 0.6
      },
      "sell": {
       "site": "polymarket",
-      "no": 93.3,
-      "fee": 0.06
+      "no": 90.7,
+      "fee": 0.08
      },
      "ok": true,
      "why": null
@@ -1316,7 +1316,7 @@
     "polymarket"
    ],
    "chg": {
-    "polymarket": 1.8
+    "alpha": 0.8
    },
    "first": 1798250362
   },
@@ -1397,7 +1397,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -5.2,
-    "t": 1798610385,
+    "t": 1798611546,
     "buy": {
      "site": "polymarket",
      "yes": 12.6,
@@ -1416,7 +1416,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -5.2,
-     "t": 1798610385,
+     "t": 1798611546,
      "buy": {
       "site": "polymarket",
       "yes": 12.6,
@@ -1513,7 +1513,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 1.0,
-    "t": 1798610385,
+    "t": 1798611546,
     "buy": {
      "site": "alpha",
      "yes": 18.0,
@@ -1532,7 +1532,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 1.0,
-     "t": 1798610385,
+     "t": 1798611546,
      "buy": {
       "site": "alpha",
       "yes": 18.0,
@@ -1582,14 +1582,14 @@
    "prices": {
     "polymarket": 26.5,
     "kalshi": null,
-    "alpha": 25.5
+    "alpha": 25.6
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/us-announces-end-iranian-blockade-sep-2026",
     "polymarket": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080"
    },
    "checked": "2026-12-23",
-   "diff": 1.0,
+   "diff": 0.9,
    "vol24": 1366,
    "grade": "A"
   },
@@ -1634,9 +1634,9 @@
    "outcome": "December 31, 2027",
    "close": "2028-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 22.5,
+    "polymarket": 22.0,
     "kalshi": null,
-    "alpha": 22.9
+    "alpha": 22.4
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/cuba-leader-miguel-diaz-canel-in-us-custody-by-june-30",
@@ -1652,16 +1652,16 @@
    "outcome": "Yes",
    "close": "2027-02-02T04:59:00Z",
    "prices": {
-    "polymarket": 53.0,
+    "polymarket": 52.5,
     "kalshi": null,
-    "alpha": 52.0
+    "alpha": 53.9
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/will-trump-veto-another-bill-by-february-1-2027",
     "polymarket": "https://polymarket.com/event/will-trump-veto-another-bill-by-february-1-2027"
    },
    "checked": "2026-12-27",
-   "diff": 1.0,
+   "diff": 1.4,
    "vol24": 181,
    "grade": "A"
   },
@@ -1773,8 +1773,8 @@
     49.7
    ],
    "to": [
-    53.0,
-    52.0
+    52.5,
+    53.9
    ],
    "net": 5.2,
    "peak": 7.7,
@@ -1814,7 +1814,7 @@
    ],
    "to": [
     9.3,
-    9.3
+    9.4
    ],
    "net": 2.0,
    "peak": null,
