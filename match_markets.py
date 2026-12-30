@@ -1147,6 +1147,9 @@ RULE_INAUG = re.compile(r"(?i)next person inaugurated")
 RULE_CALL = re.compile(r"(?i)call the race")
 # Dec 28 (James OK): visits - Kalshi says a stop where the person stays aboard is not a visit (Lai Ching-te, Pahlavi)
 RULE_STAYABOARD = re.compile(r"(?i)remains? (?:in|aboard) (?:an|the) (?:airplane|aircraft)|remaining aboard")
+# Dec 30 (James OK): impeachment votes - Polymarket fixes party at taking office, Kalshi uses the roll-call listing
+RULE_PARTY_FIXED = re.compile(r"(?i)later change in party affiliation|when they took office")
+RULE_PARTY_ROLL = re.compile(r"(?i)listed as (?:republicans?|democrats?) in the clerk")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1191,6 +1194,8 @@ def rule_traps(a, e):
         out.append("one site pays on inauguration, the other on the media call")
     if "visit" in ra.lower() and "visit" in rb.lower() and bool(RULE_STAYABOARD.search(ra)) != bool(RULE_STAYABOARD.search(rb)):
         out.append("only one site excludes stops where the person stays aboard")
+    if (RULE_PARTY_FIXED.search(ra) and RULE_PARTY_ROLL.search(rb)) or (RULE_PARTY_FIXED.search(rb) and RULE_PARTY_ROLL.search(ra)):
+        out.append("party membership counted at different times")
     return out
 
 
