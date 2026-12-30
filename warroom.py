@@ -513,6 +513,18 @@ def alpha_prices(m):
     return out
 
 
+def alpha_shown(m):
+    """Dec 30: (title, price) for the area's list. A market with several answers shows its busiest priced answer, named the way the
+    Polymarket rows are ("Question by...? · December 31, 2027"). Before, "by...?" could show one date's price without saying which."""
+    ops = m.get("options") or []
+    got = [o for o in ops if isinstance(o.get("yesProb"), (int, float))]
+    if not got:
+        return m["title"], None
+    o = max(got, key=lambda o: float(o.get("volume") or 0))
+    lab = str(o.get("label") or "").strip()
+    return m["title"] + (" · " + lab if len(ops) > 1 and lab and lab != "Yes" else ""), round(o["yesProb"] / 10000, 1)
+
+
 def alpha_move(mid):
     """Biggest 24 h move (cents) across a market's options, from alpha_hist.json snapshots."""
     if not isinstance(ahist, list) or not ahist:
@@ -536,10 +548,10 @@ for h in HOTSPOTS:
         mv, lab = alpha_move(m.get("id"))
         if not alpha_traded(m):
             mv = 0                                             # Dec 5: no trades, no move
-        pr = alpha_prices(m)
-        rows.append({"site": "alpha", "title": m["title"], "vol": round(m.get("volume") or 0),
+        name, cents = alpha_shown(m)
+        rows.append({"site": "alpha", "title": name, "vol": round(max(float(m.get("volume") or 0), sum(float(o.get("volume") or 0) for o in m.get("options") or []))),
                      "url": "https://www.alphaarcade.com/market/" + (m.get("slug") or ""),
-                     "price": (list(pr.values())[0] if len(pr) == 1 else None), "move": mv, "move_opt": lab})
+                     "price": cents, "move": mv, "move_opt": lab})
     rows.sort(key=lambda r: -r["vol"])
     other = []
     for x in movers:
