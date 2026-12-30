@@ -65,7 +65,7 @@ def page(title, desc, url, body, og_type="article", img=SITE + "/share.jpg", sti
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@alphainteldesk">\n'
             % (html.escape(seo_title(stitle or title)), html.escape(sdesc or fit(desc)), url, html.escape(title), html.escape(desc), img, url, og_type))
     tail = head_tail.replace('href="/site.css?v=22', 'href="/site.css?v=22')
-    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=7">\n</head>\n<body>\n\n'
+    return (head + meta + fonts + style + "\n" + tail + '<link rel="stylesheet" href="/dossier.css?v=8">\n</head>\n<body>\n\n'
             + header.replace('src="logo.svg"', 'src="/logo.svg"') + '\n\n<main class="wrap">\n' + body + '\n' + FOLLOW + COMMENTS + '</main>\n' + COMMENTS_JS + '\n' + footer)
 
 
