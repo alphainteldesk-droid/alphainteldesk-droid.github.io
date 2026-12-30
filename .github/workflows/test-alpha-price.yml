@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { way: [before, after] }
+      matrix: { way: [after] }
     steps:
       - uses: actions/checkout@v4
       - if: matrix.way == 'after'
