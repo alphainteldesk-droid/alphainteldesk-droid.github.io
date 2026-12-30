@@ -4,7 +4,7 @@
 
 First step of "Update markets". Reads the public on-chain order book of every Alpha answer that has a price (fillable._alpha_yes, about
 15 seconds, no Alpha API call) and cleans alpha_live.json FOR THIS RUN ONLY, so every page follows without a rule of its own:
-  - the answer's own date has passed ("November 7")                    -> no price
+  - the market has ended, or the answer's own date has passed ("November 7") -> no price
   - no order on either side (read twice)                              -> no price
   - orders on one side only, and the price is 10c+ away from them     -> no price
   - orders on both sides, 20c+ apart                                  -> no price
@@ -63,6 +63,7 @@ def read(app):
 
 def clean(d, read=read, now=None):
     now = now or time.time()
+    ended = [o for m in d.get("markets") or [] if 0 < (m.get("endTs") or 0) / 1000 <= now for o in m.get("options") or [] if o.get("yesProb") is not None]
     opts = [(m, o) for m in d.get("markets") or [] if (m.get("endTs") or 0) / 1000 > now for o in m.get("options") or []
             if o.get("yesProb") is not None and (o.get("marketAppId") or m.get("marketAppId"))]
     app = lambda x: x[1].get("marketAppId") or x[0].get("marketAppId")
@@ -75,6 +76,10 @@ def clean(d, read=read, now=None):
     if not opts or bad > len(opts) * .2:
         print("Alpha books: %d of %d not read, prices left as they are" % (bad, len(opts)))
         return 0
+    for o in ended:
+        o["yesProb"] = o["noProb"] = None
+    if ended:
+        n["the market has ended"] = len(ended)
     for (m, o), g in zip(opts, got):
         if g == "failed":
             continue
