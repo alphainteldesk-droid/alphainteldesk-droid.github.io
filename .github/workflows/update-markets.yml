@@ -22,6 +22,8 @@ jobs:
       - run: python3 make_markets.py
         env:
           ALPHA_API_KEY: ${{ secrets.ALPHA_API_KEY }}
+      - run: timeout 150 python3 alpha_books.py   # Dec 30 (James): an Alpha price only counts when somebody is there to trade with (on-chain order books; changes alpha_live.json for this run only)
+        continue-on-error: true
       - run: python3 make_desk.py
         continue-on-error: true
       - run: python3 match_markets.py
