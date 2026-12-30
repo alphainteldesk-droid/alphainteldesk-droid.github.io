@@ -1,91 +1,87 @@
-/* Dec 29, 2026 (James): the activity dial at the top of the homepage: "something with the amount and frequency of updates", and a different design from the Intel Hub's.
-   A 24-hour clock (Eastern time). Every mark is one real update of the site, from desk_log.json (desk_log.py adds a line at the end of each run).
-   Six rings = six feeds. Pick a feed: its ring becomes bars (longer = more came in) and the box shows its newest reading. Point at any mark, or use the arrow keys: that update's own numbers.
-   It loops by itself. Computers and tablets only. Loads before home.js. */
+/* Dec 29, 2026 (James): the live flow at the top of the homepage. "Use the same animation as the Intel Hub page, but add a new section to it, the front part ... the times and frequency
+   we collect the data from our news sources, and then that transfers into the feeds part". So: where we look and how often (24 hours, one mark per collection) -> the logo, Collect Check Update -> the feeds.
+   The Intel Hub page carries on from the feeds: Sort Filter Score is ITS middle, never used here (James). The orange lines are the checks we run on every update. Every pulse is a real collection from desk_log.json (desk_log.py adds a row per update). It loops: 24 hours in 16 seconds, then rests on the totals.
+   A pick stays 5 seconds, then the overall view comes back. Computers and tablets only. Loads before home.js. */
 (function () {
   var A = window.AID, box = document.getElementById('ld'); if (!A) return;
   /* home.js reads many of the same files: share one download for 30 seconds (each reader gets its own copy) */
   var C = {}; A.get = function (f) { var n = Date.now(); if (!C[f] || n - C[f].t > 3e4) { C[f] = { t: n, p: fetch(f + '?v=' + n).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); }) }; C[f].p.catch(function () { delete C[f]; }); } return C[f].p.then(JSON.parse); };
   if (!box || innerWidth < 760) return;
-  var E = A.esc, D = {}, R = [], feed = '', run = -1, lock = false, play = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var FILE = { mt: 'most_traded', desk: 'desk', war: 'warroom', gap: 'gaps', pulse: 'alpha_pulse' };
-  /* "min ago" (James, Dec 29: like THE DESK IS OPEN sign). The same file and clock as the sign, so the two always agree */
-  var FROM = { al: 'pulse', pk: 'gap', nw: 'desk', air: 'war', sat: 'war', mk: 'desk' };
-  var mins = function (k) { var d = D[FROM[k]]; return d && d.updated ? A.mins(d.updated) : null; }, say = function (m) { return m < 1 ? 'just now' : m <= 90 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
-  var ok = function (k) { return D[k] && A.mins(D[k].updated) <= 90 ? D[k] : null; };
-  var ago = function (t) { var m = A.mins(t); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
-  var pct = function (v) { return '<span class="' + (v < 0 ? 'dn' : 'up') + '">' + (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '%</span>'; };
-  var ask = function (t, o) { t = String(t || ''); o = o && String(o).replace(/^(Above|Below|At least|Between|Over|Under)\b/, function (m) { return m.toLowerCase(); }); return /_{2,}/.test(t) && o ? t.replace(/_{2,}/, o) : t.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; }) + (o && !/^yes$/i.test(o) ? (/\.\.\.\??$/.test(t) ? ' ' : /\?$/.test(t) ? ' ' : ', ') + o : ''); };
-  var utm = function (u) { return /alphaarcade\.com/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=alphainteldesk&utm_medium=homepage' : u; };
-  var sats = function () { var w = ok('war'); return w ? w.hotspots.map(function (h) { var y = (h.why || []).filter(function (x) { return x.k === 'fires'; })[0], m = y && /^(\d+) .*normally ~(\d+)/.exec(y.t); return m && { h: h, n: +m[1], u: +m[2], on: (h.parts || {}).fires || 0 }; }).filter(Boolean) : []; };
-  /* each feed: its count in a row of the log, and its unit */
-  var F = [['al', function (r) { return r[1]; }, 'Alpha Arcade markets', 'markets'], ['pk', function (r) { return r[2] + r[3]; }, 'Polymarket and Kalshi listings', 'listings'], ['nw', function (r) { return r[4]; }, 'conflict stories in 24 h', 'stories'],
-    ['air', function (r) { return r[5]; }, 'military aircraft', 'aircraft'], ['sat', function (r) { return r[6]; }, 'heat spots in 24 h', 'heat spots'], ['mk', function (r) { return r[7]; }, 'market prices', 'prices']];
-  var K = F.map(function (f) { return f[0]; }), n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, checks = function (r) { return r[1] + r[2] + r[3]; };
-  var OFF = ['This feed is updating', 'The last reading is more than 90 minutes old, so we don’t show it.', '', '', ''];
+  var E = A.esc, D = {}, R = [], NOTE = {}, feed = '', run = -1, play = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var FILE = { desk: 'desk', war: 'warroom', gap: 'gaps', dz: 'expiry' }, NS = 'http://www.w3.org/2000/svg', $ = function (q) { return box.querySelector(q); };
+  var say = function (m) { return m < 1 ? 'just now' : m <= 90 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }, ok = function (k) { return D[k] && A.mins(D[k].updated) <= 90 ? D[k] : null; };
+  var n0 = function (v) { return Math.round(v).toLocaleString('en-US'); }, big = function (v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + ' million' : n0(v); }, clock = function (t) { return A.time(t * 1000).replace(' ET', ''); };
+  var sum = function (l, f) { return l.reduce(function (t, r) { return t + (f(r) || 0); }, 0); }, col = function (i) { return function (r) { return r[i]; }; };
+  /* the six feeds, in the order and words of the Intel Hub's own list. In front of each: how many times it was checked in 24 hours, counting only updates that brought new data (James: "the amount of time we check the data for these Feeds in"). n = what one collection brought in; add = counts add up over the day (0 = it is a reading, the newest one counts); w = its words */
+  var F = [
+    { k: 'al', n: col(16), add: 1, w: 'odds changes' }, { k: 'pk', n: function (r) { return r[17] == null ? null : r[17] + r[18]; }, add: 1, w: 'odds changes' }, { k: 'nw', n: col(4), add: 0, w: 'war stories' },
+    { k: 'air', n: col(5), add: 0, w: 'in the air' }, { k: 'sat', n: col(6), add: 0, w: 'heat spots' }, { k: 'mk', n: col(7), add: 0, w: 'prices' }];
+  var C = [['odds', col(10)], ['gap', col(19)], ['gr', col(12)], ['ru', col(15)]];
+  var top = function (d, f) { return d && d.hotspots.slice().sort(function (a, b) { return f(b) - f(a); })[0]; }, day = function (h) { return (h.news || {}).day || 0; }, fly = function (h) { return (h.flights || {}).n || 0; };
   var SAY = {
-    al: function () { var d = ok('mt'), m = d && (d.alpha || [])[0]; return m && ['Busiest on Alpha Arcade today', E(ask(m.title, /_{2,}/.test(m.title) ? m.lead : '')) + ' <b>' + A.c(m.price) + '</b>', A.usd(m.vol24) + ' traded in 24 hours', utm(m.url), 'Open on Alpha Arcade']; },
-    pk: function () { var d = ok('mt'); if (!d) return; var s = (((d.polymarket || [])[0] || {}).vol24 || 0) >= (((d.kalshi || [])[0] || {}).vol24 || 0) ? 'polymarket' : 'kalshi', m = (d[s] || [])[0]; return m && ['Busiest on the big two today', E(m.title) + (m.lead ? ' <b>' + E(m.lead) + ', ' + A.c(m.price) + '</b>' : ''), A.usd(m.vol24) + ' traded in 24 hours', m.url, 'Open on ' + A.NM[s]]; },
-    nw: function () { var d = ok('desk'), n = d && (d.news || [])[0]; return n && ['Newest headline', E(n.title), E(n.src) + ', ' + ago(n.time), n.url, 'Read the story']; },
-    air: function () { var d = ok('war'); if (!d || d.aircraft == null) return; var h = d.hotspots.slice().sort(function (a, b) { return ((b.flights || {}).n || 0) - ((a.flights || {}).n || 0); })[0], n = h && (h.flights || {}).n; return ['Military aircraft right now', '<b>' + d.aircraft + '</b> tracked worldwide', n ? 'Most near a watched area: ' + E(h.name) + ', ' + n : 'None near the areas we watch', '/intel-hub.html#heat-map', 'See the areas']; },
-    sat: function () { var s = sats(), x = s.filter(function (y) { return y.on > 0 && y.n > y.u; }).sort(function (a, b) { return b.on - a.on; })[0]; if (!s.length) return; return x ? ['Furthest above normal', E(x.h.name) + ': <b>' + x.n.toLocaleString('en-US') + '</b> heat spots in 24 hours', 'Normally about ' + x.u.toLocaleString('en-US'), '/intel-hub.html#heat-map', 'See the areas'] : ['Heat spots seen from space', 'No area we watch is counting above normal', 'Last 24 hours, NASA satellites', '/intel-hub.html#heat-map', 'See the areas']; },
-    mk: function () { var d = ok('desk'); if (!d) return; var q = d.quotes || {}, c = d.crypto || {}, r = []; if (q.sp500) r.push('S&amp;P 500 ' + pct(q.sp500.change)); if (q.brent) r.push('Brent oil <b>$' + q.brent.price.toFixed(2) + '</b>'); if (q.gold) r.push('Gold ' + pct(q.gold.change)); if (c.btc) r.push('Bitcoin ' + pct(c.btc.change)); return r.length && ['Markets, change on the day', r.join(' <i>·</i> '), 'Oil can lift the conflict scores', '/intel-hub.html', 'Open the Intel Hub']; } };
-  var svg = box.querySelector('.ld-d'), out = box.querySelector('.ld-r'), nx = box.querySelector('.ld-n'), G = {};
-  ['rings', 'bars', 'hand', 'c1', 'c2', 'c3'].forEach(function (k) { G[k] = svg.querySelector('.' + k); });
-  var day = function (t) { var p = new Date(t * 1000).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }).split(':'); return (p[0] % 24) * 3600 + p[1] * 60 + +p[2]; };
-  var ang = function (t) { return day(t) / 86400 * 2 * Math.PI; }, P = function (a, r) { return (r * Math.sin(a)).toFixed(2) + ' ' + (-r * Math.cos(a)).toFixed(2); };
-  var clock = function (t) { return A.time(t * 1000).replace(' ET', ''); };
-  var fresh = function (i) { return R.filter(function (r) { return r[8] >> i & 1; }); };
-  /* ---- the dial ---- */
-  function dial() { var L = R.length - 1, end = play ? play : Infinity;
-    G.rings.innerHTML = F.map(function (f, i) { var r = 97 - i * 7.2, old = '', now = ''; R.forEach(function (x, j) { if (!(x[8] >> i & 1) || x[0] > end) return; var a = ang(x[0]), d = 'M' + P(a - .021, r) + 'A' + r + ' ' + r + ' 0 0 1 ' + P(a + .021, r); if (j === L || j === run) now += d; else old += d; });
-      return '<circle r="' + r + '"/><path d="' + old + '"/><path class="n" d="' + now + '"/>'; }).join('');
-    var i = K.indexOf(feed); svg.classList.toggle('one', i >= 0);
-    if (i >= 0) { var l = fresh(i), mx = Math.max.apply(null, l.map(F[i][1]).concat(1)), o = '', w = ''; l.forEach(function (x) { if (x[0] > end) return; var a = ang(x[0]), d = 'M' + P(a, 58) + 'L' + P(a, 58 + 42 * F[i][1](x) / mx); if (x === R[L] || x === R[run]) w += d; else o += d; }); G.bars.innerHTML = '<circle r="58"/><path d="' + o + '"/><path class="n" d="' + w + '"/>'; }
-    hand(); }
-  function hand() { var a = ang(play || (run >= 0 ? R[run][0] : Date.now() / 1000)); G.hand.setAttribute('d', 'M' + P(a, 50) + 'L' + P(a, 104)); }
-  function mid(a, b, c) { G.c1.textContent = a; G.c2.textContent = b; G.c3.textContent = c; }
+    al: function (z) { return ['Alpha Arcade', '<b>' + n0(z[1]) + '</b> markets checked each time. <b>' + n0(sum(R, col(16))) + '</b> odds changed in 24 hours, on the markets we compare']; },
+    pk: function (z) { return ['Polymarket and Kalshi', '<b>' + n0(z[2] + z[3]) + '</b> markets checked each time. Odds changed in 24 hours: Polymarket <b>' + n0(sum(R, col(17))) + '</b>, Kalshi <b>' + n0(sum(R, col(18))) + '</b>']; },
+    nw: function (z) { var h = top(ok('war'), day); return ['World news', '<b>' + n0(z[4]) + '</b> war stories in 24 hours count toward the heat map' + (h && day(h) ? '. Most: ' + E(h.name) + ', <b>' + n0(day(h)) + '</b>' : '')]; },
+    air: function (z) { var h = top(ok('war'), fly); return ['Military flights', '<b>' + n0(z[5]) + '</b> aircraft in the air at the last look' + (h && fly(h) ? '. Most near an area we watch: ' + E(h.name) + ', <b>' + fly(h) + '</b>' : '')]; },
+    sat: function (z) { return ['Satellite heat spots', '<b>' + n0(z[6]) + '</b> fires, flares or strikes seen from space in 24 hours, in the areas we watch']; },
+    mk: function () { return ['Stocks, oil, gold, crypto', 'Read with every update. Oil and gold can lift the conflict scores']; } };
+  /* since your last visit: kept in this browser only. A visit ends after 20 quiet minutes */
+  var seenAt = 0; try { var now0 = Date.now(), lv = +localStorage.getItem('aid_seen') || 0; if (lv && now0 - lv > 12e5) sessionStorage.setItem('aid_prev', lv); seenAt = (+sessionStorage.getItem('aid_prev') || 0) / 1000;
+    var stamp = function () { try { if (!document.hidden) localStorage.setItem('aid_seen', Date.now()); } catch (e) { } }; stamp(); setInterval(stamp, 60000); } catch (e) { }
+  var strip = $('.lf-t'), wires = $('.lf-w'), out = $('.ld-r'), nx = $('.ld-n'), hub = $('.lf-h'), W1 = [], W2 = [], W3 = [];
+  var span = function () { var z = R[R.length - 1][0]; return [z - 86400, z]; }, X = function (t) { var s = span(); return Math.max(.4, Math.min(99.6, (t - s[0]) / 864)); };
+  /* ---- wires: measured from the page, so they meet the words at any width ---- */
+  function wire() { var o = wires.getBoundingClientRect(), at = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, x: (b.left + b.right) / 2 - o.left, y: (b.top + b.bottom) / 2 - o.top }; }, h = at($('.lf-h img')), rows = box.querySelectorAll('.lf-r'), cells = box.querySelectorAll('.lf-c a'), low = at($('.lf-h span')).b + 5; W1 = []; W2 = []; W3 = [];
+    rows.forEach(function (r) { var s = at(r.querySelector('.lf-l')), f = at(r.querySelector('button')), m = s.r + 4 + (h.l - s.r) / 2, k = h.r + (f.l - h.r) / 2; W1.push('M' + (s.r + 4) + ' ' + s.y + 'C' + m + ' ' + s.y + ' ' + m + ' ' + h.y + ' ' + (h.l - 2) + ' ' + h.y); W2.push('M' + (h.r + 2) + ' ' + h.y + 'C' + k + ' ' + h.y + ' ' + k + ' ' + f.y + ' ' + f.l + ' ' + f.y); });
+    cells.forEach(function (c) { var q = at(c), y = q.t - 12, g = q.x < h.x ? -1 : 1, e = Math.min(8, Math.abs(h.x - q.x) / 2); W3.push('M' + h.x + ' ' + low + 'V' + (y - e) + 'Q' + h.x + ' ' + y + ' ' + (h.x + g * e) + ' ' + y + 'H' + (q.x - g * e) + 'Q' + q.x + ' ' + y + ' ' + q.x + ' ' + (y + e) + 'V' + q.t); });
+    wires.innerHTML = W1.concat(W2).map(function (d) { return '<path d="' + d + '"/>'; }).join('') + W3.map(function (d) { return '<path class="o" d="' + d + '"/>'; }).join('') + '<g></g>'; }
+  function pulse(d, ms, wait, orange) { if (still || document.hidden || !d) return; var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', 100); p.setAttribute('class', orange ? 'zp o' : 'zp'); wires.lastChild.appendChild(p); if (!p.animate) { p.remove(); return; }
+    var a = p.animate([{ strokeDashoffset: 26, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: ms, delay: wait, fill: 'both' }); a.onfinish = a.oncancel = function () { p.remove(); }; }
+  function send(r, i) { if (!(r[8] >> i & 1)) return; pulse(W1[i], 560, 0); pulse(W2[i], 560, 500); }
+  /* ---- the marks: one per collection, taller = more came in ---- */
+  function marks() { F.forEach(function (f, i) { var l = R.filter(function (r) { return r[8] >> i & 1; }), mx = Math.max.apply(null, l.map(function (r) { return f.n(r) || 0; }).concat(1)), o = '', w = ''; l.forEach(function (r) { var x = X(r[0]).toFixed(2), h = 5 + 19 * (f.n(r) || 0) / mx, d = 'M' + x + ' 25V' + (25 - h).toFixed(1); if (seenAt ? r[0] > seenAt : r === R[R.length - 1]) w += d; else o += d; });
+      box.querySelector('.lf-r[data-i="' + i + '"] .lf-s').innerHTML = '<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="' + o + '"/><path class="n" d="' + w + '"/></svg>'; }); }
+  function head() { var t = play || (run >= 0 ? R[run][0] : R[R.length - 1][0]); strip.style.setProperty('--x', X(t) + '%'); strip.classList.toggle('mv', !!play || run >= 0); }
   /* ---- words ---- */
-  function text() {
-    if (!R.length) { mid('–', '', ''); return; }
-    var l = R.filter(function (r) { return !play || r[0] <= play; }), tot = l.reduce(function (s, r) { return s + checks(r); }, 0), i = K.indexOf(feed), h;
-    K.forEach(function (k, j) { var b = box.querySelector('[data-k="' + k + '"]'), f = fresh(j), last = f.filter(function (r) { return r[0] <= (play || (run >= 0 ? R[run][0] : Infinity)); }).pop(); b.setAttribute('aria-pressed', k === feed); b.querySelector('strong').textContent = last ? n0(F[j][1](last)) : '–'; var mi = mins(k); b.querySelector('small').textContent = mi == null ? '' : say(mi); });
-    var up = K.map(function (k) { return mins(k); }).filter(function (m) { return m != null; }); nx.textContent = up.length ? 'Updated ' + say(Math.min.apply(null, up)) : '';
-    if (run >= 0 && !play) { var x = R[run], ex = i >= 0; mid(ex ? n0(F[i][1](x)) : n0(checks(x)), ex ? F[i][3] : 'market checks', clock(x[0]));
-      h = ['Update at ' + clock(x[0]) + ' ET' + (run === R.length - 1 ? ', the newest' : ''), '<b>' + n0(x[2] + x[3]) + '</b> Polymarket and Kalshi, <b>' + n0(x[1]) + '</b> Alpha Arcade', n0(x[4]) + ' stories <i>·</i> ' + n0(x[5]) + ' aircraft <i>·</i> ' + n0(x[6]) + ' heat spots', '', '']; }
-    else if (i >= 0) { var ff = fresh(i), z = ff[ff.length - 1], s = SAY[feed]() || OFF; mid(z ? n0(F[i][1](z)) : '–', F[i][3], 'right now'); h = s.slice(); }
-    else { mid(String(l.length), 'updates', 'in 24 hours');
-      h = ['<span class="ld-big">' + (tot >= 1e6 ? (tot / 1e6).toFixed(2) + ' million' : n0(tot)) + '</span> market checks in 24 hours', (up.length === 6 ? 'All six feeds updated in the last ' + Math.max(1, Math.max.apply(null, up)) + (Math.max.apply(null, up) > 1 ? ' minutes' : ' minute') : ''), 'Point at a mark to see that update', '', '']; }
-    var ext = /^http/.test(h[3]), html = '<h2>' + h[0] + '</h2><p>' + h[1] + '</p><div><span>' + h[2] + '</span>' + (h[3] ? '<a href="' + (ext ? A.url(h[3]) : E(h[3])) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + h[4] + ' →</a>' : '') + '</div>';
-    if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); out.innerHTML = html; }
-    svg.setAttribute('aria-valuemax', R.length); svg.setAttribute('aria-valuenow', run < 0 ? R.length : run + 1); svg.setAttribute('aria-valuetext', run < 0 ? R.length + ' updates in the last 24 hours' : 'Update at ' + clock(R[run][0]) + ', ' + n0(checks(R[run])) + ' market checks'); }
-  function draw() { dial(); text(); }
+  function text() { if (!R.length) return; var z = R[R.length - 1], cur = run >= 0 ? R[run] : null, l = play ? R.filter(function (r) { return r[0] <= play; }) : R, up = [];
+    ['gap', 'dz', 'war', 'desk'].forEach(function (k) { if (D[k] && D[k].updated) up.push(A.mins(D[k].updated)); }); var age = Math.round(Date.now() / 60000 - z[0] / 60);      // the log itself has gone quiet: say so, never look live
+    nx.textContent = age > 90 ? 'Last update ' + say(age) : (up.length ? 'Updated ' + say(Math.min.apply(null, up)) + ', ' : '') + R.length + ' times in 24 hours';
+    F.forEach(function (f, i) { var b = box.querySelector('[data-k="' + f.k + '"]'), q = l.filter(function (r) { return f.n(r) != null; }).pop(), v = cur ? f.n(cur) : f.add ? sum(l, f.n) : q ? f.n(q) : null; b.setAttribute('aria-pressed', f.k === feed); box.querySelector('.lf-r[data-i="' + i + '"] .lf-n').innerHTML = cur ? (cur[8] >> i & 1 ? '✓' : '–') : l.filter(function (r) { return r[8] >> i & 1; }).length + '<i> times</i>'; b.querySelector('small').innerHTML = v == null ? '' : '<b>' + n0(v) + '</b> ' + f.w; });
+    C.forEach(function (c) { box.querySelector('[data-c="' + c[0] + '"]').textContent = n0(cur ? c[1](cur) || 0 : sum(l, c[1])); });
+    var h, i = F.map(function (f) { return f.k; }).indexOf(feed);
+    if (cur) h = ['The ' + clock(cur[0]) + ' ET update', '<b>' + n0(cur[1] + cur[2] + cur[3]) + '</b> markets checked' + (cur[13] != null ? ', <b>' + cur[13] + '</b> grades new or changed' : '') + (cur[20] != null ? ', <b>' + cur[20] + '</b> new headline' + (cur[20] === 1 ? '' : 's') : '')];
+    else if (i >= 0) h = SAY[feed](z);
+    else { var nw = seenAt ? R.filter(function (r) { return r[0] > seenAt; }) : [], mm = Math.round(Date.now() / 60000 - seenAt / 60);
+      if (nw.length) h = ['<span class="or">Since your last visit, ' + (mm < 90 ? mm + ' min ago' : mm < 2880 ? Math.round(mm / 60) + ' h ago' : Math.round(mm / 1440) + ' days ago') + '</span>', '<b>' + n0(sum(nw, col(10))) + '</b> odds changed, <b>' + n0(sum(nw, col(13))) + '</b> grades new or changed, <b>' + n0(sum(nw, col(20))) + '</b> new headlines' + (z[14] ? '. Top gap <b>' + z[14].toFixed(1) + '¢</b>' : '')];
+      else h = ['Where does it all go?', '<b>' + big(sum(R, function (r) { return r[1] + r[2] + r[3]; })) + '</b> market checks in 24 hours. Next stop: sorted, filtered and scored on the Intel Hub']; }
+    var html = '<p><strong>' + h[0] + '</strong>' + h[1] + '</p><a href="/intel-hub.html">Intel Hub →</a>'; if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); out.innerHTML = html; }
+    var y = cur || z; strip.setAttribute('aria-valuemax', R.length); strip.setAttribute('aria-valuenow', (run < 0 ? R.length - 1 : run) + 1); strip.setAttribute('aria-valuetext', 'Update at ' + clock(y[0]) + ': ' + n0(y[1] + y[2] + y[3]) + ' markets checked'); }
+  function draw() { if (R.length) { head(); text(); } }
   /* ---- touch it ---- */
-  function hit(e) { var b = svg.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, d = Math.hypot(x, y) / (Math.min(b.width, b.height) / 220); if (d < 46 || d > 110 || !R.length) return -1;
-    var a = (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI), best = -1, m = .16; R.forEach(function (r, j) { var g = Math.abs(ang(r[0]) - a); g = Math.min(g, 2 * Math.PI - g); if (g <= m) { m = g; best = j; } }); return best; }
-  svg.addEventListener('pointermove', function (e) { if (play || lock || e.pointerType === 'touch') return; var j = hit(e); if (j !== run) { run = j; draw(); } });
-  svg.addEventListener('pointerleave', function () { if (!lock && !play && run >= 0) { run = -1; draw(); } });
-  svg.addEventListener('click', function (e) { if (play) return; var j = hit(e); lock = j >= 0 && !(lock && j === run); run = lock ? j : -1; draw(); });
-  svg.addEventListener('keydown', function (e) { var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (e.key === 'Escape') { run = -1; lock = false; draw(); return; } if (!d || !R.length || play) return; e.preventDefault(); run = Math.max(0, Math.min(R.length - 1, (run < 0 ? R.length : run) + d)); lock = true; draw(); });
-  box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || play) return; var k = b.getAttribute('data-k'); feed = feed === k ? '' : k; run = -1; lock = false; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
-  /* ---- the loop (James, Dec 29: "make it on a loop no replay"): 24 hours in 8 s, 6 s of rest on the live numbers, again.
-     It waits while someone points at it and when it is off screen. A pick (a feed or a mark) shows for 5 seconds, then the overall numbers come back (James);
-     only a mouse resting on the reading itself keeps it open, so its links can be clicked. With "less motion" set it stays still ---- */
-  var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 300, SWEEP = 8000, REST = 6000;
-  if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!seen) stop(); }).observe(svg);
-  function stop() { if (play) { play = 0; draw(); } wait = Date.now() + REST; }
-  box.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { over = true; stop(); } }); box.addEventListener('pointerleave', function () { over = false; wait = Date.now() + 2500; });
-  box.addEventListener('focusin', function () { if (box.querySelector(':focus-visible')) { over = true; stop(); } }); box.addEventListener('focusout', function () { over = false; });
-  var back = 0, reading = false; out.addEventListener('pointerenter', function (e) { reading = e.pointerType !== 'touch'; }); out.addEventListener('pointerleave', function () { reading = false; if (back) back = Math.max(back, Date.now() + 1000); });
-  box.addEventListener('pointerdown', function () { stop(); }, true); box.addEventListener('click', function () { back = feed || lock ? Date.now() + 5000 : 0; }); svg.addEventListener('keydown', function () { back = lock ? Date.now() + 5000 : 0; });
-  setInterval(function () { if (!back || Date.now() < back || reading || out.contains(document.activeElement)) return; back = 0; feed = ''; run = -1; lock = false; over = false; wait = Date.now() + 2500; draw(); }, 200);
-  function sweep() { var t0 = performance.now(), a = R[0][0] - 60, z = R[R.length - 1][0], n = -1; feed = ''; run = -1; lock = false; play = a;
-    (function step(t) { if (!play) return; var q = (t - t0) / SWEEP; if (q >= 1 || document.hidden) { stop(); return; } play = a + (z - a) * Math.max(0, q);
-      var c = 0; while (c < R.length && R[c][0] <= play) c++; if (c !== n) { n = c; draw(); } else hand(); requestAnimationFrame(step); })(t0); }
-  setInterval(function () { if (!still && !play && !over && seen && !document.hidden && !back && R.length > 1 && Date.now() >= wait) sweep(); }, 250);
+  var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 1200, back = 0, drag = false, reading = false, id = 0;
+  function hit(e) { var b = $('.lf-s').getBoundingClientRect(), x = (e.clientX - b.left) / b.width, s = span(), t = s[0] + x * 86400, best = -1, m = 1e9; if (x < -.03 || x > 1.03) return -1; R.forEach(function (r, j) { var g = Math.abs(r[0] - t); if (g < m) { m = g; best = j; } }); return best; }
+  function halt() { id++; play = 0; }
+  function pick(j) { if (j === run) return; run = j; if (j >= 0) F.forEach(function (f, i) { send(R[j], i); }); draw(); }
+  strip.addEventListener('pointerdown', function (e) { if (e.target.closest('button,a') || !R.length) return; var j = hit(e); if (j < 0) return; halt(); feed = ''; drag = true; try { strip.setPointerCapture(e.pointerId); } catch (x) { } pick(j); });
+  strip.addEventListener('pointermove', function (e) { if (!R.length || !drag && (back || e.pointerType === 'touch' || e.target.closest('button,a'))) return; var j = hit(e); if (j < 0) { if (!drag && run >= 0) pick(-1); return; } halt(); feed = ''; pick(j); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { strip.addEventListener(n, function () { if (drag) { drag = false; back = Date.now() + 5000; } }); });
+  strip.addEventListener('pointerleave', function () { if (!drag && !back && run >= 0) pick(-1); });
+  strip.addEventListener('keydown', function (e) { if (e.target !== strip) return; var d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (e.key === 'Escape') { back = 0; pick(-1); return; } if (!d || !R.length) return; e.preventDefault(); halt(); feed = ''; pick(Math.max(0, Math.min(R.length - 1, (run < 0 ? R.length : run) + d))); back = Date.now() + 5000; });
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || !R.length) return; var k = b.getAttribute('data-k'); halt(); run = -1; feed = feed === k ? '' : k; back = feed ? Date.now() + 5000 : 0; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') over = true; }); box.addEventListener('pointerleave', function () { over = false; });
+  box.addEventListener('focusin', function () { if ($(':focus-visible')) over = true; }); box.addEventListener('focusout', function () { over = false; });
+  out.addEventListener('pointerenter', function (e) { reading = e.pointerType !== 'touch'; }); out.addEventListener('pointerleave', function () { reading = false; });
+  if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!seen && play) { halt(); draw(); } }).observe(box);
+  /* ---- the loop: 24 hours in 16 seconds, 7 seconds of rest. While it rests, feeds take turns sending the newest reading ---- */
+  function sweep() { var my = ++id, t0 = performance.now(), s = span(), n = 0; feed = ''; run = -1; play = s[0]; text();
+    (function step(t) { if (my !== id) return; var q = Math.max(0, (t - t0) / 16000); if (q >= 1 || document.hidden) { halt(); wait = Date.now() + 7000; draw(); return; } play = s[0] + 86400 * q; var ch = false;
+      while (n < R.length && R[n][0] <= play) { F.forEach(function (f, i) { send(R[n], i); }); pulse(W3[n % 4], 700, 540, true); n++; ch = true; } head(); if (ch) text(); requestAnimationFrame(step); })(t0); }
+  var tick = 0; setInterval(function () { var n = Date.now(); if (back) { if (n >= back && !drag && !reading) { back = 0; feed = ''; run = -1; over = false; wait = n + 2500; draw(); } return; }
+    if (still || !seen || document.hidden || R.length < 2 || play) return; if (++tick % 3 === 0 && run < 0) { var i = tick / 3 % 6; send(R[R.length - 1], i); if (i % 2) pulse(W3[(i - 1) / 2 + (tick / 18 | 0) % 2], 700, 540, true); }
+    if (!over && n >= wait) sweep(); }, 200);
   /* ---- data ---- */
-  function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0; R = l.filter(function (r) { return r[0] > end - 86400; }); if (!lock) run = -1; else if (run >= R.length) { run = -1; lock = false; }
-      if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
+  function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0, was = run >= 0 && R[run][0]; NOTE = d; R = l.filter(function (r) { return r[0] > end - 86400; }); run = was ? R.map(function (r) { return r[0]; }).indexOf(was) : -1; marks(); wire(); if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
     Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
-  load(); setInterval(load, 2 * 60000); setInterval(function () { if (!play && !document.hidden) draw(); }, 30000);
+  load(); setInterval(load, 2 * 60000); setInterval(function () { if (!document.hidden && !play) draw(); }, 30000);
+  var rs; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(wire, 200); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(wire);
 })();
