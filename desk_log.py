@@ -65,8 +65,9 @@ def read(get, at, before=None):
     t = at or max([ts(x["updated"]) for x in (m, w, d) if x.get("updated")] or [time.time()])
     row = [int(t), len(a.get("markets") or []), c.get("polymarket") or 0, c.get("kalshi") or 0, news, w.get("aircraft") or 0,
            sum(int(x.group(1)) for x in heat if x), len(px)]
+    # satellites: by area name, because the areas change places with every score and that is not new data (Dec 30: it said 77 a day, NASA is read about once an hour)
     fp = [a.get("updated"), m.get("updated"), [news, max([(h.get("news") or {}).get("at") or 0 for h in hs] or [0])], w.get("updated"),
-          [x.group(1) for x in heat if x], sorted(px.items())]
+          sorted([h["id"], x["t"].split(" ")[0]] for h in hs for x in h.get("why") or [] if x.get("k") == "fires" and x.get("t")), sorted(px.items())]
     (new, two), old = odds(get), odds(before)[0] if before else {}
     ch = [k[2] for k in new if k in old and new[k] != old[k]] if new and old else None
     hn, ho = heads(get), heads(before) if before else set()
