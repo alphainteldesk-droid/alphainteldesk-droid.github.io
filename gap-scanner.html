@@ -208,7 +208,7 @@
 <meta property="og:url" content="https://alphainteldesk.com/gap-scanner.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=12">
+<link rel="stylesheet" href="/nav.css?v=13">
 <script src="/nav.js?v=9" defer></script>
 <script src="/gapchart.js?v=6" defer></script>
 <link rel="stylesheet" href="/site.css?v=22">
@@ -258,6 +258,7 @@
       <a href="/">Home</a>
       <a class="on" href="/gap-scanner.html">Gap Scanner</a>
       <a href="/expiry-returns.html">Danger Zone</a>
+      <a href="/rule-risk.html">Rules Check</a>
       <a href="/intel-hub.html">Intel Hub</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
@@ -269,7 +270,8 @@
 
 <main class="pg">
   <h1>Gap Scanner</h1>
-  <p class="ld">The same market at different prices, with fees already taken out. <span id="gr-updated">Checked every 20 minutes.</span></p>
+  <p class="t2" id="gs-lead" style="margin:0 0 6px">We scan all three sites for price gaps, take out the fees, check the rules, grade what we&rsquo;ve confirmed and show how much you can fill. The rest is up to you. <span id="gr-updated">Checked every 20 minutes.</span></p>
+  <p class="t2" style="margin:0 0 14px">Already found a market on two sites? <a class="ac" href="/rule-risk.html">Check its rules &rarr;</a></p>
   <details class="dp" style="margin-bottom:12px" id="how"><summary>How to read this</summary><div class="ddb" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 36px;color:var(--tx2)">
     <div><p style="margin:0 0 8px"><strong class="ac">Blue price</strong> is the cheapest site.</p><p style="margin:0 0 8px"><strong class="nm">Gap</strong> is what's left after each site's trading fee.</p><p style="margin:0 0 8px"><strong style="color:var(--tx)">Fillable</strong> is how much you could trade now at real buy and sell prices.</p></div>
     <div><p style="margin:0 0 8px"><strong class="up">A</strong> means we read both sites' rules and they match.</p><p style="margin:0 0 8px"><strong class="up">B</strong> means they match with small differences to read first.</p><p style="margin:0 0 8px"><strong style="color:var(--tx)">2nd pending</strong> means the first rules check passed and the full read is still to come.</p></div>
@@ -319,7 +321,7 @@
     <div class="fr fg" role="row"><span><b class="gr gr-A">✓ RULES CONFIRMED</b></span><span>We read both sites' full rules and confirmed it's the same question. No grade is shown until then. Re-checked every 2 weeks. Only a checked gap can be Today's Biggest Gap on the homepage.</span></div>
     <div class="fr fg" role="row"><span><b>Not shown</b></span><span>Different deadline, threshold, scope or resolution source, or one site pays on an announcement and the other on the event itself. That isn't a real gap.</span></div>
   </div>
-  <p class="note"><a href="/rule-risk.html">Rule Risk: every matched market and what its rules agree and disagree on →</a></p>
+  <p class="note"><a href="/rule-risk.html">Rules Check: every matched market and what its rules agree and disagree on →</a></p>
   <h3 class="sub" id="filters">What we leave out</h3>
   <div class="fee-tbl" role="table" aria-label="Prices and markets left out of the scanner">
     <div class="fr fg" role="row"><span><b>Wide bid/ask</b></span><span>If the best bid and ask are more than 10¢ apart, the midpoint isn't a price anyone can trade, so we skip it.</span></div>
@@ -343,7 +345,7 @@
 <footer>
   <div class="ft-b">
     <nav class="ft-l" aria-label="More pages">
-      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rule Risk</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="https://t.me/alphainteldesk" rel="noopener">Telegram</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
+      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rules Check</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="https://t.me/alphainteldesk" rel="noopener">Telegram</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
     </nav>
     <p>Not financial advice. You can lose money trading prediction markets. Fees are estimates, so check each site's rules before you trade. Some links are referral links and may earn us a commission at no cost to you.</p>
     <p>&copy; 2026 Alpha Intel Desk</p>
@@ -370,7 +372,7 @@
     var vd = f.void === 'check' ? q + 'cancel rules: only one site says' : ok + 'cancel rules';
     if (f.note) vd += ' ' + q + esc(f.note);   /* Dec 12 (James): the one known rules difference (award ties, election results...) */
     var why = f.note ? 'SAME QUESTION · READ BOTH RULES' : f.twin ? 'IDENTICAL RULES' : f.src === 'match' ? (f.void === 'check' ? 'CANCEL RULE ON ONE SITE' : 'SAME SOURCE')
-      : f.src === 'similar' ? 'DIFFERENT OUTLETS' : 'SOURCE NOT NAMED';   // Nov 14: the reason behind the grade, same words as the Rule Risk page
+      : f.src === 'similar' ? 'DIFFERENT OUTLETS' : 'SOURCE NOT NAMED';   // Nov 14: the reason behind the grade, same words as the Rules Check page
     var cs = g.checked_sites || [], chk = g.checked && cs.indexOf(g.low.site) >= 0 && cs.indexOf(g.high.site) >= 0 ?   // Dec 20 (James)
       ' <a href="#grades" class="gr gr-A" title="We read both sites\' full rules and confirmed it\'s the same question.">✓ RULES CONFIRMED ' + esc(shortDate(g.checked)) + '</a>' : ' <a href="#grades" class="gr gr-B" title="Passed our first rules check. The second, a full read of both sites\' rules, runs twice a day.">1ST RULES CHECK ✓ · 2ND PENDING</a>';
     /* Dec 22 (James): no grade until the full rules are confirmed */

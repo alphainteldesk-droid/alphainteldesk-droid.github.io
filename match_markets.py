@@ -1039,6 +1039,9 @@ def name_clash(t1, t2):
     return miss1 and miss2
 
 
+HOW_MANY = re.compile(r"(?i)\bhow (?:many|much)\b|\bnumbers?\b")
+
+
 def score(a, e, alt_ok=False):
     """(score 0-100, flags, outcome map) for Alpha market a vs other-site event e.
     alt_ok (Alpha rows only): when the leading level isn't listed there, score on a level both list."""
@@ -1047,6 +1050,8 @@ def score(a, e, alt_ok=False):
     if bool(STAGE.search(a["title"])) != bool(STAGE.search(e["title"])):
         return 0, [], {}                                        # Dec 12: "first round winner" / "advance to the runoff" is not
                                                                 # the election winner (Chicago 2027 was paired both ways)
+    if any(re.search(r"(?i)\bhow (?:many|much)\b", x) and not HOW_MANY.search(y) for x, y in ((a["title"], e["title"]), (e["title"], a["title"]))):
+        return 0, [], {}                                        # Dec 31: "Trump on $250 bill" is not "How many bills will Trump sign"
     sd = sides(a["title"])
     text = key_words(e["title"] + " " + e["text"])
     if sd:

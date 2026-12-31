@@ -1,6 +1,6 @@
 /* Dec 26, 2026 (James's redesign): one header and one footer on every page. Navy, cyan, orange.
-   Menu: Home, Gap Scanner, Danger Zone, Intel Hub, Market of the Week, Dossier, New? Start here, Follow (X, YouTube, Telegram).
-   The logo sits right beside the links and the row is centered (James, Dec 27: people didn't see that the logo goes home). Under 1220px wide the links fold into a menu button (nav.js opens it). Every other page is linked in the footer. */
+   Menu: Home, Gap Scanner, Danger Zone, Rules Check, Intel Hub, Market of the Week, Dossier, New? Start here, Follow (X, YouTube, Telegram).
+   The logo sits right beside the links and the row is centered (James, Dec 27: people didn't see that the logo goes home). Under 1265px wide the links fold into a menu button (nav.js opens it). Every other page is linked in the footer. */
 :root { --radius:12px; }
 body > header { position:sticky; top:0; z-index:40; padding:0; margin:0; background:#050b16 !important; border:0; border-bottom:1px solid #22384f; backdrop-filter:none; box-shadow:none; }
 .hd-b { max-width:1280px; margin:0 auto; padding:8px 20px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:0 34px; font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.5; }
@@ -21,9 +21,10 @@ body > header nav a.hd-x { border:2px solid transparent; color:#fff; background:
 body > header nav a.hd-x:hover { background:linear-gradient(#14304a,#14304a) padding-box,linear-gradient(120deg,#2cc7f2,#ff8a33) border-box; }
 @media (prefers-reduced-motion:reduce) { body > header nav a.hd-x { animation:none; } }
 .hd-x b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); font-weight:400; } .hd-x svg { flex:none; width:20px !important; height:20px !important; }
-@media (min-width:1440px) { body > header nav a.hd-x { width:auto; padding:0 12px; } .hd-x:not([href*="x.com"]) b { position:static; width:auto; height:auto; clip-path:none; } }
+@media (min-width:1265px) and (max-width:1380px) { .hd-b { gap:0 22px; padding:8px 12px; } body > header nav { gap:0 14px; } }      /* Dec 31: room for Rules Check */
+@media (min-width:1520px) { body > header nav a.hd-x { width:auto; padding:0 12px; } .hd-x:not([href*="x.com"]) b { position:static; width:auto; height:auto; clip-path:none; } }
 .hd-m { display:none; align-items:center; justify-content:center; min-width:48px; min-height:44px; padding:0; border:1px solid #5b6f8a; border-radius:8px; background:transparent; color:#eef3f9; cursor:pointer; }
-@media (max-width:1220px) {
+@media (max-width:1264px) {
   .hd-b { flex-wrap:wrap; justify-content:space-between; padding:6px 16px; }
   .hd-m { display:flex; }
   body > header nav { display:none; flex-basis:100%; flex-direction:column; align-items:stretch; padding:6px 0 10px; font-size:17px; }

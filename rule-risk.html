@@ -13,12 +13,12 @@
 <script data-goatcounter="https://alphainteldesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rule Risk: Same Market, Different Rules | Alpha Intel Desk</title>
+<title>Same Market, Different Rules? Kalshi vs Polymarket Rules Check | Alpha Intel Desk</title>
 <meta name="description" content="The same question can resolve differently on two sites. Compare rules on Polymarket, Kalshi and Alpha Arcade: deadlines, resolution sources, cancel rules.">
 <link rel="canonical" href="https://alphainteldesk.com/rule-risk.html">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<meta property="og:title" content="Rule Risk by Alpha Intel Desk">
-<meta property="og:description" content="Real-time intelligence for prediction markets.">
+<meta property="og:title" content="Same question, different rules? Check before you trade">
+<meta property="og:description" content="Two sites can ask the same question and pay out differently. Look up a market on Polymarket, Kalshi and Alpha Arcade.">
 <meta property="og:image" content="https://alphainteldesk.com/card.jpg?v=20261226">
 <meta name="twitter:image" content="https://alphainteldesk.com/card.jpg?v=20261226">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,11 +131,18 @@
     nav { gap:14px; font-size:.9rem; }
     .bar { flex-direction:column; align-items:flex-start; }
   }
+  .r-s { margin:18px auto 6px; max-width:560px; } .r-s label { display:block; font-weight:600; margin-bottom:6px; } .r-s input { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px; font:inherit; color:var(--text); background:var(--panel); border:2px solid #2cc7f2; border-radius:10px; }
+  .r-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:14px 0; } .r-g > .card { margin:0 !important; } .r-g h3 { margin:0 0 6px; font-size:1.05rem; } .r-g p { margin:0; }
+  .r-p { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; margin:0 0 8px !important; } .r-p b { font-size:1.15rem; } .r-p i { font-style:normal; color:#ff8a33; font-weight:700; }
+  .r-l { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:10px !important; }
+  .r-st { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:14px 0 20px; } .r-st div { border-left:2px solid #22384f; padding-left:14px; } .r-st strong { display:block; font-size:1.7rem; line-height:1.2; } .r-st span { color:var(--muted); }
+  .bd.rd b { color:#050b16; background:#ff8a33; }
+  @media (max-width:760px) { .r-g { grid-template-columns:minmax(0,1fr); } .r-st { grid-template-columns:repeat(2,minmax(0,1fr)); } .bd { flex-wrap:wrap; } }
 </style>
 <meta property="og:url" content="https://alphainteldesk.com/rule-risk.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alpha Intel Desk">
-<link rel="stylesheet" href="/nav.css?v=12">
+<link rel="stylesheet" href="/nav.css?v=13">
 <script src="/nav.js?v=9" defer></script>
 <link rel="stylesheet" href="/site.css?v=22">
 <script src="/sites.js?v=2" defer></script>
@@ -150,6 +157,7 @@
       <a href="/">Home</a>
       <a href="/gap-scanner.html">Gap Scanner</a>
       <a href="/expiry-returns.html">Danger Zone</a>
+      <a class="on" href="/rule-risk.html">Rules Check</a>
       <a href="/intel-hub.html">Intel Hub</a>
       <a href="/market-of-the-week.html">Market of the Week</a>
       <a href="/dossier/">Dossier</a>
@@ -161,22 +169,42 @@
 
 <main class="wrap">
   <span class="tag live"><i></i>Live · checked every 20 minutes</span>
-  <h1>Rule Risk</h1>
-  <p class="lead">Same question, different rules. Two sites can list the same event and still settle it differently: another deadline,
-    another source, another rule if it's cancelled. A price gap between them isn't a gap if the contracts aren't the same. Here is every market we match, and what its rules agree and disagree on.</p>
+  <h1>Same question. Different rules.</h1>
+  <p class="lead">Two sites can ask the same question and still pay out differently. If you buy Yes on one and No on the other,
+    you can lose both. Found the same market on two sites? Look it up before you trade.</p>
   <p class="note" id="r-upd"></p>
 
-  <div class="chips" id="f-lv"></div>
-  <div id="r-rows"><p class="empty">Loading…</p></div>
-  <button class="more" id="r-more" hidden>SHOW MORE</button>
-  <p class="note">Checks are automatic, from each site's published rules, and can miss things. A green badge is not a guarantee. Always read each site's rules before you trade. Not financial advice.</p>
+  <form class="r-s" id="r-s" role="search"><label for="r-q">Look up a market</label><input id="r-q" type="search" placeholder="Try Bitcoin, Fed or Iran" autocomplete="off"></form>
 
-  <h2 id="how">How this page works</h2>
-  <div class="qa"><b>What do the colours mean?</b><span>Red: we found a real difference in the rules. Blue: something we couldn't confirm, so read the rules yourself. Green: the rules line up on everything we check.</span></div>
-  <div class="qa"><b>What gets checked?</b><span>End dates, thresholds, who decides the answer (the resolution source), what happens if the event is cancelled, tie and overtime rules, and whether the two sites' prices behave like the same contract.</span></div>
-  <div class="qa"><b>How often are the rules checked?</b><span>Polymarket and Kalshi rules are read fresh on every update, roughly every hour. Alpha Arcade rules are read once, when a market first appears on the site. All checks are automatic and can miss things. Rule clarifications and changes are rare, but they do happen, so always read the final rules on the market's own page before you trade.</span></div>
-  <div class="qa"><b>What is "Identical rules"?</b><span>Both sites publish the same rules text, word for word. Alpha Arcade often does this with Polymarket's markets.</span></div>
-  <div class="qa"><b>How does this connect to the Gap Scanner?</b><span>Red pairs never appear as a price gap. Blue and green pairs can. They get a grade only once we've confirmed the full rules.</span></div>
+  <section id="r-fake" hidden><h2>Looks like a gap. It isn&rsquo;t.</h2>
+    <p class="note r-in">Right now these show different prices for what looks like the same question. We read the rules on both sites, and they can pay out differently.</p>
+    <div class="r-g" id="r-fk"></div></section>
+
+  <h2 id="all">Every market we match</h2>
+  <div class="chips" id="f-lv"></div>
+  <div id="r-rows" aria-live="polite"><p class="empty">Loading…</p></div>
+  <button class="more" id="r-more" hidden>SHOW MORE</button>
+  <p class="note">Most checks are automatic and can miss things. Rules can change, and a green badge is not a guarantee. Always read each site&rsquo;s rules before you trade. Not financial advice.</p>
+
+  <h2 id="traps">Five ways the same question isn&rsquo;t the same</h2>
+  <div class="r-g">
+    <div class="card"><h3>Announced, or actually happened</h3><p>One site pays the day someone says they&rsquo;re leaving. The other waits until they&rsquo;re gone. In between, one pays Yes and the other can still pay No.</p></div>
+    <div class="card"><h3>Touched, or closed there</h3><p>One site pays if the price touches the level for a minute. The other needs it to close the day there.</p></div>
+    <div class="card"><h3>One extra condition</h3><p>Both ask about a deal, but only one also needs it to lift sanctions. A smaller deal pays on one site only.</p></div>
+    <div class="card"><h3>A different cutoff</h3><p>&ldquo;By December 31&rdquo; can end at midnight in New York on one site and hours earlier on the other.</p></div>
+    <div class="card"><h3>Ties and cancellations</h3><p>One site breaks a tie by alphabet, or refunds a cancelled event. The other settles it another way, or doesn&rsquo;t say.</p></div>
+    <div class="card"><h3>What to do about it</h3><p>Open the rules on both sites and compare three things: what has to happen, by when, and who decides. If one of them is different, they are two different markets.</p></div>
+  </div>
+
+  <h2 id="how">What we do with the rules</h2>
+  <p class="r-in">Want us to find the gaps for you? <a href="/gap-scanner.html">Open the Gap Scanner &rarr;</a></p>
+  <div class="r-st" id="r-st"></div>
+  <div class="qa"><b>How does the Gap Scanner use this?</b><span>This is the check behind it. A red pair never shows as a price gap. A blue or green pair can, but it gets a grade only after we&rsquo;ve read the full rules on both sites and they match.</span></div>
+  <div class="qa"><b>And the Danger Zone?</b><span>It reads the rules too, but for one contract at a time. Its Source grade says how clearly the rules name who decides the answer.</span></div>
+  <div class="qa"><b>What do the colours mean?</b><span>Red: we found a real difference in the rules, or the prices don&rsquo;t line up across the whole event, so we don&rsquo;t compare them. Blue: something we couldn&rsquo;t confirm, so read the rules yourself. Green: the rules line up on everything we check.</span></div>
+  <div class="qa"><b>What is &ldquo;We read both&rdquo;?</b><span>The automatic checks compare dates, sources and cancel rules. For the pairs that matter most, we also read the full rules on both sites. The badge shows the answer we read, what we found and the date. It covers that answer only, unless it says so.</span></div>
+  <div class="qa"><b>How often are the rules checked?</b><span>Polymarket and Kalshi rules are read fresh on every update, roughly every hour. Alpha Arcade rules are read once, when a market first appears on the site. Changes are rare, but they do happen.</span></div>
+  <div class="qa"><b>What is &ldquo;Identical rules&rdquo;?</b><span>Both sites publish the same rules text, word for word. Alpha Arcade often does this with Polymarket&rsquo;s markets.</span></div>
 
   <h2>Keep going</h2>
   <p><a href="/gap-scanner.html">Gap Scanner: price gaps after fees →</a> &nbsp;·&nbsp; <a href="/expiry-returns.html">The Danger Zone →</a> &nbsp;·&nbsp; <a href="/top-traders.html">Top Traders →</a></p>
@@ -191,7 +219,7 @@
 <footer>
   <div class="ft-b">
     <nav class="ft-l" aria-label="More pages">
-      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rule Risk</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="https://t.me/alphainteldesk" rel="noopener">Telegram</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
+      <a href="/momentum-scanner.html">Momentum Scanner</a><a href="/top-traders.html">Top Traders</a><a href="/calendar.html">Catalyst Calendar</a><a href="/rule-risk.html">Rules Check</a><a href="/conflict-radar.html">Conflict Radar</a><a href="/guides.html">Guides</a><a href="https://www.youtube.com/@alphainteldesk" rel="noopener">YouTube</a><a href="https://t.me/alphainteldesk" rel="noopener">Telegram</a><a href="/about.html">About</a><a href="/disclosures.html">Disclosures</a>
     </nav>
     <p>Not financial advice. You can lose money trading prediction markets. Fees are estimates, so check each site's rules before you trade. Some links are referral links and may earn us a commission at no cost to you.</p>
     <p>&copy; 2026 Alpha Intel Desk</p>
@@ -202,43 +230,61 @@
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var NAMES = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' };
-  var lv = 'differ', shown = 40, rows = [], counts = {};
+  var lv = 'differ', shown = 20, rows = [], counts = {}, q = '', NM = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' };
+  function cents(v) { return (v < 1 ? v.toFixed(1) : v.toFixed(1).replace(/\.0$/, '')) + '¢'; }
+  function day(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  function ask(t, o) { return t + (o && o !== 'Yes' ? ' · ' + o : ''); }
+  function hit(x) { return q.toLowerCase().split(/\s+/).every(function (w) { return !w || (x.title + ' ' + x.outcome).toLowerCase().indexOf(w) >= 0; }); }
+  /* Dec 31 (James): the pairs we read in full */
+  function reads(x) { return (x.read || []).map(function (r) { var o = r.o && r.o !== 'Yes' ? r.o + ': ' : '', n = r.why && !x.bad.some(function (b) { return b[1] === r.why; }) ? ' ' + r.why : '';
+    return '<div class="bd rd"><b>WE READ BOTH</b><span>' + esc(o + (r.r === 'same' ? 'the rules match' : 'the rules can pay out differently') + ' (' + day(r.d) + ').' + n) + '</span></div>'; }).join(''); }
   function bd(cls) { return function (t) { return '<div class="bd ' + cls + '"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }; }
   function chips() {
-    var opts = [['differ', 'Rules differ'], ['check', 'Check the rules'], ['clear', 'Rules line up'], ['all', 'All']];
+    var opts = [['differ', 'Red flag'], ['check', 'Check the rules'], ['clear', 'Rules line up'], ['read', 'We read both'], ['all', 'All']];
     var el = document.getElementById('f-lv');
-    el.innerHTML = opts.map(function (o) { var c = o[0] === 'all' ? rows.length : (counts[o[0]] || 0);
+    el.innerHTML = opts.map(function (o) { var c = o[0] === 'all' ? rows.length : o[0] === 'read' ? rows.filter(function (x) { return x.read; }).length : (counts[o[0]] || 0);
       return '<button class="chip' + (lv === o[0] ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '<span class="n">' + c + '</span></button>'; }).join('');
-    el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; lv = b.getAttribute('data-v'); shown = 40; chips(); draw(); };
+    el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; lv = b.getAttribute('data-v'); shown = 20; if (q) { q = ''; document.getElementById('r-q').value = ''; document.getElementById('r-fake').hidden = !document.getElementById('r-fk').children.length; } chips(); draw(); };
   }
   function draw() {
     var by = {}, r = [];                       /* Nov 14: one card per market; each pair of sites is a block inside it */
-    rows.forEach(function (x) { if (lv !== 'all' && x.level !== lv) return;
+    rows.forEach(function (x) { if (q ? !hit(x) : lv === 'read' ? !x.read : lv !== 'all' && x.level !== lv) return;
       if (!by[x.title]) { by[x.title] = { title: x.title, level: x.level, pairs: [] }; r.push(by[x.title]); }
       by[x.title].pairs.push(x); });
     document.getElementById('r-rows').innerHTML = r.length ? r.slice(0, shown).map(function (g) {
       return '<div class="card rr ' + g.level + '"><h3>' + esc(g.title) + '</h3>' + g.pairs.map(function (x) {
         return '<p class="vs"><a href="' + esc(x.urls[0]) + '" rel="noopener">' + NAMES[x.a] +
-          '</a> vs <a href="' + esc(x.urls[1]) + '" rel="noopener">' + NAMES[x.b] + '</a></p>' +
+          '</a> vs <a href="' + esc(x.urls[1]) + '" rel="noopener">' + NAMES[x.b] + '</a></p>' + reads(x) +
           x.bad.map(bd('bad')).join('') + x.warn.map(bd('warn')).join('') + x.ok.map(bd('ok')).join(''); }).join('') + '</div>'; }).join('')
-      : '<p class="empty">Nothing in this group right now.</p>';
+      : '<p class="empty">' + (q ? 'We don\u2019t match a market like that on two sites right now. Read the rules on both sites before you trade.' : 'Nothing in this group right now.') + '</p>';
     var m = document.getElementById('r-more'); m.hidden = r.length <= shown; m.textContent = 'SHOW MORE (' + (r.length - shown) + ' LEFT)';
   }
-  document.getElementById('r-more').onclick = function () { shown += 40; draw(); };
+  document.getElementById('r-more').onclick = function () { shown += 20; draw(); };
+  var box = document.getElementById('r-q');
+  function look() { q = box.value.trim(); shown = 20; [].forEach.call(document.querySelectorAll('#f-lv .chip'), function (c) { c.classList.toggle('on', !q && c.getAttribute('data-v') === lv); }); draw(); document.getElementById('r-fake').hidden = !!q || !document.getElementById('r-fk').children.length; }
+  box.oninput = look; document.getElementById('r-s').onsubmit = function (e) { e.preventDefault(); document.getElementById('all').scrollIntoView({ block: 'start' }); };
   fetch('rules.json?' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
     rows = d.rows || []; counts = d.counts || {};
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
     document.getElementById('r-upd').textContent = rows.length + ' matched pairs · last checked ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago');
-    chips(); draw();
+    var fk = d.fake || [], rd = d.read || {};
+    document.getElementById('r-fk').innerHTML = fk.map(function (x) { var g = Math.abs(x.prices[0] - x.prices[1]);
+      return '<div class="card"><h3>' + esc(ask(x.title, x.outcome)) + '</h3><p class="r-p"><span>' + NM[x.a] + ' <b>' + cents(x.prices[0]) + '</b></span><span>' + NM[x.b] + ' <b>' + cents(x.prices[1]) + '</b></span><i>' + cents(g) + ' apart</i></p><p>' + esc(x.why) + '</p>' +
+        '<p class="r-l"><a href="' + esc(x.urls[0]) + '" target="_blank" rel="noopener">' + NM[x.a] + ' rules &rarr;</a><a href="' + esc(x.urls[1]) + '" target="_blank" rel="noopener">' + NM[x.b] + ' rules &rarr;</a></p></div>'; }).join('');
+    document.getElementById('r-fake').hidden = !fk.length;
+    var st = function (n, t) { return '<div><strong>' + n + '</strong><span>' + t + '</span></div>'; };
+    document.getElementById('r-st').innerHTML = st(rows.length, 'pairs matched and checked') + st(counts.differ || 0, 'taken out: the rules or prices don\u2019t line up') + (rd.same ? st(rd.same, 'answers read in full: the rules match') + st(rd.different, 'answers read in full: they can pay out differently') : '');
+    var hq = /[#&]q=([^&]+)/.exec(location.hash); if (hq) { try { box.value = decodeURIComponent(hq[1].replace(/\+/g, ' ')); } catch (e) {} }
+    chips(); draw(); if (box.value) { look(); document.getElementById('r-s').scrollIntoView({ block: 'center' }); }
   }).catch(function () { document.getElementById('r-rows').innerHTML = '<p class="empty">Loading late. Try again in a few minutes.</p>'; });
 })();
 </script>
 <script>
 (function () {   // fresh prices: reload every 10 minutes while open, or on return to a tab left 10+ minutes
   var t0 = Date.now();
-  setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000) location.reload(); }, 60000);
+  setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000 && !document.getElementById('r-q').value) location.reload(); }, 60000);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000) location.reload();
+    if (document.visibilityState === 'visible' && Date.now() - t0 > 10 * 60000 && !document.getElementById('r-q').value) location.reload();
   });
 })();
 </script>

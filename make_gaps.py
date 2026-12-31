@@ -3,6 +3,7 @@
 # Writes gaps.json  (price gaps after estimated fees, no sports, strict filters: all-3-site gaps first, then top 10 two-site)
 #    and calendar.json (next scheduled catalysts + big non-sports markets resolving soon).
 # Wording rule: "price gap after fees" - never "guaranteed" or "arbitrage", no trade instructions.
+import rules_check
 import settle_date
 import json
 import re
@@ -504,6 +505,50 @@ def add_also(matches):
 DEADLINE_Q = re.compile(r"\bby\b|\bbefore\b|\buntil\b|\bthrough\b|\bin 20\d\d\b|\bthis (year|month|week)\b|\.\.\.", re.I)
 
 
+_INSIDE = re.compile(r"\bJames (?:Dec|Jan|chose|ruled|approved|accepted|OK)|pasted by|rules_text|alpha_live|\.json|\bentry\b|\bruling\b|mirrors?\b|[Rr]e-read|stale|empty-book|^Applies to|^Covers every|^Only \$|"
+                     r"safer option|\bslug\b|fillable|can still be compared|no gap b")
+
+
+def plain_note(note, most=300):
+    """Dec 31 (James): the visitor's version of a verified_pairs.json note. Whole sentences only, without our sources and working remarks."""
+    t = re.split(r"\s*\bSources?:", note or "")[0]
+    t = re.sub(r"\s*\([^()]*(?:James|ruling|entry|rules_text|same issue)[^()]*\)", "", t)
+    out = ""
+    for x in re.split(r"(?<=[a-z0-9)'\"%])\. (?=[A-Z0-9'])", t.strip()):
+        x = x.strip().rstrip(".")
+        if not x or _INSIDE.search(x):
+            continue
+        if out and len(out) + len(x) > most:
+            break
+        out += (" " if out else "") + x + "."
+    return out if len(out) <= 520 else ""
+
+
+def add_reads(rows):
+    """Dec 31 (James): show the full reads on the Rules page. Each row gets "read" (which answers we read in full, the verdict, the day, why),
+    and the page gets "fake": pairs with different prices that look like a gap but aren't, because the rules differ. -> (fake, how many read)"""
+    import private_topics
+    ver, by = rules_check.load(), {}
+    for k, v in ver.items():
+        t, _, o = k.rpartition("|")
+        by.setdefault(t, []).append((o, v))
+    fake = []
+    for r in rows:
+        rd = [{"o": o, "r": v["result"], "d": v.get("date"), "why": plain_note(v.get("note")) if v["result"] == "different" else ""} for o, v in by.get(r["title"], [])
+              if v.get("result") in ("same", "different") and {r["a"], r["b"]} == set((v.get("sites") or [])) or
+              (v.get("result") == "same" and {r["a"], r["b"]} <= set(v.get("sites") or []))]
+        if not rd:
+            continue
+        rd.sort(key=lambda x: (x["r"] != "different", x["o"] != r["outcome"], x["d"] or ""))
+        r["read"] = rd[:3]
+        on_it = rd[0]["o"] == r["outcome"] or not re.search(r"\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", rd[0]["why"])      # an explanation about another date stays off this card
+        if on_it and rd[0]["r"] == "different" and rd[0]["why"] and None not in r["prices"] and abs(r["prices"][0] - r["prices"][1]) >= 3 and not private_topics.is_private(r["title"], r["outcome"]):
+            fake.append({"v": r["volume"], "title": r["title"], "outcome": r["outcome"], "a": r["a"], "b": r["b"], "prices": r["prices"], "urls": r["urls"], "why": rd[0]["why"]})
+    fake.sort(key=lambda x: -x["v"])                    # the most traded ones: the ones people run into
+    res = [v.get("result") for v in ver.values()]
+    return fake[:4], {"same": res.count("same"), "different": res.count("different")}
+
+
 def rule_risk(matches):
     """Nov 14: Rule Risk (rules.json). One row per matched pair of sites with plain badges for what the two sets of
     rules agree and disagree on. Everything comes from checks the matcher already runs (flags, fine print, the
@@ -561,7 +606,8 @@ def rule_risk(matches):
             if pa is None and len(sites[a].get("outcomes") or {}) == 1:
                 pa = next(iter(sites[a]["outcomes"].values()))
             if row.get("rules_note") and {a, b} == set(row["rules_sites"]):   # Dec 22: read in full, found different
-                bad.insert(0, ["RULES DIFFER", row["rules_note"].split(" Sources:")[0]])
+                bad = [t for t in bad if t[0] != "RULES DIFFER"]      # Dec 31: the full read says it better than the automatic flag
+                bad.insert(0, ["RULES DIFFER", plain_note(row["rules_note"]) or "we read both sets of rules, and they can pay out differently"])
             rows.append({"title": row["title"], "outcome": o, "close": settle_date.settle(row["title"], o, row.get("close")), "a": a, "b": b,
                          "urls": [sites[a]["url"], x["url"]], "prices": [pa, pb],
                          "level": "differ" if bad else "check" if warn else "clear",
@@ -570,7 +616,8 @@ def rule_risk(matches):
     order = {"differ": 0, "check": 1, "clear": 2}
     rows.sort(key=lambda r: (order[r["level"]], -r["volume"]))
     counts = {k: sum(r["level"] == k for r in rows) for k in order}
-    json.dump({"updated": n.strftime(f), "counts": counts, "rows": rows}, open("rules.json", "w"), separators=(",", ":"))
+    fake, read = add_reads(rows)
+    json.dump({"updated": n.strftime(f), "counts": counts, "read": read, "fake": fake, "rows": rows}, open("rules.json", "w"), separators=(",", ":"))
     print("Rule risk: %d pairs | rules differ %d, check %d, clear %d" % (len(rows), counts["differ"], counts["check"], counts["clear"]))
 
 
