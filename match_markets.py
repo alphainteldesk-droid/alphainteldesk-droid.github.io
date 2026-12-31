@@ -657,12 +657,14 @@ _COUNT = (re.compile(r"(?i)^\s*(\d+)\s*\(\s*\d+\s*bps?\s*\)\s*$"),        # "1 (
 
 _HOLD = re.compile(r"(?i)^\s*(no change|maintain(?:s|ed)?(?: current)?(?: rate)?|hold|unchanged|pause)\s*$")
 _MOVE = re.compile(r"(?i)^\s*(?:(?P<n1>\d+)(?P<p1>\+)?\s*bps?\s+(?P<d1>increase|decrease|hike|cut)"
-                   r"|(?P<d2>hike|cut|increase|decrease)\s+(?:(?:1\s*-\s*)?(?P<n2>\d+)\s*bps?|(?P<more>more than|over|>)\s*(?P<n3>\d+)\s*bps?))\s*$")
+                   r"|(?P<d2>hike|cut|increase|decrease)\s+(?:(?P<rng>1\s*-\s*)?(?P<n2>\d+)\s*bps?|(?P<more>more than|over|>)\s*(?P<n3>\d+)\s*bps?))\s*$")
 
 
 def rate_move(label):
     """Dec 12 (James): a central-bank decision outcome as (direction, size): Polymarket "25 bps increase" = Kalshi
-    "Hike 25bps" / "Hike 1-25bps"; "50+ bps increase" = "Hike more than 25bps"; "No change" = "Maintain current rate"."""
+    "Hike 25bps" / "Hike 1-25bps"; "50+ bps increase" = "Hike more than 25bps"; "No change" = "Maintain current rate".
+    Dec 30 (James): Polymarket rounds a move to the nearest 25 bps but Kalshi's "1-25" / "more than 25" buckets are exact
+    ranges (a 35 bps hike is Poly "25 bps increase" but Kalshi "more than 25"), so those are kept apart; holds still pair."""
     t = (label or "").strip()
     if _HOLD.match(t):
         return (0, 0)
@@ -674,8 +676,8 @@ def rate_move(label):
     if m.group("n1"):
         return (sign, "50+" if m.group("p1") else int(m.group("n1")))
     if m.group("n2"):
-        return (sign, int(m.group("n2")))
-    return (sign, "50+" if int(m.group("n3")) >= 25 else int(m.group("n3")))
+        return (sign, ("1-%s" % m.group("n2")) if m.group("rng") else int(m.group("n2")))
+    return (sign, ">%s" % m.group("n3"))
 
 
 def _count(label):
