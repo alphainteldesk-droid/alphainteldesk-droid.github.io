@@ -235,14 +235,14 @@
 }
 }
 },
-"B200 average rental price in December 2026?|Above $10.00": {
+"B200 average rental price in December 2026?|Above $8.40": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": false,
 "exact": false,
 "hash": "941168dd5c",
-"outcome": "Above $10.00",
+"outcome": "Above $8.40",
 "rules": "These markets will resolve to 'Yes' if the average Ornn B200 index value in December 2026 is above the specified price. Otherwise, these markets will resolve to 'No'.\nThe average Ornn B200 index value in December 2026 is the arithmetic mean of the finalized daily settled values of the Ornn OCPI-B200 index dated within December 2026, as published by Ornn, rounded to the nearest cent. A daily settled value is considered finalized once the following day's settled value is published. Revisions made after a value has been finalized will not be considered.\nThe resolution source for these markets is Ornn (data.ornn.com), specifically the Ornn Compute Price Index for the B200 (OCPI-B200), currently displayed at https://data.ornn.com/markets/b200.\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the expected original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution.\nIf any value for December 2026 is not finalized by 11:59 PM ET on the 7th calendar day after December 2026 ends, these markets will resolve using the finalized values available at that time.\nIf Ornn discontinues the OCPI-B200 index, the page becomes unavailable, or Ornn materially changes the index methodology or unit of measure, and as a result no finalized OCPI-B200 values dated within December 2026 are available by 11:59 PM ET on January 7, 2027, another credible source of B200 rental price data will be considered. If no such source is available, these markets will resolve 50-50.",
 "since": "2026-12-31",
 "title": "B200 average rental price in December 2026?",
@@ -253,7 +253,7 @@
 "cut": false,
 "exact": true,
 "hash": "c846a06953",
-"outcome": "Above $10.00",
+"outcome": "Above $8.40",
 "rules": "This market will resolve to \"Yes\" if the average Ornn B200 index value in December 2026 is above the specified price. Otherwise, this market will resolve to \"No\".\n\nThe average Ornn B200 index value in December 2026 is the arithmetic mean of the finalized daily settled values of the Ornn OCPI-B200 index dated within December 2026, as published by Ornn, rounded to the nearest cent. A daily settled value is considered finalized once the following day's settled value is published. Revisions made after a value has been finalized will not be considered.\n\nThe resolution source for this market is Ornn (data.ornn.com), specifically the Ornn Compute Price Index for the B200 (OCPI-B200), currently displayed at https://data.ornn.com/markets/b200.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the expected original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution.\n\nIf any value for December 2026 is not finalized by 11:59 PM ET on the 7th calendar day after December 2026 ends, this market will resolve using the finalized values available at that time.\n\nIf Ornn discontinues the OCPI-B200 index, the page becomes unavailable, or Ornn materially changes the index methodology or unit of measure, and as a result no finalized OCPI-B200 values dated within December 2026 are available by 11:59 PM ET on January 7, 2027, another credible source of B200 rental price data will be considered. If no such source is available, this market will resolve 50-50.",
 "since": "2026-12-31",
 "title": "B200 average rental price in December 2026?",
@@ -334,6 +334,32 @@
 "outcome": "December 31, 2027",
 "rules": "This market will resolve to \"Yes\" if a quantum-resistant protocol upgrade is activated on the Bitcoin mainnet between the creation of this market and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the upgrade must be a consensus-layer change to the Bitcoin protocol that is live and enforced on the Bitcoin mainnet by the deadline. It must enable the use of a post-quantum-secure signature scheme for standard Bitcoin transactions, intended to provide meaningful resistance against quantum attacks on transaction signing, such as attacks against ECDSA or Schnorr signatures. Such quantum-resistant transaction types must be valid under Bitcoin consensus rules and generally available for use on the Bitcoin mainnet, even if their use is optional or not yet widely adopted.\n\nAn upgrade that changes output types or spending paths without enabling a post-quantum signature scheme, such as BIP-360 (Pay-to-Merkle-Root) on its own, will not qualify. Purely theoretical proposals, wallet-level changes, off-chain solutions, layer-2 systems, or other non-consensus-layer mitigations will not qualify.\n\n\"Activated\" means the upgrade's rules are enforced on Bitcoin mainnet blocks under consensus rules, following any required signaling thresholds or lock-in periods. Proposals, merged code, software releases, miner signaling, lock-in without enforcement, node adoption, or activation on testnets or other networks will not qualify on their own.\n\nThe upgrade must be activated on the canonical Bitcoin network, meaning the chain recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges. Activation on minority forks or alternative chains will not qualify.\n\nThe resolution source will be a consensus of credible reporting.",
 "since": "2026-12-24",
+"title": "Bitcoin quantum-resistant upgrade implemented by...?",
+"url": "https://polymarket.com/event/bitcoin-quantum-resistant-upgrade-implemented-in-2026"
+}
+}
+},
+"Bitcoin quantum-resistant upgrade implemented by...?|June 30, 2027": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "9e88f68da5",
+"outcome": "June 30, 2027",
+"rules": "These markets will resolve to 'Yes' if a quantum-resistant protocol upgrade is activated on the Bitcoin mainnet between the creation of these markets and the date specified in the option, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nTo qualify, the upgrade must be a consensus-layer change to the Bitcoin protocol that is live and enforced on the Bitcoin mainnet by the deadline. It must enable the use of a post-quantum-secure signature scheme for standard Bitcoin transactions, intended to provide meaningful resistance against quantum attacks on transaction signing, such as attacks against ECDSA or Schnorr signatures. Such quantum-resistant transaction types must be valid under Bitcoin consensus rules and generally available for use on the Bitcoin mainnet, even if their use is optional or not yet widely adopted.\nAn upgrade that changes output types or spending paths without enabling a post-quantum signature scheme, such as BIP-360 (Pay-to-Merkle-Root) on its own, will not qualify. Purely theoretical proposals, wallet-level changes, off-chain solutions, layer-2 systems, or other non-consensus-layer mitigations will not qualify.\n'Activated' means the upgrade's rules are enforced on Bitcoin mainnet blocks under consensus rules, following any required signaling thresholds or lock-in periods. Proposals, merged code, software releases, miner signaling, lock-in without enforcement, node adoption, or activation on testnets or other networks will not qualify on their own.\nThe upgrade must be activated on the canonical Bitcoin network, meaning the chain recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges. Activation on minority forks or alternative chains will not qualify.\nThe resolution source will be a consensus of credible reporting.",
+"since": "2026-12-31",
+"title": "Bitcoin quantum-resistant upgrade implemented by...?",
+"url": "https://www.alphaarcade.com/market/bitcoin-quantum-resistant-upgrade-2027"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "0897410652",
+"outcome": "June 30, 2027",
+"rules": "This market will resolve to \"Yes\" if a quantum-resistant protocol upgrade is activated on the Bitcoin mainnet between the creation of this market and June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the upgrade must be a consensus-layer change to the Bitcoin protocol that is live and enforced on the Bitcoin mainnet by the deadline. It must enable the use of a post-quantum-secure signature scheme for standard Bitcoin transactions, intended to provide meaningful resistance against quantum attacks on transaction signing, such as attacks against ECDSA or Schnorr signatures. Such quantum-resistant transaction types must be valid under Bitcoin consensus rules and generally available for use on the Bitcoin mainnet, even if their use is optional or not yet widely adopted.\n\nAn upgrade that changes output types or spending paths without enabling a post-quantum signature scheme, such as BIP-360 (Pay-to-Merkle-Root) on its own, will not qualify. Purely theoretical proposals, wallet-level changes, off-chain solutions, layer-2 systems, or other non-consensus-layer mitigations will not qualify.\n\n\"Activated\" means the upgrade's rules are enforced on Bitcoin mainnet blocks under consensus rules, following any required signaling thresholds or lock-in periods. Proposals, merged code, software releases, miner signaling, lock-in without enforcement, node adoption, or activation on testnets or other networks will not qualify on their own.\n\nThe upgrade must be activated on the canonical Bitcoin network, meaning the chain recognized as Bitcoin (BTC) by a consensus of major cryptocurrency exchanges. Activation on minority forks or alternative chains will not qualify.\n\nThe resolution source will be a consensus of credible reporting.",
+"since": "2026-12-31",
 "title": "Bitcoin quantum-resistant upgrade implemented by...?",
 "url": "https://polymarket.com/event/bitcoin-quantum-resistant-upgrade-implemented-in-2026"
 }
@@ -1624,32 +1650,6 @@
 }
 }
 },
-"Oscars 2027: Best Director Winner|Christopher Nolan": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "47a6221431",
-"outcome": "Christopher Nolan",
-"rules": "If Christopher Nolan has won Best Director at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-31",
-"title": "Oscar Winner: Best Director",
-"url": "https://kalshi.com/markets/kxoscardir"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b57d6966be",
-"outcome": "Christopher Nolan",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed director who wins the 99th Academy Award for Best Director. \n\nIf a director is not officially nominated for the Academy Award for Best Director when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated director whose listed last name comes first in alphabetical order. Where an option lists more than one director, if one of the listed directors wins individually, or both listed options win jointly, that option will resolve to \"Yes\". If only one of the jointly listed directors is a joint winner with another individual (e.g., tied with a director from another option), only the winning listed director's last names will be considered for the purposes of alphabetical ordering. If both jointly listed directors win alongside one or more directors not listed in that option, all winning listed directors last names will be considered for the purposes of alphabetical ordering.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-31",
-"title": "Oscars 2027: Best Director Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-director-winner-20260727173335231"
-}
-}
-},
 "Oscars 2027: Best International Feature Film Winner|Fatherland": {
 "sites": {
 "kalshi": {
@@ -1751,6 +1751,32 @@
 "since": "2026-12-29",
 "title": "Oscars 2027: Best Original Screenplay Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
+}
+}
+},
+"Oscars 2027: Best Picture Winner|The Odyssey": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "e367f0376c",
+"outcome": "The Odyssey",
+"rules": "If The Odyssey has won Best Picture at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
+"since": "2026-12-31",
+"title": "Oscar Winner: Best Picture",
+"url": "https://kalshi.com/markets/kxoscarpic"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "43a77e7622",
+"outcome": "The Odyssey",
+"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Picture. \n\nIf a film is not officially nominated for the Academy Award for Best Picture when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
+"since": "2026-12-31",
+"title": "Oscars 2027: Best Picture Winner",
+"url": "https://polymarket.com/event/oscars-2027-best-picture-winner-20260727173620857"
 }
 }
 },
@@ -1962,16 +1988,16 @@
 }
 }
 },
-"Pro Football: 2027 NFC Champion|San Francisco 49ers": {
+"Pro Football: 2027 NFC Champion|New York Giants": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": false,
 "exact": false,
 "hash": "148206379b",
-"outcome": "San Francisco 49ers",
+"outcome": "New York Giants",
 "rules": "These markets will resolve according to the team that wins the 2027 NFC championship game.\nIf at any point it becomes impossible for a listed team to win the 2027 NFL NFC championship per the rules of the NFL (e.g., they are eliminated in the playoffs), the corresponding market will resolve to 'No'.\nIf the 2027 NFL NFC championship game is cancelled, postponed after March 31, 2027 ET, or there is otherwise no winner declared within that timeframe, these markets will resolve to 'No'.\nThe primary resolution source will be official information from NFL (<a>https://www.nfl.com/</a>); however, a consensus of credible reporting may also be used.",
-"since": "2026-12-30",
+"since": "2026-12-31",
 "title": "Pro Football: 2027 NFC Champion",
 "url": "https://www.alphaarcade.com/market/pro-football-2027-nfc-champion"
 },
@@ -1980,9 +2006,9 @@
 "cut": false,
 "exact": true,
 "hash": "e3a808cd37",
-"outcome": "San Francisco 49ers",
+"outcome": "New York Giants",
 "rules": "This market will resolve according to the team that wins the 2027 NFC championship game.\n\nIf at any point it becomes impossible for a listed team to win the 2027 NFL NFC championship per the rules of the NFL (e.g., they are eliminated in the playoffs), the corresponding market will resolve to “No”.\n\nIf the 2027 NFL NFC championship game is cancelled, postponed after March 31, 2027 ET, or there is otherwise no winner declared within that timeframe, this market will resolve to “Other”.\n\nThe primary resolution source will be official information from NFL (https://www.nfl.com/); however, a consensus of credible reporting may also be used.",
-"since": "2026-12-30",
+"since": "2026-12-31",
 "title": "Pro Football: 2027 NFC Champion ",
 "url": "https://polymarket.com/event/pro-football-2027-nfc-champion"
 }
@@ -2326,32 +2352,6 @@
 }
 }
 },
-"Trump impeached and removed by...?|March 31, 2027": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": false,
-"exact": false,
-"hash": "97bcf572e1",
-"outcome": "March 31, 2027",
-"rules": "These markets will resolve to 'Yes' if Donald Trump is impeached and removed from the office of President of the United States by the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nImpeachment means the U.S. House of Representatives approves one or more articles of impeachment against Donald Trump. Removal means the U.S. Senate votes to convict Donald Trump on one or more articles of impeachment by the two-thirds vote required under the U.S. Constitution, as announced by the presiding officer of the Senate. The conviction will be considered to occur at the time of that announcement. Whip counts, statements of intended votes, and partial vote tallies will not qualify.\nThese markets will resolve to 'Yes' upon a qualifying conviction, regardless of when the Senate pronounces judgment, whether it votes on disqualification from future office, whether Donald Trump vacates the office, or any legal challenge to the conviction.\nImpeachment without a Senate conviction will not qualify. An acquittal or dismissal of articles of impeachment will not, on its own, resolve these markets. A transfer of presidential powers to the Vice President under the 25th Amendment will not qualify and will not count as leaving office.\nIf Donald Trump formally leaves the office of President of the United States for any reason before a qualifying conviction, these markets will immediately resolve to 'No'. An announcement of a future resignation does not count as leaving office.\nThe primary resolution source for these markets will be official information from the U.S. Congress, including Senate roll call votes; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-31",
-"title": "Trump impeached and removed by...?",
-"url": "https://www.alphaarcade.com/market/trump-impeached-and-removed-before-2028"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "b7a8fe9455",
-"outcome": "March 31, 2027",
-"rules": "This market will resolve to “Yes” if Donald Trump is impeached and removed from the office of President of the United States by the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nImpeachment means the U.S. House of Representatives approves one or more articles of impeachment against Donald Trump. Removal means the U.S. Senate votes to convict Donald Trump on one or more articles of impeachment by the two-thirds vote required under the U.S. Constitution, as announced by the presiding officer of the Senate. The conviction will be considered to occur at the time of that announcement. Whip counts, statements of intended votes, and partial vote tallies will not qualify.\n\nThis market will resolve to “Yes” upon a qualifying conviction, regardless of when the Senate pronounces judgment, whether it votes on disqualification from future office, whether Donald Trump vacates the office, or any legal challenge to the conviction.\n\nImpeachment without a Senate conviction will not qualify. An acquittal or dismissal of articles of impeachment will not, on its own, resolve this market. A transfer of presidential powers to the Vice President under the 25th Amendment will not qualify and will not count as leaving office.\n\nIf Donald Trump formally leaves the office of President of the United States for any reason before a qualifying conviction, this market will immediately resolve to “No”. An announcement of a future resignation does not count as leaving office.\n\nThe primary resolution source for this market will be official information from the U.S. Congress, including Senate roll call votes; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-31",
-"title": "Trump impeached and removed by...?",
-"url": "https://polymarket.com/event/trump-impeached-and-removed-before-2028"
-}
-}
-},
 "Trump meets with Putin by...?|June 30, 2027": {
 "sites": {
 "kalshi": {
@@ -2475,6 +2475,32 @@
 "exact": true,
 "hash": "61879d126f",
 "outcome": "December 31, 2026",
+"rules": "This market will resolve to \"Yes\" if the U.S. federal government, or an authorized representative of the U.S. federal government, publicly and officially announces a full evacuation of the U.S. Embassy in Havana, Cuba, between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA full evacuation of the U.S. Embassy in Havana means the departure from Cuba of all U.S. diplomatic personnel assigned to the embassy. The continued presence of locally employed staff, security, or other non-diplomatic personnel will not prevent a \"Yes\" resolution. For the purposes of this market, a departure to U.S. Naval Station Guantánamo Bay will be considered a departure from Cuba.\n\nA qualifying announcement must be a declarative statement of the U.S. federal government's present implementation of a full evacuation of the U.S. Embassy in Havana, previously-unannounced prior implementation of a full evacuation, or definitive decision to implement a full evacuation.\n\nA qualifying announcement must clearly and unambiguously identify a full evacuation of the U.S. Embassy in Havana. Statements that merely allude to, reference, or describe an evacuation, without clearly communicating it, do not qualify. The announcement need not use specific terminology or reference “all diplomatic personnel” explicitly, provided the substance of a full evacuation is clearly and unambiguously communicated.\n\nA qualifying announcement must be made through official channels, by an individual acting in an official capacity. Statements made incidentally or informally in a context not intended for official communication do not qualify.\n\nAn announcement by the U.S. federal government that it accepts or agrees to an agreement, framework, or roadmap that includes a commitment to a full evacuation of the U.S. Embassy in Havana qualifies only if (i) all parties whose acceptance is required for the agreement to take effect have accepted the agreement, or (ii) the announcement independently communicates a full evacuation as a present and decided position of the U.S. federal government, not contingent on acceptance by any other party.\n\nThe following do not qualify as official announcements:\nAnonymous, unattributed, or leaked statements not confirmed as official;\nStatements by persons not authorized to speak for the U.S. federal government;\nThird-party speculation, analysis, or predictions that the U.S. federal government will announce or implement a full evacuation;\nSatirical, fabricated, hacked, or impersonated communications;\nStatements that describe a contingent, probable, or conditional implementation of a full evacuation rather than announcing a present and decided position;\nAnnouncements of a partial evacuation, or of an ordered or authorized departure of non-emergency personnel, where some U.S. diplomatic personnel are intended to remain, including when described in reporting as an \"evacuation\";\nAnnouncements of the suspension of embassy operations or services that do not state that all U.S. diplomatic personnel will depart Cuba;\nEvacuations of U.S. citizens or of family members of U.S. government personnel.\n\nOnce a qualifying announcement is made, this market will resolve to \"Yes\" regardless of whether it is later reversed, or whether a full evacuation is ever actually implemented.\n\nResolution will be based on official information from the U.S. federal government or the official representatives of the U.S. federal government.",
+"since": "2026-12-31",
+"title": "US announces evacuation of Havana Embassy by...?",
+"url": "https://polymarket.com/event/us-announces-evacuation-of-havana-embassy-by"
+}
+}
+},
+"US announces evacuation of Havana Embassy by...?|January 31, 2027": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": true,
+"exact": false,
+"hash": "6f0b0de8ec",
+"outcome": "January 31, 2027",
+"rules": "These markets will resolve to 'Yes' if the U.S. federal government, or an authorized representative of the U.S. federal government, publicly and officially announces a full evacuation of the U.S. Embassy in Havana, Cuba, between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nA full evacuation of the U.S. Embassy in Havana means the departure from Cuba of all U.S. diplomatic personnel assigned to the embassy. The continued presence of locally employed staff, security, or other non-diplomatic personnel will not prevent a 'Yes' resolution. For the purposes of these markets, a departure to U.S. Naval Station Guantánamo Bay will be considered a departure from Cuba.\nA qualifying announcement must be a declarative statement of the U.S. federal government's present implementation of a full evacuation of the U.S. Embassy in Havana, previously-unannounced prior implementation of a full evacuation, or definitive decision to implement a full evacuation.\nA qualifying announcement must clearly and unambiguously identify a full evacuation of the U.S. Embassy in Havana. Statements that merely allude to, reference, or describe an evacuation, without clearly communicating it, do not qualify. The announcement need not use specific terminology or reference 'all diplomatic personnel' explicitly, provided the substance of a full evacuation is clearly and unambiguously communicated.\nA qualifying announcement must be made through official channels, by an individual acting in an official capacity. Statements made incidentally or informally in a context not intended for official communication do not qualify.\nAn announcement by the U.S. federal government that it accepts or agrees to an agreement, framework, or roadmap that includes a commitment to a full evacuation of the U.S. Embassy in Havana qualifies only if (i) all parties whose acceptance is required for the agreement to take effect have accepted the agreement, or (ii) the announceme",
+"since": "2026-12-31",
+"title": "US announces evacuation of Havana Embassy by...?",
+"url": "https://www.alphaarcade.com/market/us-announces-evacuation-of-havana-embassy-by"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "61879d126f",
+"outcome": "January 31, 2027",
 "rules": "This market will resolve to \"Yes\" if the U.S. federal government, or an authorized representative of the U.S. federal government, publicly and officially announces a full evacuation of the U.S. Embassy in Havana, Cuba, between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA full evacuation of the U.S. Embassy in Havana means the departure from Cuba of all U.S. diplomatic personnel assigned to the embassy. The continued presence of locally employed staff, security, or other non-diplomatic personnel will not prevent a \"Yes\" resolution. For the purposes of this market, a departure to U.S. Naval Station Guantánamo Bay will be considered a departure from Cuba.\n\nA qualifying announcement must be a declarative statement of the U.S. federal government's present implementation of a full evacuation of the U.S. Embassy in Havana, previously-unannounced prior implementation of a full evacuation, or definitive decision to implement a full evacuation.\n\nA qualifying announcement must clearly and unambiguously identify a full evacuation of the U.S. Embassy in Havana. Statements that merely allude to, reference, or describe an evacuation, without clearly communicating it, do not qualify. The announcement need not use specific terminology or reference “all diplomatic personnel” explicitly, provided the substance of a full evacuation is clearly and unambiguously communicated.\n\nA qualifying announcement must be made through official channels, by an individual acting in an official capacity. Statements made incidentally or informally in a context not intended for official communication do not qualify.\n\nAn announcement by the U.S. federal government that it accepts or agrees to an agreement, framework, or roadmap that includes a commitment to a full evacuation of the U.S. Embassy in Havana qualifies only if (i) all parties whose acceptance is required for the agreement to take effect have accepted the agreement, or (ii) the announcement independently communicates a full evacuation as a present and decided position of the U.S. federal government, not contingent on acceptance by any other party.\n\nThe following do not qualify as official announcements:\nAnonymous, unattributed, or leaked statements not confirmed as official;\nStatements by persons not authorized to speak for the U.S. federal government;\nThird-party speculation, analysis, or predictions that the U.S. federal government will announce or implement a full evacuation;\nSatirical, fabricated, hacked, or impersonated communications;\nStatements that describe a contingent, probable, or conditional implementation of a full evacuation rather than announcing a present and decided position;\nAnnouncements of a partial evacuation, or of an ordered or authorized departure of non-emergency personnel, where some U.S. diplomatic personnel are intended to remain, including when described in reporting as an \"evacuation\";\nAnnouncements of the suspension of embassy operations or services that do not state that all U.S. diplomatic personnel will depart Cuba;\nEvacuations of U.S. citizens or of family members of U.S. government personnel.\n\nOnce a qualifying announcement is made, this market will resolve to \"Yes\" regardless of whether it is later reversed, or whether a full evacuation is ever actually implemented.\n\nResolution will be based on official information from the U.S. federal government or the official representatives of the U.S. federal government.",
 "since": "2026-12-31",
 "title": "US announces evacuation of Havana Embassy by...?",
@@ -2620,32 +2646,6 @@
 "since": "2026-12-28",
 "title": "US-Iran Final Nuclear Deal by…?",
 "url": "https://polymarket.com/event/us-iran-final-nuclear-deal-by-20260621201254412"
-}
-}
-},
-"US-Iran effective ceasefire continues through...?|Yes": {
-"sites": {
-"alpha": {
-"changed": null,
-"cut": true,
-"exact": false,
-"hash": "8a6f9798e1",
-"outcome": "Yes",
-"rules": "These markets will resolve to 'No' if the United States takes a qualifying military action against Iran between market creation and the specified date, 11:59 PM Iran Standard Time. Otherwise these markets will resolve to 'Yes.'\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by the United States, that directly impacts Iran. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\nThe following actions do not constitute a qualifying military action:\nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on Iran do not constitute a military action regardless of any damage incurred.\n'Iran' refers to the terrestrial territory of Iran, including its internal waters. Iran’s maritime territory and airspace are not encompassed. Where territorial borders are disputed, all territory claimed by and under the de facto control of Iran as of market creation will qualify.\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Unless a qualifying military action has already been established by a consensus of information available from the resolution sources, these markets will remain open until 11:5",
-"since": "2026-12-24",
-"title": "US-Iran effective ceasefire continues through...?",
-"url": "https://www.alphaarcade.com/market/us-iran-effective-ceasefire-continues-through-2026"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "5563de961d",
-"outcome": "December 31, 2026",
-"rules": "This market will resolve to “No” if the United States takes a qualifying military action against Iran between market creation and the specified date, 11:59 PM Iran Standard Time. Otherwise this market will resolve to “Yes.”\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by the United States, that directly impacts Iran. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe following actions do not constitute a qualifying military action:\nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on Iran do not constitute a military action regardless of any damage incurred.\n\n“Iran” refers to the terrestrial territory of Iran, including its internal waters. Iran’s maritime territory and airspace are not encompassed. Where territorial borders are disputed, all territory claimed by and under the de facto control of Iran as of market creation will qualify.\n\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nUnless a qualifying military action has already been established by a consensus of information available from the resolution sources, this market will remain open until 11:59 PM Iran Standard Time on the third calendar date following the specified date. If multiple sources conflict regarding the occurrence, attribution, or timing of a potentially-qualifying incident at 11:59 PM Iran Standard Time on the third calendar date following the specified date, the incident will be adjudicated based on the totality of information available from the resolution sources at that time.\n\nThe resolution sources for this market will be official information from the governments and militaries of the United States and Iran and a consensus of credible reporting.",
-"since": "2026-12-24",
-"title": "US-Iran effective ceasefire continues through...?",
-"url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130"
 }
 }
 },
@@ -3154,14 +3154,14 @@
 }
 }
 },
-"Will P vs BQP be solved by...?|December 31, 2027": {
+"Will P vs BQP be solved by...?|December 31, 2026": {
 "sites": {
 "alpha": {
 "changed": null,
 "cut": true,
 "exact": false,
 "hash": "3ba0a5ef9e",
-"outcome": "December 31, 2027",
+"outcome": "December 31, 2026",
 "rules": "These markets will resolve to 'Yes' if the P versus BQP problem is resolved between market creation and the specified date, 11:59 PM ET. Otherwise, these markets will resolve to 'No'.\nThe problem will be considered resolved if any of the following occurs:\n1. A peer-reviewed article presenting a complete proof that P = BQP, or a complete proof that P does not equal BQP, is published in one of the qualifying journals listed below, and no listed source has published reporting that the article has been formally retracted or withdrawn or contains an error that its authors have not publicly corrected.\n2. The American Mathematical Society, the International Mathematical Union, the Association for Computing Machinery, the National Academy of Sciences of the United States, the Royal Society, or the French Academy of Sciences officially recognizes in a written statement issued in its own name that the problem has been resolved, with a proof that P = BQP or a proof that P does not equal BQP, by reference to a specific written work. News articles, magazine features, blog posts, and research articles published by these organizations will not count under (2).\n3. At least two of the sources listed below publish reporting describing the problem as having been resolved, with a proof that P = BQP or a proof that P does not equal BQP, by reference to the same publicly available written work, at least one of which is the American Mathematical Society, the International Mathematical Union, the Association for Computing Machinery, the National Academy of Sciences of the United States, the Royal Society, the French Academy of Sciences, Nature, Science, Quanta Magazine, or Scientific American, and no listed source has published reporting that the work has been formally retracted or withdrawn, or that it contains an error that its authors have not publicly corrected.\nUnder (1), the qualifying journals are Annals of Mathematics, Acta Mathematica, Publications mathématiques de l'IHÉS, the Jou",
 "since": "2026-12-31",
 "title": "Will P vs BQP be solved by...?",
@@ -3172,7 +3172,7 @@
 "cut": false,
 "exact": true,
 "hash": "bb404563ce",
-"outcome": "December 31, 2027",
+"outcome": "December 31, 2026",
 "rules": "This market will resolve to \"Yes\" if the P versus BQP problem is resolved between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe problem will be considered resolved if any of the following occurs:\n1. A peer-reviewed article presenting a complete proof that P = BQP, or a complete proof that P does not equal BQP, is published in one of the qualifying journals listed below, and no listed source has published reporting that the article has been formally retracted or withdrawn or contains an error that its authors have not publicly corrected.\n2. The American Mathematical Society, the International Mathematical Union, the Association for Computing Machinery, the National Academy of Sciences of the United States, the Royal Society, or the French Academy of Sciences officially recognizes in a written statement issued in its own name that the problem has been resolved, with a proof that P = BQP or a proof that P does not equal BQP, by reference to a specific written work. News articles, magazine features, blog posts, and research articles published by these organizations will not count under (2).\n3. At least two of the sources listed below publish reporting describing the problem as having been resolved, with a proof that P = BQP or a proof that P does not equal BQP, by reference to the same publicly available written work, at least one of which is the American Mathematical Society, the International Mathematical Union, the Association for Computing Machinery, the National Academy of Sciences of the United States, the Royal Society, the French Academy of Sciences, Nature, Science, Quanta Magazine, or Scientific American, and no listed source has published reporting that the work has been formally retracted or withdrawn, or that it contains an error that its authors have not publicly corrected.\n\nUnder (1), the qualifying journals are Annals of Mathematics, Acta Mathematica, Publications mathématiques de l'IHÉS, the Journal of the American Mathematical Society, the Journal of the ACM, the SIAM Journal on Computing, TheoretiCS, Theory of Computing, Computational Complexity, Nature, Science, and the Proceedings of the National Academy of Sciences. An article is published when the peer-reviewed accepted version first appears online. News sections, editorials, and News & Views pieces will not count.\n\nUnder (3), reporting that only relays or attributes a claim will not count; the source must itself describe the problem as resolved. Reporting means articles, features, encyclopedia entries, and official announcements published under a listed source's editorial responsibility; research articles, user-submitted content, and discussion forums will not count. Republished or syndicated content counts only toward the source that originated it, and sources under common ownership or control count as one source. A preprint, conference paper, blog post, or machine-checked formal proof will not count on its own, but may be the written work referred to above.\n\nA complete proof of any of the following also counts as a proof that P does not equal BQP: that some decision problem known to be in BQP, such as the decision version of integer factoring or of the discrete logarithm problem, cannot be solved in deterministic classical polynomial time; that P does not equal BPP; that BQP is not contained in BPP, NP, MA, AM, SZK, or the polynomial hierarchy. A complete proof of any of the following also counts as a proof that P = BQP: that a problem complete for BQP or promise-BQP under deterministic polynomial-time reductions can be solved in deterministic classical polynomial time on every input meeting its promise; that P equals PP, PostBQP, AWPP, P^#P, or PSPACE; that both BPP = BQP and P = BPP hold.\n\nThe following will not count, regardless of how any source describes them: a proof that BPP = BQP without a proof that P = BPP; a proof that P = NP or that P does not equal NP; a proof that factoring, the discrete logarithm problem, or another specific problem can be solved in classical polynomial time, unless it meets the conditions above; separations that hold only for promise problems; results that hold only relative to an oracle or in the query model; results in communication complexity; results for restricted models, such as shallow circuits, space- or memory-bounded or streaming models, or learning models where the input is a quantum state or process; separations for sampling, search, or relational tasks; results that depend on unproven assumptions, such as the non-collapse of the polynomial hierarchy; experimental claims of quantum advantage or supremacy; classical simulations or dequantizations of specific quantum algorithms, devices, or experiments, unless they meet the conditions above; independence or undecidability results; and special cases or partial results. A computer-assisted proof counts if it meets one of the conditions above.\n\nP is the class of languages decidable by a deterministic classical Turing machine in time polynomial in the input length. BQP (bounded-error quantum polynomial time) is the class of languages decidable by a polynomial-time quantum Turing machine that answers correctly with probability at least 2/3 on every input, as defined by Bernstein and Vazirani (SIAM Journal on Computing, 1997), or equivalently by a polynomial-time uniform family of polynomial-size quantum circuits over a standard finite gate set with algebraic entries. It is already known that P is contained in BQP.\n\nThe resolution sources for this market are the American Mathematical Society, the International Mathematical Union, the Association for Computing Machinery, the National Academy of Sciences of the United States, the Royal Society, the French Academy of Sciences, the American Association for the Advancement of Science, Nature, Science, the Proceedings of the National Academy of Sciences, Quanta Magazine, Scientific American, Reuters, the Associated Press, Bloomberg, the Financial Times, The Wall Street Journal, The New York Times, The Washington Post, The Economist, the BBC, and The Guardian.",
 "since": "2026-12-31",
 "title": "Will P vs BQP be solved by...?",
@@ -3530,5 +3530,5 @@
 }
 }
 },
-"updated": "2026-12-31T02:43:51Z"
+"updated": "2026-12-31T03:03:33Z"
 }
