@@ -30,7 +30,7 @@
   function track(w) {   /* Nov 29 (owner): count which tabs people open (Google Analytics + GoatCounter), so we can see what's used */
     var where = PAGE ? 'page' : 'home';
     try { if (window.gtag) gtag('event', 'intel_hub_tab', { tab: w, where: where }); } catch (err) {}
-    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'intel-hub-' + where + '-' + w, title: 'Intel Hub tab: ' + w, event: true }); } catch (err) {}
+    try { if (window.goatcounter && goatcounter.count && !goatcounter.no_onload) goatcounter.count({ path: 'intel-hub-' + where + '-' + w, title: 'Intel Hub tab: ' + w, event: true }); } catch (err) {}
   }
   box.querySelector('.wr-tabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;

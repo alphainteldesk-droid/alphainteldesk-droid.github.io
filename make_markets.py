@@ -2,9 +2,18 @@
 import json, time, urllib.request
 from datetime import datetime, timezone, timedelta
 
+import urllib.error
+
 def get(url):
+    import time
     req = urllib.request.Request(url, headers={"User-Agent": "AlphaIntelDesk/1.0", "Accept": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=30))
+    for wait in (3, 8, 15, 0):                       # Dec 31: "429 Too Many Requests" = asked too fast: wait and ask again
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=30))
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or not wait:
+                raise
+            time.sleep(wait)
 
 def top_per_event(ms, key, vol):
     best = {}

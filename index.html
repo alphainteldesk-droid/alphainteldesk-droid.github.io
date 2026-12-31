@@ -4,6 +4,8 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8TDJGLE2W"></script>
 <script>
+  /* This browser asked not to be counted (my-visits.html), or this one visit is a check (?nocount) */
+  try { if (localStorage.getItem('aid_nocount') || /[?&]nocount\b/.test(location.search)) { window['ga-disable-G-D8TDJGLE2W'] = true; window.goatcounter = { no_onload: true, no_events: true }; } } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
