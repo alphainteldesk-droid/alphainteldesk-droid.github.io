@@ -1152,6 +1152,9 @@ RULE_STAYABOARD = re.compile(r"(?i)remains? (?:in|aboard) (?:an|the) (?:airplane
 # Dec 30 (James OK): impeachment votes - Polymarket fixes party at taking office, Kalshi uses the roll-call listing
 RULE_PARTY_FIXED = re.compile(r"(?i)later change in party affiliation|when they took office")
 RULE_PARTY_ROLL = re.compile(r"(?i)listed as (?:republicans?|democrats?) in the clerk")
+# Dec 31 (James OK): Bitcoin $100k - Alpha pays on a closing price, Polymarket on a 1-minute candle high
+RULE_CLOSE = re.compile(r"(?i)\bclosing price\b")
+RULE_WICK = re.compile(r"(?i)\bcandle\b[^.]{0,120}?\bhigh\b|\"high\" price")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1162,6 +1165,8 @@ def rule_traps(a, e):
        (RULE_ANNOUNCE.search(rb) and RULE_ACTUAL.search(ra) and not RULE_ANNOUNCE.search(ra)):
         out.append("rules: one site pays on an announcement, the other on the event itself")
     tick = e["url"].rsplit("/", 1)[-1].lower() if "kalshi.com" in (e.get("url") or "") else ""
+    if "fomcdissent" in tick and re.search(r"(?i)fed funds rate decision", ra + rb):   # Dec 31 (James OK): Kalshi counts balance-sheet dissents
+        out.append("Kalshi also counts dissents on the balance sheet, the other site only on the rate")
     if "announce" in tick and not ANNOUNCE.search(a["title"]) and not RULE_ANNOUNCE.search(ra):
         out.append("Kalshi settles on an announcement")
     if "length" in tick and not re.search(r"(?i)how long|length|days", a["title"]):
@@ -1198,6 +1203,9 @@ def rule_traps(a, e):
         out.append("only one site excludes stops where the person stays aboard")
     if (RULE_PARTY_FIXED.search(ra) and RULE_PARTY_ROLL.search(rb)) or (RULE_PARTY_FIXED.search(rb) and RULE_PARTY_ROLL.search(ra)):
         out.append("party membership counted at different times")
+    if (RULE_CLOSE.search(ra) and RULE_WICK.search(rb) and not RULE_CLOSE.search(rb)) or \
+       (RULE_CLOSE.search(rb) and RULE_WICK.search(ra) and not RULE_CLOSE.search(ra)):
+        out.append("one site pays on a closing price, the other on an intraday high")
     return out
 
 
