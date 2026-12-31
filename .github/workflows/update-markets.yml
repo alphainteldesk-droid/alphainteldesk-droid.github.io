@@ -117,6 +117,7 @@ jobs:
           [ -f rules_text.json ] && git add rules_text.json   # Dec 23: full rules of the pairs we compare (rules_text.py)
           [ -f most_traded.json ] && git add most_traded.json
           [ -f alpha_desk.json ] && git add alpha_desk.json
+          for f in alpha_desk_hist.json alpha_empty.json lag_track.json; do [ -f $f ] && git add $f; done   # Dec 31: Lag Radar "who moved", Needs a trader, did Alpha catch up
           [ -f alpha_pulse.json ] && git add alpha_pulse.json alpha_pulse_state.json
           [ -f card_state.json ] && git add card.jpg card-gaps.jpg card_state.json
           [ -f alpha_hist.json ] && git add alpha_hist.json

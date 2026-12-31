@@ -9,6 +9,13 @@
   var name = function (x) { return /_{2,}/.test(x.t) && x.o ? x.t.replace(/_{2,}/, x.o) : x.t.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; }) + (x.o && x.o !== 'Yes' && !/_{2,}/.test(x.t) ? (/\.\.\.\??$/.test(x.t) ? ' ' : /\?$/.test(x.t) ? ' ' : ', ') + x.o : ''); };
   var utm = function (u) { return A.url(u + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=alphainteldesk&utm_medium=intelhub'); };
 
+  /* Dec 31 (James): when a question closes, and how far each price moved in 24 hours */
+  var ny = function (d) { return Date.parse(new Date(d).toLocaleDateString('en-US', { timeZone: 'America/New_York' }) + ' UTC'); };
+  var closes = function (e) { if (!e) return ''; var n = Math.round((ny(e) - ny(Date.now())) / 864e5); if (Date.parse(e) < Date.now()) return '<span class="nm">Closed</span>'; if (n < 2) return '<span class="nm">Closes ' + (n < 1 ? 'today' : 'tomorrow') + '</span>'; if (n <= 14) return 'Closes in ' + n + ' days';
+    var o = { month: 'short', day: 'numeric', timeZone: 'America/New_York' }; if (n > 300) o.year = 'numeric'; return 'Closes ' + new Date(e).toLocaleDateString('en-US', o); };
+  var mv = function (v) { return Math.abs(v) < .5 ? 'no real change' : (v > 0 ? 'up ' : 'down ') + A.c(Math.abs(v)); };
+  var who = function (x) { if (x.dp == null || x.da == null) return ''; return '<span class="mu lg-w">Last 24 h: ' + (Math.abs(x.dp) < .5 && Math.abs(x.da) < .5 ? 'neither price really moved' : A.NM[x.s] + ' ' + mv(x.dp) + ', Alpha ' + mv(x.da)) + (x.bh ? '. <span class="nm">Alpha hasn\u2019t caught up</span>' : '') + '</span>'; };
+
   /* ---- Lag Radar ---- */
   var add = 0;
   function rows() { return (D.lag || []).slice().sort(function (a, b) { return (a.idle > 1440) - (b.idle > 1440) || (Math.abs(b.d) >= 2 && b.ok) - (Math.abs(a.d) >= 2 && a.ok) || Math.abs(b.d) - Math.abs(a.d); }); }
@@ -19,7 +26,7 @@
     var v = r.filter(function (x) { return F === 'all' || (F === 'apart' ? apart(x) : x.c === F); }), s = ALL ? v : v.slice(0, 6), box = $('lag'), key = function (x) { return x.u + '|' + x.o; };
     add = Math.max(0, (Date.now() - Date.parse(D.updated)) / 60000);
     var html = function (x) { var m = Math.round(x.idle + add), g = Math.abs(x.d), lo = Math.min(x.a, x.p), stale = m > 1440;
-      return '<div class="lg-t"><a href="' + utm(x.u) + '" target="_blank" rel="noopener">' + E(name(x)) + '</a><span class="mu">Alpha last traded <span' + (stale ? ' class="nm"' : '') + '>' + old(m) + '</span>' + (x.ok ? ' · <span class="up">rules confirmed</span>' : ' · rules unconfirmed') + '</span></div>' +
+      return '<div class="lg-t"><a href="' + utm(x.u) + '" target="_blank" rel="noopener">' + E(name(x)) + '</a><span class="mu">' + closes(x.end) + (x.end ? ' · ' : '') + 'Alpha last traded <span' + (stale ? ' class="nm"' : '') + '>' + old(m) + '</span>' + (x.ok ? ' · <span class="up">rules confirmed</span>' : ' · rules unconfirmed') + '</span>' + who(x) + '</div>' +
         '<div class="lg-b"><div class="lg-x" role="img" aria-label="Alpha ' + A.c(x.a) + ', ' + A.NM[x.s] + ' ' + A.c(x.p) + '"><i class="ln" style="left:' + lo + '%;width:' + g + '%"></i><i class="b" style="left:' + x.p + '%"></i><i class="a" style="left:' + x.a + '%"></i></div><div class="lg-p"><span class="pa">Alpha <b>' + A.c(x.a) + '</b></span><a class="pb" href="' + A.url(x.pu) + '" target="_blank" rel="noopener">' + A.NM[x.s] + ' <b>' + A.c(x.p) + '</b></a></div></div>' +
         '<div class="lg-d"><strong class="' + (g >= 2 && x.ok ? 'big' : g >= 2 ? 'mid' : '') + '">' + (g < .05 ? 'even' : g.toFixed(1) + '¢') + '</strong><span class="mu">' + (g < .05 ? 'same price' : 'Alpha ' + (x.d > 0 ? 'lower' : 'higher')) + '</span></div>'; };
     /* rows that stay keep their element, so the dots slide to the new price instead of jumping */
@@ -33,6 +40,14 @@
     $('lag-m').hidden = v.length <= 6; $('lag-m').textContent = ALL ? 'Show fewer' : 'Show ' + (v.length - 6) + ' more'; }
   $('lag-f').onclick = function (e) { var b = e.target.closest('[data-lf]'); if (b) { F = b.getAttribute('data-lf'); ALL = false; lag(); var n = $('lag-f').querySelector('[aria-pressed="true"]'); if (n) n.focus(); } };
   $('lag-m').onclick = function () { ALL = !ALL; lag(); };
+
+  /* ---- Needs a trader (Dec 31, James): hidden while nothing has been empty for long enough ---- */
+  var MORE = false;
+  function need() { var r = (D && D.need) || [], k = 4; $('need').hidden = !r.length; if (!r.length) return;
+    var calm = function (w) { return w == null ? '' : '. ' + (w <= 3 ? '<span class="up">Calm</span>, moved ' + A.c(w) + ' this week' : w >= 10 ? '<span class="nm">Jumpy</span>, moved ' + A.c(w) + ' this week' : 'Moved ' + A.c(w) + ' this week'); }, k2 = function (v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : usd(v); };
+    $('need-l').innerHTML = (MORE ? r : r.slice(0, k)).map(function (x) { return '<div class="nt"><div class="lg-t"><a href="' + utm(x.u) + '" target="_blank" rel="noopener">' + E(name(x)) + '</a><span class="mu">' + closes(x.end) + ' · ' + k2(x.v) + ' traded on ' + A.NM[x.s] + ' in 24 h</span><span class="mu lg-w"><a class="nt-p" href="' + A.url(x.pu) + '" target="_blank" rel="noopener">' + A.NM[x.s] + ' <b>' + A.c(x.p) + '</b></a>' + calm(x.wk) + '</span></div>' + (x.days == null ? '' : '<div class="lg-d"><strong class="nm">' + x.days + (x.days === 1 ? ' day' : ' days') + '</strong><span class="mu">since a trade</span></div>') + '</div>'; }).join('');
+    $('need-m').hidden = r.length <= k; $('need-m').textContent = MORE ? 'Show fewer' : 'Show ' + (r.length - k) + ' more'; }
+  $('need-m').onclick = function () { MORE = !MORE; need(); };
 
   /* ---- money bars: the last 24 hours on a loop (James, Dec 27: no button). It rests on "Now" for 6 s, picks up the newest numbers, and starts again */
   var T = 24, RUN = null, FD = null, GOT = 0, N = innerWidth > 1000 ? 10 : 7, over = false, inView = !('IntersectionObserver' in window);
@@ -48,7 +63,7 @@
     $('flow-h').innerHTML = [0, 6, 12, 18].map(function (i) { return '<span>' + hr(i) + '</span>'; }).join('') + '<span>Now</span>';
     $('flow-w').innerHTML = (T === 24 ? 'Now' : A.day(d) + ', ' + A.time(d)) + ' <strong>' + usd(R.reduce(function (a, r) { return a + r.s; }, 0)) + '</strong>'; }
   function fresh() { if (D && D.flow) { FD = D.flow; $('flow-u').textContent = 'Updated ' + A.time(D.updated); } }
-  function desk() { GOT = Date.now(); return A.get('/alpha_desk.json').then(function (d) { D = d; lag(); if (!FD || still || T === 24) { fresh(); flow(); } }).catch(warn('desk')); }
+  function desk() { GOT = Date.now(); return A.get('/alpha_desk.json').then(function (d) { D = d; lag(); need(); if (!FD || still || T === 24) { fresh(); flow(); } }).catch(warn('desk')); }
   function step() { clearTimeout(RUN); var wait = 450;
     if (FD && inView && !document.hidden && !over) { if (T >= 24) { fresh(); T = 0; } else T++; flow(); if (T === 24) { wait = 6000; if (Date.now() - GOT > 60000) desk(); } }      // the pointer on a bar holds it still, so it can be clicked
     RUN = setTimeout(step, wait); }

@@ -11,6 +11,7 @@ First step of "Update markets". Reads the public on-chain order book of every Al
   - orders on both sides, but the price is 5c+ outside them           -> the middle of the real orders
 A book that can't be read keeps its price. If over 20% can't be read, nothing is changed. save_run.sh puts the original file back.
 Prints counts and prices only. Nothing about who placed an order is read or kept."""
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+EMPTY = "alpha_empty.json"
 FAR, WIDE, OUT = 10.0, 20.0, 5.0      # cents. FAR is the Gap Scanner's own "within 10 cents"
 
 
@@ -61,6 +63,27 @@ def read(app):
     return "failed"
 
 
+def key(app):
+    return hashlib.sha1(str(app).encode()).hexdigest()[:12]
+
+
+def remember(seen, now, f=EMPTY):
+    """Dec 31 (James): since when a book has had no order at any of our checks, for the "Needs a trader" list (alpha_desk.py), which waits
+    3 days. The clock starts again when an order shows up, or when we haven't looked for 6 hours. Keys are hashes, so the file itself is no list."""
+    try:
+        old = json.load(open(f))
+    except Exception:
+        old = {}
+    was, fresh, out = old.get("e") or {}, now - (old.get("t") or 0) < 6 * 3600, {}
+    for a, g in seen:
+        k = key(a)
+        if g == (None, None):
+            out[k] = was[k] if fresh and k in was else round(now)
+        elif g == "failed" and fresh and k in was:
+            out[k] = was[k]
+    json.dump({"t": round(now), "e": out}, open(f, "w"), separators=(",", ":"))
+
+
 def clean(d, read=read, now=None):
     now = now or time.time()
     ended = [o for m in d.get("markets") or [] if 0 < (m.get("endTs") or 0) / 1000 <= now for o in m.get("options") or [] if o.get("yesProb") is not None]
@@ -76,6 +99,7 @@ def clean(d, read=read, now=None):
     if not opts or bad > len(opts) * .2:
         print("Alpha books: %d of %d not read, prices left as they are" % (bad, len(opts)))
         return 0
+    remember([(app(x), g) for x, g in zip(opts, got)], now)
     for o in ended:
         o["yesProb"] = o["noProb"] = None
     if ended:

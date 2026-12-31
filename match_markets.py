@@ -706,8 +706,43 @@ def whole_bound(label):
     return ("strict", int(m.group(1))) if m else None
 
 
+def plain(label):
+    return re.sub(r"\s+", " ", label or "").strip().lower()
+
+
+def unequal(label):
+    """Dec 31 (James): "P \u2260 NP" is the opposite of "P = NP". words() drops the sign, so the two looked the same."""
+    return bool(re.search(r"\u2260|!=|=\u0338|\bnot equal\b|\bunequal\b", label or "", re.I))
+
+
+def one_each(om):
+    """Dec 31 (James): two answers can't be the same contract ("LeBron James" and "James Talarico" both got Kalshi's Talarico).
+    The closest name keeps it, the others get no price from that site. No clear winner: nobody keeps it."""
+    by = {}
+    for l, k in om.items():
+        if k is not None:
+            by.setdefault(k, []).append(l)
+    out = dict(om)
+    for k, ls in by.items():
+        if len(ls) < 2:
+            continue
+        kw = key_words(k)
+        fit = {l: (plain(l) == plain(k), bool(kw) and key_words(l) == kw and numbers(l) == numbers(k),
+                   label_date(l) is not None and bool(re.search(r"\b20\d\d\b", l)),
+                   SequenceMatcher(None, plain(l), plain(k)).ratio() if label_date(l) is None else 0) for l in ls}
+        top = sorted(ls, key=lambda l: fit[l], reverse=True)
+        for l in ls:
+            if l != top[0] or fit[top[0]] == fit[top[1]]:
+                out[l] = None
+    return out
+
+
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
+    if label_date(label) is None or re.search(r"\b20\d\d\b", label):      # Dec 31 (James): the same name, letter for letter, always wins
+        hits = [k for k in outs if plain(k) == plain(label)]        # (a date without a year can mean two different years)
+        if len(hits) == 1:
+            return hits[0]
     wb = whole_bound(label)
     if wb:                                             # Dec 20: "N+" = "Above N-1"; never pair "N+" with "Above N"
         kind, num = wb
@@ -746,11 +781,11 @@ def map_outcome(label, outs, ends=None, a_end=0):
     lw = key_words(label)
     cl = re.sub(r"[^a-z0-9]", "", "".join(words(label)))
     if len(cl) >= 4 and not numbers(label):            # Dec 6: run-together names ("JPMorgan" = "J.P. Morgan Chase")
-        hits = [k for k in outs if re.sub(r"[^a-z0-9]", "", "".join(words(k))).startswith(cl)]
+        hits = [k for k in outs if re.sub(r"[^a-z0-9]", "", "".join(words(k))).startswith(cl) and unequal(k) == unequal(label)]
         if len(hits) == 1:
             return hits[0]
     for k in outs:                                     # Dec 5: the exact same name always wins
-        if lw and key_words(k) == lw and numbers(k) == numbers(label) and negated(k) == negated(label):
+        if lw and key_words(k) == lw and numbers(k) == numbers(label) and negated(k) == negated(label) and unequal(k) == unequal(label):
             return k
     best, bs = None, (0.0, 0.0, 0)
     for k in outs:
@@ -761,6 +796,8 @@ def map_outcome(label, outs, ends=None, a_end=0):
             continue                                   # Dec 5: Karina Milei is not Javier Milei
         if numbers(label) and numbers(k) != numbers(label):
             continue                                   # Above 4% is not Above $150
+        if unequal(k) != unequal(label):
+            continue                                   # Dec 31: "P \u2260 NP" is not "P = NP"
         if negated(k) != negated(label):
             continue                                   # Nov 19: "No one" is not "Someone"
         if direction(k) and direction(label) and direction(k) != direction(label):
@@ -1053,7 +1090,7 @@ def score(a, e, alt_ok=False):
     an, en = title_numbers(a["title"]), title_numbers(e["title"])
     if sd and an and en and an != en:
         return 0, [], {}                                        # different line or threshold
-    omap = {l: map_outcome(l, e["outcomes"], e.get("ends"), a["end"]) for l in a["outcomes"]}
+    omap = one_each({l: map_outcome(l, e["outcomes"], e.get("ends"), a["end"]) for l in a["outcomes"]})
     lead = lead_of(a["outcomes"])
     if lead.lower() == "yes" and omap.get(lead) is None and not sd:
         k = name_answer(a["title"], e)                          # Nov 29 (James): "SpaceX largest IPO..." Yes = "SpaceX" on
