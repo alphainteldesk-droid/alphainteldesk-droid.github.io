@@ -52,6 +52,11 @@ def get(url):
             wait = float(err.headers.get("Retry-After") or 0) or 2 * (attempt + 1)
             print("Matcher: HTTP 429 (too many requests), waiting %.0fs and retrying" % min(wait, 20))
             time.sleep(min(wait, 20))
+        except OSError as err:                       # Dec 31: dropped connection or timeout (Dec 27: Kalshi hung up a quarter of the way in)
+            if attempt == 3:
+                raise
+            print("Matcher: connection dropped (%s), retrying" % str(err)[:60])
+            time.sleep(3 * (attempt + 1))
 
 
 def ts(v):
