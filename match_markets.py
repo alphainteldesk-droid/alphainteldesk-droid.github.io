@@ -20,6 +20,7 @@ from difflib import SequenceMatcher
 
 NOTE = "Matches are automatic. Always check each site's rules before you trade."
 MAX_PAGES_KALSHI = 150   # Kalshi events, 200 per page
+KALSHI_PAUSE = 0.33      # Dec 31 (owner): seconds between Kalshi pages (about 30 s per run), so Kalshi stops answering "too many requests"
 n = datetime.now(timezone.utc)
 f = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -472,6 +473,7 @@ def load_kalshi(extra="", fees=None):
         cur = d.get("cursor") or ""
         if not cur:
             break
+        time.sleep(KALSHI_PAUSE)                 # Dec 31 (owner): don't ask for ~92 pages in one burst
     out = []
     for ev in evs:
         k = ev.get("event_ticker") or ""

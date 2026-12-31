@@ -17,6 +17,8 @@ from fillable import _poly, _kalshi, _alpha
 
 WITHIN = 0.02            # count bids down to 2 cents under the best bid
 WITHIN5 = 0.05           # Nov 22 (owner): exit gauge also shows how much you could sell giving up 5 cents or less
+FAR_DAYS = 14            # Dec 31 (owner): Kalshi contracts settling later than this are read about once an hour, not every run ...
+MAX_AGE = 3600           # ... and never kept longer than this. Anything on the page (the top 50) is always read fresh.
 BUDGET = 120             # seconds; whatever isn't read by then gets no grade this run
 WORKERS = 8
 GRADES = ((10000, "A"), (2000, "B"), (300, "C"), (0, "D"))   # $ depth -> grade. Set Nov 15 from 529 live books: p25 $430, median $2.2K, p75 $7.5K, p90 $29K
@@ -265,12 +267,70 @@ def add_alts(rows, budget=45):
     print("DZ alts: same contract priced on another site for %d of %d rows (%d failed checks, %.0fs)" % (n, len(rows), bad, time.time() - t0))
 
 
+def last_reads():
+    """Dec 31: the order-book readings in the last published expiry.json -> {(id, side): (reading, ask)}."""
+    import subprocess
+    try:
+        old = json.loads(subprocess.run(["git", "show", "HEAD:expiry.json"], capture_output=True, timeout=30, check=True).stdout)
+        return {(r["id"], r["side"]): (r["ex"], r["ask"]) for r in old.get("all") or [] if r.get("site") == "kalshi" and (r.get("ex") or {}).get("t")}
+    except Exception as e:
+        print("Exit grade: no earlier readings (%s), reading every book" % str(e)[:60])
+        return {}
+
+
+def carry(rows, old, now):
+    """Dec 31 (owner): fewer Kalshi requests. A far-off contract keeps its last reading if that is under an hour old and
+    its price moved a cent or less. A third of them are due each run, so they never all come due at once."""
+    import zlib
+    kept = []
+    for r in rows:
+        ex, ask = old.get((r["id"], r["side"]), (None, 0))
+        if (r["site"] == "kalshi" and r["days"] > FAR_DAYS and ex and 0 <= now - ex["t"] < MAX_AGE and abs(r["ask"] - ask) <= 1.0
+                and zlib.crc32(r["id"].encode()) % 3 != int(now // 1200) % 3):
+            r["ex"] = dict(ex)
+            kept.append(r)
+    return kept
+
+
+def note(r, got, now):
+    """Write one order-book reading on its row."""
+    if got is None:
+        r["ex"] = {"usd": 0, "u5": 0, "px": None, "bid": None, "g": "D"}
+    else:
+        usd, px, best, u5 = got
+        r["ex"] = {"usd": round(usd), "u5": round(u5), "px": round(px * 100, 1), "bid": round(best * 100, 1), "g": grade(usd)}
+    if r["site"] == "kalshi":
+        r["ex"]["t"] = int(now)
+
+
+def fresh_top(rows, start):
+    """The top 50, with every reading on it taken this run: read any kept one that made the list, then choose again."""
+    keep = curate(rows)
+    for turn in range(4):
+        late = [r for r in keep if r["site"] == "kalshi" and "ex" in r and r["ex"].get("t", 0) < start]
+        if not late:
+            break
+        with ThreadPoolExecutor(3) as ex:
+            for r, f in [(r, ex.submit(depth, r["site"], r)) for r in late]:
+                try:
+                    note(r, f.result(), time.time())
+                except Exception:
+                    r.pop("ex", None)                  # couldn't be read: no grade, same as before
+        print("Exit grade: %d kept readings reached the list, read again" % len(late))
+        if turn < 3:
+            keep = curate(rows)
+    return keep
+
+
 def main(path="expiry.json"):
     d = json.load(open(path))
     todo = [r for r in d["rows"] if r.get("site") in ("polymarket", "kalshi", "alpha") and r.get("id")]
     t0, done, fail, empty = time.time(), 0, 0, 0
+    kept = carry(todo, last_reads(), t0)
+    skip = {id(r) for r in kept}
+    print("Exit grade: %d far-off Kalshi contracts keep a reading under an hour old" % len(kept))
     ex = ThreadPoolExecutor(WORKERS)
-    futs = {ex.submit(depth, r["site"], r): r for r in todo}
+    futs = {ex.submit(depth, r["site"], r): r for r in todo if id(r) not in skip}
     try:
         for f in as_completed(futs, timeout=BUDGET):
             r = futs[f]
@@ -281,10 +341,7 @@ def main(path="expiry.json"):
                 continue
             if got is None:
                 empty += 1
-                r["ex"] = {"usd": 0, "u5": 0, "px": None, "bid": None, "g": "D"}
-            else:
-                usd, px, best, u5 = got
-                r["ex"] = {"usd": round(usd), "u5": round(u5), "px": round(px * 100, 1), "bid": round(best * 100, 1), "g": grade(usd)}
+            note(r, got, time.time())
             done += 1
     except Exception:
         print("Exit grade: time budget (%ds) reached" % BUDGET)
@@ -293,7 +350,7 @@ def main(path="expiry.json"):
     if vals:
         pct = lambda q: vals[min(len(vals) - 1, int(q * len(vals)))]
         print("Exit grade: %d of %d books read in %.0fs (%d failed, %d no bids) | $ depth p10 %s p25 %s p50 %s p75 %s p90 %s | grades %s"
-              % (done, len(todo), time.time() - t0, fail, empty, pct(.1), pct(.25), pct(.5), pct(.75), pct(.9),
+              % (done, len(futs), time.time() - t0, fail, empty, pct(.1), pct(.25), pct(.5), pct(.75), pct(.9),
                  {g: sum(1 for r in todo if r.get("ex", {}).get("g") == g) for _, g in GRADES}))
         for site in ("polymarket", "kalshi", "alpha"):
             v = sorted(r["ex"]["usd"] for r in todo if "ex" in r and r["site"] == site)
@@ -306,7 +363,7 @@ def main(path="expiry.json"):
         for r in d["rows"]:
             r.pop("_ask", None)
     d["all"] = d["rows"]                               # the full list stays in the file (the Daily Short falls back to it)
-    d["rows"] = curate(d["rows"])
+    d["rows"] = fresh_top(d["rows"], int(t0))
     try:
         add_alts(d["rows"])
     except Exception as e:                             # never let this stop the Danger Zone building

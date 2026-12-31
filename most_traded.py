@@ -98,6 +98,7 @@ for _ in range(70):
     cur = d.get("cursor")
     if not cur:
         break
+    time.sleep(0.33)                                       # Dec 31 (owner): no bursts at Kalshi
 print("Kalshi events read:", len(evs))
 
 
