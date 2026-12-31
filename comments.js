@@ -1,4 +1,4 @@
-/* Comments (Nov 24, 2026, James): the conversation lives on X instead of an on-site comment box.
+/* Comments (Nov 24, 2026, owner): the conversation lives on X instead of an on-site comment box.
    On Market of the Week and Dossier pages: "Reply on X" (to our own X post about the piece, once its link is in
    x_posts.json), "Post your take on X" (pre-filled post with the page link, via @alphainteldesk) and
    "See what people are saying" (X search for posts linking the page).

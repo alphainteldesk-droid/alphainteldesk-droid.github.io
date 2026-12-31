@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dec 23 (James): the Alpha box is about the ALPHA token and the ecosystem, not trades. Called by alpha_pulse.py, hourly.
+"""Dec 23 (owner): the Alpha box is about the ALPHA token and the ecosystem, not trades. Called by alpha_pulse.py, hourly.
 
 ALPHA price: read on-chain from Tinyman v2's own pools (what's in the pool sets the price), so no price site is needed
 (Vestige closes Dec 31, 2026). DefiLlama's price feed is the backup. Ecosystem: DefiLlama (free) + CoinGecko.

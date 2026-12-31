@@ -1,4 +1,4 @@
-"""Nov 17 (James): links in posts land on the Danger Zone page with that contract highlighted (#c=<key>).
+"""Nov 17 (owner): links in posts land on the Danger Zone page with that contract highlighted (#c=<key>).
 ckey() is the same as the page's JavaScript ckey() (djb2-xor of site|id-or-url|side over UTF-16 code units, base 36)."""
 import json, os
 

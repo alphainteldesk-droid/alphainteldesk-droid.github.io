@@ -1,10 +1,10 @@
-"""Market of the Week (Nov 19, 2026, James). Runs in every "Update markets" job.
+"""Market of the Week (Nov 19, 2026, owner). Runs in every "Update markets" job.
 
-- Picks one market a week by formula (Nov 21, James: staged SUNDAYS from 9 AM ET so he can approve on Sunday;
+- Picks one market a week by formula (Nov 21, owner: staged SUNDAYS from 9 AM ET so he can approve on Sunday;
   an approved pick goes live Monday 4 AM ET, or right away if approved later), from matches.json:
   on 2+ sites (Alpha first, all three best), a real debate (30-70c), settles in 14-60 days,
   busy (24h volume), clear rules (A/B), no sports or daily price markets, not picked in the last 8 weeks.
-- VERIFIED TWICE (James's rule): a new pick only goes live after two separate readings at least
+- VERIFIED TWICE (owner's rule): a new pick only goes live after two separate readings at least
   30 minutes apart agree (same top market, every site's price within 3c), and the sites' prices are within
   10c of each other (a bigger split means the markets may not be the same). Shown prices are only updated
   when the last two readings agree within 3c; otherwise the page keeps the last confirmed price.
@@ -46,7 +46,7 @@ def ts(s):
 
 
 def real_close(close, outcome):
-    """Dec 6 (James): some feeds stamp a "by...?" market with its EARLIEST date (e.g. Jan 1 for a Dec 31 option),
+    """Dec 6 (owner): some feeds stamp a "by...?" market with its EARLIEST date (e.g. Jan 1 for a Dec 31 option),
     even when the picked outcome is a later full date like "March 31, 2027". Then the outcome's own date,
     11:59 PM ET, is the real close. Only used when that date is later than the feed's close."""
     try:
@@ -139,7 +139,7 @@ def agree(a, b):
 
 
 def pick_time():
-    """Nov 21 (James): True from Sunday 9 AM ET through Monday: next week's pick can be staged (then approved)."""
+    """Nov 21 (owner): True from Sunday 9 AM ET through Monday: next week's pick can be staged (then approved)."""
     d = datetime.fromtimestamp(NOW, ET)
     return (d.weekday() == 6 and d.hour >= 9) or d.weekday() == 0
 
@@ -257,7 +257,7 @@ def main():
         print("Market of the Week: no matches.json, nothing changed")
         return
 
-    # 1) Nov 21 (James): next week's pick is STAGED on Sunday (from 9 AM ET), a scheduled task writes Both Sides on
+    # 1) Nov 21 (owner): next week's pick is STAGED on Sunday (from 9 AM ET), a scheduled task writes Both Sides on
     #    Sunday afternoon and sends it to him; his OK sets "approved": true for that market in motw_story.json.
     #    An approved pick goes live Monday 4 AM ET (live_at), or at once if approved after that. Until then last
     #    week's pick stays live. The live pick must be 6+ days old by go-live time (pick #1, a Thursday, runs to Nov 30).
@@ -276,7 +276,7 @@ def main():
         elif pend and pend["key"] == top["key"] and NOW - pend["seen"] >= CONFIRM_GAP and agree(pend["prices"], top["prices"]):
             nxt = dict(top, staged=round(NOW), live_at=round(live_time()))
             pend = None
-            print("Market of the Week: next pick STAGED (verified twice), waiting for James's OK: %s %s" % (nxt["title"], nxt["prices"]))
+            print("Market of the Week: next pick STAGED (verified twice), waiting for owner's OK: %s %s" % (nxt["title"], nxt["prices"]))
         else:
             if not pend or pend["key"] != top["key"] or not agree(pend["prices"], top["prices"]):
                 pend = {"key": top["key"], "prices": top["prices"], "seen": round(NOW)}
@@ -345,7 +345,7 @@ def main():
             a["last_read"] = ps
         settle(a, row)
 
-    # 4) a permanent page per pick (Nov 19, James: look back at every Market of the Week)
+    # 4) a permanent page per pick (Nov 19, owner: look back at every Market of the Week)
     for e in ([cur] if cur else []) + arch:
         if not e.get("slug"):
             e["slug"] = slugify(e["title"])

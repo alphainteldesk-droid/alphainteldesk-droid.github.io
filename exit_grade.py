@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from fillable import _poly, _kalshi, _alpha
 
 WITHIN = 0.02            # count bids down to 2 cents under the best bid
-WITHIN5 = 0.05           # Nov 22 (James): exit gauge also shows how much you could sell giving up 5 cents or less
+WITHIN5 = 0.05           # Nov 22 (owner): exit gauge also shows how much you could sell giving up 5 cents or less
 BUDGET = 120             # seconds; whatever isn't read by then gets no grade this run
 WORKERS = 8
 GRADES = ((10000, "A"), (2000, "B"), (300, "C"), (0, "D"))   # $ depth -> grade. Set Nov 15 from 529 live books: p25 $430, median $2.2K, p75 $7.5K, p90 $29K
@@ -59,10 +59,10 @@ def grade(usd):
     return next(g for lo, g in GRADES if usd >= lo)
 
 
-MIN_DAYS = 7             # Nov 21 (James): nothing settling within a week (weekly coin flips swamped the track record)
-TOP = 50                 # James, Nov 15: a short list, not 600 rows
+MIN_DAYS = 7             # Nov 21 (owner): nothing settling within a week (weekly coin flips swamped the track record)
+TOP = 50                 # owner, Nov 15: a short list, not 600 rows
 ALPHA_SPOTS = 10         # the 10 busiest Alpha Arcade contracts always make the list (Alpha is the site's niche)
-CAT_CAP = 10             # Dec 8 (James): at most 10 of the 50 from one category group, so one bad number can't take out a third of the list
+CAT_CAP = 10             # Dec 8 (owner): at most 10 of the 50 from one category group, so one bad number can't take out a third of the list
 CAT_GROUP = {"economics": "economy", "economy": "economy", "fed": "economy", "inflation": "economy", "jobs": "economy",
              "financials": "markets", "finance": "markets", "commodities": "markets", "oil": "markets", "companies": "markets",
              "business": "markets", "elections": "politics", "politics": "politics", "trump": "politics",
@@ -83,11 +83,11 @@ RULES_W = {"clear": 1.0, "mixed": 0.95, "none": 0.9, "judgement": 0.85}   # rule
 
 def score(r):
     """Good return (capped at 10%, so steadier 90¢+ contracts compete) x easy to sell x busy market x clear rules.
-    Same volume factor as the Daily Short. Nov 17 (James): the rules half of the DZ Grade counts too, as a gentle nudge
+    Same volume factor as the Daily Short. Nov 17 (owner): the rules half of the DZ Grade counts too, as a gentle nudge
     (a stronger one pushed nearly every Polymarket geopolitics market out, since most say "consensus of credible reporting")."""
     w = EXIT_W.get((r.get("ex") or {}).get("g"), 0.6)
     rw = RULES_W.get((r.get("st") or {}).get("g"), 0.9)
-    try:                                             # Nov 29 (James): a gentle nudge toward contracts no single headline decides
+    try:                                             # Nov 29 (owner): a gentle nudge toward contracts no single headline decides
         from dz_grade import story_part
         sw = 1.0 if story_part(r)[0] == "A" else 0.8
     except Exception:
@@ -98,13 +98,13 @@ def score(r):
 def curate(rows):
     """The top 50: no daily price markets, no D (hard to sell) grades, the best contract per market,
     10 spots kept for Alpha Arcade (busiest first, even with a thin book: the page says so), the rest by score."""
-    from short_crypto import short_crypto, is_crypto  # Nov 21 (James): no weekly/daily crypto price contracts
-    nc = sum(1 for r in rows if is_crypto(r["title"], r.get("cat")))   # Dec 8 (James): no crypto at all
+    from short_crypto import short_crypto, is_crypto  # Nov 21 (owner): no weekly/daily crypto price contracts
+    nc = sum(1 for r in rows if is_crypto(r["title"], r.get("cat")))   # Dec 8 (owner): no crypto at all
     print("Danger Zone: %d crypto contracts left out" % nc)
     ok = [r for r in rows if not (r["days"] < 3 and PX.search(r["title"] + " " + (r.get("cat") or "")))
           and not short_crypto(r["title"]) and not is_crypto(r["title"], r.get("cat")) and r["days"] >= MIN_DAYS
-          and (r["site"] == "alpha" or (r.get("ex") or {}).get("g") != "D")]   # Nov 17 (James): Alpha keeps its 10 spots even when its book is thin
-    try:                                               # Nov 27 (James): counting, price-target and live-vote markets are not
+          and (r["site"] == "alpha" or (r.get("ex") or {}).get("g") != "D")]   # Nov 17 (owner): Alpha keeps its 10 spots even when its book is thin
+    try:                                               # Nov 27 (owner): counting, price-target and live-vote markets are not
         from dz_grade import market_type               # listed at all (11 of our first 12 misses were these or one story)
         cut = [r for r in ok if market_type(r)[0] == "D"]
         ok = [r for r in ok if market_type(r)[0] != "D"]
@@ -117,7 +117,7 @@ def curate(rows):
         if k not in best or score(r) > score(best[k]):
             best[k] = r
     ok = list(best.values())
-    # Nov 27 (James): one contract per news story (4 Jensen Huang contracts missed on one headline). Alpha's spots pick
+    # Nov 27 (owner): one contract per news story (4 Jensen Huang contracts missed on one headline). Alpha's spots pick
     # first, then the rest by score; a row that shares a story with one already kept is skipped. Each kept row says how
     # many listed contracts ride on the same story (dz_grade.story_tokens / same_story).
     try:
@@ -140,7 +140,7 @@ def curate(rows):
                 skipped += 1
                 continue
             cg = cat_group(r)
-            if ncat.get(cg, 0) >= CAT_CAP:                # Dec 8 (James): category cap
+            if ncat.get(cg, 0) >= CAT_CAP:                # Dec 8 (owner): category cap
                 capped += 1
                 continue
             ncat[cg] = ncat.get(cg, 0) + 1
@@ -166,7 +166,7 @@ LO, HI = 80, 98.5        # same price window as match_markets.EXP_LO / EXP_HI
 
 
 def alpha_real_prices(rows):
-    """Nov 19 (James): Alpha Arcade rows used the last trade price ("est"). Now that we read Alpha's on-chain book,
+    """Nov 19 (owner): Alpha Arcade rows used the last trade price ("est"). Now that we read Alpha's on-chain book,
     use the real best ask (what you'd pay right now) and redo the fee, return and per-year figure from it.
     No sellers at all: the row keeps the last price, stays "est" and says so. A real ask outside 80-98.5 or a
     return under 0.3% drops the row, same rules as every other site."""
@@ -197,7 +197,7 @@ def alpha_real_prices(rows):
 
 
 def add_alts(rows, budget=45):
-    """Dec 19 (James): Danger Zone TICKET + "I trade on". For each listed contract, the SAME contract (matches.json, SAME
+    """Dec 19 (owner): Danger Zone TICKET + "I trade on". For each listed contract, the SAME contract (matches.json, SAME
     label, same outcome) on the other two sites, priced from their live order books: the real price to buy this side
     there, that market's fee and the return after fees. Checked before it's kept: price 1-99c, within 5c of that site's
     listed price, return worked out the same way as ours. r["alts"] = [{site, ask, fee, ret, q, url}]."""

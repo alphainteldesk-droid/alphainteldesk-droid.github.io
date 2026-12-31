@@ -1,4 +1,4 @@
-/* Alpha Intel Desk: the parts used on the homepage, Gap Scanner, Danger Zone, Intel Hub and Top Traders (Dec 26, 2026, James's redesign).
+/* Alpha Intel Desk: the parts used on the homepage, Gap Scanner, Danger Zone, Intel Hub and Top Traders (Dec 26, 2026, owner's redesign).
    Navy panels, thin lines, cyan for links and the selected tab, orange for the main button and the key number. New sections: use these classes, no one-off styles. */
 :root { --bg:#050b16; --pn:#0a1525; --eg:#3f86d8; --ln:#22384f; --ac:#2cc7f2; --bt:#ff7a1a; --bx:#160a00; --nm:#ff8a33; --tx:#eef3f9; --tx2:#c9d4e2; --mu:#a6b4c6; --up:#3ddc97; --dn:#ff8f8f; --bd:#5b6f8a; --sel:#0d2a3b; }
 body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-family:"Space Grotesk",system-ui,sans-serif; font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
@@ -73,7 +73,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 
 /* ---- homepage ---- */
 .hero { position:relative; overflow:hidden; } .hmap { position:absolute; right:0; top:8px; width:57%; height:calc(100% - 16px); pointer-events:none; }
-.hmap circle { fill:#ffb45c; } .hmap circle.h { fill-opacity:.32; }   /* Dec 26 (James): city dots = the site orange, a little lighter */ .hmap text { font:600 8.4px "Space Grotesk",sans-serif; fill:#fff; stroke:#050b16; stroke-width:2.6px; paint-order:stroke; stroke-linejoin:round; }
+.hmap circle { fill:#ffb45c; } .hmap circle.h { fill-opacity:.32; }   /* Dec 26 (owner): city dots = the site orange, a little lighter */ .hmap text { font:600 8.4px "Space Grotesk",sans-serif; fill:#fff; stroke:#050b16; stroke-width:2.6px; paint-order:stroke; stroke-linejoin:round; }
 @media (min-width:1600px) { .hmap text { font-size:7px; } }
 .hero > div { position:relative; max-width:1280px; margin:0 auto; padding:clamp(24px,2.6vw,38px) 20px 24px; }
 .hero h1 { margin:0; font-size:clamp(38px,4.4vw,62px); line-height:1.08; letter-spacing:-.02em; font-weight:700; } .hero h1 span { display:block; }
@@ -96,14 +96,14 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .wy-b { display:grid; grid-template-columns:minmax(0,1fr) 84px; gap:10px; align-items:center; margin-bottom:5px; font-size:14px; color:var(--tx2); } .wy-b i { height:7px; border-radius:4px; background:#14253a; overflow:hidden; } .wy-b b { display:block; height:100%; border-radius:4px; } .dk .wy .wy-n { margin-top:10px; font-size:14px; color:var(--tx2); } .wy-n strong { color:var(--tx); }
 .dk a.wy-o { display:flex; gap:12px; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid var(--ln); color:var(--tx); text-decoration:none; font-size:14px; line-height:1.35; } .dk a.wy-o:hover span { text-decoration:underline; } .wy-o strong { font-size:24px; color:var(--ac); } .wy-o small { display:block; font-size:13px; color:var(--tx2); }
 .hub1-m { display:flex; flex-wrap:wrap; align-items:stretch; gap:22px; padding:clamp(16px,2.2vw,28px); } .hub1-m > :first-child { flex:1 1 260px; min-width:0; } .hub1-m > :last-child { flex:999 1 600px; min-width:0; }
-/* James, Dec 27: a current runs around the homepage's "Open the full Intel Hub" button */
+/* owner, Dec 27: a current runs around the homepage's "Open the full Intel Hub" button */
 .dk a.zapb { position:relative; margin-top:16px; display:inline-block; padding:12px 22px; border:1px solid #24405f; border-radius:10px; background:#0a1525; color:var(--ac); font-weight:700; text-decoration:none; box-shadow:0 0 18px rgba(44,199,242,.22); } .zapb small { display:block; text-wrap:balance; margin-bottom:3px; font-size:14px; line-height:1.35; font-weight:600; color:var(--tx); } .dk a.zapb:hover { background:#10233a; text-decoration:none; }
 .zapb::before { content:''; position:absolute; inset:-2px; padding:3px; border-radius:12px; pointer-events:none; background:conic-gradient(from var(--dsa),transparent 0 25%,#2cc7f2 43%,#e8fbff 49%,transparent 50% 75%,#ff8a33 93%,#ffe3c9 99%,transparent); filter:drop-shadow(0 0 5px rgba(44,199,242,.9));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); animation:ds-a 4s linear infinite; }
 @media (prefers-reduced-motion:reduce) { .zapb::before { animation:none; } }
-/* Intel Hub welcome (James, Dec 27): feeds run down live wires into the desk and come out as our indicators; a current runs around the box */
+/* Intel Hub welcome (owner, Dec 27): feeds run down live wires into the desk and come out as our indicators; a current runs around the box */
 .dk .wh { position:relative; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:20px 40px; align-items:center; margin:0 0 18px; padding:24px 28px; box-shadow:0 0 26px rgba(44,199,242,.16); }
-/* Dec 29 (James): these borders stand still. Only links to other pages get a moving border */
+/* Dec 29 (owner): these borders stand still. Only links to other pages get a moving border */
 .wh::before, .glo::before { content:''; position:absolute; inset:-2px; padding:3px; border-radius:12px; pointer-events:none; background:linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); }
 .dk .wh h1 { text-wrap:balance; margin:0; line-height:1.1; } .wh-t p { margin:12px 0 16px; font-size:18px; line-height:1.5; color:var(--tx2); } .wh-u { display:inline-block; padding:6px 16px; border:1px solid var(--ln); border-radius:99px; color:var(--tx2); } .wh-u i { display:inline-block; width:9px; height:9px; margin-right:9px; border-radius:50%; background:var(--up); animation:ds-p 1.6s ease-in-out infinite; }
@@ -125,7 +125,7 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .tape { display:flex; align-items:stretch; border-top:1px solid var(--ln); font-size:15px; } #tape { flex:none; display:flex; align-items:center; padding:7px 20px 7px clamp(16px,2.2vw,28px); border-right:1px solid var(--ln); } #tape:empty { display:none; } .tape span { white-space:nowrap; } .tp-m small { display:block; padding-left:17px; font-size:13px; line-height:1.3; color:var(--tx2); } @media (min-width:641px) { .tkc #tape, .dk .tkc .nw-n > strong { width:210px; box-sizing:border-box; padding-left:clamp(16px,2.2vw,28px); padding-right:8px; } } .tvtape { flex:1 1 0; min-width:0; min-height:46px; display:flex; align-items:center; overflow:hidden; } .tvtape > div { width:100%; } .tp-m i { display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:#8ea6bf; } .tp-m.on i { background:var(--up); } .tkc { padding:0 !important; margin-top:14px; } .tkc .clk { justify-content:space-between; padding-top:11px; padding-bottom:11px; border-top:0; } @media (max-width:640px) { .clk.sky { display:grid; grid-template-columns:auto auto; justify-content:space-between; gap:7px 8px; font-size:14px; } .clk.nosky .dn { margin-right:4px; } .tape { flex-direction:column; } #tape { border-right:0; border-bottom:1px solid var(--ln); } .tp-m small { display:inline; padding-left:8px; } .tvtape { flex:none; width:100%; } }
 .wk { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; margin-top:18px; } .wk > div { padding:24px; display:flex; flex-direction:column; gap:10px; border-radius:14px; } .wk h3 { margin:0; font-size:21px; line-height:1.3; } .wk p { margin:0; color:var(--tx2); } .wk .lk { margin-top:auto; }
 .gd { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:0 32px; } .gd a { display:block; padding:16px 0; border-bottom:1px solid var(--ln); color:var(--tx); text-decoration:none; } .gd strong { font-size:18px; display:block; } .gd a:hover strong { color:var(--ac); }
-/* James, Dec 30: the four tool boxes are one lit circuit (tool-wire.js): the light goes round a box, then down a wire into the next. Pointing at a box lights that one */
+/* owner, Dec 30: the four tool boxes are one lit circuit (tool-wire.js): the light goes round a box, then down a wire into the next. Pointing at a box lights that one */
 .t4 a { position:relative; } .t4 a::before { content:''; position:absolute; inset:-3px; padding:4px; border-radius:inherit; pointer-events:none; opacity:0; background:conic-gradient(from var(--dsa),transparent 0 25%,#2cc7f2 40%,#e8fbff 49%,transparent 50% 75%,#ff8a33 90%,#ffe3c9 99%,transparent); filter:drop-shadow(0 0 5px rgba(44,199,242,.9)); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); transition:opacity .2s; }
 @media (hover:hover) { .t4 a:hover::before { opacity:1; animation:ds-a 5s linear infinite; } } .t4 a:focus-visible::before { opacity:1; animation:ds-a 5s linear infinite; }
 .t4 { position:relative; } .t4 > .tw { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; border-radius:0; overflow:visible; pointer-events:none; } .tw path { fill:none; } .tw .r { stroke:#2f5478; stroke-width:2; } .tw .f { stroke-width:3; stroke-dasharray:100 100; opacity:0; } .tw .c, .tw .w { stroke:#2cc7f2; filter:drop-shadow(0 0 4px #2cc7f2); } .tw .o { stroke:#ff8a33; filter:drop-shadow(0 0 4px #ff8a33); } .tw .h { stroke:#eefbff; stroke-width:3.5; stroke-dasharray:6 200; opacity:0; filter:drop-shadow(0 0 5px #9be8fb); }
@@ -147,17 +147,17 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @media (min-width:760px) { .hero h1 { font-size:clamp(34px,3.6vw,50px); } .hero h1 .w { font-size:.68em; line-height:1.3; margin-top:6px; } .hero p { max-width:690px; margin-top:10px; } }
 @media (min-width:760px) and (max-width:1199px) { .hmap { opacity:.4; } .hmap g { display:none; } }
 
-/* Dec 26 (James): the live odds beside a headline */
+/* Dec 26 (owner): the live odds beside a headline */
 .dk .od { display:inline-block; border:1px solid var(--ac); border-radius:99px; padding:2px 12px; color:var(--tx2); font-size:15px; line-height:1.45; text-decoration:none; } .dk .od strong { color:var(--nm); } .dk .od:hover { background:var(--sel); }
-/* Dec 26 (James): the Catalyst Calendar strip on the homepage */
+/* Dec 26 (owner): the Catalyst Calendar strip on the homepage */
 .cs { padding:18px 20px 4px; } .cs-g { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 0; } .cs-g > div { border-left:1px solid var(--ln); padding:0 16px; } .cs-g > div:first-child { border-left:0; padding-left:0; } .cs-g h3 { margin:0 0 6px; font-size:18px; line-height:1.3; color:var(--nm); } .cs-g p { margin:0 0 8px; line-height:1.4; } .cs-g p span { display:block; color:var(--mu); font-size:15px; }
 @media (max-width:1000px) { .cs-g { grid-template-columns:repeat(2,minmax(0,1fr)); } .cs-g > div:nth-child(odd) { border-left:0; padding-left:0; } }
 @media (max-width:640px) { .cs-g { grid-template-columns:minmax(0,1fr); gap:0; } .cs-g > div { border-left:0; border-top:1px solid var(--ln); padding:12px 0 4px; } }
 
-/* Dec 29 (James): the office photo gave way to the live desk (live-desk.js). Phones keep the dotted map */
+/* Dec 29 (owner): the office photo gave way to the live desk (live-desk.js). Phones keep the dotted map */
 .ld { display:none; }
-@media (min-width:760px) { .hero .hmap { display:none; } .hero > div { width:calc(50% - 8px); max-width:none; margin:0; padding:14px 22px 16px; box-sizing:border-box; text-align:center; } .hero p { text-wrap:balance; } .hero h1, .hero p { max-width:620px; margin-left:auto; margin-right:auto; } .hero-b { justify-content:center; }      /* Dec 27 (James): the words stop where the photo starts */
-  /* James, Dec 29: one big border around the words and the live desk, exactly as wide as the boxes below */
+@media (min-width:760px) { .hero .hmap { display:none; } .hero > div { width:calc(50% - 8px); max-width:none; margin:0; padding:14px 22px 16px; box-sizing:border-box; text-align:center; } .hero p { text-wrap:balance; } .hero h1, .hero p { max-width:620px; margin-left:auto; margin-right:auto; } .hero-b { justify-content:center; }      /* Dec 27 (owner): the words stop where the photo starts */
+  /* owner, Dec 29: one big border around the words and the live desk, exactly as wide as the boxes below */
   .dk .hero, .hero { box-sizing:border-box; width:min(1240px,calc(100% - 40px)); margin:16px auto; border:2px solid transparent; border-radius:12px; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box; }
   .hero > .ld { display:flex; flex-direction:column; justify-content:space-between; gap:6px; position:absolute; top:0; bottom:0; right:0; left:calc(50% + 6px); width:auto; max-width:none; margin:0; padding:14px 18px 16px; text-align:left; border-left:1px solid var(--ln); } }
 .ld-l { text-align:center; font-size:14px; line-height:20px; color:var(--tx2); } .ld-l b { display:block; font-size:18px; line-height:23px; color:var(--hd,#ff8a33); }
@@ -174,22 +174,22 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @media (min-width:760px) and (max-width:999px) { .hero .lf-t .hd-w { display:none; } .hero .lf-t .hd-s { display:inline; } .dk .hero, .hero { min-height:470px; } .lf-t { grid-template-columns:minmax(0,1fr) 46px 148px; column-gap:16px; } .lf-r button { font-size:13px; padding:0 4px; } .hero .lf-t p { font-size:13px; } .hero .lf-t .lf-b { padding-left:5px; } .lf-h img { width:44px; height:44px; } .lf-c { gap:5px; } .lf-c > span { font-size:13px; white-space:normal; line-height:15px; } .lf-c strong { font-size:16px; } }
 @media (min-width:760px) and (max-width:859px) { .lf-l { grid-template-columns:minmax(0,1fr); font-size:13px; } .lf-l svg { display:none; } .lf-t { grid-template-columns:minmax(0,1fr) 44px 150px; column-gap:9px; } }
 
-/* Dec 27 (James): ONE title color. Every section name on the site is orange (--nm); market names, dates and most numbers are white, gap sizes green */
+/* Dec 27 (owner): ONE title color. Every section name on the site is orange (--nm); market names, dates and most numbers are white, gap sizes green */
 .dk main h2, .dk h2.h, .t4 .n { color:var(--nm) !important; }
 .t4 .o, .rec > p strong, .cs-g h3 { color:var(--tx) !important; }
 .tg-g > strong:first-child, .g-g:not(.in) strong { color:var(--up) !important; }
 .dk strong.nm { color:var(--up); } .dk strong.nm[style] { color:var(--tx); }
-/* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
+/* Dec 27 (owner picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
 :root body :is(.pn,details.dp,.nw-n,.howpay,.fee-tbl,.gt,.ih-c,.card,.xt tbody tr,[id=x-how],[id=edge],.g-tb .gp:not(.best):not(.shared)) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }
 :root body .hub1 .nw-n { background:#0a1525 !important; border-color:var(--ln) !important; }
 
-/* Dec 29 (James): a small sign above the headline: THE DESK IS OPEN flashes (once every 2 seconds, far below the 3-a-second safety limit), then only when things were last updated.
+/* Dec 29 (owner): a small sign above the headline: THE DESK IS OPEN flashes (once every 2 seconds, far below the 3-a-second safety limit), then only when things were last updated.
    Lit only while the prices are under 90 minutes old (home.js) */
 .ds { display:none; }
 @media (min-width:760px) {
   .ds { display:block; position:relative; box-sizing:border-box; width:fit-content; min-width:310px; max-width:100%; margin:0 auto 8px; padding:6px 16px 5px; text-align:center; text-decoration:none; line-height:1.4;
     border:3px solid transparent; border-radius:12px; background:rgba(5,11,22,.84) padding-box; color:var(--tx); box-shadow:0 0 20px rgba(63,111,216,.45); }
-  /* the site's blue-to-orange border, standing still (James, Dec 29: only links to other pages get a moving border) */
+  /* the site's blue-to-orange border, standing still (owner, Dec 29: only links to other pages get a moving border) */
   .ds::before { content:''; position:absolute; inset:-3px; padding:3px; border-radius:12px; pointer-events:none; background:linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); }
   .ds strong { display:block; font-size:16px; line-height:1.35; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#ff6354; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); animation:ds-t 2s ease-in-out infinite; }

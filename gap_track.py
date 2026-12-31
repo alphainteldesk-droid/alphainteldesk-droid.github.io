@@ -1,4 +1,4 @@
-# Alpha Intel Desk: gap_track.py (Dec 12, 2026, James). Runs after week_gaps.py in every "Update markets" run.
+# Alpha Intel Desk: gap_track.py (Dec 12, 2026, owner). Runs after week_gaps.py in every "Update markets" run.
 # The Gap Scanner's track record: "Did it close?"
 #  - Logs every gap the first time the Gap Scanner lists it: when, which two sites, their prices, the gap.
 #  - Keeps following those two prices in matches.json after the gap leaves the board, until the market closes.
@@ -48,7 +48,7 @@ def summary(st, now):
 
 
 def closed(st, now, n=5):
-    """Dec 26 (James): the last few gaps that closed, for the Gap Scanner page. Only gaps we can stand behind: rules confirmed on
+    """Dec 26 (owner): the last few gaps that closed, for the Gap Scanner page. Only gaps we can stand behind: rules confirmed on
     both sites, still closed (within 2c, as the page says), and not simply decided (both prices at 97c+ or 3c or less)."""
     import private_topics, rules_check
     ver, seed, out = rules_check.load(), 1797123817, []          # seed: Dec 12, when old history was loaded; a "closed" stamp from that minute isn't a real time

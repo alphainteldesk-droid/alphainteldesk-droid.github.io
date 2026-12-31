@@ -1,5 +1,5 @@
 /* Intel Hub, shared by the homepage and /intel-hub.html (Nov 29, 2026: moved out of index.html). */
-(function () {   /* Nov 24 (James): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
+(function () {   /* Nov 24 (owner): War Room — warroom.json (warroom.py), desk.json, gas.json; refreshes every 5 minutes.
                     Click a dot or a card: the score's ingredients, the evidence (with links) and the markets for that area. */
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var COL = { HOT: '#ff2f3f', ELEVATED: '#f0616d', ACTIVE: '#f5a3a3', CALM: '#5aa9ff', EMERGING: '#eef3f9' };
@@ -7,9 +7,9 @@
   var SITE = { alpha: 'ALPHA', polymarket: 'POLY', kalshi: 'KALSHI' };
   var X = function (lon) { return (lon + 180) / 360 * 1000; }, Y = function (lat) { return (80 - lat) / 138 * 383; };
   var box = document.getElementById('warroom'); if (!box) return;
-  function align() {   // James: exactly as wide as the scanners box below it, same left edge (CSS calc is the fallback)
+  function align() {   // owner: exactly as wide as the scanners box below it, same left edge (CSS calc is the fallback)
     var g = document.querySelector('.gbw'), dw = box.parentNode;
-    var bk = document.getElementById('brk');   // Nov 25 (James): LATEST line matches the hub's width, sitting right on top of it
+    var bk = document.getElementById('brk');   // Nov 25 (owner): LATEST line matches the hub's width, sitting right on top of it
     if (!g || innerWidth <= 760) { box.classList.remove('joined'); box.style.left = box.style.width = ''; if (bk) { bk.classList.remove('hubw'); bk.style.width = bk.style.marginLeft = ''; }
       var wb0 = document.getElementById('wire-bar'); if (wb0) wb0.style.width = wb0.style.marginLeft = wb0.style.maxWidth = '';
       var sd0 = document.getElementById('brk-side'); if (sd0) sd0.hidden = true; return; }
@@ -17,7 +17,7 @@
     if (r.width) { box.style.left = (r.left - d.left) + 'px'; box.style.width = r.width + 'px';
       if (bk) { var pb = bk.parentNode.getBoundingClientRect(); bk.classList.add('hubw'); bk.style.marginLeft = (r.left - pb.left) + 'px'; bk.style.width = r.width + 'px'; } }
     var sd = document.getElementById('brk-side'), c2s = document.querySelector('.split > :last-child');   // Nov 25: DESK IS OPEN sign beside the LATEST line
-    box.classList.toggle('joined', !!(bk && bk.classList.contains('hubw') && !bk.hidden));   // Dec 20 (James): LATEST + hub = one frame
+    box.classList.toggle('joined', !!(bk && bk.classList.contains('hubw') && !bk.hidden));   // Dec 20 (owner): LATEST + hub = one frame
     if (sd && bk && c2s) { var w2 = d.right - r.right;   /* to the photo's right edge, so the whole top of the photo is covered */ sd.hidden = bk.hidden || w2 < 120; sd.style.width = w2 + 'px'; }
     var wb = document.getElementById('wire-bar'), c1 = document.querySelector('.split > :first-child'), c2 = document.querySelector('.split > :last-child');
     if (wb && c1 && c2) { var a1 = c1.getBoundingClientRect(), a2 = c2.getBoundingClientRect(), pw = wb.parentNode.getBoundingClientRect();
@@ -26,8 +26,8 @@
   addEventListener('resize', align); addEventListener('load', align); setTimeout(align, 0);
   var bkw = document.getElementById('brk'); if (bkw && window.MutationObserver) new MutationObserver(align).observe(bkw, { attributes: true, attributeFilter: ['hidden'] });
   var W = null, ALL = [];
-  var PAGE = document.body.classList.contains('ih-page');   // Nov 29 (James): /intel-hub.html shows every tab at once
-  function track(w) {   /* Nov 29 (James): count which tabs people open (Google Analytics + GoatCounter), so we can see what's used */
+  var PAGE = document.body.classList.contains('ih-page');   // Nov 29 (owner): /intel-hub.html shows every tab at once
+  function track(w) {   /* Nov 29 (owner): count which tabs people open (Google Analytics + GoatCounter), so we can see what's used */
     var where = PAGE ? 'page' : 'home';
     try { if (window.gtag) gtag('event', 'intel_hub_tab', { tab: w, where: where }); } catch (err) {}
     try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'intel-hub-' + where + '-' + w, title: 'Intel Hub tab: ' + w, event: true }); } catch (err) {}
@@ -57,12 +57,12 @@
     var p = h.parts || {};
     return Object.keys(SIG).filter(function (k) { return p[k] != null; }).map(function (k) { return SIG[k] + ' <b>' + p[k] + '</b>'; }).join(' &middot; ') + ' <small>(each out of 100)</small>';
   }
-  /* Nov 29 (James): which way each area is moving (warroom.py saves the score every run): arrow + 24 h change, 7-day line */
+  /* Nov 29 (owner): which way each area is moving (warroom.py saves the score every run): arrow + 24 h change, 7-day line */
   function trTag(h) {
     var t = h.trend || {}, d = t.d1;
     if (d == null) return '';
     if (Math.abs(d) < 3) return '<span class="wr-tr fl" title="Change in the last 24 hours">&#9654; steady</span>';
-    return '<span class="wr-tr ' + (d > 0 ? 'up' : 'dn') + '" title="Change in the last 24 hours">' + (d > 0 ? '&uarr; +' : '&darr; &minus;') + Math.abs(d) + ' 24h</span>';   // Dec 17 (James): plain arrow + sign
+    return '<span class="wr-tr ' + (d > 0 ? 'up' : 'dn') + '" title="Change in the last 24 hours">' + (d > 0 ? '&uarr; +' : '&darr; &minus;') + Math.abs(d) + ' 24h</span>';   // Dec 17 (owner): plain arrow + sign
   }
   function trLine(h, wd, ht) {
     var sp = ((h.trend || {}).spark || []).concat([h.score]); if (sp.length < 2) return '';
@@ -70,7 +70,7 @@
     var pts = sp.map(function (v, i) { return (i / (sp.length - 1) * (wd - 4) + 2).toFixed(1) + ',' + (ht - 2 - v / 100 * (ht - 4)).toFixed(1); }).join(' ');
     return '<svg class="wr-trl" viewBox="0 0 ' + wd + ' ' + ht + '" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="' + (COL[h.level] || COL.CALM) + '" stroke-width="2" points="' + pts + '"/></svg>';
   }
-  /* Nov 29 (James): ON THE GROUND. Recent local-press reports of conflict events in this area, from GDELT's files: where,
+  /* Nov 29 (owner): ON THE GROUND. Recent local-press reports of conflict events in this area, from GDELT's files: where,
      what kind of event, which outlet, how long ago. Local-language papers are machine-translated by GDELT; state-run
      outlets are labelled. Context next to the score, not a verdict on any outlet. */
   function localHTML(h) {
@@ -84,12 +84,12 @@
   function detail(id) {
     var h = ALL.filter(function (x) { return x.id === id; })[0], d = document.getElementById('wr-det'); if (!h) return;
     var c = COL[h.level] || COL.CALM, p = h.parts || {}, L = h.lift || {};
-    /* Dec 1 (James): bars are 0-100 ratings, not counts. Show the real count under the name so "70" isn't read as 70 planes */
+    /* Dec 1 (owner): bars are 0-100 ratings, not counts. Show the real count under the name so "70" isn't read as 70 planes */
     var f = h.flights || {}, nw = h.news || {}, RAW = {
       flights: f.n != null ? f.n + ' plane' + (f.n === 1 ? '' : 's') + ' now' : '',
       news: nw.day != null ? Number(nw.day).toLocaleString('en-US') + ' events today' : '',
       airspace: h.sky ? h.sky.n + ' plane' + (h.sky.n === 1 ? '' : 's') + ' over ' + h.sky.name + ' now' + (h.sky.normal != null ? ' (normally ~' + h.sky.normal + ')' : '') : '' };
-    /* Dec 1 (James): one plain-English line under every bar: what it measures, for THIS area */
+    /* Dec 1 (owner): one plain-English line under every bar: what it measures, for THIS area */
     var nr = nw.day != null && nw.normal ? (nw.day + 5) / (nw.normal + 5) : null, ow = h.oil_w, ch = (h.choke || []).map(function (x) { return 'the ' + x; }).join(' and ') || 'the nearby shipping lanes';
     var EX = {
       flights: 'Military planes broadcasting their position over this area (2 open flight-tracking feeds, adsb.lol and adsb.fi), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
@@ -126,14 +126,14 @@
         (h.trend.h6 != null ? '6h: <b>' + (h.trend.h6 > 0 ? '+' : '') + h.trend.h6 + '</b> &middot; ' : '') + (h.trend.d1 != null ? '24h: <b>' + (h.trend.d1 > 0 ? '+' : '') + h.trend.d1 + '</b>' : '') + (h.trend.d7 != null ? ' &middot; 7 days: <b>' + (h.trend.d7 > 0 ? '+' : '') + h.trend.d7 + '</b>' : '') + '</span></div>' : '') +
       '<p class="lb">WHAT GOES INTO THE SCORE</p><p class="wr-w" style="text-align:center">Each bar rates one signal from 0 to 100 by how unusual it is for this area. They are ratings, not counts.</p>' + bars + (ev ? '<p class="lb">THE EVIDENCE</p><ul class="wr-ev">' + ev + '</ul>' : '') +
       '<p class="lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="wr-w">No open markets matched yet.</p>') + localHTML(h) +
-      (h.context ? '<p class="lb">CONTEXT (NOT IN THE SCORE)</p><p class="wr-w"><a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ': daily assessments &rarr;</a></p>' : '');   /* Dec 19 (James) */
+      (h.context ? '<p class="lb">CONTEXT (NOT IN THE SCORE)</p><p class="wr-w"><a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ': daily assessments &rarr;</a></p>' : '');   /* Dec 19 (owner) */
     d.hidden = false; d.scrollTop = 0;
   }
   box.addEventListener('click', function (e) {
     if (e.target.closest('.wr-x')) { document.getElementById('wr-det').hidden = true; return; }
     var t = e.target.closest('[data-h]'); if (t && !e.target.closest('a')) detail(t.getAttribute('data-h'));
   });
-  /* Dec 24 (James): on small computer screens the front page map zooms in on the watched areas, so the names stay readable */
+  /* Dec 24 (owner): on small computer screens the front page map zooms in on the watched areas, so the names stay readable */
   function crop() {
     var m = !PAGE && box.querySelector('.wr-map'); if (!m) return;
     var sm = innerWidth > 760 && innerWidth <= 1330; m.setAttribute('viewBox', sm ? '250 55 680 205' : '250 0 680 383'); m.classList.toggle('sm', sm);
@@ -143,7 +143,7 @@
     W = w; ALL = (w.hotspots || []).concat(w.emerging || []);
     var hs = ALL.slice().sort(function (a, b) { return a.score - b.score; });   // hottest drawn last (on top)
     var TOP3 = ALL.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (h) { return h.id; });   // the 3 cards always get a number on the map
-    /* Dec 22 (James): area names on the homepage map. [short name, side of the dot (r/l/t/b), nudge down], so the Middle East labels don't touch */
+    /* Dec 22 (owner): area names on the homepage map. [short name, side of the dot (r/l/t/b), nudge down], so the Middle East labels don't touch */
     var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',0], cuba:['Cuba','r',0], gulf:['Iran & Gulf','r',14], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-3], redsea:['Red Sea & Yemen','r',3] };
     var lab = function (h, x, y, em) {
       var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], g = 9 + h.score * .12, s = n[1];
@@ -174,7 +174,7 @@
         ' <span style="color:' + c + '">' + h.level + '</span> ' + trTag(h) + '</div><div class="wr-w">' + ((h.why || [])[0] ? E(h.why[0].t) : 'Quiet so far') + '</div>' +
         '<div class="wr-c">' + chips(h) + '</div></div></div>';
     }).join('');
-    if (PAGE) {   /* Nov 29 (James): the full page lists every watched area, hottest first, with its 24 h change and 7-day line */
+    if (PAGE) {   /* Nov 29 (owner): the full page lists every watched area, hottest first, with its 24 h change and 7-day line */
       var al = document.getElementById('wr-all');
       if (!al) { al = document.createElement('div'); al.id = 'wr-all'; al.className = 'wr-all'; document.getElementById('wr-top').insertAdjacentElement('afterend', al); }
       al.innerHTML = '<p class="lb">EVERY AREA WE WATCH</p>' + ALL.slice().sort(function (a, b) { return b.score - a.score; }).map(function (h) {
@@ -197,10 +197,10 @@
     if (near.length) g.push('<div class="wr-g"><span>THIS WEEK IN HISTORY</span>' + near.slice(0, PAGE ? 2 : 3).map(function (x) { return E(x.what.replace(/^Anniversary: /, '')) + ', ' + when(x.days); }).join(' &middot; ') + '</div>');
     fuelDraw();
     var hist = near.map(function (x) { return '<div class="wr-li"><span class="rg h">' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</span>' + E(x.what) + '</div>'; });
-    var tq = document.getElementById('wr-twh');   /* Dec 3 (James): homepage heat map shows this week in history (BONDS took its tab) */
+    var tq = document.getElementById('wr-twh');   /* Dec 3 (owner): homepage heat map shows this week in history (BONDS took its tab) */
     if (tq) tq.innerHTML = near.length ? '<b>THIS WEEK IN HISTORY</b>' + near.slice(0, 3).map(function (x) {
       return '<span><i>' + (x.days === 0 ? 'TODAY' : x.days > 0 ? 'IN ' + x.days + 'D' : -x.days + 'D AGO') + '</i>' + E(x.what.replace(/^Anniversary: /, '')) + '</span>'; }).join('') : '';
-    var wh = document.getElementById('wr-hist');   /* Dec 3 (James): homepage has BONDS in this tab slot; week in history shows on the heat map */
+    var wh = document.getElementById('wr-hist');   /* Dec 3 (owner): homepage has BONDS in this tab slot; week in history shows on the heat map */
     if (wh) wh.innerHTML = hist.length ? hist.join('') + '<div class="wr-li"><small>Anniversaries and past shocks near today. They add a little heat only to a region that is already active. Full list on the calendar under HISTORY.</small></div>'
       : '<div class="wr-li"><small>No anniversaries or past shocks this week.</small></div>';
     document.getElementById('wr-upd').textContent = w.updated ? 'UPDATED ' + new Date(w.updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
@@ -240,7 +240,7 @@
       var cl = x.close ? new Date(x.close).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
       return '<a class="wr-mk" href="' + E(x.url) + '" target="_blank" rel="noopener"><span class="s ' + x.site + '">' + SITE[x.site] + '</span><b>' + E(x.title) + (cl ? ' &middot; ' + cl : '') + '</b><em>' +
         (x.lead ? E(x.lead.sub || 'Yes') + ' ' + Math.round(x.lead.price) + '&cent;' : '') + '</em></a>'; }).join('');
-    /* Nov 28 (James): year-ago, oil supply risk (context only, not part of Pump Pressure), traders' forecast, futures chart */
+    /* Nov 28 (owner): year-ago, oil supply risk (context only, not part of Pump Pressure), traders' forecast, futures chart */
     var ya = e.year_ago || {};
     var hs = {}; ((W && W.hotspots) || []).forEach(function (h) { hs[h.id] = h; });
     var hz = W && W.chokepoints && W.chokepoints['Strait of Hormuz'], hzp = hz && (hz.normal90 || hz.normal30) ? Math.round((hz.ma7 / (hz.normal90 || hz.normal30) - 1) * 100) : null;
@@ -250,7 +250,7 @@
     if (hzp != null) rp.push('<a href="#war-room" class="gx-r ' + (hzp <= -25 ? 'r' : hzp <= -10 ? 'a' : 'g') + '">Hormuz ships <b>' + (hzp > 0 ? '+' : '') + hzp + '%</b> vs usual</a>');
     var risk = rp.length ? '<div class="wr-g gx-risk"><span>OIL SUPPLY RISK</span>' + rp.join('') + '</div>' : '';
     var fc = (g.forecast || []).filter(function (x) { return !x.close || new Date(x.close) > Date.now(); }), aaaNow = g.aaa ? g.aaa.price : null;
-    /* Nov 29 (James): PACE CHECK. How fast traders expect the AAA average to move (per day, to the furthest forecast date) next
+    /* Nov 29 (owner): PACE CHECK. How fast traders expect the AAA average to move (per day, to the furthest forecast date) next
        to how fast pump prices have actually moved (EIA weekly, last 4 weeks) and Pump Pressure (futures, 1-2 weeks ahead). Facts side
        by side, no call: a market expecting a much slower or faster move than the recent pace is worth a closer look. */
     var pace = '';
@@ -308,13 +308,13 @@
     fetch('gpu.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (g) { GP = g; gpuDraw(); }).catch(function () {
       document.getElementById('wr-gpu').innerHTML = '<div class="wr-li"><small>GPU prices arrive with the next update (within 20 minutes).</small></div>'; });
   }
-  /* Nov 28 (James): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
+  /* Nov 28 (owner): GPU PRICES. What traders expect each GPU's monthly average rental price to be, from the "Above $X" odds on
      Alpha Arcade, Kalshi and Polymarket (gpu.py -> gpu.json). Market-implied, NOT the Ornn index (Ornn's terms don't allow republishing it). */
   var GP = null, GSEL = null, GALL = false, GORD = ['alpha', 'kalshi', 'polymarket'], GCOL = { alpha: '#c9d4e2', kalshi: '#3ddc97', polymarket: '#2cc7f2' },
       GNAME = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' };
   var mlab = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' }).replace(' ', " '"); };
   var usd = function (v) { return '$' + (+v).toFixed(2); };
-  var rough = function (r) { return r.coarse ? ' &middot; rough (' + ((r.levels || []).length || 3) + ' levels)' : ''; };   // Dec 17 (James)
+  var rough = function (r) { return r.coarse ? ' &middot; rough (' + ((r.levels || []).length || 3) + ' levels)' : ''; };   // Dec 17 (owner)
   function gpuDraw() {
     var el = document.getElementById('wr-gpu'), rows = (GP && GP.rows) || [];
     if (!rows.length) { el.innerHTML = '<div class="wr-li"><small>No monthly GPU price markets are open right now.</small></div>'; return; }
@@ -322,7 +322,7 @@
     if (gpus.indexOf(GSEL) < 0) { GSEL = gpus.filter(function (g) { return rows.some(function (r) { return r.gpu === g && r.site === 'alpha'; }); })[0] || gpus[0]; }
     var rs = rows.filter(function (r) { return r.gpu === GSEL; }), months = [];
     rs.forEach(function (r) { if (months.indexOf(r.month) < 0) months.push(r.month); }); months.sort();
-    var more = months.length - 6; if (!GALL && more > 0) { months = months.slice(0, 6); rs = rs.filter(function (r) { return months.indexOf(r.month) >= 0; }); }   // Nov 28 (James): next 6 months unless asked
+    var more = months.length - 6; if (!GALL && more > 0) { months = months.slice(0, 6); rs = rs.filter(function (r) { return months.indexOf(r.month) >= 0; }); }   // Nov 28 (owner): next 6 months unless asked
     var cell = {}; rs.forEach(function (r) { cell[r.month + '|' + r.site] = r; });
     var vals = []; rs.forEach(function (r) { if (!r.thin) vals.push(r.lo, r.hi, r.mid); });
     if (!vals.length) rs.forEach(function (r) { vals.push(r.lo, r.hi, r.mid); });
@@ -335,7 +335,7 @@
     GORD.forEach(function (s) {
       var pts = months.map(function (m, i) { var r = cell[m + '|' + s]; return r ? [Xm(i, s), Yv(r.mid), r] : null; }).filter(Boolean);
       if (pts.length > 1) svg += '<polyline fill="none" stroke="' + GCOL[s] + '" stroke-width="1.6" opacity=".55" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
-      pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (James): dots only; the price shows on hover / tap */
+      pts.forEach(function (p) { var r = p[2], op = r.thin ? 0.45 : 1;   /* Nov 28 (owner): dots only; the price shows on hover / tap */
         var tip = GNAME[s] + ' &middot; ' + mlab(r.month) + '|' + (r.edge === 'above' ? 'over ' : r.edge === 'below' ? 'under ' : '') + usd(r.mid) + '|' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + rough(r);
         svg += '<line x1="' + p[0].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y1="' + Yv(r.hi).toFixed(1) + '" y2="' + Yv(r.lo).toFixed(1) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + (op * 0.6) + '"/>' +
           '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (r.thin ? '#ffffff' : GCOL[s]) + '" stroke="' + GCOL[s] + '" stroke-width="2" opacity="' + op + '"/>' +
@@ -348,7 +348,7 @@
         if (!r) return '<td class="na">&mdash;</td>';
         var big = r.edge === 'above' ? 'over ' + usd(r.mid) : r.edge === 'below' ? 'under ' + usd(r.mid) : usd(r.mid);
         return '<td><a href="' + E(r.url) + '" target="_blank" rel="noopener"><b>' + big + '</b><small>' + (r.edge ? 'past the last listed level' : 'likely ' + usd(r.lo) + '&ndash;' + usd(r.hi)) + (r.thin ? ' &middot; thin market' : '') + rough(r) + ' &rarr;</small></a></td>'; }).join('') + '</tr>'; }).join('') + '</table>';
-    var vx = GP.vast && GP.vast.gpus && GP.vast.gpus[GSEL], vb = '';   /* Dec 17 (James): live listings, Vast.ai public feed (display with credit) */
+    var vx = GP.vast && GP.vast.gpus && GP.vast.gpus[GSEL], vb = '';   /* Dec 17 (owner): live listings, Vast.ai public feed (display with credit) */
     if (vx) {
       var ch = vx.median_ago ? (vx.median - vx.median_ago) / vx.median_ago * 100 : null;
       vb = '<p class="lb">LIVE RENTAL LISTINGS &middot; ' + E(vx.name) + ' ON VAST.AI ($ PER GPU-HOUR)</p>' +
@@ -381,7 +381,7 @@
     cw.addEventListener('mouseout', function (ev) { if (ev.target.closest('.gp-hit')) tp.hidden = true; });
     cw.addEventListener('click', function (ev) { var c = ev.target.closest('.gp-hit'); if (c) show(c); else tp.hidden = true; });
   }
-  /* Dec 3 (James): BONDS. What the bond market says, in plain English, and every time since 1925 the yield was where it is now
+  /* Dec 3 (owner): BONDS. What the bond market says, in plain English, and every time since 1925 the yield was where it is now
      (bonds.py -> bonds.json; history from FRED, events read from the data, not typed in). */
   var BD = null;
   var ym = function (m) { var d = new Date(m + '-15T12:00:00Z'); return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };

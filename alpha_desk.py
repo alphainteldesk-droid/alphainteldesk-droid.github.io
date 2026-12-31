@@ -1,14 +1,14 @@
-"""Dec 27, 2026 (James): the data behind "Alpha Arcade live" at the top of the Intel Hub (alpha_desk.json).
+"""Dec 27, 2026 (owner): the data behind "Alpha Arcade live" at the top of the Intel Hub (alpha_desk.json).
 
   lag  - Information-Lag Radar: every non-sports Alpha market that is the SAME question on Polymarket or Kalshi, with both
          prices and when Alpha last traded. Prices are before fees. Alpha prices reach us about every 20 minutes, so each
-         row carries its own age. Left out: no trade in 7 days (James: "hide old ones"), Alpha's 50.0c placeholder, and
+         row carries its own age. Left out: no trade in 7 days (owner: "hide old ones"), Alpha's 50.0c placeholder, and
          differences over 30c (a dead price or a bad match, not a lag).
   flow - money traded per market, hour by hour, for the last 24 hours (the replay bars). Market totals only: no wallets,
          no single trades. Hourly amounts are rounded to $5.
-  need - Dec 31 (James): "Needs a trader". Trades on a bigger site, rules read on both, and nobody has had an order in on Alpha for WAIT days
+  need - Dec 31 (owner): "Needs a trader". Trades on a bigger site, rules read on both, and nobody has had an order in on Alpha for WAIT days
          (alpha_books.py keeps the clock in alpha_empty.json). With how far the bigger site's price moved this week: calm or jumpy.
-  Dec 31 (James): every lag row also says how far both prices moved in 24 h ("Who moved") and when the question closes. "Did Alpha catch up?"
+  Dec 31 (owner): every lag row also says how far both prices moved in 24 h ("Who moved") and when the question closes. "Did Alpha catch up?"
   is only being collected so far (lag_track.json), nothing on the page shows it yet.
 Reads files the other jobs already made. Never touches the network."""
 import json
@@ -24,7 +24,7 @@ import rules_check
 import settle_date
 
 OUT, HIST, TRACK = "alpha_desk.json", "alpha_desk_hist.json", "lag_track.json"
-WAIT = 3 * 86400          # an empty market is listed only after this long without an order (project rule: no best markets live). James can change it
+WAIT = 3 * 86400          # an empty market is listed only after this long without an order (project rule: no best markets live). owner can change it
 SPORTS = re.compile(r"\b(nfl|nba|wnba|nhl|mlb|mls|ncaa\w*|ufc|epl|premier league|champions league|la liga|serie a|bundesliga|ligue 1|fifa|world cup|super bowl|stanley cup|world series|"
                     r"grand prix|f1|nascar|pga|golf|tennis|atp|wta|cricket|ipl|t20|boxing|esports|dota|cs2|valorant|league of legends|olympic|heisman|mvp|spreads?|vs\.?|@)\b|: O/U", re.I)
 GROUPS = [("World", re.compile(r"geopolit|world|iran|ukrain|israel|middle east|cuba|china|foreign|war", re.I)), ("Politics", re.compile(r"politic|elect|trump|congress|court", re.I)),

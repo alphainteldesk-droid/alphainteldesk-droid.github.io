@@ -1,4 +1,4 @@
-/* The homepage (Dec 26, 2026, James's redesign). Every number comes from the same JSON files as before.
+/* The homepage (Dec 26, 2026, owner's redesign). Every number comes from the same JSON files as before.
    The functions in H only build text, so bake.js (run by the 20-minute update) can write the latest numbers into index.html too:
    search engines and slow phones see real numbers, not "Loading". */
 (function (root) {
@@ -6,7 +6,7 @@
   var q = function (g) { if (/_{2,}/.test(g.title) && g.outcome) return E(g.title.replace(/_{2,}/, g.outcome)); return E(g.title.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; })) + (g.outcome && g.outcome !== 'Yes' && g.outcome !== g.title ? (/\.\.\.\??$/.test(g.title) ? ' ' : ': ') + E(g.outcome) : ''); };
   H.q = q;
   var fillable = function (g) { return g.fill && g.fill.usd >= 25; };
-  H.top = function (d) { return d.top ? A.best(d.gaps) : null; };   // the update job sets top only when a confirmed gap qualifies (James, Dec 21)
+  H.top = function (d) { return d.top ? A.best(d.gaps) : null; };   // the update job sets top only when a confirmed gap qualifies (owner, Dec 21)
   H.gaps = function (d) {
     var g = H.top(d), n = (d.gaps || []).filter(fillable).length, o = {};
     o['t-gap'] = n ? n + ' live' + (g ? ', top ' + A.c(g.net) : '') : 'Checked every 20 min';
@@ -58,7 +58,7 @@
     return { 'dz-l': (d.rows || []).filter(function (x) { return Date.parse(x.close) > now; }).sort(function (a, b) { return Date.parse(a.close) - Date.parse(b.close); }).slice(0, 8).map(function (x) {
       return '<tr><td><span class="m-t">' + E(x.title.replace(/_{2,}/, x.outcome)) + '</span><span class="m-n">You need <b>' + E(x.side.toUpperCase()) + '</b>' + (x.outcome && x.outcome !== 'Yes' ? ' on “' + E(x.outcome) + '”' : '') + '</span><span class="m-s">' + A.NM[x.site] + ', closes ' + A.day(x.close, 1) + '</span></td><td>' + E(x.side.toUpperCase()) + '</td><td><span class="k">Price</span><strong>' + A.c(x.ask) + '</strong></td><td class="ret"><span class="k">If right</span><strong>+' + x.ret.toFixed(1) + '%</strong></td><td>' + (x.dz && x.dz.g ? '<strong>' + E(x.dz.g) + '</strong>' : '') + '</td></tr>'; }).join('') }; };
   H.hub = function (d) { var h = d.hotspots || []; return h.length ? { 't-hub': h.length + ' regions watched' } : {}; };
-  /* the heat map's left side: score, trend, top drivers, stories, the market to watch. A teaser for the Intel Hub (James, Dec 27) */
+  /* the heat map's left side: score, trend, top drivers, stories, the market to watch. A teaser for the Intel Hub (owner, Dec 27) */
   var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Top headlines', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station', odds: 'Strike odds' };
   H.area = function (h) { var c = A.heat(h.score), P = h.parts || {}, d = (h.trend || {}).d1, k = Object.keys(P).filter(function (x) { return P[x] > 0 && SIG[x]; }).sort(function (a, b) { return P[b] - P[a]; }).slice(0, 3), n = (h.news || {}).day,
       w = (h.why || []).filter(function (x) { return x.k === 'odds'; })[0], m = w && /“(.+)” at ([\d.]+)¢ \((.+)\)/.exec(w.t);
@@ -74,7 +74,7 @@
     var it = ds && (ds.items || []).slice().sort(function (a, b) { return b.n - a.n; })[0];
     if (it) o['wk-d'] = '<span class="mu">The Dossier No. ' + it.n + '</span><h3>' + E(it.title) + '</h3><p>' + (it.call ? (it.status === 'won' ? '<strong class="up">✓ Called it.</strong> ' : '') + 'Our call: ' + E(it.call) + '.' : E(it.dek)) + '</p><a class="lk" href="/dossier/' + E(it.slug) + '.html">Read the Dossier →</a>';
     var k1 = function (x) { return new Date(x).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, up = cal && (cal.items || []).filter(function (x) { return Date.parse(x.date) > Date.now() && !x.allday; }).sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
-    if (up && up.length) { var days = []; up.forEach(function (x) { var k = k1(x.date); if (days.indexOf(k) < 0) days.push(k); });   // Dec 26 (James): the next four days with something on them, near the top of the page
+    if (up && up.length) { var days = []; up.forEach(function (x) { var k = k1(x.date); if (days.indexOf(k) < 0) days.push(k); });   // Dec 26 (owner): the next four days with something on them, near the top of the page
       o['wk-c'] = days.slice(0, 4).map(function (k) { var day = up.filter(function (x) { return k1(x.date) === k; }), show = day.slice().sort(function (a, b) { return (b.impact || 1) - (a.impact || 1) || Date.parse(a.date) - Date.parse(b.date); }).slice(0, 2).sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
         return '<div><h3>' + new Date(day[0].date).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'short', day: 'numeric' }) + '</h3>' + show.map(function (x) { return '<p><span>' + A.time(x.date) + '</span>' + E(x.name.replace(/^Resolves: /, 'Settles: ')) + '</p>'; }).join('') + (day.length > 2 ? '<p class="mu">and ' + (day.length - 2) + ' more</p>' : '') + '</div>'; }).join(''); }
     return o; };
@@ -85,24 +85,24 @@
   var IDS = { 'wk-m': 'market-of-the-week', 'wk-d': 'dossier', 'wk-c': 'cs-g' };
   var put = function (o) { Object.keys(o).forEach(function (k) { var el = A.$(IDS[k] || k); if (el) el.innerHTML = o[k]; }); };
   var no = function (x) { return function (e) { if (window.console) console.warn(x, e); }; };
-  /* Dec 27 (James): the neon sign on the photo. Lit = prices under 90 minutes old. Under it, the most urgent things that pass the strict filters, taking turns:
+  /* Dec 27 (owner): the neon sign on the photo. Lit = prices under 90 minutes old. Under it, the most urgent things that pass the strict filters, taking turns:
      dz  = the Danger Zone contract closing soonest that is grade A, low flip risk, no warning tags, $100+ to fill
      gap = the gap closing soonest that is grade A, rules confirmed on both sites, $25+ to fill (left out when none passes)
      cal = the biggest calendar event in the next 24 hours
      mt_ = the most traded market of the last 24 hours on each site
-     The top line is the site's pulse (James, Dec 27): how long ago each feed was refreshed, one after the other. A feed over 90 minutes old is left out */
+     The top line is the site's pulse (owner, Dec 27): how long ago each feed was refreshed, one after the other. A feed over 90 minutes old is left out */
   var DS = { at: 0, go: {}, i: 0, p: 0, feed: {}, hold: false }, ds = A.$('ds');
   function left(t) { var m = Math.round((Date.parse(t) - Date.now()) / 60000); return m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h' + (m < 360 && m % 60 ? ' ' + m % 60 + ' min' : '') : m < 2880 ? '1 day' : Math.floor(m / 1440) + ' days'; }
   function sign() { if (!DS.at) return; var m = A.mins(DS.at), out = m > 90; ds.classList.toggle('out', out);
     A.$('ds-t').textContent = out ? 'Desk is updating' : 'The desk is open';
 if (out) { A.$('ds-c').textContent = 'Last price check: ' + (m < 120 ? m + ' min' : Math.round(m / 60) + ' h') + ' ago'; return; }
-    /* James, Dec 29: grades, then gaps, then everything on the Intel Hub. Each line shows that file's own time, and drops out after 90 minutes */
+    /* owner, Dec 29: grades, then gaps, then everything on the Intel Hub. Each line shows that file's own time, and drops out after 90 minutes */
     var F = [['dz', 'Grades updated'], ['px', 'Gaps checked'], ['heat', 'Conflict map updated'], ['news', 'Headlines updated'], ['bond', 'Bond yields checked'], ['gas', 'Gas odds updated'], ['gpu', 'GPU odds updated'], ['mov', 'Movie odds updated'], ['al', 'Alpha volume updated']].filter(function (f) { return DS.feed[f[0]] && A.mins(DS.feed[f[0]]) <= 90; }), f = F[DS.p % F.length], n = A.mins(DS.feed[f[0]]);
     A.$('ds-c').innerHTML = '<i></i>' + f[1] + (n < 1 ? ' just now' : ' ' + n + ' min ago'); }
   function pulse(k, d) { if (d && d.updated) DS.feed[k] = d.updated; }
   setInterval(function () { if (!DS.hold) { DS.p++; sign(); } }, 5000);
   /* a price more than 90 minutes old is never shown */
-  function turn() {}      // Dec 29 (James): the sign shows the last updates only, no picks
+  function turn() {}      // Dec 29 (owner): the sign shows the last updates only, no picks
   var soon = function (a, b) { return Date.parse(a.close) - Date.parse(b.close); }, txt = function (s) { var e = document.createElement('i'); e.innerHTML = s; return e.textContent; };
   H.signDz = function (d) { return (d.rows || []).filter(function (x) { var z = x.dz || {}; return z.g === 'A' && z.flip && z.flip.lvl === 'LOW' && !z.flip.falling && !(z.watch || []).length && ((x.ex || {}).usd || 0) >= 100 && Date.parse(x.close) > Date.now(); }).sort(soon)[0]; };
   H.signGap = function (d) { return (d.gaps || []).filter(function (g) { return !g.inline && g.grade === 'A' && g.checked && ((g.fill || {}).usd || 0) >= 25 && Date.parse(g.close) > Date.now(); }).sort(soon)[0]; };

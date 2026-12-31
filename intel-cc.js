@@ -1,4 +1,4 @@
-/* Intel Hub command center (Dec 17, 2026, James: map + stat tiles + area brief, inspired by a Gemini mock-up).
+/* Intel Hub command center (Dec 17, 2026, owner: map + stat tiles + area brief, inspired by a Gemini mock-up).
    Real data only: warroom.json (warroom.py). No sliders: the score's weights stay ours. Refreshes every 5 minutes. */
 (function () {
   var root = document.getElementById('heat-map'); if (!root) return;
@@ -13,7 +13,7 @@
   function chg(n, lab) {
     if (n == null) return '';
     var c = n >= 3 ? 'up' : n <= -3 ? 'dn' : 'fl';
-    return '<span class="cc-ch ' + c + '">' + (c === 'fl' ? 'steady' : (c === 'up' ? '&uarr; +' : '&darr; &minus;') + Math.abs(n))   /* Dec 17 (James): plain arrow + sign */ + ' <small>' + lab + '</small></span>';
+    return '<span class="cc-ch ' + c + '">' + (c === 'fl' ? 'steady' : (c === 'up' ? '&uarr; +' : '&darr; &minus;') + Math.abs(n))   /* Dec 17 (owner): plain arrow + sign */ + ' <small>' + lab + '</small></span>';
   }
   function spark(h, w, ht) {
     var s = ((h.trend || {}).spark || []).concat([h.score]); if (s.length < 2) return '';
@@ -24,7 +24,7 @@
     var hs = w.hotspots || [], top = hs.slice().sort(function (a, b) { return b.score - a.score; })[0] || {};
     var avg = hs.length ? Math.round(hs.reduce(function (s, h) { return s + h.score; }, 0) / hs.length) : 0;
     var up = hs.filter(function (h) { return ((h.trend || {}).d1 || 0) >= 3; }), hot = hs.filter(function (h) { return h.level !== 'CALM'; });
-    var now6 = hs.filter(function (h) { return ((h.trend || {}).h6 || 0) >= 5; });   /* Dec 19 (James): spiking in the last 6 hours */
+    var now6 = hs.filter(function (h) { return ((h.trend || {}).h6 || 0) >= 5; });   /* Dec 19 (owner): spiking in the last 6 hours */
     var m = w.macro || {}, fear = m.fear != null ? m.fear : '–', vix = (m.vix || {}).price;
     var mk = hs.reduce(function (s, h) { var x = h.markets || {}; return s + (x.alpha || []).length + (x.other || []).length; }, 0);
     var t = [
@@ -36,7 +36,7 @@
     document.getElementById('cc-tiles').innerHTML = t.map(function (x) {
       return '<div class="cc-tile" style="--c:' + x[3] + '"><small>' + x[0] + '</small><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
   }
-  /* Dec 25 (James): area names on this map too, same short names as the front page. [name, side of the dot (r/l/t/b), nudge down]. Phones show numbers only; the list under the map has the names */
+  /* Dec 25 (owner): area names on this map too, same short names as the front page. [name, side of the dot (r/l/t/b), nudge down]. Phones show numbers only; the list under the map has the names */
   var NM = { ukraine:['Ukraine & Russia','r',0], korea:['Korea','t',0], levant:['Israel & Gaza','l',0], caribbean:['Venezuela','r',3], cuba:['Cuba','r',0], gulf:['Iran & Gulf','r',13], taiwan:['Taiwan','b',0], southasia:['India & Pakistan','r',-4], redsea:['Red Sea & Yemen','r',6] };
   function lab(h, x, y, c) {
     var n = NM[h.id] || [h.name, x > 760 ? 'l' : 'r', 0], s = n[1], ph = innerWidth <= 640;
@@ -77,7 +77,7 @@
       '<p class="cc-lb">WHAT\u2019S DRIVING THE SCORE <small>each signal rated 0\u2013100 by how unusual it is here</small></p><div class="cc-bars">' + bars + '</div>' +
       (why ? '<p class="cc-why"><b>Latest:</b> ' + E(why.t) + '</p>' : '') +
       '<p class="cc-lb">MARKETS ON THIS AREA</p>' + (mk || '<p class="cc-why">No open markets matched yet.</p>') +
-      (h.context ? '<p class="cc-why"><b>Context:</b> <a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ' daily assessments &rarr;</a> <small>(not in the score)</small></p>' : '') +   /* Dec 19 (James) */
+      (h.context ? '<p class="cc-why"><b>Context:</b> <a href="' + E(h.context.url) + '" target="_blank" rel="noopener">' + E(h.context.name) + ' daily assessments &rarr;</a> <small>(not in the score)</small></p>' : '') +   /* Dec 19 (owner) */
       '<button class="cc-more" data-full="' + E(h.id) + '">All evidence, local press and markets &rarr;</button>';
   }
   function pick(id) { SEL = id; map(); list(); brief(); }

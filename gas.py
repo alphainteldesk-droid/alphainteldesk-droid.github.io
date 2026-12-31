@@ -1,4 +1,4 @@
-"""Gas Watch (Nov 24, 2026, James): US pump prices by region + where they're heading, for traders of gas-price markets.
+"""Gas Watch (Nov 24, 2026, owner): US pump prices by region + where they're heading, for traders of gas-price markets.
 
   EIA weekly retail survey (every Monday, free): US average + 5 regions (East Coast, Midwest, Gulf Coast, Rockies, West Coast)
   AAA national average (daily): what Kalshi's gas markets settle on
@@ -82,7 +82,7 @@ if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
         t = b.decode("utf-8", "ignore")
         m = re.search(r"National Average[^$]{0,200}\$\s*([0-9]\.[0-9]{2,3})", t, re.S)
         if m:
-            # Dec 15 (James): "via" + "for" on every AAA read so the Operations Manager (Cato) can tell the source and date.
+            # Dec 15 (owner): "via" + "for" on every AAA read so the Operations Manager (Cato) can tell the source and date.
             # Day is New York time (AAA posts once each US morning); UTC labelled 8 PM-midnight ET reads as tomorrow.
             day = datetime.fromtimestamp(NOW, timezone.utc).astimezone(NY).strftime("%Y-%m-%d")
             out["aaa"] = {"at": NOW, "price": float(m.group(1)), "via": "aaa", "for": day}
@@ -92,7 +92,7 @@ if NOW - (prev.get("aaa") or {}).get("at", 0) > 3600:
         else:
             print("  GAS AAA: price not found (page %d bytes)" % len(t))
 
-# Dec 6 (James: "is the Intel Hub updating?"): AAA's site has answered 403 to every run since Dec 5 ~08:00 UTC, so the
+# Dec 6 (owner: "is the Intel Hub updating?"): AAA's site has answered 403 to every run since Dec 5 ~08:00 UTC, so the
 # national average froze. Kalshi's daily gas market (KXAAAGASD) settles on AAA's own number and publishes it as
 # expiration_value: use the newest settled one whenever AAA itself can't be read for 20+ hours.
 if NOW - (out.get("aaa") or {}).get("at", 0) > 20 * 3600:
@@ -117,7 +117,7 @@ if NOW - (out.get("aaa") or {}).get("at", 0) > 20 * 3600:
     else:
         print("  GAS AAA via Kalshi: no settled value found")
 
-# Dec 10 (James): AAA still blocks GitHub, so the Chromebook (home connection) reads AAA's page once a day and pushes
+# Dec 10 (owner): AAA still blocks GitHub, so the Chromebook (home connection) reads AAA's page once a day and pushes
 # aaa_home.json {"price", "for" (AAA's own "Price as of" date), "at"}. It is AAA's same-day number, so it beats
 # Kalshi's settlement (which is yesterday's). Used when it is newer than (or the same day as) what we already have.
 try:
@@ -209,7 +209,7 @@ try:
                        "url": "https://www.alphaarcade.com/market/" + (m.get("slug") or "")})
 except Exception as e:
     print("  GAS alpha failed:", str(e)[:80])
-# Nov 28 (James): what traders expect the AAA average to be (tomorrow / end of week / end of month), read from
+# Nov 28 (owner): what traders expect the AAA average to be (tomorrow / end of week / end of month), read from
 # Kalshi's "Above $X" ladders the same way as the GPU tab: where the odds cross 50% = best guess, 75% / 25% = likely range
 try:
     import gpu

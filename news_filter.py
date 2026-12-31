@@ -1,4 +1,4 @@
-"""Dec 27, 2026 (James: "476 conflict events... seems high, they all do"): which news stories count as fighting in an area.
+"""Dec 27, 2026 (owner: "476 conflict events... seems high, they all do"): which news stories count as fighting in an area.
 
 GDELT files one article as many records and tags crime, politics and film listings as "attacks". On Dec 26 Ukraine had 523 records from 179
 articles. Now every number on the heat map is a count of different STORIES that pass all of this:

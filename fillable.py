@@ -82,7 +82,7 @@ def _kalshi(ticker):
     return asks, bids
 
 
-LADDER = (100, 250, 500, 1000, 2500, 5000, 10000, 25000)   # Nov 22 (James): "how far the gap holds as size grows"
+LADDER = (100, 250, 500, 1000, 2500, 5000, 10000, 25000)   # Nov 22 (owner): "how far the gap holds as size grows"
 
 
 def _alpha_yes(app_id):
@@ -156,7 +156,7 @@ def _book_id(row, site, outcome, url):
 
 
 def check_ticket(f, g, buy, sell):
-    """Dec 19 (James): no trade idea goes out unless its numbers add up. Sets f["ok"] (True/False) and f["why"].
+    """Dec 19 (owner): no trade idea goes out unless its numbers add up. Sets f["ok"] (True/False) and f["why"].
     1. both books read, prices between 1 and 99 cents;
     2. the ticket adds up: YES + fee + NO + fee + gap = 100 cents (within 0.2);
     3. the book prices sit near the prices we list (within 5 cents; Dec 19 data: the worst real case was 4.5), so a
@@ -197,7 +197,7 @@ def check_ticket(f, g, buy, sell):
 
 
 def add_fillable(gaps, matches):
-    """Adds g['fill'] where both books could be read. Never raises. Nov 22 (James): the TRADE TICKET.
+    """Adds g['fill'] where both books could be read. Never raises. Nov 22 (owner): the TRADE TICKET.
     g['fill'] = {usd, shares, exec, avg (average gap over the whole fillable size), profit ($),
                  ladder [[$ in, avg gap c]], buy {site, yes (c), fee (c)}, sell {site, no (c), fee (c)}, t}"""
     import time
@@ -228,7 +228,7 @@ def add_fillable(gaps, matches):
                 f.update(avg=round(prof / sum(q for _, _, q in fills), 1), profit=round(prof / 100), ladder=ladder(fills))
             g["fill"] = check_ticket(f, g, lo, hi)
             done += 1
-            # Dec 19 (James): fill every pair of sites on this gap (the page's "I trade on" picker shows the best pair
+            # Dec 19 (owner): fill every pair of sites on this gap (the page's "I trade on" picker shows the best pair
             # among a visitor's sites), and the Alpha Arcade ticket RULE: when Alpha is part of a gap and its book can fill
             # a paying pair, the ticket uses Alpha (fill_alpha); otherwise the normal ticket. Books are read once per site.
             books = {lo: (asks, None), hi: (None, bids)}

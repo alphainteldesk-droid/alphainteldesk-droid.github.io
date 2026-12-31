@@ -1,4 +1,4 @@
-/* The Intel Hub page (Dec 26, 2026, James's redesign): the map with the area brief beside it, one box with a tab per topic
+/* The Intel Hub page (Dec 26, 2026, owner's redesign): the map with the area brief beside it, one box with a tab per topic
    (Conflict Radar, Gas, GPUs, Bonds, Movies; each tab shows its key number) and Alpha & Algorand in a box of its own.
    Every number comes from the same files as before (warroom, gas, gpu, alpha_pulse, movies, desk). The longer tables still come from
    intel-hub.js, alpha-pulse.js and movies.js: they fill the drop-downs. */
@@ -12,7 +12,7 @@
   var key = function (k, v, n) { $('n-' + k).textContent = v; $('s-' + k).textContent = n; };   // the number on a tab
   var ago = function (t) { var h = (Date.now() - Date.parse(t)) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 24 ? Math.round(h) + ' h ago' : A.day(t); };
 
-  /* Dec 27 (James): a small chart along the bottom of a tile. Lines and bars are scaled to their own range: they show the shape, the number above gives the value */
+  /* Dec 27 (owner): a small chart along the bottom of a tile. Lines and bars are scaled to their own range: they show the shape, the number above gives the value */
   function spark(v, c, bars) { v = (v || []).filter(function (x) { return x != null && isFinite(x); }); if (v.length < 2) return '';
     var hi = Math.max.apply(null, v), lo = bars ? 0 : Math.min.apply(null, v), r = hi - lo || 1, n = v.length, Y = function (x) { return (40 - (x - lo) / r * 34).toFixed(1); };
     if (bars) return '<svg class="spk" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">' + v.map(function (x, i) { var w = 100 / n; return '<rect x="' + (i * w + w * .14).toFixed(2) + '" y="' + Y(x) + '" width="' + (w * .72).toFixed(2) + '" height="' + (44 - Y(x)).toFixed(1) + '" fill="' + c + '" opacity="' + (i ? .45 : .9) + '"/>'; }).join('') + '</svg>';
@@ -38,7 +38,7 @@
     if (b) tab(b.getAttribute('data-tab')); if (a) { stop(); pick(a.getAttribute('data-a'), !a.closest('#mv')); } });
 
   /* ---- map and area brief ---- */
-  /* Dec 27 (James): detailed regional maps in place of the one world map. The picked area is the big map; the five hottest are small live maps under it.
+  /* Dec 27 (owner): detailed regional maps in place of the one world map. The picked area is the big map; the five hottest are small live maps under it.
      regions/*.svg = the drawings (Natural Earth, public domain), regions/regions.json = where each map sits plus its towns, war_pts.json = what happened where (war_pts.py) */
   var RG = null, PT = {};
   function xy(r, la, lo) { var m = Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI; return [(lo - r.x0) / r.w * 100, (r.t - m) / (r.t - r.b) * 100]; }

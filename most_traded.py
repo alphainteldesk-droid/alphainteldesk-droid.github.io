@@ -1,4 +1,4 @@
-"""Most traded today (Nov 24, 2026, James): the 10 busiest non-sports markets on Polymarket and Kalshi by 24 h volume.
+"""Most traded today (Nov 24, 2026, owner): the 10 busiest non-sports markets on Polymarket and Kalshi by 24 h volume.
 Alpha Arcade's list (Dec 6) is built here too, with a true 24 h volume (see alpha_tot below). Writes most_traded.json; refreshes at most every 50 min."""
 import gzip, json, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -133,14 +133,14 @@ if rows and k_partial and prev.get("kalshi"):
 elif rows:
     out["kalshi"] = rows[:10]
 
-# Dec 3 (James): "this month" card at the top of each site's tab: the most traded market of the month (sum of each day's
+# Dec 3 (owner): "this month" card at the top of each site's tab: the most traded market of the month (sum of each day's
 # last 24 h reading, New York days) and the biggest single trade (from traders.json, Top Traders' tracker).
-# Dec 6 (James: "same numbers for a few days"): Alpha's own twentyFourHrVolume is only recalculated now and then, so a
+# Dec 6 (owner: "same numbers for a few days"): Alpha's own twentyFourHrVolume is only recalculated now and then, so a
 # market with no trades can show the same "24 h" figure for days (US recession: $3,068 for 2 days, all-time total unchanged).
 # We now measure it ourselves: all-time volume now minus all-time volume 24 h ago, from a small tracker kept in this file
 # ("alpha_tot": slug -> [[time, total], ...], a point only when the total changes, pruned to the last 24 h + 1 point).
 def alpha_pick(m):
-    """Dec 27 (James): the option to show for an Alpha market: the busiest one with a real price. Exactly 50.0c is Alpha's
+    """Dec 27 (owner): the option to show for an Alpha market: the busiest one with a real price. Exactly 50.0c is Alpha's
     placeholder when nobody is quoting, and an option whose own date has passed is over. None = no price to show."""
     end, best = float(m.get("endTs") or 0) / 1000 or NOW, None
     for o in m.get("options") or []:

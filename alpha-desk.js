@@ -1,4 +1,4 @@
-/* Dec 27, 2026 (James): "Alpha Arcade live" at the top of the Intel Hub, and the Signal Wire beside the map.
+/* Dec 27, 2026 (owner): "Alpha Arcade live" at the top of the Intel Hub, and the Signal Wire beside the map.
    Lag Radar + money bars: alpha_desk.json (alpha_desk.py). Trades, token: alpha_pulse.json. Everything refreshes by itself every 5 minutes.
    The bars use market totals only. Single trades come from alpha_pulse.json, where the owner's own are already left out. */
 (function () {
@@ -9,7 +9,7 @@
   var name = function (x) { return /_{2,}/.test(x.t) && x.o ? x.t.replace(/_{2,}/, x.o) : x.t.replace(/\s*(by|before|on|in)?\s*\.\.\.\??$/i, function (m, w) { return w ? ' ' + w : ''; }) + (x.o && x.o !== 'Yes' && !/_{2,}/.test(x.t) ? (/\.\.\.\??$/.test(x.t) ? ' ' : /\?$/.test(x.t) ? ' ' : ', ') + x.o : ''); };
   var utm = function (u) { return A.url(u + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=alphainteldesk&utm_medium=intelhub'); };
 
-  /* Dec 31 (James): when a question closes, and how far each price moved in 24 hours */
+  /* Dec 31 (owner): when a question closes, and how far each price moved in 24 hours */
   var ny = function (d) { return Date.parse(new Date(d).toLocaleDateString('en-US', { timeZone: 'America/New_York' }) + ' UTC'); };
   var closes = function (e) { if (!e) return ''; var n = Math.round((ny(e) - ny(Date.now())) / 864e5); if (Date.parse(e) < Date.now()) return '<span class="nm">Closed</span>'; if (n < 2) return '<span class="nm">Closes ' + (n < 1 ? 'today' : 'tomorrow') + '</span>'; if (n <= 14) return 'Closes in ' + n + ' days';
     var o = { month: 'short', day: 'numeric', timeZone: 'America/New_York' }; if (n > 300) o.year = 'numeric'; return 'Closes ' + new Date(e).toLocaleDateString('en-US', o); };
@@ -41,7 +41,7 @@
   $('lag-f').onclick = function (e) { var b = e.target.closest('[data-lf]'); if (b) { F = b.getAttribute('data-lf'); ALL = false; lag(); var n = $('lag-f').querySelector('[aria-pressed="true"]'); if (n) n.focus(); } };
   $('lag-m').onclick = function () { ALL = !ALL; lag(); };
 
-  /* ---- Needs a trader (Dec 31, James): hidden while nothing has been empty for long enough ---- */
+  /* ---- Needs a trader (Dec 31, owner): hidden while nothing has been empty for long enough ---- */
   var MORE = false;
   function need() { var r = (D && D.need) || [], k = 4; $('need').hidden = !r.length; if (!r.length) return;
     var calm = function (w) { return w == null ? '' : '. ' + (w <= 3 ? '<span class="up">Calm</span>, moved ' + A.c(w) + ' this week' : w >= 10 ? '<span class="nm">Jumpy</span>, moved ' + A.c(w) + ' this week' : 'Moved ' + A.c(w) + ' this week'); }, k2 = function (v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : usd(v); };
@@ -49,7 +49,7 @@
     $('need-m').hidden = r.length <= k; $('need-m').textContent = MORE ? 'Show fewer' : 'Show ' + (r.length - k) + ' more'; }
   $('need-m').onclick = function () { MORE = !MORE; need(); };
 
-  /* ---- money bars: the last 24 hours on a loop (James, Dec 27: no button). It rests on "Now" for 6 s, picks up the newest numbers, and starts again */
+  /* ---- money bars: the last 24 hours on a loop (owner, Dec 27: no button). It rests on "Now" for 6 s, picks up the newest numbers, and starts again */
   var T = 24, RUN = null, FD = null, GOT = 0, N = innerWidth > 1000 ? 10 : 7, over = false, inView = !('IntersectionObserver' in window);
   var usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
   function flow() { if (!FD) return; var f = FD, box = $('flow'), R = f.rows.map(function (r) { var s = 0; for (var i = 0; i < T; i++) s += r.v[i]; return { t: r.t, u: r.u, s: s, n: T ? r.v[T - 1] : 0 }; }), mx = Math.max.apply(null, f.rows.map(function (r) { return r.v.reduce(function (a, b) { return a + b; }, 0); }).concat(1));

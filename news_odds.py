@@ -1,4 +1,4 @@
-# Alpha Intel Desk: news_odds.py (Dec 26, 2026, James). "Live odds beside each headline".
+# Alpha Intel Desk: news_odds.py (Dec 26, 2026, owner). "Live odds beside each headline".
 # Runs after match_markets.py and warroom.py in every "Update markets" run. For each headline in desk.json (the news line and
 # Conflict Radar) it looks for an open market about the same thing and adds "odds": {t, p, site, url}. The page shows it next to
 # the headline and puts headlines with a market first.

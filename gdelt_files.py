@@ -1,4 +1,4 @@
-"""Nov 29 (James): the heat map's news signal from GDELT's raw files instead of its search API.
+"""Nov 29 (owner): the heat map's news signal from GDELT's raw files instead of its search API.
 
 Why: GDELT's search API (api.gdeltproject.org) limits by server address, and GitHub's shared servers got "429 too many
 requests" on almost every run from about Nov 27, so the news signal went stale. The same GDELT data is published as plain
@@ -12,7 +12,7 @@ inside a hotspot's boxes. "day" = events in the last 24 h (scaled up while the f
 = the median daily count of the days before (broken days left out, same rule as before). No reading until 5 days of normal.
 
 Also kept per hotspot: up to 8 recent local reports (where, what happened, the outlet, the link). Local = the translated
-stream or an outlet based in the region. Known state-run outlets are labelled as state media and left out of the count (James, Nov 29).
+stream or an outlet based in the region. Known state-run outlets are labelled as state media and left out of the count (owner, Nov 29).
 Public data only. Never raises: on any failure the old DOC-API reading stays in place.
 """
 import csv
@@ -22,7 +22,7 @@ import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 
-try:                      # Dec 27 (James): the towns behind the counts, for the regional maps
+try:                      # Dec 27 (owner): the towns behind the counts, for the regional maps
     import war_pts
 except Exception:
     war_pts = None
@@ -57,7 +57,7 @@ def _domain(url):
     return m.group(1).lower() if m else ""
 
 
-try:                      # Dec 27 (James): the new areas bring their own list
+try:                      # Dec 27 (owner): the new areas bring their own list
     import war_areas
     LOCAL.update({h["id"]: h["local"] for h in war_areas.NEW})
 except Exception:
@@ -71,7 +71,7 @@ def is_local(hid, dom, translated):
     return any(dom == e or dom.endswith("." + e) or dom.endswith(e) and "." in e for e in ends)
 
 
-# Dec 8 (James, heat-map text audit): GDELT tags some ordinary local stories as conflict events (a bus hitting an elephant,
+# Dec 8 (owner, heat-map text audit): GDELT tags some ordinary local stories as conflict events (a bus hitting an elephant,
 # a grass fire, a tourist fare row, a children's books feature). The local-press list skips paper sections and story
 # slugs that are plainly not conflict. Display only: the event COUNT is untouched (it's read against each area's own normal).
 NOISE_SECTION = re.compile(r"/(culture|culture-desk|sports?|entertainment|lifestyle|life-style|travel|tourism|arts?|showbiz|"
@@ -80,7 +80,7 @@ NOISE_SLUG = re.compile(r"(?:^|[-_/])(elephants?|tourists?|picture-books?|festiv
                         r"basketball|baseball|volleyball|marathon|beauty-pageant|lottery|grass-fire|horoscope)(?:[-_/.]|$)", re.I)
 
 
-# Dec 8 (James): the Taiwan box (5-28N, 105-125E) also covers the Philippines and Vietnam, so their local crime news
+# Dec 8 (owner): the Taiwan box (5-28N, 105-125E) also covers the Philippines and Vietnam, so their local crime news
 # (drug war, arrests) filled Taiwan's local press list. Outlets outside Taiwan now need a story ABOUT the Strait / sea.
 TOPIC = {"taiwan": (("tw", "taipeitimes.com", "focustaiwan.tw", "chinamil.com.cn"),
                     re.compile(r"taiwan|strait|south-china-sea|southchinasea|west-philippine-sea|wps|scarborough|shoal|spratly|"
@@ -146,7 +146,7 @@ def count(blob, hotspots, translated=False, keep_local=None, ts=0):
                 continue
             if _inside(lat, lon, h["boxes"]):
                 dom = _domain(f[5])
-                if not is_state(dom):          # Nov 29 (James): state-run outlets are not counted (no propaganda spikes),
+                if not is_state(dom):          # Nov 29 (owner): state-run outlets are not counted (no propaganda spikes),
                     key = None if noise_url(f[5]) else news_filter.story(f[5], h["id"], r[53] if len(r) >= 61 else r[51], (r[12], r[22]))
                     if key:                    # but they still show, labelled, in the local press list
                         out[h["id"]].add(key)
@@ -207,7 +207,7 @@ def run(state, hotspots, now, get):
     st.setdefault("seen", {})                  # hid -> {story key: first seen}, last 26 h
     st.setdefault("days", {})                  # hid -> {"YYYYMMDD": n} daily counts (GDELT 1.0 daily files)
     st.setdefault("local", {})                 # hid -> local reports
-    # Dec 25 (James): when an area is new or its boxes change, its old counts no longer fit. Drop them and count the past
+    # Dec 25 (owner): when an area is new or its boxes change, its old counts no longer fit. Drop them and count the past
     # days again (one a run), so its "normal" comes from the same boxes. First run: only the two areas changed that day.
     sig = {h["id"]: repr(h["boxes"]) for h in hotspots}
     old = st.get("boxes") or sig

@@ -1,4 +1,4 @@
-/* ALPHA + ALGORAND (Dec 23, 2026, James): the token and the ecosystem, plus the biggest fills and prices that haven't caught up. Reads /alpha_pulse.json (alpha_pulse.py, alpha_token.py).
+/* ALPHA + ALGORAND (Dec 23, 2026, owner): the token and the ecosystem, plus the biggest fills and prices that haven't caught up. Reads /alpha_pulse.json (alpha_pulse.py, alpha_token.py).
    Same card look as the other Intel Hub boxes. A reading we don't have, or one older than a day, is left out: never a 0. */
 (function () {
   var box = document.getElementById('wr-alpha');
@@ -37,7 +37,7 @@
     var SITE = { polymarket: 'POLY', kalshi: 'KALSHI' }, NMS = { polymarket: 'Polymarket', kalshi: 'Kalshi' };
     var bg = (tr.big || []).slice(0, 3).map(function (f) {   /* every fill has a buyer and a seller, so no "bought/sold"; no wallets */
       return '<div class="sx-m"><b>' + E(f.title) + '<small>' + (f.yes ? 'YES' : 'NO') + (f.outcome ? ' on ' + E(f.outcome) : '') + ' traded at ' + f.price + '&cent; &middot; ' + ago(f.t) + '</small></b><span><a class="s alpha" href="' + E(f.url) + '" target="_blank" rel="noopener">' + usd(f.usd) + '</a></span></div>'; }).join('');
-    var fills = bg ? '<p class="lb">BIGGEST ALPHA FILLS, LAST 24 HOURS</p>' + bg : '', catchup = '<div class="wr-li"><a href="/gap-scanner.html#alpha-behind">Markets where Alpha hasn&rsquo;t caught up: now on the Gap Scanner &rarr;</a></div>';   /* Dec 26 (James) */
+    var fills = bg ? '<p class="lb">BIGGEST ALPHA FILLS, LAST 24 HOURS</p>' + bg : '', catchup = '<div class="wr-li"><a href="/gap-scanner.html#alpha-behind">Markets where Alpha hasn&rsquo;t caught up: now on the Gap Scanner &rarr;</a></div>';   /* Dec 26 (owner) */
     var app = row('ALPHA ARCADE, THE APP', [
       lk && tile('LOCKED IN MARKETS', usd(lk.usd), small('USDC in open markets')),
       d.month != null && tile(mo.toUpperCase() + ' SO FAR', usd(d.month), small('traded')),

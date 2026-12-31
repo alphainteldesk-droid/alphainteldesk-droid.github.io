@@ -1,4 +1,4 @@
-"""Nov 21, 2026 (James): weekly and daily crypto price contracts were swamping the Danger Zone track record
+"""Nov 21, 2026 (owner): weekly and daily crypto price contracts were swamping the Danger Zone track record
 (a 3-day Bitcoin/ETH price bracket is a coin flip on one week's swing). They are no longer listed on the
 Danger Zone and are not counted in the track record. Monthly and longer crypto markets stay
 ("What price will Bitcoin hit in November?", "...in 2026?", "Bitcoin $150K by December 31?").
@@ -15,7 +15,7 @@ SHORT = re.compile(r"\b%s\s+\d{1,2}\b|\b\d{1,2}/\d{1,2}\b|\btoday\b|\btomorrow\b
 BY = re.compile(r"\bby\s+(?:the\s+)?(?:end\s+of\s+)?%s" % _MON, re.I)
 
 
-# Dec 8, 2026 (James): no crypto on the Danger Zone at all. 28 crypto results paid out 79% (everything else ~90%)
+# Dec 8, 2026 (owner): no crypto on the Danger Zone at all. 28 crypto results paid out 79% (everything else ~90%)
 # and the Dec 4-5 Bitcoin drop took out 6 at once. Coins, stablecoins, or a crypto category from the site.
 CRYPTO_CAT = re.compile(r"^(crypto|bitcoin|ethereum|solana|xrp|dogecoin|stablecoin|defi|nft|token|hyperliquid)", re.I)
 STABLE = re.compile(r"\b(usdc|usdt|tether|stablecoins?|memecoins?|altcoins?)\b", re.I)

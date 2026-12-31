@@ -1,4 +1,4 @@
-# Dec 21, 2026 (James): markets about a real person's pregnancy, divorce, health or death are never featured in the daily Short
+# Dec 21, 2026 (owner): markets about a real person's pregnancy, divorce, health or death are never featured in the daily Short
 # or the daily Danger Zone X post (bad look for the brand). They stay on the Danger Zone page like any other contract.
 # Used by make_short.py and by the daily Short / X post scheduled task.
 import re

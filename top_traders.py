@@ -26,7 +26,7 @@ AAPI = "https://api.alphaarcade.com/api"
 AA = AAPI + "/leaderboard-new"
 
 
-# Dec 3 (James): no sports anywhere in the Top Traders box (biggest-trade cards and the list). The site doesn't cover sports.
+# Dec 3 (owner): no sports anywhere in the Top Traders box (biggest-trade cards and the list). The site doesn't cover sports.
 SPORTS = re.compile(r"\bvs\.?\b|\bv\.? |\b(nfl|nba|mlb|nhl|mls|ncaa|wnba|ufc|mma|f1|formula 1|nascar|pga|atp|wta|epl|premier league|la liga|serie a|bundesliga|"
                     r"ligue 1|champions league|europa league|world cup|super bowl|stanley cup|world series|playoffs?|touchdowns?|quarterback|mvp|"
                     r"heisman|grand slam|wimbledon|open championship|masters|tennis|golf|soccer|football|basketball|baseball|hockey|cricket|"
@@ -281,7 +281,7 @@ def main():
     board("kalshi_big", lambda: kalshi_big(10, 3))
     board("alpha", lambda: alpha(exclude, LONG, 10))   # owner's call: the public board is shown as is; TRADERS_EXCLUDE is optional
     json.dump(full, open(FULL, "w"), ensure_ascii=False, indent=1)
-    def clean(rows):                                 # Dec 3 (James): traders whose big trades are all sports leave the list
+    def clean(rows):                                 # Dec 3 (owner): traders whose big trades are all sports leave the list
         out = []
         for t in rows or []:
             mv = t.get("move") or t.get("move2")

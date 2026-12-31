@@ -1,4 +1,4 @@
-"""Nov 22 (James): Danger Zone "Chop" = how much a contract's price has swung in the last 48 hours.
+"""Nov 22 (owner): Danger Zone "Chop" = how much a contract's price has swung in the last 48 hours.
 
 For every contract on the Danger Zone list (expiry.json "rows", the top 50), read the last 48 h of prices for the
 side the row lists and add row["ch"] = {"sw": high - low (cents), "hi", "lo", "pts": [up to 25 prices, one every 2 h],
@@ -129,7 +129,7 @@ def main(path="expiry.json"):
     print("Chop: %d of %d rows have 48h history (%d failed) | %d choppy (>= %.0fc swing): %s"
           % (done, len(rows), fail, len(choppy), CHOPPY,
              "; ".join("%s %s %s %.1fc" % (r["site"], r["title"][:30], r["side"], r["ch"]["sw"]) for r in choppy[:8])))
-    try:                                               # Nov 27 (James): DZ Grade v2 (Liquidity + Rules + Type + Flip risk)
+    try:                                               # Nov 27 (owner): DZ Grade v2 (Liquidity + Rules + Type + Flip risk)
         import dz_grade
         dz_grade.apply(rows)
     except Exception as e:

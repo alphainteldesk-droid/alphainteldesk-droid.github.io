@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dec 3, 2026 (James): BONDS tab in the Intel Hub -> warroom.json["bonds"].
+"""Dec 3, 2026 (owner): BONDS tab in the Intel Hub -> warroom.json["bonds"].
 
 What the bond market is saying, in plain English, plus "have we been here before?":
 - Now: 10-year yield (Yahoo ^TNX, delayed), 2-year (FRED DGS2), 10y-2y and 10y-3m curve (FRED T10Y2Y / T10Y3M),

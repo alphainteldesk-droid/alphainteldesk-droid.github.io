@@ -1,4 +1,4 @@
-# Alpha Intel Desk: bls_news.py (Dec 26, 2026, James). The two big Bureau of Labor Statistics numbers as headlines on the day they come out.
+# Alpha Intel Desk: bls_news.py (Dec 26, 2026, owner). The two big Bureau of Labor Statistics numbers as headlines on the day they come out.
 # The BLS headline feed refuses automated readers, so this uses the public data service BLS runs for programs (api.bls.gov).
 # Called by make_desk.py. It only asks on a release day (from calendar.json), after the release time, until it has the new month:
 # the free service allows 25 requests a day. The result is kept in bls_news.json. Never raises.

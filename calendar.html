@@ -257,7 +257,7 @@
   @media (prefers-reduced-motion: reduce) {
     .calsec::after, .cal-rad::after, .cal-h h1 .cur, .cal-e.soon, .cal-d.in, .cal-now span, .cal-nl i { animation:none; }
   }
-  /* Dec 6 (James): trader-agenda calendar: one row per event, grouped by day */
+  /* Dec 6 (owner): trader-agenda calendar: one row per event, grouped by day */
   #cal-g.ag, .c3-g.ag { display:block; }
   .ag-day { display:flex; align-items:center; gap:10px; margin:16px 0 6px; padding:0 0 6px; border-bottom:1px solid rgba(120,150,184,.3);
     font:800 .86rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#eef3f9; }
@@ -285,7 +285,7 @@
     .ag-r .ag-n { grid-column:1 / -1; } .ag-r .cal-odds { grid-column:1 / span 3; } .ag-r .cal-trade { grid-column:4; }
     .ag-r .ag-c { justify-self:start; }
   }
-  /* Dec 6 (James): the calendar has its own page */
+  /* Dec 6 (owner): the calendar has its own page */
   .cal-h h1 { color:#eef3f9; }   /* match the homepage heading (the site's h1 is amber by default) */
   .calpg { max-width:1400px; margin:0 auto; padding:0 0 28px; }
   .calpg .calsec { margin-top:24px; }
@@ -331,7 +331,7 @@
       <button data-f="world" style="--c:#3ddc97">WORLD</button><button data-f="markets" style="--c:#2cc7f2">MARKET HOURS</button>
       <button data-f="fyi" style="--c:#c9d4e2">WORTH KNOWING</button><button data-f="resolves" style="--c:#eef3f9">SETTLING</button><button data-f="history" style="--c:#c9d4e2">HISTORY</button>
     </div>
-    <details class="cal-sub" id="subscribe">   <!-- Nov 21 (James): subscribe to the calendar (catalyst-calendar.ics, built by make_ics.py) -->
+    <details class="cal-sub" id="subscribe">   <!-- Nov 21 (owner): subscribe to the calendar (catalyst-calendar.ics, built by make_ics.py) -->
       <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>ADD TO MY CALENDAR</summary>
       <div class="cal-sub-m">
         <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Falphainteldesk.com%2Fcatalyst-calendar.ics" target="_blank" rel="noopener" data-goatcounter-click="cal-sub-google">Google Calendar</a>
@@ -396,7 +396,7 @@
   }
   function bars(n) { var h = '<span class="cal-imp" title="Expected impact: ' + ['', 'low', 'medium', 'high'][n || 1] + '">';
     for (var i = 1; i <= 3; i++) h += '<i' + (i <= (n || 1) ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
-  function pill(i, now) {                                // Dec 6 (James): one agenda row per event
+  function pill(i, now) {                                // Dec 6 (owner): one agenda row per event
     var x = items[i], C = CATS[x.cat] || CATS.econ, t = new Date(x.date).getTime(), cls = 'cal-e ag-r';
     var endT = x.end ? new Date(x.end + 'T23:59:59-05:00').getTime() : x.allday ? t + 10 * 3600e3 : t;
     if (endT < now) cls += ' past'; else if (!x.allday && t - now < 24 * 3600e3) cls += ' soon';
@@ -410,7 +410,7 @@
       (o ? '<span class="cal-odds' + (o.url ? ' cal-go" role="link" title="Open this market on ' + o.site + '" data-href="' + esc(o.url) : '') + '"><b>' + Math.round(o.v) + '&cent;</b> ' + o.site + ' · ' + esc(o.label) + '</span>' +
         (o.url ? '<span class="cal-trade" data-href="' + esc(o.url) + '" role="link">TRADE &#8599;</span>' : '<span></span>') : '<span></span><span></span>') + '</button>';
   }
-  function render() {                                    // Dec 6 (James): trader agenda, 14 days, grouped by day
+  function render() {                                    // Dec 6 (owner): trader agenda, 14 days, grouped by day
     var now = Date.now(), today = key(new Date()), base = new Date(today + 'T12:00:00Z'), days = [], html = '';
     for (var i = 0; i < 14; i++) days.push(key(new Date(base.getTime() + i * 864e5)));
     var by = {}; days.forEach(function (d) { by[d] = []; });

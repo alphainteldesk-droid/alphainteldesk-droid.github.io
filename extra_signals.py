@@ -1,4 +1,4 @@
-"""Four extra Intel Hub signals (Dec 17, 2026, James). Called from warroom.py; every feed is optional and never fails the job.
+"""Four extra Intel Hub signals (Dec 17, 2026, owner). Called from warroom.py; every feed is optional and never fails the job.
 
   fires    - NASA FIRMS: satellite fire/heat detections (VIIRS) inside the region's boxes, last 24 h, vs the region's normal.
              Strikes, shelling and burning depots show up as heat. Needs the free FIRMS_KEY secret (a FIRMS MAP_KEY).
@@ -34,7 +34,7 @@ REGION = {
 }
 
 
-try:                      # Dec 27 (James): every other trouble spot (war_areas.py)
+try:                      # Dec 27 (owner): every other trouble spot (war_areas.py)
     import war_areas
     REGION.update({h["id"]: {"adv": h["adv"], "net": h["net"], "wiki": h["wiki"]} for h in war_areas.NEW})
 except Exception:
@@ -88,7 +88,7 @@ def _fires(hotspots, get, old=None):
                             pass
         if ok and not late():                 # a region cut short by the time budget keeps its last reading
             out[h["id"]] = {"n": n, "at": round(time.time())}
-            try:                              # Dec 27 (James): where they are, for the regional maps
+            try:                              # Dec 27 (owner): where they are, for the regional maps
                 import war_pts
                 war_pts.fires(h["id"], pts)
             except Exception as err:

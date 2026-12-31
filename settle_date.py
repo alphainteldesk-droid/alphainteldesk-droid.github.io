@@ -1,4 +1,4 @@
-# Alpha Intel Desk: settle_date.py (Dec 27, 2026, James). The date an option of a "...by...?" market really settles.
+# Alpha Intel Desk: settle_date.py (Dec 27, 2026, owner). The date an option of a "...by...?" market really settles.
 # The feeds stamp every option with one date for the whole event (its first or its last), so "March 31, 2027" could show
 # "settles Dec 31, 2026". For these markets the option IS a date: 11:59 PM ET that day is the last moment it can settle.
 import re

@@ -1,7 +1,7 @@
 name: Weekly recap
-# Nov 22, 2026 (James): every Sunday ~5 PM ET, "This week on the desk" (recap.py).
+# Nov 22, 2026 (owner): every Sunday ~5 PM ET, "This week on the desk" (recap.py).
 #   Telegram: posted automatically.  X: GitHub opens an issue with the ready-to-paste post (GitHub pushes it to
-#   James's phone/email); last week's recap issue is closed.  Reddit: not for now.
+#   owner's phone/email); last week's recap issue is closed.  Reddit: not for now.
 # Manual run ("Run workflow"): preview only (see the run's Summary page) unless "post" is ticked.
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
           ref: main
       - name: Skip if this week's recap is already out (scheduled runs only)
         id: guard
-        # Dec 27 (James): a Claude task starts this job on time (Sun ~5 PM ET); GitHub's own late run must not post again.
+        # Dec 27 (owner): a Claude task starts this job on time (Sun ~5 PM ET); GitHub's own late run must not post again.
         run: |
           skip=$(python3 -c "import json,time; print('true' if time.time() - (json.load(open('recap_state.json')).get('last_post') or 0) < 3*86400 else 'false')")
           [ "${{ github.event_name }}" = "schedule" ] || skip=false
@@ -47,7 +47,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: |
           [ -f recap_x.md ] && cat recap_x.md >> "$GITHUB_STEP_SUMMARY" || echo "No recap this time (see the log)." >> "$GITHUB_STEP_SUMMARY"
-      - name: Send James the X draft (GitHub issue = phone/email alert)
+      - name: Send owner the X draft (GitHub issue = phone/email alert)
         if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.post)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

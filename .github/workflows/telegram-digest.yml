@@ -2,7 +2,7 @@ name: Telegram daily digest
 on:
   schedule:
       - cron: "0 10 * * *"     # starts early on purpose (GitHub often runs schedules 45+ min late); the wait step below posts at 7:00 AM New York time
-  workflow_dispatch:           # manual run posts right away. Dec 1 (James): a Claude scheduled task starts it at 7:00 AM ET,
+  workflow_dispatch:           # manual run posts right away. Dec 1 (owner): a Claude scheduled task starts it at 7:00 AM ET,
                                # because GitHub has been starting the schedule 6-13 hours late. The check below stops a second post.
 permissions:
   contents: read

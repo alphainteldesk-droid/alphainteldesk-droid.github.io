@@ -42,14 +42,14 @@ def label(title, outcome, n=64):
 
 gaps = json.load(open(os.path.join(SITE, "gaps.json")))["gaps"]
 gk = lambda x: "gap|" + x["title"] + "|" + x["outcome"]
-# Dec 21 (James): never feature an unchecked gap: rules read on both sites and $100+ tradeable. None = no gap scene (g is None).
+# Dec 21 (owner): never feature an unchecked gap: rules read on both sites and $100+ tradeable. None = no gap scene (g is None).
 conf = [x for x in gaps if x.get("checked") and ((x.get("fill") or {}).get("usd") or 0) >= 100]
 pool = [x for x in conf if gk(x) not in seen] or conf
 g = sorted(pool, key=lambda x: (not x["all3"], -x["net"]))[0] if pool else None   # all three sites first, then the biggest gap
 G_TITLE = label(g["title"], g["outcome"]) if g else "none"
 GAP = ("Priced on all 3 sites · %.1f¢ gap after fees" if g["all3"] else "%.1f¢ gap after fees") % g["net"] if g else ""
 G_NOTE = (g or {}).get("check_note") or ""           # wording difference between the two sites
-# Dec 20 (James): show the gap's TRADE TICKET in the video when the page shows one. Same choice as the page's tkFill()
+# Dec 20 (owner): show the gap's TRADE TICKET in the video when the page shows one. Same choice as the page's tkFill()
 # (the Alpha Arcade ticket when Alpha's book can fill a paying pair, else the normal one); the recorder also checks that
 # the page really shows it (not HELD BACK) and that its STEP prices match these numbers, else the scene is skipped.
 _fa = (g or {}).get("fill_alpha") or {}
@@ -62,16 +62,16 @@ TK_CAP = TK and "<b>Trade ticket</b><small>YES on %s at %.1f¢<br>NO on %s at %.
     _NM[TK["buy"]["site"]], TK["buy"]["yes"], _NM[TK["sell"]["site"]], TK["sell"]["no"], TK["exec"])
 
 _ex = json.load(open(os.path.join(SITE, "expiry.json")))
-from private_topics import is_private             # Dec 21 (James): no markets on a real person's pregnancy, health or death in the Short
+from private_topics import is_private             # Dec 21 (owner): no markets on a real person's pregnancy, health or death in the Short
 _page_rows = _ex.get("rows") or []
 _ex["rows"] = [r for r in _page_rows if not is_private(r["title"], r["outcome"])]
 _ex["all"] = [r for r in _ex.get("all") or [] if not is_private(r["title"], r["outcome"])]
-from short_crypto import is_crypto                # Dec 8 (James): no crypto on the Danger Zone, so none in the Short either
+from short_crypto import is_crypto                # Dec 8 (owner): no crypto on the Danger Zone, so none in the Short either
 _ok = lambda r: 7 <= r["days"] <= 14 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5 \
-    and not is_crypto(r["title"], r.get("cat"))   # James: 5%+ only
+    and not is_crypto(r["title"], r.get("cat"))   # owner: 5%+ only
 rows = [r for r in _ex["rows"] if _ok(r)] or [r for r in _ex.get("all") or [] if _ok(r)]   # Nov 15: the top-50 list first, else the full list
 dk = lambda r: "dz|%s|%s|%s" % (r["title"], r["outcome"], r["side"])
-# Nov 24 (James): never feature the same Danger Zone contract twice in a row. Most days only one top-50 contract
+# Nov 24 (owner): never feature the same Danger Zone contract twice in a row. Most days only one top-50 contract
 # fits 7-14 days, so look wider before repeating: top-50 -> full list -> settling in 7-21 days -> (last resort) repeat.
 dseen = {k for k, t in st["seen"].items() if k.startswith("dz|") and now - t < 7 * 86400}
 _ok21 = lambda r: 7 <= r["days"] <= 21 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5
@@ -79,7 +79,7 @@ pool = []
 # Dec 3: only contracts the page actually shows (the top-50 "rows"); "all" isn't on the page, so a pick from it
 # left the recorder with an empty table and crashed the Dec 3 Short. Widen the window instead: 14 -> 21 -> 31 days.
 _ok31 = lambda r: 7 <= r["days"] <= 31 and not PX.search(r["title"] + " " + (r.get("cat") or "")) and r["ask"] >= 80 and r["ret"] >= 5
-# Dec 3 (James): never feature a shaky pick: no VERY THIN CUSHION, no SLIDING, and real buyers on the book to sell back to.
+# Dec 3 (owner): never feature a shaky pick: no VERY THIN CUSHION, no SLIDING, and real buyers on the book to sell back to.
 _flip = lambda r: ((r.get("dz") or {}).get("flip") or {})
 _solid = lambda r: _flip(r).get("lvl") != "HIGH" and not _flip(r).get("falling") and ((r.get("ex") or {}).get("usd") or 0) >= 100
 _rs = [r for r in _ex["rows"] if _solid(r)]
@@ -95,7 +95,7 @@ D_DAY = datetime.strptime(d["close"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timez
 D_WHEN = D_DAY.strftime("%a %b ") + str(D_DAY.day)   # Nov 21: picks now settle in 7-14 days, so a date ("Fri Nov 28"), not a weekday
 D_TITLE = label(d["title"], d["outcome"])
 import dz_link
-D_LINK = dz_link.url(d, _page_rows)   # Nov 17 (James): the post opens the Danger Zone page at this contract
+D_LINK = dz_link.url(d, _page_rows)   # Nov 17 (owner): the post opens the Danger Zone page at this contract
 if g:
     st["seen"][gk(g)] = now
 st["seen"][dk(d)] = now
@@ -303,7 +303,7 @@ async def main():
         await shoot(2.2, lambda t, s: [-99, -99, 1, 0, 0, 0, "", 0, 0, None])
         os.remove(end)
 
-        # ---- 5. like + subscribe card (James, Nov 24, 2026: at the end of every YouTube video)
+        # ---- 5. like + subscribe card (owner, Nov 24, 2026: at the end of every YouTube video)
         swooshes.append(n[0] / FPS)
         cta = os.path.join(SITE, "_short_cta.html")
         open(cta, "w").write(CTA_HTML)
@@ -319,7 +319,7 @@ async def main():
                     "-shortest", "-movflags", "+faststart", OUT], check=True)
     json.dump(st, open(STATE, "w"), separators=(",", ":"))
     title = "Your Daily Gap: %.1f¢ + a Potential +%d%% Expiring Market Alert 🚨" % (g["net"], int(d["ret"])) if g else \
-        "A Potential +%d%% Expiring Market Alert 🚨" % int(d["ret"])   # James, Nov 15
+        "A Potential +%d%% Expiring Market Alert 🚨" % int(d["ret"])   # owner, Nov 15
     lead = "Today's biggest confirmed prediction market price gap after fees: %s.%s Plus a" % (G_TITLE, " " + G_NOTE if G_NOTE else "") if g else "A"
     desc = ("%s Danger Zone contract that closes %s: %s, %s at %.0f¢.\n"
             "See it on Alpha Intel Desk: %s\nNot financial advice." % (lead, D_WHEN, D_TITLE, d["side"].upper(), d["ask"], utm_tag(D_LINK, "youtube", "short")))

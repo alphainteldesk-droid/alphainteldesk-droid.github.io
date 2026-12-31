@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nov 28 (James): GPU PRICES tab in the Intel Hub -> gpu.json.
+"""Nov 28 (owner): GPU PRICES tab in the Intel Hub -> gpu.json.
 
 What traders expect each GPU's monthly average rental price to be, read from the "Above $X" ladders on
 Alpha Arcade, Kalshi and Polymarket (the markets settle on the Ornn index). This is NOT the Ornn index:
@@ -26,9 +26,9 @@ _DOWN = re.compile(r"\b(below|under|less than|lower than|at most|or (?:less|lowe
 MAX_SPREAD = 15          # Nov 28: a level whose buy/sell offers are further apart than this isn't really trading
 MIN_VOL = {"alpha": 50, "kalshi": 200, "polymarket": 200}     # below this a site's guess is shown as "thin"
 HIST_DAYS = 45
-COARSE = 3               # Dec 17 (James): a ladder with this many levels or fewer gives only a rough best guess (Alpha lists 3)
+COARSE = 3               # Dec 17 (owner): a ladder with this many levels or fewer gives only a rough best guess (Alpha lists 3)
 
-# Dec 17 (James): live rental listings from Vast.ai's public pricing feed (hourly). Its license: "Free for display and
+# Dec 17 (owner): live rental listings from Vast.ai's public pricing feed (hourly). Its license: "Free for display and
 # citation with attribution. Bulk collection, redistribution, or use in any index, benchmark, or derivative product
 # requires a data license". So: show the feed's current numbers with credit, keep no history of our own.
 VAST_URL = "https://storage.googleapis.com/vast-public-gpu-pricing/gpu-pricing-public.json"

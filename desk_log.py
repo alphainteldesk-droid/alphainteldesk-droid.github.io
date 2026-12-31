@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The desk's activity log (Dec 29, 2026, James: "something with the amount and frequency of updates").
+"""The desk's activity log (Dec 29, 2026, owner: "something with the amount and frequency of updates").
 One row per "Update markets" run, for the dial at the top of the homepage: when it ran, and how much each feed held. Keeps 49 hours (today and the day before, for the "vs yesterday" numbers).
 Run by save_run.sh at the very end of a run. `python3 desk_log.py --backfill` rebuilds it from the git history.
 Row: [unix time, Alpha Arcade markets, Polymarket events, Kalshi events, conflict stories (24 h), military aircraft, satellite heat spots (24 h), market prices, mask,

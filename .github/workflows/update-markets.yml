@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
-  issues: write                   # watchdog.py opens an issue (= alert to James) when a feed breaks
+  issues: write                   # watchdog.py opens an issue (= alert to owner) when a feed breaks
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
       - run: python3 make_markets.py
         env:
           ALPHA_API_KEY: ${{ secrets.ALPHA_API_KEY }}
-      - run: timeout 150 python3 alpha_books.py   # Dec 30 (James): an Alpha price only counts when somebody is there to trade with (on-chain order books; changes alpha_live.json for this run only)
+      - run: timeout 150 python3 alpha_books.py   # Dec 30 (owner): an Alpha price only counts when somebody is there to trade with (on-chain order books; changes alpha_live.json for this run only)
         continue-on-error: true
       - run: python3 make_desk.py
         continue-on-error: true
@@ -49,19 +49,19 @@ jobs:
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
           FIRMS_KEY: ${{ secrets.FIRMS_KEY }}   # Dec 17: NASA FIRMS MAP_KEY (satellite fires); without it that signal is skipped
-      - run: python3 news_odds.py   # Dec 26 (James): the live odds beside each headline (after matches.json and warroom.json)
-      - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (James): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
+      - run: python3 news_odds.py   # Dec 26 (owner): the live odds beside each headline (after matches.json and warroom.json)
+      - run: timeout 240 python3 alpha_pulse.py   # Dec 19 (owner): ALPHA ARCADE PULSE (Alpha volume, on-chain fills, ALPHA holders, Alpha markets on the heat map)
         continue-on-error: true
         env:
           TRADERS_EXCLUDE: ${{ secrets.TRADERS_EXCLUDE }}           # owner's wallets: kept out of BIGGEST ALPHA FILLS (list stays off without one)
           ALPHA_PULSE_EXCLUDE: ${{ secrets.ALPHA_PULSE_EXCLUDE }}
-      - run: python3 alpha_desk.py   # Dec 27 (James): Lag Radar and money flow for the Intel Hub (after make_gaps.py and alpha_pulse.py)
+      - run: python3 alpha_desk.py   # Dec 27 (owner): Lag Radar and money flow for the Intel Hub (after make_gaps.py and alpha_pulse.py)
         continue-on-error: true
       - run: python3 gap_chart.py   # Nov 21: Live Gap Chart (real 7-day price history for every gap)
         continue-on-error: true
       - run: python3 week_gaps.py   # Nov 22: 8-day log of listed gaps for the Sunday weekly recap (recap.py)
         continue-on-error: true
-      - run: python3 gap_track.py   # Dec 12 (James): "Did the gaps close?" + NEW / STUCK tags (adds "first" to gaps.json)
+      - run: python3 gap_track.py   # Dec 12 (owner): "Did the gaps close?" + NEW / STUCK tags (adds "first" to gaps.json)
         continue-on-error: true
       - run: python3 make_ics.py   # Nov 21: "Add to my calendar" feed (catalyst-calendar.ics) from calendar.json
         continue-on-error: true

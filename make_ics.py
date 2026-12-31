@@ -1,4 +1,4 @@
-"""Nov 21 (James): "Add to my calendar" feed for the Catalyst Calendar.
+"""Nov 21 (owner): "Add to my calendar" feed for the Catalyst Calendar.
 
 Reads calendar.json (written by make_gaps.py) and writes catalyst-calendar.ics, a standard iCalendar feed
 that Google Calendar, Apple Calendar (iPhone/Mac) and Outlook can subscribe to. Subscribers' apps re-read it

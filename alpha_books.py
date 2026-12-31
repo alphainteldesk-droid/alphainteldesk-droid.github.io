@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dec 30 (James: "fix the Alpha price"): an Alpha Arcade price is shown only when somebody is there to trade with.
+"""Dec 30 (owner: "fix the Alpha price"): an Alpha Arcade price is shown only when somebody is there to trade with.
 "US military action against Cuba by December 31, 2026?" still said 16c after the strike: the last trade, with an empty order book.
 
 First step of "Update markets". Reads the public on-chain order book of every Alpha answer that has a price (fillable._alpha_yes, about
@@ -68,7 +68,7 @@ def key(app):
 
 
 def remember(seen, now, f=EMPTY):
-    """Dec 31 (James): since when a book has had no order at any of our checks, for the "Needs a trader" list (alpha_desk.py), which waits
+    """Dec 31 (owner): since when a book has had no order at any of our checks, for the "Needs a trader" list (alpha_desk.py), which waits
     3 days. The clock starts again when an order shows up, or when we haven't looked for 6 hours. Keys are hashes, so the file itself is no list."""
     try:
         old = json.load(open(f))

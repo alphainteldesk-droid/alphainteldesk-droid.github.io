@@ -1,4 +1,4 @@
-"""ALPHA ARCADE PULSE (Dec 19, 2026, James): Alpha Arcade's own trading activity for the Intel Hub's Alpha box.
+"""ALPHA ARCADE PULSE (Dec 19, 2026, owner): Alpha Arcade's own trading activity for the Intel Hub's Alpha box.
 Volume, trades and ALPHA token holders, plus the Alpha markets tied to the heat-map areas. Writes alpha_pulse.json.
 
   Volume  = trading on Alpha Arcade (USDC, every market, sports included), measured by us: each run adds up how much each
@@ -99,7 +99,7 @@ def addr(pk):
 
 
 def own_wallets():
-    """Dec 19 (James): the big-fills list must never show the owner's own fills. Addresses come from the TRADERS_EXCLUDE
+    """Dec 19 (owner): the big-fills list must never show the owner's own fills. Addresses come from the TRADERS_EXCLUDE
     secret (same list Top Traders uses). With no address in it, the big-fills list stays off (privacy first)."""
     return set(re.findall(r"\b[A-Z2-7]{58}\b", (os.environ.get("TRADERS_EXCLUDE") or "") + "," + (os.environ.get("ALPHA_PULSE_EXCLUDE") or "")))
 
@@ -125,7 +125,7 @@ def fill_detail(t):
 
 def trades(st, now):
     """Fills in the last 24 h across every Alpha market that traded in the last 48 h (indexer). Also logs how many
-    transactions were only order placements/changes/cancels, which is the James test: fills vs everything."""
+    transactions were only order placements/changes/cancels, which is the owner test: fills vs everything."""
     after = datetime.fromtimestamp(now - 24 * 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fills, other, failed = set(), set(), 0
     big = []
@@ -169,7 +169,7 @@ def trades(st, now):
 
 
 def big_fills(txns):
-    """Dec 19 (James): the biggest Alpha fills of the last 24 h: market, side, price, size, when. No wallet, no
+    """Dec 19 (owner): the biggest Alpha fills of the last 24 h: market, side, price, size, when. No wallet, no
     transaction id is published. The owner's wallets (own_wallets) are left out as taker AND as maker."""
     mine = own_wallets()
     if not mine:
@@ -215,7 +215,7 @@ def big_fills(txns):
                      "title": mk[0].get("title"), "outcome": mk[1], "url": "https://www.alphaarcade.com/market/" + (mk[0].get("slug") or ""),
                      "t": t.get("round-time"), "_own": own, "_snd": t.get("sender") or "", "_id": t.get("id")})
     rows.sort(key=lambda r: -r["usd"])
-    out, plain, looked = [], 0, 0      # Dec 27 (James): the 5 biggest of all, plus up to 8 non-sports ones for the Signal Wire
+    out, plain, looked = [], 0, 0      # Dec 27 (owner): the 5 biggest of all, plus up to 8 non-sports ones for the Signal Wire
     for r in rows:
         r["sp"] = bool(SPORT.search(r["title"] or ""))
         if len(out) >= 5 and (r["sp"] or plain >= 8 or looked >= 30):
@@ -243,7 +243,7 @@ def big_fills(txns):
 
 
 def catch_up(now):
-    """Dec 19 (James): Alpha markets whose price is from a trade days ago while the same market on Polymarket/Kalshi
+    """Dec 19 (owner): Alpha markets whose price is from a trade days ago while the same market on Polymarket/Kalshi
     keeps trading at a different price. An old Alpha price = room for a limit order, or a market nobody is watching."""
     import rules_check
     ver = rules_check.load()
@@ -266,7 +266,7 @@ def catch_up(now):
             continue
         last = (lt.get(a["url"]) or {}).get("last")
         idle = (now - last) / 86400 if last else None
-        if idle is None or not 2 <= idle <= 7:       # Dec 27 (James): over a week without a trade is an abandoned price, not a gap
+        if idle is None or not 2 <= idle <= 7:       # Dec 27 (owner): over a week without a trade is an abandoned price, not a gap
             continue
         best = None
         for s in ("polymarket", "kalshi"):
@@ -297,7 +297,7 @@ def holders():
 
 def on_the_map(st, now):
     """Alpha markets tied to the heat-map areas, hottest area first, with the same market's price on Polymarket/Kalshi
-    when the matcher calls it SAME. James (Dec 8): a different price is "a lagging market or a leading market", nothing more."""
+    when the matcher calls it SAME. owner (Dec 8): a different price is "a lagging market or a leading market", nothing more."""
     w, mt, lt = load("warroom.json", {}), load("matches.json", {}), load("alpha_trades.json", {})
     live = {"https://www.alphaarcade.com/market/" + (m.get("slug") or ""): m for m in (load("alpha_live.json", {}).get("markets") or [])}
     other = {}
@@ -381,7 +381,7 @@ def main():
         print("  Alpha Pulse catch-up failed:", str(e)[:80])
     out["eco"] = st.get("eco") or {}
     if "--no-chain" not in sys.argv:
-        try:                                               # Dec 23 (James): token price + ecosystem (alpha_token.py)
+        try:                                               # Dec 23 (owner): token price + ecosystem (alpha_token.py)
             import alpha_token
             out["eco"] = alpha_token.build(st.get("eco"), get, now)
         except Exception as e:

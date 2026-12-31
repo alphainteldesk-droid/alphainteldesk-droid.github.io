@@ -1,4 +1,4 @@
-/* Alpha Intel Desk: one look across every page (Nov 22, 2026, James: "more uniform, consistent, fluid").
+/* Alpha Intel Desk: one look across every page (Nov 22, 2026, owner: "more uniform, consistent, fluid").
    Loaded last on every page, so it settles the shared basics; each page keeps its own layout.
    1 font (Space Grotesk, the top menu's font) · 1 size scale · 1 panel/border look · 1 button family · 1 link colour. */
 :root {
@@ -64,14 +64,14 @@ footer { border-top: 1px solid var(--line); }
   .chip, .cal-f button { padding: 6px 10px !important; font-size: .8125rem !important; }
 }
 
-/* ---- Danger Zone: "How it works" box, compact (James Nov 22) ---- */
+/* ---- Danger Zone: "How it works" box, compact (owner Nov 22) ---- */
 .howpay { max-width: 760px; padding: 10px 14px !important; margin: 12px 0 !important; font-size: .88rem !important;
   border-radius: var(--radius) !important; border: 1px solid var(--line) !important; border-left: 3px solid var(--amber) !important; background: var(--panel) !important; }
 .howpay b { font-size: .8125rem; letter-spacing: .06em; color:#2cc7f2; }
 .howpay p { margin: 4px 0 0 !important; line-height: 1.45 !important; }
 .howpay small { display: block; margin-top: 4px; font-size: .8125rem; }
 
-/* ---- Catalyst Calendar: every day is its own solid box, date as the header (James Nov 22) ---- */
+/* ---- Catalyst Calendar: every day is its own solid box, date as the header (owner Nov 22) ---- */
 .split .cal-d { border: 2px solid rgba(120,150,184,.55) !important; border-radius: 10px !important; padding: 0 0 10px !important;
   background: rgba(15,29,48,.92) !important; min-height: max-content !important; }
 .split .cal-d > :not(.cal-dn) { margin-left: 12px; margin-right: 12px; }
@@ -83,7 +83,7 @@ footer { border-top: 1px solid var(--line); }
 /* ---- Calendar day list: stacked, each day sized to its events (fixes overlap) ---- */
 .split .cal-g { display: flex !important; flex-direction: column; gap: 10px !important; }
 
-/* ---- Homepage sections: one professional frame (James Nov 22: "solid, fluid, consistent, professional") ----
+/* ---- Homepage sections: one professional frame (owner Nov 22: "solid, fluid, consistent, professional") ----
    Same panel, border, corner radius, padding and header style for Calendar, Danger Zone and Market of the Week.
    No corner brackets, scan lines, grid patterns or blinking cursors. */
 .calsec { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
@@ -100,7 +100,7 @@ footer { border-top: 1px solid var(--line); }
 .split .cal-d::after, .split .cal-now { margin-left: 12px; margin-right: 12px; }
 @media (max-width: 1440px) and (min-width: 641px) { .split { padding: 0 16px; } body > .calsec, main > .calsec { margin-left: 16px !important; margin-right: 16px !important; } }
 
-/* ---- One page width everywhere (James Nov 22: no black spaces): content lines up with the logo and menu ---- */
+/* ---- One page width everywhere (owner Nov 22: no black spaces): content lines up with the logo and menu ---- */
 main.wrap, main.wrap.motw, body > main { max-width: 1120px !important; }
 main p, main li { max-width: 80ch; }
 main .card p, main .card li, main .gp p, main td p, main .xdd p { max-width: none; }
@@ -140,13 +140,13 @@ footer .wrap { max-width: 1120px !important; }
 .cmt p{margin:0 0 12px;color:var(--muted);max-width:70ch}
 .cmt-w{max-width:1120px !important;padding-top:0 !important}
 .cmt-x{display:flex;flex-wrap:wrap;gap:10px}
-/* Nov 28, 2026 (James): page headings centered on every page (nav.js marks them .pg-head). Tables, boxes and the
+/* Nov 28, 2026 (owner): page headings centered on every page (nav.js marks them .pg-head). Tables, boxes and the
    longer text further down stay left-aligned so they're easy to read. */
 main.wrap > .pg-head { text-align: center; margin-left: auto !important; margin-right: auto !important; }
 main.wrap > .pg-tags > .tag { margin-left: 4px; margin-right: 4px; }
 main.wrap > .pg-head.howpay { text-align: left; }
 .calsec { box-shadow: 0 0 22px rgba(120,150,184,.10), inset 0 0 22px rgba(120,150,184,.04), 0 8px 24px rgba(0,0,0,.25) !important; }   /* Dec 6 */
-/* ---- Dec 6 (James): ONE border for every section box on the site: solid amber, 2px (James: the yellow-orange, not cyan) (the width of the "THE DESK IS OPEN" sign).
+/* ---- Dec 6 (owner): ONE border for every section box on the site: solid amber, 2px (owner: the yellow-orange, not cyan) (the width of the "THE DESK IS OPEN" sign).
    Inner panels inside a section keep their light lines; accent stripes (amber/cyan left edges) are folded into the one border. ---- */
 .calsec, .gbw, .card, .gp, .trk, .gkey, .tw, .fee-tbl, .hp-box, .x-how, #x-how, .howpay, .hx-card,
 .q1, .bl, .short, .note-box, .follow, .cmt, .wrp, .wr-pane, .ih-how, .ih-c, #edge, .table-wrap, .panel, .dos-disc
@@ -157,19 +157,19 @@ main.wrap > .pg-head.howpay { text-align: left; }
 .deskwrap .wrp .wr-pane { border:0 !important; }
 .ih-page .wrp { border:0 !important; box-shadow:none !important; }
 .calsec, .gbw, .wrp { box-shadow: 0 0 22px rgba(44,199,242,.10), inset 0 0 22px rgba(44,199,242,.04), 0 8px 24px rgba(0,0,0,.25) !important; }
-/* Dec 20 (James): every section box gets the same rounded corners (the scanners box was 6px, the Intel Hub panel square) */
+/* Dec 20 (owner): every section box gets the same rounded corners (the scanners box was 6px, the Intel Hub panel square) */
 .calsec, .gbw, .wrp, .hx-card, .worldbar { border-radius: var(--radius) !important; }
 .wrp { overflow: hidden; }
 a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #2cc7f2 !important; }
-/* Dec 6 (James): no faint red frame around the homepage breaking-news ticker */
-/* Dec 20 (James): the LATEST line is the Intel Hub's top row: one amber frame around both, thin divider between (still no red frame) */
+/* Dec 6 (owner): no faint red frame around the homepage breaking-news ticker */
+/* Dec 20 (owner): the LATEST line is the Intel Hub's top row: one amber frame around both, thin divider between (still no red frame) */
 .brk.hubw { border:2px solid var(--amber) !important; border-bottom:1px solid rgba(44,199,242,.3) !important; border-radius:12px 12px 0 0 !important;
   box-shadow:0 -6px 22px rgba(44,199,242,.10) !important; }
-#brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (James): sign even with the LATEST line: same top, bottom and corners */
+#brk-side { padding:0 12px !important; border-top:0 !important; border-bottom:0 !important; }   /* Dec 20 (owner): sign even with the LATEST line: same top, bottom and corners */
 #brk-side .sign { align-self:stretch; height:auto !important; border-radius:12px !important; }
 .wrp.joined { border-top:0 !important; border-top-left-radius:0 !important; border-top-right-radius:0 !important; }
 
-/* ---- Dec 22 (James): "check the rest of the site so everything looks uniform" ----
+/* ---- Dec 22 (owner): "check the rest of the site so everything looks uniform" ----
    Every section = 2px amber border. Every button, tab and inner box = 8px corners. New boxes: use these, no one-off radii, no dashed lines. */
 .gt, .cc-card.cc-map { border: 2px solid var(--amber) !important; }
 .gt { border-radius: var(--radius) !important; }
@@ -178,7 +178,7 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #2cc7f2 !importan
 .mw-p, .hx-px span, .hx-chart, .sx-card, .wr-g, .tk-ex, details.ih-ex, .cal-next, .cal-sub-m, .cc-row, .wr-map { border-radius: 8px !important; }
 .tk > summary > * { margin-right: 10px !important; } .tk > summary > :not(:first-child):not(:last-child) { white-space: normal; } .tk > summary .thin, .tk > summary b, .tk > summary em { display: inline-block; white-space: nowrap; margin-bottom: 4px; }   /* labels were touching the text next to them */
 
-/* Dec 24 (James): one color per site, everywhere (classes set by sites.js) */
+/* Dec 24 (owner): one color per site, everywhere (classes set by sites.js) */
 :root { --s-alpha:#eef3f9; --s-poly:#eef3f9; --s-kalshi:#eef3f9; }
 .vc-alpha { --vc:var(--s-alpha); } .vc-poly { --vc:var(--s-poly); } .vc-kalshi { --vc:var(--s-kalshi); }
 .vc { color:var(--vc) !important; } .px.vc, .cal-odds.vc { color:inherit !important; }
@@ -187,10 +187,10 @@ a.card:hover, .gl a.card:hover, .hx-card:hover { border-color: #2cc7f2 !importan
 .px .ch.up, .px .ch.dn, .gb-p .gb-ch.up, .gb-p .gb-ch.dn { color:#c9d4e2 !important; }
 button.vc.on, button.vc[aria-pressed="true"] { color:#eef3f9 !important; background:var(--vc) !important; border-color:var(--vc) !important; }
 
-/* Dec 24 (James): slim dark scroll bars everywhere, instead of the bright white default. Never set color-scheme:dark on the page: browsers then paint the TradingView ticker white */
+/* Dec 24 (owner): slim dark scroll bars everywhere, instead of the bright white default. Never set color-scheme:dark on the page: browsers then paint the TradingView ticker white */
 * { scrollbar-width:thin; scrollbar-color:#0f7ba6 transparent; }
 
-/* ---- ONE COLOR SCHEME, whole site (Dec 24, James picked "Option A") ----
+/* ---- ONE COLOR SCHEME, whole site (Dec 24, owner picked "Option A") ----
    Gray surfaces, thin gray borders, white and gray text. Blue = buttons, the selected tab, highlights, links. Green = up / YES / confirmed / live.
    Red = down / NO / Danger Zone / breaking. Site names (Polymarket, Kalshi, Alpha Arcade) are plain white; their colors appear on chart lines only.
    Heat map = gray to red. No glows, no cyan, amber, purple or pink. New things use these variables, never a new color. */
@@ -200,7 +200,7 @@ body{background:#050b16 !important;color:var(--text)}
 .calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,#x-how,.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,#edge,.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,.worldbar,.brk.hubw,#brk-side .sign{border:2px solid var(--edge) !important;box-shadow:none !important;background-color:var(--panel) !important}
 .calsec,.gbw,.wrp,.hx-card,.worldbar{background-image:none !important}
 .wrp.joined{border-top:0 !important}
-/* Dec 24 (James): section edges thicker and brighter so each box's start and end is clear; same gray family, no new hue */
+/* Dec 24 (owner): section edges thicker and brighter so each box's start and end is clear; same gray family, no new hue */
 .ih-page .wrp{background:none !important}
 .wr-open,.gb-go,.hx-go,.dz-go,.btn,.gb-tab,.wr-tabs button{box-shadow:none !important}
 .wr-t,.ih-h2,.ih-c h3,main h2,.mw .cal-h h2{color:var(--text) !important}
@@ -214,7 +214,7 @@ main p a:not([class]),main li a:not([class]),a.hx-tt{color:var(--link)}
 .cal-rad{background:none !important;border:2px solid var(--link) !important;box-shadow:none !important}.cal-rad::after{background:conic-gradient(from 0deg,rgba(44,199,242,.65),rgba(44,199,242,0) 32%) !important}
 b[style*="background:#f5a3a3"],b[style*="background:#5aa9ff"]{color:#050b16 !important}   /* dark numbers on the light heat colors */
 
-/* ==== Dec 26, 2026 (James's redesign): navy, cyan and orange on every page ====
+/* ==== Dec 26, 2026 (owner's redesign): navy, cyan and orange on every page ====
    Navy panels with one 2px blue-gray line around each. Cyan = links, the selected tab, highlights. Orange = the main button and the key number.
    Green = up / YES / confirmed. Red = down / NO. Replaces the gray "Option A" scheme above. */
 :root { --navy:#050b16; --panel:#0a1525; --line:#22384f; --edge:#3f86d8; --cyan:#c9d4e2; --amber:#2cc7f2; --alpha:#eef3f9; --text:#eef3f9; --muted:#a6b4c6;
@@ -222,7 +222,7 @@ b[style*="background:#f5a3a3"],b[style*="background:#5aa9ff"]{color:#050b16 !imp
 body { background:#050b16 !important; }
 main.wrap, main.wrap.motw, body > main { max-width:1280px !important; padding-left:20px; padding-right:20px; box-sizing:border-box; }
 .calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,#x-how,.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,#edge,.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief {
-  border:2px solid var(--edge) !important; box-shadow:none !important; }   /* Dec 26 (James): thicker, stronger edge on every section box; lines inside a box stay thin */
+  border:2px solid var(--edge) !important; box-shadow:none !important; }   /* Dec 26 (owner): thicker, stronger edge on every section box; lines inside a box stay thin */
 .chip.on, .cal-f button.on, .tabs a.on, .wr-tabs button.on, .hub-t button.on, .gs-pick button[aria-pressed="true"], button.vc.on, button.vc[aria-pressed="true"] {
   background:#0d2a3b !important; border-color:#2cc7f2 !important; color:#fff !important; }
 .follow .chip.on, .cta a.btn, a.btn, .mw-cta a { background:#ff7a1a !important; border-color:#ff7a1a !important; color:#160a00 !important; font-weight:700 !important; }
@@ -234,7 +234,7 @@ main p a:not([class]), main li a:not([class]), .qa a, .note a { color:#2cc7f2; }
 main a.btn ~ a.btn, main a.btn ~ button.btn, main button.btn, .mw-cta a ~ a { background:transparent !important; border:1px solid #5b6f8a !important; color:#eef3f9 !important; font-weight:600 !important; }
 
 
-/* Dec 27 (James): ONE title color, same as desk.css: every section name is orange */
+/* Dec 27 (owner): ONE title color, same as desk.css: every section name is orange */
 main h2 { color:var(--num) !important; }
-/* Dec 27 (James picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
+/* Dec 27 (owner picked C): ONE border for every section box on the site: sunrise, blue fading into orange. Change the colors here, in site.css and in motw.css together */
 :root body :is(.calsec,.gbw,.card,.gp,.trk,.gkey,.tw,.fee-tbl,.hp-box,.x-how,[id=x-how],.howpay,.hx-card,.q1,.bl,.short,.note-box,.follow,.cmt,.wrp,.wr-pane,.ih-how,.ih-c,[id=edge],.table-wrap,.panel,.dos-disc,.gt,.cc-card.cc-map,.cc-card.cc-brief,main:not(.motw) .cta,.mv,.mk) { border-color:transparent !important; background:linear-gradient(#0a1525,#0a1525) padding-box,linear-gradient(120deg,#2cc7f2,#3f6fd8 45%,#ff8a33) border-box !important; }

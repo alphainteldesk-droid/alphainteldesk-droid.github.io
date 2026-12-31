@@ -1,4 +1,4 @@
-/* Dec 30, 2026 (James): the four tool boxes are "connected by a single lit wire ... when the border does a complete border it transfers to the one next to it, as if it's all symbiotically connected".
+/* Dec 30, 2026 (owner): the four tool boxes are "connected by a single lit wire ... when the border does a complete border it transfers to the one next to it, as if it's all symbiotically connected".
    The light enters a box, fills its border both ways at once (cyan clockwise, orange the other way), meets on the far side and crosses the wire into the next box.
    At the last box it turns around: "when the borders meet up in the middle, then it just reverses and goes back the other way. So it just goes back and forth" (no line under the boxes).
    Four in a row, two by two (a snake: 1, 2, then down to 4, then 3) or stacked on phones. Measured from the page, so it fits any width. */

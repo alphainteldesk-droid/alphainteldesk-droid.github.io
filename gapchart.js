@@ -1,4 +1,4 @@
-/* Nov 21 (James): Live Gap Chart. Real price history for every gap (gap_chart.json, written by gap_chart.py).
+/* Nov 21 (owner): Live Gap Chart. Real price history for every gap (gap_chart.json, written by gap_chart.py).
    Mounts:  #gapchart      big chart for today's biggest gap (top of the Gap Scanner page)
             #board .gp      a compact chart inside every gap row (Gap Scanner page)
             #hx-chart       mini chart in the homepage first-screen "Today's biggest gap" card
@@ -76,7 +76,7 @@
       ctx.beginPath(); ctx.moveTo(PL, y); ctx.lineTo(PL + CW, y); ctx.stroke();
       if (!mini) { ctx.fillStyle = 'rgba(120,150,184,.75)'; ctx.fillText(v + '¢', 4, y); }
     }
-    {                                                                   // day labels (mini: short names, Nov 21 James)
+    {                                                                   // day labels (mini: short names, Nov 21 owner)
       ctx.textAlign = 'center'; if (mini) ctx.font = '600 9px ' + MONO;
       for (var day = new Date(this.tmin * 1000); day.getTime() / 1000 <= this.tmax; day.setDate(day.getDate() + 1)) {
         day.setHours(0, 0, 0, 0); var ts = day.getTime() / 1000; if (ts < this.tmin) continue;

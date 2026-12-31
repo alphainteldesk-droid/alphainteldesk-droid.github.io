@@ -2,7 +2,7 @@
 #  1. Checks every feed: did it bring in data, and how fresh is it?  -> health.json (+ "All feeds live" line on the site)
 #  2. Fixes what it safely can by itself: if Polymarket or Kalshi came back empty and the Gap Scanner went empty
 #     with it, it puts back the last good gaps.json (its "last checked" time stays old, so the site shows it's delayed).
-#  3. Tells James straight away when something breaks: opens a GitHub issue (GitHub emails / pushes it to his phone)
+#  3. Tells owner straight away when something breaks: opens a GitHub issue (GitHub emails / pushes it to his phone)
 #     saying what broke and what to do. When it works again, it comments "fixed" and closes the issue.
 # Never raises: a watchdog problem must not break the update.
 import json
@@ -48,7 +48,7 @@ def baseline(old, name, value):
 
 
 def shipping():
-    """Dec 22 (James): IMF PortWatch ship counts. The IMF publishes weekly, so 9 days old is normal just before a new batch."""
+    """Dec 22 (owner): IMF PortWatch ship counts. The IMF publishes weekly, so 9 days old is normal just before a new batch."""
     w = load("warroom.json")
     ds = [c.get("latest") or "" for c in (w.get("chokepoints") or {}).values()]
     sf = w.get("ship_feed") or {}
@@ -137,7 +137,7 @@ def gh(method, path, body=None):
 
 
 def fee_watch(old):
-    """Nov 15: tell James when a site starts charging a fee rate we haven't seen before (or a known one returns after
+    """Nov 15: tell owner when a site starts charging a fee rate we haven't seen before (or a known one returns after
     30+ days). The site already uses the new rate; the alert is so he can check the numbers look right."""
     seen = dict(old.get("fees_seen") or {})
     first = not seen

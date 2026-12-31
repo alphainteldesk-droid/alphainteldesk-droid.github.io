@@ -236,7 +236,7 @@
   function day(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
   function ask(t, o) { return t + (o && o !== 'Yes' ? ' · ' + o : ''); }
   function hit(x) { return q.toLowerCase().split(/\s+/).every(function (w) { return !w || (x.title + ' ' + x.outcome).toLowerCase().indexOf(w) >= 0; }); }
-  /* Dec 31 (James): the pairs we read in full */
+  /* Dec 31 (owner): the pairs we read in full */
   function reads(x) { return (x.read || []).map(function (r) { var o = r.o && r.o !== 'Yes' ? r.o + ': ' : '', n = r.why && !x.bad.some(function (b) { return b[1] === r.why; }) ? ' ' + r.why : '';
     return '<div class="bd rd"><b>WE READ BOTH</b><span>' + esc(o + (r.r === 'same' ? 'the rules match' : 'the rules can pay out differently') + ' (' + day(r.d) + ').' + n) + '</span></div>'; }).join(''); }
   function bd(cls) { return function (t) { return '<div class="bd ' + cls + '"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }; }

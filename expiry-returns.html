@@ -65,7 +65,7 @@
   .chip { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:7px 12px; border-radius:6px;
     border:1px solid var(--line); background:var(--panel); color:var(--muted); cursor:pointer; }
   .chip.on { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(120,150,184,.25); }
-  /* Dec 19 (James): "I trade on" picker + Danger Zone ticket, same look as the Gap Scanner's */
+  /* Dec 19 (owner): "I trade on" picker + Danger Zone ticket, same look as the Gap Scanner's */
   .gs-pick { display:flex; flex-wrap:wrap; gap:8px; }
   .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(120,150,184,.7); background:none; color:var(--muted); cursor:pointer; }
   .gs-pick button[aria-pressed="true"] { color:#eef3f9; background:#0f7ba6; border-color:#0f7ba6; }
@@ -119,7 +119,7 @@
   .tt-big b { color:#eef3f9; font-family:"Space Grotesk",system-ui,sans-serif; }
   .more { display:block; width:100%; margin-top:10px; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--cyan);
     font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; cursor:pointer; }
-  .x-more { text-align:center; margin:12px 0 4px; }   /* Nov 21 (James): 25 rows, then a button for the other 25 */
+  .x-more { text-align:center; margin:12px 0 4px; }   /* Nov 21 (owner): 25 rows, then a button for the other 25 */
   .x-more button { font:700 .95rem "Space Grotesk",sans-serif; color:var(--cyan); background:rgba(120,150,184,.08); border:1px solid rgba(120,150,184,.5);
     border-radius:8px; padding:10px 22px; cursor:pointer; box-shadow:0 0 12px rgba(120,150,184,.18); }
   .x-more button:hover { background:rgba(120,150,184,.16); }
@@ -129,7 +129,7 @@
   .trk-big { display:flex; flex-wrap:wrap; gap:14px 34px; margin:12px 0 4px; }
   .trk-big div { min-width:130px; } .trk-big b { display:block; font:700 1.7rem "Space Grotesk",system-ui,sans-serif; color:var(--cyan); }
   .trk-big b.neg { color:#f0616d; } .trk-big span { color:var(--muted); font-size:.8125rem; }
-  .trk-gc { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:10px 0 6px; }   /* Nov 17 (James): proof the grades work */
+  .trk-gc { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:10px 0 6px; }   /* Nov 17 (owner): proof the grades work */
   .trk-gc > div { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:rgba(255,255,255,.02); }
   .trk-gc .xg { display:inline-block; width:auto; font-size:.95rem; padding:2px 9px; } .trk-gc i { font-style:normal; color:var(--muted); font-size:.8125rem; margin-left:6px; } .trk-gc b { display:block; margin-top:8px; font:700 1.35rem "Space Grotesk",system-ui,sans-serif; color:var(--text); }
   .trk-gc span { display:block; color:var(--muted); font-size:.8125rem; margin-top:2px; }
@@ -152,7 +152,7 @@
   .ctl { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:14px 0 6px; }
   .ctl .lbl { font:600 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:var(--muted); margin-right:2px; }
   .ctl .chips { margin:0; }
-  /* Dec 19 (James): SETTLES WITHIN and SORT match the I TRADE ON buttons: gray when off, light blue when on, thicker border */
+  /* Dec 19 (owner): SETTLES WITHIN and SORT match the I TRADE ON buttons: gray when off, light blue when on, thicker border */
   .ctl .chips .chip { font:700 .82rem/1.2 "Space Grotesk",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none; padding:5px 11px !important; border-radius:6px !important; border:2px solid rgba(120,150,184,.7) !important; background:none !important; color:var(--muted) !important; box-shadow:none !important; }
   .ctl .chips .chip.on { color:#eef3f9 !important; background:#0f7ba6 !important; border-color:#0f7ba6 !important; }
   .ctl .chips .chip:not(.on):hover { color:var(--text) !important; border-color:#c9d4e2 !important; background:none !important; }
@@ -178,7 +178,7 @@
   .tw.old { opacity:.45; }
   .confirm { margin:8px 0 0; color:var(--text); font-size:.9rem; }
   .howpay { max-width:760px; margin:6px 0 14px; padding:12px 16px; border:1px solid rgba(44,199,242,.35); border-left:3px solid var(--amber);
-    border-radius:6px; background:rgba(44,199,242,.06); }   /* Nov 17 (James): a real row, worked through */
+    border-radius:6px; background:rgba(44,199,242,.06); }   /* Nov 17 (owner): a real row, worked through */
   .howpay > b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; color:#2cc7f2; }
   .howpay p { margin:6px 0 0; line-height:1.55; } .howpay .hp-m { font-weight:600; } .howpay .g { color:#3ddc97; font-weight:700; }
   .howpay small { display:block; margin-top:6px; color:var(--muted); font-size:.8125rem; }
@@ -212,7 +212,7 @@
   @media (max-width:380px) { .xt .xe small { display:none; } .xt td { font-size:.8125rem; } .xt td:first-child { overflow-wrap:anywhere; } }   /* small phones: just the grade letter */
   @media (max-width:640px) { .xt .hide { display:none; } .xt td, .xt th { padding:8px 5px; }
     .xt th:last-child, .xt td.cl { display:none; } .xt th { font-size:.8125rem; letter-spacing:.06em; white-space:normal; } .xt td { font-size:.85rem; } }
-  /* Nov 22 (James): exit gauge (how much you could sell now) + Chop flag (48h swing of 10c+) with a mini-chart */
+  /* Nov 22 (owner): exit gauge (how much you could sell now) + Chop flag (48h swing of 10c+) with a mini-chart */
   .xm { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:6px; }
   .eg { display:inline-flex; align-items:center; gap:7px; font:500 .8125rem "Space Grotesk",system-ui,sans-serif; color:var(--muted); cursor:help; }
   .eg .eg-k { letter-spacing:.06em; font-size:.8125rem; }
@@ -224,7 +224,7 @@
          border:1px solid rgba(44,199,242,.45); background:rgba(44,199,242,.08); border-radius:4px; padding:1px 7px 1px 5px; }
   .chp svg { display:block; } .chp small { color:var(--muted); font-weight:500; } .chp, .eg { white-space:nowrap; } .xm .dz-sh { margin:0; }
   .gkey .chp { cursor:default; margin-right:4px; }
-  /* Dec 8 (James): the row key as a list, one tag per line */
+  /* Dec 8 (owner): the row key as a list, one tag per line */
   .gk-list { display:block; } .gk-list > b { display:block; margin-bottom:8px; }
   .gkl { display:grid; grid-template-columns:max-content 1fr; gap:7px 14px; margin:0; align-items:center; }
   .gkl dt { margin:0; } .gkl dd { margin:0; font-size:.82rem; color:var(--muted); line-height:1.4; } .gkl dt b { font:700 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; color:var(--text); }
@@ -232,9 +232,9 @@
   .gkl-l { margin:10px 0 0; font-size:.8125rem; } .gkl-l a { margin:0 !important; }
   .gkl-h { margin:10px 0 6px; font-size:.8125rem; color:var(--muted); } .gkl dt .xg { margin:0; min-width:26px; text-align:center; }
   @media (max-width:640px) { .gkl { grid-template-columns:1fr; gap:2px 0; } .gkl dd { margin-bottom:8px; } }
-  /* Nov 27 (James): grade v2 extras: flip risk tag (replaces CHOPPY), same-story chip, break-even line */
+  /* Nov 27 (owner): grade v2 extras: flip risk tag (replaces CHOPPY), same-story chip, break-even line */
   .chp.hi { color:#f0616d; } .chp .fl { font-weight:800; letter-spacing:.04em; }
-  /* Dec 8 (James): two warnings that must stand out: price slipping since we listed it, and another market pricing it lower */
+  /* Dec 8 (owner): two warnings that must stand out: price slipping since we listed it, and another market pricing it lower */
   .slp, .twn { display:inline-flex; align-items:center; gap:5px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; border-radius:6px; padding:2px 7px; cursor:help; white-space:nowrap; }
   .slp { color:#fff; background:#c93c48; border:1px solid #f0616d; }
   .twn { color:#f0616d; border:1px solid rgba(240,97,109,.6); }
@@ -256,14 +256,14 @@
     nav { gap:14px; font-size:.9rem; }
     .bar { flex-direction:column; align-items:flex-start; }
   }
-  .xt thead th { vertical-align:top; }   /* Nov 15 (James): header labels level; "after fees" sits underneath */
-  .th-sub { display:block; font-size:.85em; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.9; }   /* Nov 15 (James) */
-  /* Dec 8 (James): every row tag looks the same: one font, one size, one outline, one colour (the site's amber) */
+  .xt thead th { vertical-align:top; }   /* Nov 15 (owner): header labels level; "after fees" sits underneath */
+  .th-sub { display:block; font-size:.85em; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.9; }   /* Nov 15 (owner) */
+  /* Dec 8 (owner): every row tag looks the same: one font, one size, one outline, one colour (the site's amber) */
   .chp, .chp.hi, .wch, .sty, .slp, .twn, .gkl dt .tg { display:inline-flex; align-items:center; gap:5px; font:700 .8125rem "Space Grotesk",system-ui,sans-serif !important;
     letter-spacing:.04em; color:#2cc7f2 !important; background:rgba(44,199,242,.08) !important; border:1px solid rgba(44,199,242,.55) !important;
     border-radius:6px; padding:2px 7px; white-space:nowrap; line-height:1.3; }
   .chp .fl { font-weight:700; } .chp small { font:500 .8125rem "Space Grotesk",system-ui,sans-serif; }
-  /* Dec 8 (James): red = a warning sign (slipping, cheaper elsewhere, very thin cushion); amber = good to know */
+  /* Dec 8 (owner): red = a warning sign (slipping, cheaper elsewhere, very thin cushion); amber = good to know */
   .twn.lag { color:#2cc7f2 !important; background:rgba(44,199,242,.08) !important; border-color:rgba(44,199,242,.55) !important; }
   .chp.hi, .slp, .twn:not(.lag) { color:#f0616d !important; background:rgba(240,97,109,.08) !important; border-color:rgba(240,97,109,.6) !important; }
   .gkl-c { margin:0 0 8px; font-size:.8125rem; color:var(--muted); } .gkl-c .r { color:#f0616d; font-weight:700; } .gkl-c .a { color:#2cc7f2; font-weight:700; }
@@ -277,7 +277,7 @@
 <link rel="stylesheet" href="/desk.css?v=34">
 <script src="/desk.js?v=11"></script>
 <script src="/sites.js?v=2" defer></script>
-<style>   /* Dec 26, 2026 (James's redesign): one card per contract. Still a table underneath (#x-rows tr), which the daily Short reads */
+<style>   /* Dec 26, 2026 (owner's redesign): one card per contract. Still a table underneath (#x-rows tr), which the daily Short reads */
 .dk .xt { display:block; width:100%; border:0; font-size:16px; } .dk .xt tbody { display:flex; flex-direction:column; gap:10px; } .dk .xt thead { display:none; }
 .dk .xt tr { display:grid; grid-template-columns:minmax(0,1fr) 92px 104px 84px; gap:0 18px; align-items:center; background:var(--pn); border:2px solid var(--eg); border-radius:12px; padding:14px 16px; }
 .dk .xt td { display:block; border:0 !important; padding:0 !important; text-align:left; white-space:normal; font-size:16px !important; vertical-align:middle; }
@@ -415,9 +415,9 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var NAMES = { polymarket: 'POLYMARKET', kalshi: 'KALSHI', alpha: 'ALPHA ARCADE' };
   var st = { site: 'all', span: 'all', a: false, sort: 'soon', px: 'hide' }, rows = [], shown = [], UPD = 0;
-  /* Dec 19 (James): "I trade on". Saved in aid_sites2, the same choice as the Gap Scanner. Nothing picked = every site. */
+  /* Dec 19 (owner): "I trade on". Saved in aid_sites2, the same choice as the Gap Scanner. Nothing picked = every site. */
   var ALLS = ['polymarket', 'kalshi', 'alpha'], NM = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' }, PICK = [];
-  var FAR = 5;   /* Dec 19 (James): sites more than 5c apart on the "same" contract may not be the same contract: no ticket, no "on your site" price */
+  var FAR = 5;   /* Dec 19 (owner): sites more than 5c apart on the "same" contract may not be the same contract: no ticket, no "on your site" price */
   function opts(x) { return [{ site: x.site, ask: x.ask, fee: x.fee, ret: x.ret, url: x.url, home: true }].concat((x.alts || []).map(function (a) {
     var o = {}; for (var k in a) o[k] = a[k]; o.far = Math.abs(a.ask - x.ask) > FAR; return o; })); }
   function spread(x) { var o = opts(x), hi = -1, lo = 999; o.forEach(function (a) { hi = Math.max(hi, a.ask); lo = Math.min(lo, a.ask); }); return o.length > 1 ? hi - lo : 0; }
@@ -466,10 +466,10 @@
   var PX = /bitcoin|ethereum|solana|dogecoin|\b(btc|eth|xrp|sol|doge|bnb)\b|\bprices?\b|\b(s&p|nasdaq|dow|nikkei|ftse|wti|brent|gold|silver|treasury|yield)\b|\bclose (above|below|at)\b/i;
   function daily(x) { return x.days < 3 && PX.test(x.title + ' ' + (x.cat || '')); }
   function yr(x) { return x.days >= 3 ? x.apr : -1; }   /* a per-year figure for a position held under 3 days is noise */
-  function howWorks() {   /* Nov 17 (James): explain the maths with a real plain-English row */
+  function howWorks() {   /* Nov 17 (owner): explain the maths with a real plain-English row */
     var ok = rows.filter(function (r) { return r.q && /^Will /.test(r.q) && /\?$/.test(r.q) && r.ask >= 80 && r.fee != null; })
       .sort(function (a, b) { return (b.volume || 0) - (a.volume || 0); });
-    /* Dec 5 (James: "same market for a while"): the busiest row never changes, so rotate daily through the 7 busiest
+    /* Dec 5 (owner: "same market for a while"): the busiest row never changes, so rotate daily through the 7 busiest
        (skipping rows tagged THIN CUSHION / SLIDING when we can), one new example each New York day */
     var calm = ok.filter(function (r) { var f = r.dz && r.dz.flip; return !f || (f.lvl === 'LOW' && !f.falling); });   /* no THIN CUSHION / SLIDING tag */ if (calm.length >= 3) ok = calm;
     ok = ok.slice(0, 7); if (!ok.length) return;
@@ -477,12 +477,12 @@
     var x = ok[Math.floor((Date.UTC(ny.getFullYear(), ny.getMonth(), ny.getDate())) / 864e5) % ok.length];
     var side = x.side.toUpperCase(), p = x.ask, f = x.fee, gap = 100 - p, net = gap - f, c = function (v) { return v.toFixed(1) + '¢'; };
     var nm = esc(x.title) + (x.outcome && x.outcome !== x.title && x.outcome !== 'Yes' ? ' · ' + esc(x.outcome) : '');
-    document.getElementById('x-how').innerHTML = '<b>HOW IT WORKS, WITH A REAL ROW</b>' +   /* Nov 22 (James): shorter box */
+    document.getElementById('x-how').innerHTML = '<b>HOW IT WORKS, WITH A REAL ROW</b>' +   /* Nov 22 (owner): shorter box */
       '<p><span class="hp-m">' + nm + '</span>: buy ' + side + ' at ' + c(p) + ' + ' + c(f) + ' fee = ' + c(p + f) + '.</p>' +
       '<p>Right: it pays $1, so you make ' + c(net) + ' (<span class="g">+' + x.ret.toFixed(1) + '%</span>). Wrong: it pays nothing and you lose ' + c(p + f) + '.</p>' +
       '<small>Assumes it settles normally (no delays or disputes). Not financial advice.</small>';
   }
-  function ckey(x) {   /* Nov 15 (James): a short, stable id for each contract, used in share links back to this page */
+  function ckey(x) {   /* Nov 15 (owner): a short, stable id for each contract, used in share links back to this page */
     var t = x.site + '|' + (x.id || x.url) + '|' + x.side, h = 5381;
     for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0;
     return h.toString(36); }
@@ -494,7 +494,7 @@
   function left(iso) { var h = (Date.parse(iso) - Date.now()) / 3600000;
     return h <= 0 ? 'now' : h < 48 ? Math.max(1, Math.round(h)) + ' h' : Math.round(h / 24) + ' d'; }
   function usd(v) { return v >= 1000 ? '$' + (v >= 9950 ? Math.round(v / 1000) : (v / 1000).toFixed(1)) + 'K' : '$' + v; }
-  /* Nov 22 (James): exit gauge + Chop flag */
+  /* Nov 22 (owner): exit gauge + Chop flag */
   var CHOPPY = 10;
   function gpos(v) { return v > 0 ? Math.max(4, Math.min(100, (Math.log(v) / Math.LN10 - 1) / (Math.log(50000) / Math.LN10 - 1) * 100)) : 0; }   /* $10 .. $50K, log */
   function gauge(x) { var e = x.ex; if (!e) return '';
@@ -512,17 +512,17 @@
   function chopTag(x) { var c = x.ch; if (!c || c.sw < CHOPPY) return '';
     return '<span class="chp" title="The ' + x.side.toUpperCase() + ' price ranged ' + c.lo.toFixed(1) + '¢–' + c.hi.toFixed(1) + '¢ over the last ' + hrs(c) +
       (x.site === 'alpha' ? ' (Alpha: last-trade prices; thin markets can jump on one small trade)' : '') + '.">⚡<span class="c-w"> CHOPPY</span> ' + spark(c) + '<small>' + c.sw.toFixed(1) + '¢<span class="c-in"> in ' + hrs(c) + '</span></small></span>'; }
-  function flipTag(x) {   /* Nov 27 (James): "Cushion" replaces CHOPPY: how far above 50/50 vs how much the price moves */
+  function flipTag(x) {   /* Nov 27 (owner): "Cushion" replaces CHOPPY: how far above 50/50 vs how much the price moves */
     var f = x.dz && x.dz.flip, c = x.ch;
     if (!x.dz) return chopTag(x);
-    if (!f || !c || f.lvl === 'LOW') return '';   /* Dec 8 (James): one THIN CUSHION tag (no VERY THIN); falling prices show as ▼ SLIPPING */
+    if (!f || !c || f.lvl === 'LOW') return '';   /* Dec 8 (owner): one THIN CUSHION tag (no VERY THIN); falling prices show as ▼ SLIPPING */
     return '<span class="chp" title="Cushion = the distance between the current price and 50¢: ' + Math.round(x.ask - 50) + '¢ here. Thin for how much this price moves. ' + esc(f.t.replace('and sliding:', 'and falling:')) + '.">⚠<span class="fl"> THIN CUSHION ' + Math.round(x.ask - 50) + '¢</span> ' + spark(c) +
       '<small>' + c.sw.toFixed(1) + '¢<span class="c-in"> in ' + hrs(c) + '</span></small></span>'; }
   function storyTag(x) { var y = x.story; if (!y || y.n < 2) return '';
     var also = (y.also || []).map(function (a) { return a.t + (a.o && a.o !== 'Yes' ? ' — ' + a.o : '') + ' (' + a.s + ' ' + a.a + '¢)'; }).join('; ');
     return '<span class="sty" title="' + esc('Same story (' + y.name + '): ' + (y.n - 1) + ' more contract' + (y.n > 2 ? 's' : '') + ' ride on the same news, so one headline can settle them all. We list only the best one. Also: ' + also) + '">SAME STORY +' + (y.n - 1) + '</span>'; }
   var SITE_N = { polymarket: 'Polymarket', kalshi: 'Kalshi', alpha: 'Alpha Arcade' };
-  function slipDrop(x) {   /* Dec 8 (James): SLIPPING and SLIDING combined: down 5c+ since we listed it, or 5c+ off its 2-day high */
+  function slipDrop(x) {   /* Dec 8 (owner): SLIPPING and SLIDING combined: down 5c+ since we listed it, or 5c+ off its 2-day high */
     var w = (x.dz && x.dz.watch) || [], best = null;
     w.forEach(function (v) {
       var m = v.k === 'price' ? /Down (\d+)/.exec(v.t) : v.k === 'slide' ? /(\d+)¢ below its high/.exec(v.t) : null;
@@ -531,16 +531,16 @@
       if (!best || n > best.n) best = { n: n, t: t };
     });
     return best; }
-  function slipTag(x) { var p = slipDrop(x); if (!p) return '';   /* Dec 8 (James): contracts that slipped 5c+ after listing paid out 73% (11 results) */
+  function slipTag(x) { var p = slipDrop(x); if (!p) return '';   /* Dec 8 (owner): contracts that slipped 5c+ after listing paid out 73% (11 results) */
     return '<span class="slp" title="' + esc('Slipping: ' + p.t + '. The market is moving the wrong way. In our track record, contracts that slipped 5¢ or more paid out less often than the rest. A warning sign, not a sure thing.') + '">▼ SLIPPING −' + p.n + '¢</span>'; }
-  function twinWhy(t) {   /* Dec 8 (James): one plain meaning: a lagging or a leading market, nobody knows which */
+  function twinWhy(t) {   /* Dec 8 (owner): one plain meaning: a lagging or a leading market, nobody knows which */
     return SITE_N[t.site] + ' sells this same side ' + t.diff.toFixed(0) + '¢ cheaper (about ' + t.px.toFixed(0) + '¢). This could be a sign of a lagging market or a leading market.'; }
   function twinTag(x) { var t = x.dz && x.dz.twin; if (!t) return '';
     return '<span class="twn" title=""' + esc(twinWhy(t)) + '">' + t.diff.toFixed(0) + '¢ CHEAPER ON ' + SITE_N[t.site].toUpperCase() + '</span>'; }
-  /* Dec 12 (James): a "No" trade more than 30 days out = a long time for the thing to happen. Shown, not graded (yet). */
+  /* Dec 12 (owner): a "No" trade more than 30 days out = a long time for the thing to happen. Shown, not graded (yet). */
   function longTag(x) { if (x.side !== 'No' || !(x.days > 30)) return '';
     return '<span class="lwt" title="LONG WAIT: this trade pays only if it does NOT happen for another ' + Math.round(x.days) + ' days. Every extra week is more time for it to happen; in our results, No trades that settled early (because it happened) paid out far less often.">⏳ LONG WAIT</span>'; }
-  function watchTag(x) { var w = ((x.dz && x.dz.watch) || []).filter(function (v) { return v.k !== 'price' && v.k !== 'slide'; }); if (!w.length) return '';   /* Nov 27 (James): facts, never "sell" */
+  function watchTag(x) { var w = ((x.dz && x.dz.watch) || []).filter(function (v) { return v.k !== 'price' && v.k !== 'slide'; }); if (!w.length) return '';   /* Nov 27 (owner): facts, never "sell" */
     return '<span class="wch" title="' + esc('Exit watch (a reason to take another look, not advice): ' + w.map(function (v) { return v.t; }).join('; ')) + '">⚑ EXIT WATCH</span>'; }
   var TRK = null;
   function beLine(x) {   /* break-even: the % of the time you need to be right at this price */
@@ -550,12 +550,12 @@
     if (gs && gs.n >= 5) t += ' Grade ' + g + ' contracts have paid out ' + gs.pct.toFixed(0) + '% so far (' + gs.won + ' of ' + gs.n + ').';
     else if (all && all.n) t += ' Everything we\'ve listed has paid out ' + all.pct.toFixed(1) + '% so far (' + all.won + ' of ' + all.n + ').';
     return t + '</p>'; }
-  /* Nov 15 (James): DZ Grade = Liquidity (buy orders on the books) + Rules (how the result is decided), averaged and
+  /* Nov 15 (owner): DZ Grade = Liquidity (buy orders on the books) + Rules (how the result is decided), averaged and
      rounded toward the weaker one. Tap the grade to open both halves. */
   var LQ = { A: 4, B: 3, C: 2, D: 1 }, RL = { clear: 4, mixed: 3, none: 2, judgement: 1 }, LET = ['', 'D', 'C', 'B', 'A'];
   function liq(x) { var e = x.ex; if (!e) return null;
     var t = e.usd ? usd(e.usd) + ' in buy orders on the books within 2¢ of the best bid (sell now at ' + Math.round(e.px) + '¢ or more)' : 'no buy orders on the books for this side right now';
-    if ((e.usd ? e.g : 'D') === 'D') t += '. Thin order book: plan to hold until it settles';   /* Nov 17 (James): Alpha rows can be D */
+    if ((e.usd ? e.g : 'D') === 'D') t += '. Thin order book: plan to hold until it settles';   /* Nov 17 (owner): Alpha rows can be D */
     return { g: e.usd ? e.g : 'D', t: t }; }
   function rul(x) { var r = x.st; if (!r || !RL[r.g]) return null;
     var t = { clear: 'one solid official source: ' + esc(r.src), mixed: 'official source (' + esc(r.src) + '), with unofficial reporting as a backup',
@@ -595,7 +595,7 @@
       (x.ex && x.ex.usd ? '<p><b>Exit</b> · sell about ' + usd(x.ex.usd) + ' within 2¢ of the ' + x.ex.bid.toFixed(1) + '¢ best bid' + (x.ex.u5 != null ? ', ' + usd(x.ex.u5) + ' within 5¢' : '') + ' (at the last update; books change fast).</p>' : '') +
       (x.ch ? '<p><b>Chop</b> · ' + x.side.toUpperCase() + ' ranged ' + x.ch.lo.toFixed(1) + '¢–' + x.ch.hi.toFixed(1) + '¢ over the last ' + hrs(x.ch) + ' (' + x.ch.sw.toFixed(1) + '¢ swing' + (x.ch.sw >= CHOPPY ? ', choppy' : ', steady') + '). Not part of the grade yet.' + (x.site === 'alpha' ? ' Alpha: last-trade prices recorded by our desk.' : '') + '</p>' : '') +
       '<p class="xh">How it\'s combined: the average of the two, rounded toward the weaker one, so one bad half always pulls the grade down. <a href="#exit-qa">More</a></p></div></td></tr>'; }
-  function pays(x) {   /* Nov 15 (James): one plain sentence saying what has to happen for you to get $1 */
+  function pays(x) {   /* Nov 15 (owner): one plain sentence saying what has to happen for you to get $1 */
     var yn = x.side === 'No' ? '<b class="not">NO</b>' : '<b class="yes">YES</b>';
     var lo = (x.outcome || '').toLowerCase();
     if (x.q && x.q !== x.title && (/^will\b/i.test(x.q) || (/\?\s*$/.test(x.q) && (lo === 'yes' || x.q.toLowerCase().indexOf(lo) >= 0))))
@@ -605,7 +605,7 @@
     o = o.replace(/^(Above|Below|Before|After|Between|Under|Over|At least|At most|More than|Less than|Fewer than|Exactly)\b/, function (w) { return w.toLowerCase(); });
     return '<span class="o">You get $1 if the answer is ' + (x.side === 'No' ? '<b class="not">NOT</b> ' : '') + '<b>' + esc(o) + '</b></span>'; }
   var FIRST = 8, N = FIRST, SPANS = { all: [0, 184], soon: [0, 30], long: [30, 184] };
-  function need(x) {   /* Dec 26 (James's redesign): "You need NO on “Above 104”". The full question is in the drop-down. */
+  function need(x) {   /* Dec 26 (owner's redesign): "You need NO on “Above 104”". The full question is in the drop-down. */
     var o = x.outcome && x.outcome !== 'Yes' && x.outcome !== 'No' && x.outcome !== x.title && !/_{2,}/.test(x.title) ? ' on “' + esc(x.outcome) + '”' : '';
     return '<span class="m-n">You need <b>' + x.side.toUpperCase() + '</b>' + o + '</span>'; }
   function warns(x) { var f = x.dz && x.dz.flip, w = [];
@@ -613,7 +613,7 @@
     if (x.dz && x.dz.twin) w.push('Cheaper elsewhere');
     if (watchTag(x)) w.push('Exit watch');
     return w; }
-  /* Dec 30 (James): "exit watch, but you don't have any explanation anywhere as to what it means": every red word opens the row and is explained first, in plain words */
+  /* Dec 30 (owner): "exit watch, but you don't have any explanation anywhere as to what it means": every red word opens the row and is explained first, in plain words */
   function flags(x) { var z = x.dz || {}, W = { 'Slipping': function () { return esc(slipDrop(x).t) + '. Traders now think this side is less likely than they did before. In our track record, contracts that slipped 5¢ or more paid out less often than the rest. Check the news before you buy or hold.'; },
       'Thin cushion': function () { return 'There isn\'t much room for the price to drop before it\'s a coin flip. The Cushion line below has the numbers.'; },
       'Cheaper elsewhere': function () { return esc(twinWhy(z.twin)); },
@@ -625,7 +625,7 @@
     var r = rows.filter(function (x) { var d = (Date.parse(x.close) - now) / 86400000; return x.v && (st.px === 'show' || !daily(x)) && d > 0 && d >= sp[0] && d < sp[1] && (!st.a || dz(x) === 'A'); });
     r.sort(st.sort === 'ret' ? function (a, b) { return b.v.ret - a.v.ret; } : st.sort === 'grade' ? function (a, b) { return gi(a) - gi(b) || b.v.ret - a.v.ret; } : function (a, b) { return Date.parse(a.close) - Date.parse(b.close); });
     var held = [];
-    if (st.sort === 'soon' && !PICK.length) {   /* James: the first two spots are kept for Alpha Arcade: best grade, then most you could sell back */
+    if (st.sort === 'soon' && !PICK.length) {   /* owner: the first two spots are kept for Alpha Arcade: best grade, then most you could sell back */
       held = r.filter(function (x) { return x.site === 'alpha'; }).sort(function (a, b) { return gi(a) - gi(b) || ((b.ex || {}).usd || 0) - ((a.ex || {}).usd || 0); }).slice(0, 2);
       r = held.concat(r.filter(function (x) { return held.indexOf(x) < 0; })); }
     shown = r;
@@ -698,14 +698,14 @@
           ': ' + x.won + ' of ' + x.n + ' paid out, ' + pct(x.ret));
       });
       document.getElementById('trk-grp').textContent = parts.join(' · ');
-      var tmg = m.timing;   /* Dec 12 (James): early vs on-schedule results, so long contracts aren't judged on their misses alone */
+      var tmg = m.timing;   /* Dec 12 (owner): early vs on-schedule results, so long contracts aren't judged on their misses alone */
       if (tmg && tmg.early && tmg['on schedule'] && tmg.early.n && tmg['on schedule'].n) {
         var te = tmg.early, ts = tmg['on schedule'];
         document.getElementById('trk-grp').insertAdjacentHTML('afterend', '<p class="note trk-tm">Of the ' + (te.n + ts.n) + ' results we have saved one by one (since Nov 27, 2026): <b>settled on their close date:</b> ' + ts.won + ' of ' + ts.n + ' paid out (' + ts.pct.toFixed(1) + '%, ' + pct(ts.ret) + ') · ' +
           '<b>settled early:</b> ' + te.won + ' of ' + te.n + ' (' + te.pct.toFixed(1) + '%, ' + pct(te.ret) + ').<br>Why it matters: a "No" trade can only settle early if the thing happens, so early results lean toward misses, while long contracts that are on track only show up here on their close date. ' +
           (m.waiting || 0) + ' are still waiting.</p>'); }
     }
-    var rm = m.removed && m.removed.short_crypto;   /* Nov 21 (James): say openly what was taken out */
+    var rm = m.removed && m.removed.short_crypto;   /* Nov 21 (owner): say openly what was taken out */
     if (rm && rm.n) { var e = document.getElementById('trk-rm'); e.hidden = false;
       e.textContent = 'Not counted: weekly and daily crypto price contracts. We stopped listing them on ' +
         new Date(rm.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
@@ -714,7 +714,7 @@
     var w2 = m.waiting_by_grade2 || {}, v2 = Object.keys(w2).some(function (k) { return k !== '?'; }) || Object.keys(m.by_grade2 || {}).length;
     var w3 = m.waiting_by_grade3 || {}, v3 = Object.keys(w3).length || Object.keys(m.by_grade3 || {}).length;   /* Nov 29: v3 cards */
     var by = v3 ? (m.by_grade3 || {}) : v2 ? (m.by_grade2 || {}) : (m.by_grade || {}), wb = v3 ? w3 : v2 ? w2 : (m.waiting_by_grade || {}), GMIN = 5, any = 0;
-    var ob = v3 ? (m.open_by_grade3 || {}) : {}, tb = v3 ? (m.timing_by_grade3 || {}) : {};   /* Dec 12 (James) */
+    var ob = v3 ? (m.open_by_grade3 || {}) : {}, tb = v3 ? (m.timing_by_grade3 || {}) : {};   /* Dec 12 (owner) */
     var wt = function (k, w) { var o = ob[k]; return w + ' waiting' + (o && o.n ? ' (' + o.on_track + ' still at 80¢+ today)' : ''); };
     var tl3 = function (k) { var t = tb[k]; if (!t || !t.early) return ''; var e = t.early, o = t['on schedule'];
       return '<br><small>' + (o.n ? 'on close date: ' + o.won + ' of ' + o.n : 'none reached its close date yet') + ' · early: ' + e.won + ' of ' + e.n + '</small>'; };
@@ -726,17 +726,17 @@
       return '<div><span class="xg ' + k.toLowerCase() + '">' + k + '</span><i>' + { A: 'clean', B: 'solid', C: 'watch out', D: 'risky' }[k] + '</i><b>' + big + '</b><span>' + txt + '</span></div>';
     }).join('');
     if (any) document.getElementById('trk-gr').hidden = false;
-    if (v2) {   /* Nov 27 (James): the first grade (Liquidity + Rules) stays on record, in one line */
+    if (v2) {   /* Nov 27 (owner): the first grade (Liquidity + Rules) stays on record, in one line */
       var o = m.by_grade || {}, ol = ['A', 'B', 'C', 'D'].filter(function (k) { return o[k] && o[k].n; }).map(function (k) { return k + ' ' + o[k].pct.toFixed(0) + '% (' + o[k].won + ' of ' + o[k].n + ')'; });
       var tl = [];
       document.getElementById('trk-gc').insertAdjacentHTML('afterend', (ol.length ? '<p class="trk-old">First version of the grade (Liquidity + Rules only, Nov 17-27): ' + ol.join(' · ') + '. It barely separated winners from misses, which is why we added Cushion and stopped listing the kinds of markets that missed most.' +
           (v3 ? ' On Nov 29 we replaced Liquidity with Headline risk (does one headline decide it?): rechecked against our first 81 results, contracts on a measured number all paid out, while the busiest order books missed the most.' : '') + '</p>' : '') +
         (tl.length ? '<p class="trk-ty">By market type: ' + tl.join(' · ') + '.</p>' : '')); }
-    var bp = m.by_price || {}, bk = ['80-84', '85-89', '90-94', '95+'].filter(function (k) { return bp[k] && bp[k].n; });   /* Dec 8 (James) */
+    var bp = m.by_price || {}, bk = ['80-84', '85-89', '90-94', '95+'].filter(function (k) { return bp[k] && bp[k].n; });   /* Dec 8 (owner) */
     if (bk.length) { document.getElementById('trk-pr').hidden = false;
       document.getElementById('trk-prc').innerHTML = bk.map(function (k) { var x = bp[k], ok = x.n >= 5;
         return '<div><i style="margin:0">Listed at ' + k + '¢</i><b class="' + (ok && x.pct < x.need ? 'lo' : '') + '">' + (ok ? x.pct.toFixed(1) + '%' : '—') + '</b><span>paid out (' + x.won + ' of ' + x.n + ')<br>needed ' + x.need.toFixed(1) + '% to break even, fees included' +
-          (ok ? '<br>' + (Math.abs(x.pct - x.need) < 1 ? 'about break-even: ' : '') + (x.pct >= x.need ? 'beat' : 'missed') + ' it by ' + Math.abs(x.pct - x.need).toFixed(1) + (Math.abs(x.pct - x.need).toFixed(1) === '1.0' ? ' pt' : ' pts') : '') + '</span></div>'; }).join(''); }   /* Dec 11 (James): one decimal, fees in the break-even */
+          (ok ? '<br>' + (Math.abs(x.pct - x.need) < 1 ? 'about break-even: ' : '') + (x.pct >= x.need ? 'beat' : 'missed') + ' it by ' + Math.abs(x.pct - x.need).toFixed(1) + (Math.abs(x.pct - x.need).toFixed(1) === '1.0' ? ' pt' : ' pts') : '') + '</span></div>'; }).join(''); }   /* Dec 11 (owner): one decimal, fees in the break-even */
     var pf = m.portfolio;
     if (pf && pf.n) { document.getElementById('trk-pf').hidden = false;
       var mo = function (v) { return (v < 0 ? '−$' : '+$') + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
@@ -756,11 +756,11 @@
     var best = Math.max.apply(null, rows.filter(function (r) { var dd = (new Date(r.close) - Date.now()) / 86400000; return dd >= 30 && dd <= 183; })
       .map(function (r) { return r.ret; }).concat([0]));
     howWorks();
-    if (best >= 1) document.getElementById('x-best').textContent = best.toFixed(1) + '%';   // Nov 17 (James): same live number as the homepage
+    if (best >= 1) document.getElementById('x-best').textContent = best.toFixed(1) + '%';   // Nov 17 (owner): same live number as the homepage
     var m = Math.max(0, Math.round((Date.now() - Date.parse(d.updated)) / 60000));
     document.getElementById('x-upd').textContent = (d.all && d.all.length > rows.length ? 'Top ' + rows.length + ' of ' + d.all.length + ' contracts checked. ' : '') + 'Last checked ' + (m < 60 ? m + ' min' : Math.round(m / 60) + ' h') + ' ago.';
     document.getElementById('dz-f').innerHTML = HOME.dzFacts(TR, d)['dz-f'];
-    if (m > 120) {   /* Nov 15: never let old prices look current. James: warn at 2 h only (GitHub queues runs 30+ min on busy days) */
+    if (m > 120) {   /* Nov 15: never let old prices look current. owner: warn at 2 h only (GitHub queues runs 30+ min on busy days) */
       var w = document.getElementById('x-stale'); w.hidden = false;
       w.textContent = 'These prices are ' + (m < 180 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.round(m / 60) + ' hours') + ' old because our update is running late. Do not trade from them: check the live price on each site.';
       document.getElementById('x-tw').classList.add('old');

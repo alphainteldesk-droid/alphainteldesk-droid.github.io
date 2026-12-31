@@ -38,7 +38,7 @@ def gap_key(g):   # same as desk.js A.key(), so the link opens that row on the G
         if not h:
             return s
 
-try:   # Dec 26 (James): the top gap leads the morning post. Same rule as the homepage: rules confirmed, $100+ to fill, largest after fees
+try:   # Dec 26 (owner): the top gap leads the morning post. Same rule as the homepage: rules confirmed, $100+ to fill, largest after fees
     G = json.load(open("gaps.json"))
     age = datetime.now(timezone.utc) - datetime.fromisoformat(G["updated"].replace("Z", "+00:00"))
     ok = [g for g in G["gaps"] if not g.get("inline") and g.get("checked") and ((g.get("fill") or {}).get("usd") or 0) >= 100]
@@ -74,7 +74,7 @@ if any(new.get(k) for k, _ in venues):
         for m in new.get(key, []):
             parts.append(line(m, label + " · ✨ new"))
 
-try:   # Nov 17 (James): one Danger Zone contract, linking to its highlighted row on our page (not straight to the other site)
+try:   # Nov 17 (owner): one Danger Zone contract, linking to its highlighted row on our page (not straight to the other site)
     import dz_link, exit_grade
     top = json.load(open("expiry.json")).get("rows") or []
     pool = [r for r in top if 1 <= r["days"] <= 30 and r.get("site") != "alpha"

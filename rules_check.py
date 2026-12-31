@@ -1,4 +1,4 @@
-# Dec 22, 2026 (James): one place where every feature gets our own rules checks (verified_pairs.json).
+# Dec 22, 2026 (owner): one place where every feature gets our own rules checks (verified_pairs.json).
 # "Fix all three, add filters going forward to all the checks": a pair we read and found DIFFERENT must not be shown as the
 # same question anywhere (Gap Scanner, Also on Alpha Arcade, Momentum "also", Danger Zone other-site prices, Alpha Pulse,
 # Upcoming expirations, Conflict Radar...). They all read matches.json, so it is cleaned once, right after matching.

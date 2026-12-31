@@ -1,4 +1,4 @@
-/* Dec 24, 2026 (James): each site has ONE color everywhere: Alpha Arcade orange, Polymarket blue, Kalshi green.
+/* Dec 24, 2026 (owner): each site has ONE color everywhere: Alpha Arcade orange, Polymarket blue, Kalshi green.
    Finds every label that is just a site's name (and the price beside it) and gives it that site's color (site.css .vc-*).
    Works for rows drawn later too. Solid tags already carry their own color and are skipped. */
 (function () {

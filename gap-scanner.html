@@ -72,7 +72,7 @@
   .px { border:1px solid var(--line); border-radius:8px; padding:6px 8px; text-align:center; color:var(--text); }
   .px b { display:block; font-family:"Space Grotesk",system-ui,sans-serif; font-size:.8125rem; letter-spacing:.06em; color:var(--muted); font-weight:500; }
   .px span { font-size:1.1rem; font-weight:700; }
-  /* .px.aa: Alpha Arcade box now styled like the others (James, Nov 10) */
+  /* .px.aa: Alpha Arcade box now styled like the others (owner, Nov 10) */
   .px.lo span { color:#3ddc97; } .px.hi span { color:#f0616d; }
   .px.none span { color:var(--muted); font-weight:500; font-size:.9rem; }
   .gp-sec { display:flex; align-items:center; gap:10px; margin:22px 0 10px; font-size:1.15rem; }
@@ -141,12 +141,12 @@
   .gp-fill span { font-weight:500; letter-spacing:0; color:var(--muted); margin-left:6px; }
   .gp-fill.ok { color:#3ddc97; } .gp-fill.no { color:#f0616d; } .gp-fill.na { color:var(--muted); font-weight:600; }
   .gp.unfill { opacity:.6; }
-  /* Nov 22 (James): TRADE TICKET = which side on which site, cost, payout either way, and how far the gap holds as size grows */
+  /* Nov 22 (owner): TRADE TICKET = which side on which site, cost, payout either way, and how far the gap holds as size grows */
   .tk { margin-top:8px; border:1px solid rgba(61,220,151,.35); border-radius:8px; background:rgba(61,220,151,.05); }
   .tk summary { cursor:pointer; list-style:none; padding:7px 12px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:#3ddc97; }
   .tk summary::-webkit-details-marker { display:none; } .tk summary span { color:var(--muted); font-weight:500; letter-spacing:0; margin-left:6px; }
   .tk summary:after { content:" ▾"; } .tk[open] summary:after { content:" ▴"; }
-  /* Dec 19 (James): easier to find: a full-width green bar right under the prices */
+  /* Dec 19 (owner): easier to find: a full-width green bar right under the prices */
   .tk { margin-top:10px; border-color:rgba(61,220,151,.6); background:rgba(61,220,151,.08); }
   .tk summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; padding:9px 12px; }
   .tk summary b { font-weight:800; color:#3ddc97; background:rgba(61,220,151,.12); padding:3px 9px; border-radius:3px; letter-spacing:.08em; }
@@ -154,16 +154,16 @@
   .tk summary:hover { background:rgba(61,220,151,.12); }
   .tk-sh { margin-top:10px; }
   .gp-on { color:var(--muted); font-size:.8125rem; margin-left:4px; }
-  /* Dec 19 (James): "I trade on" picker + the ticket's money picture */
+  /* Dec 19 (owner): "I trade on" picker + the ticket's money picture */
   .gs-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:6px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
   .gs-pick > span { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.08em; color:var(--cyan); }
-  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(120,150,184,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (James): bolder border */
+  .gs-pick button { font:700 .82rem "Space Grotesk",system-ui,sans-serif; padding:5px 11px; border-radius:6px; border:2px solid rgba(120,150,184,.7); background:none; color:var(--muted); cursor:pointer; }   /* Dec 19 (owner): bolder border */
   .gs-pick button[aria-pressed="true"] { color:#eef3f9; background:#0f7ba6; border-color:#0f7ba6; }
   .gs-pick button[aria-pressed="true"]::before { content:"✓ "; }
   .gs-pick button[data-s]:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }
   .gs-pick small { flex:1 1 260px; color:var(--muted); font-size:.8125rem; }
   .gs-pick .gs-thin { margin-left:6px; }
-  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }   /* Dec 19 (James): same blue as the site buttons when on */
+  .gs-pick .gs-thin:not([aria-pressed="true"]):hover { color:var(--text); border-color:#c9d4e2; }   /* Dec 19 (owner): same blue as the site buttons when on */
   .gp-liq { display:block; margin-top:4px; font:800 .8125rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.07em; padding:2px 6px; border-radius:3px; text-align:center; }
   .gp-liq.ok { color:#3ddc97; background:rgba(61,220,151,.12); } .gp-liq.mid { color:#eef3f9; background:#0f7ba6; } .gp-liq.thin { color:#f0616d; border:1px solid rgba(240,97,109,.5); }
   .tk-thin { font:800 .8125rem "Space Grotesk",system-ui,sans-serif; font-style:normal; letter-spacing:.07em; color:#eef3f9; background:#0f7ba6; padding:2px 6px; border-radius:3px; }
@@ -215,7 +215,7 @@
 <link rel="stylesheet" href="/desk.css?v=34">
 <script src="/desk.js?v=11"></script>
 <script src="/sites.js?v=2" defer></script>
-<style>   /* Dec 26, 2026 (James's redesign): one box per gap at every size, like the Danger Zone */
+<style>   /* Dec 26, 2026 (owner's redesign): one box per gap at every size, like the Danger Zone */
 .dk #board { margin-top:0; }
 .gh, .g-r { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,12fr) minmax(0,10fr) minmax(0,13fr) minmax(0,13fr) minmax(0,10fr) minmax(0,10fr); gap:0 14px; align-items:center; }
 .gh { padding:10px 18px; color:var(--mu); font-size:15px; border:2px solid var(--ln); border-radius:12px; position:sticky; top:var(--gh-top, 126px); z-index:4; background:var(--pn); }
@@ -370,16 +370,16 @@
       : f.src === 'similar' ? q + 'sources: ' + esc(f.srcs.join(', ')) + ' (different outlets)'
       : q + 'source not named on both sites';
     var vd = f.void === 'check' ? q + 'cancel rules: only one site says' : ok + 'cancel rules';
-    if (f.note) vd += ' ' + q + esc(f.note);   /* Dec 12 (James): the one known rules difference (award ties, election results...) */
+    if (f.note) vd += ' ' + q + esc(f.note);   /* Dec 12 (owner): the one known rules difference (award ties, election results...) */
     var why = f.note ? 'SAME QUESTION · READ BOTH RULES' : f.twin ? 'IDENTICAL RULES' : f.src === 'match' ? (f.void === 'check' ? 'CANCEL RULE ON ONE SITE' : 'SAME SOURCE')
       : f.src === 'similar' ? 'DIFFERENT OUTLETS' : 'SOURCE NOT NAMED';   // Nov 14: the reason behind the grade, same words as the Rules Check page
-    var cs = g.checked_sites || [], chk = g.checked && cs.indexOf(g.low.site) >= 0 && cs.indexOf(g.high.site) >= 0 ?   // Dec 20 (James)
+    var cs = g.checked_sites || [], chk = g.checked && cs.indexOf(g.low.site) >= 0 && cs.indexOf(g.high.site) >= 0 ?   // Dec 20 (owner)
       ' <a href="#grades" class="gr gr-A" title="We read both sites\' full rules and confirmed it\'s the same question.">✓ RULES CONFIRMED ' + esc(shortDate(g.checked)) + '</a>' : ' <a href="#grades" class="gr gr-B" title="Passed our first rules check. The second, a full read of both sites\' rules, runs twice a day.">1ST RULES CHECK ✓ · 2ND PENDING</a>';
-    /* Dec 22 (James): no grade until the full rules are confirmed */
+    /* Dec 22 (owner): no grade until the full rules are confirmed */
     return '<div class="gp-fine">' + (chk.indexOf('CONFIRMED') > 0 ? '<a href="#grades" class="gr gr-' + esc(g.grade) + '" title="How well the two sites\' rules match. Click to see what A and B mean.">GRADED ' + esc(g.grade) + ' · ' + why + '</a>' : '') + chk +
       ok + 'end date ' + ok + 'threshold ' + ok + 'US/world ' + ok + 'draw/overtime ' + src + ' ' + vd + '</div>';
   }
-  function ruleLine(g) {         // Dec 26 (James): a B says why, right on the box
+  function ruleLine(g) {         // Dec 26 (owner): a B says why, right on the box
     var f = g.fine; if (!f || g.grade !== 'B' || !g.checked) return '';
     var w = f.note ? f.note : f.src === 'similar' ? 'the sites name different sources to settle it' : f.src !== 'match' && !f.twin ? 'one site doesn\u2019t name its source' : '';
     if (f.void === 'check') w += (w ? ', and ' : '') + 'only one site says what happens if it\u2019s cancelled';
@@ -400,21 +400,21 @@
     var d = (Date.parse(iso) - Date.now()) / 86400000;
     return d < 14 ? ', ' + Math.max(1, Math.round(d)) + ' days away' : d < 60 ? ', about ' + Math.round(d / 7) + ' weeks away'
       : d < 548 ? ', about ' + Math.round(d / 30.4) + ' months away' : ', about ' + (Math.round(d / 365 * 2) / 2) + ' years away'; }
-  /* Dec 19 (James) RULE: when Alpha Arcade is one of the gap's sites, the ticket always uses Alpha Arcade (fill_alpha from
+  /* Dec 19 (owner) RULE: when Alpha Arcade is one of the gap's sites, the ticket always uses Alpha Arcade (fill_alpha from
      fillable.py pairs Alpha with the other site that leaves the bigger gap). Falls back to the widest pair only when Alpha's
      book can't fill a pair that pays after fees, and says so. */
-  /* Dec 19 (James): safeguards. No ticket unless the update job's checks passed (fillable.check_ticket: the numbers add
+  /* Dec 19 (owner): safeguards. No ticket unless the update job's checks passed (fillable.check_ticket: the numbers add
      up to 100, book prices match the listed prices, the size ladder is consistent), the order books are under 90 minutes
      old, and the page's own sum (YES + NO + fees + gap) agrees with the books to 0.3 cents. Otherwise it says why. */
   function tkHeld(f) {
     if (f.ok !== true) return 'the order books didn\u2019t pass our checks on the last update, so we\u2019re not showing a trade until they do.';
-    if (f.usd < 25) return 'only about $' + Math.round(f.usd) + ' can be traded at these prices right now, too thin for a trade ticket.';   /* Dec 19 (James): liquidity floor */
+    if (f.usd < 25) return 'only about $' + Math.round(f.usd) + ' can be traded at these prices right now, too thin for a trade ticket.';   /* Dec 19 (owner): liquidity floor */
     if (f.t && Date.now() / 1000 - f.t > 90 * 60) return 'the order books were last read over 90 minutes ago; we\u2019ll show it again after the next check.';
     var r1 = function (v) { return Math.round(v * 10) / 10; };
     if (Math.abs(100 - (r1(f.buy.yes) + r1(f.sell.no) + r1(f.buy.fee) + r1(f.sell.fee)) - f.exec) > 0.3) return 'the prices didn\u2019t add up on our final check, so we\u2019re not showing a trade.';
     return '';
   }
-  function liq(g) {   /* Dec 19 (James): liquidity up front: how much can really be traded at a gap, from the order books */
+  function liq(g) {   /* Dec 19 (owner): liquidity up front: how much can really be traded at a gap, from the order books */
     var f = g.fill; if (!f) return '';
     var u = f.usd || 0, k = u >= 1000 ? '$' + (u / 1000).toFixed(1) + 'K' : '$' + Math.round(u);
     return '<span class="gp-liq ' + (u >= 500 ? 'ok' : u >= 100 ? 'mid' : 'thin') + '" title="How much you could put in at real buy and sell prices while the gap still pays after fees">' + (u ? k + ' FILLABLE' : 'NOT FILLABLE') + '</span>';
@@ -423,12 +423,12 @@
   function tkNote(g) {
     var a = g.fill_alpha; if (!a) return '';
     var bp = (a.best_pair || []).map(function (x) { return NM[x]; }).join(' &rarr; ');
-    if (!(a.usd && a.buy && a.sell)) return '';   /* Alpha's book can't fill a paying pair: the normal ticket, no note (James) */
+    if (!(a.usd && a.buy && a.sell)) return '';   /* Alpha's book can't fill a paying pair: the normal ticket, no note (owner) */
     var pair = [a.buy.site, a.sell.site].map(function (x) { return NM[x]; }).join(' and ');
     return '<div class="tk-al"><b>ALPHA ARCADE TICKET</b>We always show this trade with Alpha Arcade when it&rsquo;s part of the gap, so this example uses ' + pair +
       '. It isn&rsquo;t necessarily the most profitable pair: the widest gap here is ' + bp + ' at ' + (+a.best_net).toFixed(1) + '&cent; after fees (shown above).</div>';
   }
-  /* Dec 19 (James): a clearer, checkable example. Every number is built from the prices and fees printed in STEP 1-2,
+  /* Dec 19 (owner): a clearer, checkable example. Every number is built from the prices and fees printed in STEP 1-2,
      so the picture adds up exactly: YES + NO + fees = what you pay; one of the two pays $1.00; the difference is yours. */
   function tkPicture(f, g) {
     var r1 = function (v) { return Math.round(v * 10) / 10; };
@@ -442,7 +442,7 @@
         '<span><i class="f"></i>fees ' + r1(fe) + '¢</span><span class="kp"><i class="k"></i>yours +' + keep + '¢ a pair</span></div>';
     var ifs = '<div class="tk-ifs"><div>If it settles <b>YES</b>: your YES on ' + esc(NM[f.buy.site]) + ' pays <b>$1.00</b>, your NO on ' + esc(NM[f.sell.site]) + ' pays $0.</div>' +
       '<div>If it settles <b>NO</b>: your NO on ' + esc(NM[f.sell.site]) + ' pays <b>$1.00</b>, your YES on ' + esc(NM[f.buy.site]) + ' pays $0.</div></div>';
-    /* Dec 26 (James): type any amount. The gap used is the one at the next size up on the ladder, so the answer never flatters. */
+    /* Dec 26 (owner): type any amount. The gap used is the one at the next size up on the ladder, so the answer never flatters. */
     var size = Math.min(100, Math.floor(f.usd || 0)), calc = size ? '<div class="tk-ex tk-c"><label>Your amount $ <input type="number" inputmode="decimal" min="1" step="1" value="' + size + '" data-k="' + gkey(g) + '"></label><div aria-live="polite">' + tkCalc(f, size) + '</div></div>' : '';
     return '<div class="tk-pic">' + svg + '</div>' + ifs + calc;
   }
@@ -457,7 +457,7 @@
   }
   document.addEventListener('input', function (e) { var k = e.target.getAttribute && e.target.closest('.tk-c') && e.target.getAttribute('data-k'); if (!k) return;
     var g = (window.gsGaps || []).filter(function (x) { return gkey(x) === k; })[0]; if (g) e.target.closest('.tk-c').lastChild.innerHTML = tkCalc(tkFill(g), +e.target.value); });
-  function ticket(g, i) {        // Nov 22 (James): trade ticket with the size ladder. Dec 19 (James): easier to find, own share link (opens with the ticket open)
+  function ticket(g, i) {        // Nov 22 (owner): trade ticket with the size ladder. Dec 19 (owner): easier to find, own share link (opens with the ticket open)
     var f = tkFill(g); if (!f || !f.usd || !f.buy || !f.sell) return '';
     var held = tkHeld(f);
     if (held) return '<div class="tk-held">TRADE TICKET HELD BACK <span>' + held + '</span></div>';
@@ -504,9 +504,9 @@
     var t = g.title + '|' + g.outcome, h = 5381;
     for (var k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0;
     return h.toString(36); }
-  /* Dec 12 (James): how long a gap has been on the board. In our first 5 weeks, 41% of gaps were gone within a day,
+  /* Dec 12 (owner): how long a gap has been on the board. In our first 5 weeks, 41% of gaps were gone within a day,
      but a third were still listed a week later, and those rarely closed. */
-  function ageTag(g) {   /* Dec 19 (James): the tag says when the market closes (how long your money is tied up); how long the gap has
+  function ageTag(g) {   /* Dec 19 (owner): the tag says when the market closes (how long your money is tied up); how long the gap has
      been on our board moves to plain text, with the "these rarely close" warning kept in its tooltip */
     var dd = (Date.parse(g.close) - Date.now()) / 86400000, cl;
     cl = dd < 1 ? 'CLOSES IN ' + Math.max(1, Math.round(dd * 24)) + ' H' : dd < 60 ? 'CLOSES IN ' + Math.round(dd) + ' DAY' + (Math.round(dd) === 1 ? '' : 'S')
@@ -517,7 +517,7 @@
     if (d < 1) return t + ' <small class="gp-on" title="First listed in the last 24 hours. Fresh gaps are the ones most likely to close.">new on the board</small>';
     return t + ' <small class="gp-on"' + (d >= 7 ? ' title="On the board for ' + n + ' days. Gaps this old rarely close: the two sites may simply disagree, or their rules differ. Don\u2019t count on it closing."' : '') +
       '>on the board ' + n + ' day' + (n === 1 ? '' : 's') + '</small>'; }
-  /* Dec 26 (James): two short lists under the board, in the same boxes: Alpha prices that haven't moved, and the last gaps that closed */
+  /* Dec 26 (owner): two short lists under the board, in the same boxes: Alpha prices that haven't moved, and the last gaps that closed */
   var one = function (t, o) { return '<strong>' + esc(t.replace(/_{2,}/, o)) + '</strong>' + (o && o !== 'Yes' && !/_{2,}/.test(t) ? '<small>' + esc(o) + '</small>' : ''); };
   var pc = function (s, v, u, c) { return '<div class="g-p' + (v == null ? ' no' : c ? ' lo' : '') + '"><span class="on">' + NM[s] + '</span>' + (v == null ? '<b>–</b>' : u ? '<a href="' + AID.url(u) + '" target="_blank" rel="noopener">' + AID.c(v) + '</a>' : '<b>' + AID.c(v) + '</b>') + '</div>'; };
   function closedBox(c) { if (!c || !c.length) return;
@@ -542,9 +542,9 @@
       '<p class="note">' + p(w - t.half['7'] - t.never_half) + ' shrank by half but took longer than a week. ' + t.shut + ' of the ' + w + ' closed completely (within 2¢), and ' + t.widened + ' got 3¢+ wider first. A gap is two sites disagreeing: it can stay open, or widen, right up to the close.</p>' +
       '<p class="note"><b>Who was right when it settled?</b> ' + (t.settled >= 10 && rl.length ? 'The site whose first price was nearer the result: ' + rl.join(' · ') + '.'
         : t.settled + ' settled so far; this shows after 10 (read from the last prices before the close, not the sites\' official results).') + '</p>'; }
-  /* Dec 19 (James): "I trade on" picker. Each gap carries every site pair (gaps.json "pairs", fills in "pair_fills");
+  /* Dec 19 (owner): "I trade on" picker. Each gap carries every site pair (gaps.json "pairs", fills in "pair_fills");
      a visitor sees only gaps between sites they picked, at the best pair among them. All three = the board as it was. */
-  var ALLS = ['polymarket', 'kalshi', 'alpha'], PICK = [], SEL = ALLS.slice(), THIN = false;   /* Dec 19 (James): buttons start gray; tap = light blue = "I trade here"; none picked = all sites */
+  var ALLS = ['polymarket', 'kalshi', 'alpha'], PICK = [], SEL = ALLS.slice(), THIN = false;   /* Dec 19 (owner): buttons start gray; tap = light blue = "I trade here"; none picked = all sites */
   try { THIN = localStorage.getItem('aid_thin') === '1'; } catch (e) {}
   try { var sv = JSON.parse(localStorage.getItem('aid_sites2') || 'null'); if (Array.isArray(sv)) PICK = ALLS.filter(function (x) { return sv.indexOf(x) >= 0; }); } catch (e) {}
   SEL = PICK.length ? PICK.slice() : ALLS.slice();
@@ -576,7 +576,7 @@
     var usd = function (g) { return (g.fill && g.fill.usd) || 0; }, hide = AID.$('gs-hide'); hide.checked = THIN;
     function paint() { [].forEach.call(pick.querySelectorAll('button[data-s]'), function (x) { x.setAttribute('aria-pressed', SEL.indexOf(x.getAttribute('data-s')) >= 0 ? 'true' : 'false'); }); }
     function build() {
-      /* Dec 26 (James's redesign): every gap is listed and says how much can be filled; the box hides the ones that can't. In-line Alpha Arcade markets are listed after the gaps. */
+      /* Dec 26 (owner's redesign): every gap is listed and says how much can be filled; the box hides the ones that can't. In-line Alpha Arcade markets are listed after the gaps. */
       d.gaps = (D.gaps || []).map(viewOf).filter(Boolean).filter(function (g) { return !THIN || usd(g) >= 25; });
       if (!THIN && SEL.indexOf('alpha') >= 0) d.gaps = d.gaps.concat((D.alpha_side || []).filter(function (g) { return SEL.filter(function (s) { return g.prices[s] != null; }).length >= 2; }).map(function (g) { return Object.assign({ inline: true }, g); }));
       var by = { usd: function (a, b) { return usd(b) - usd(a) || (b.net || 0) - (a.net || 0); }, net: function (a, b) { return (b.net || 0) - (a.net || 0); }, close: function (a, b) { return Date.parse(a.close) - Date.parse(b.close); } }[SORT];
@@ -641,7 +641,7 @@
         '¢. Check each site\'s rules. via @alphainteldesk';
       window.aidShare(text, url, btn);
     });
-    var gm = /#g=([0-9a-z]+)(&tk=1)?/.exec(location.hash);   // Nov 17 (James): a shared link opens at its gap, highlighted. Dec 19: &tk=1 = ticket open
+    var gm = /#g=([0-9a-z]+)(&tk=1)?/.exec(location.hash);   // Nov 17 (owner): a shared link opens at its gap, highlighted. Dec 19: &tk=1 = ticket open
     if (gm) {
       var el = document.getElementById('g-' + gm[1]), tkel = gm[2] && document.getElementById('tk-' + gm[1]);
       if (tkel) tkel.open = true;
@@ -670,7 +670,7 @@
   });
 })();
 </script>
-<script>   /* Dec 26 (James): the column headings float just under the filter bar, which can wrap to two lines */
+<script>   /* Dec 26 (owner): the column headings float just under the filter bar, which can wrap to two lines */
 (function () {
   var f = document.getElementById('gs-pick'), h = document.querySelector('body > header'); if (!f || !h) return;
   function top() { return h.offsetHeight + (getComputedStyle(f).position === 'sticky' ? f.offsetHeight : 0); }

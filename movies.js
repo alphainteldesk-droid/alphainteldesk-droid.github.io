@@ -1,4 +1,4 @@
-/* MOVIES (Dec 23, 2026, James): one Intel Hub box. Reads /movies.json (movies.py): what traders expect, from the
+/* MOVIES (Dec 23, 2026, owner): one Intel Hub box. Reads /movies.json (movies.py): what traders expect, from the
    markets' own prices. No Rotten Tomatoes data. A new movie market shows up by itself. Refreshes every 5 minutes. */
 (function () {
   var mb = document.getElementById('wr-movie');
@@ -6,7 +6,7 @@
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ORD = ['alpha', 'kalshi', 'polymarket'], NAME = { alpha: 'ALPHA', kalshi: 'KALSHI', polymarket: 'POLY' }, FULL = { alpha: 'Alpha Arcade', kalshi: 'Kalshi', polymarket: 'Polymarket' },
       COL = { alpha: '#c9d4e2', kalshi: '#3ddc97', polymarket: '#2cc7f2' };
-  var D = null, ALL = false, HOME = !document.body.classList.contains('ih-page');   // Dec 24 (James): also a tab on the front page: shorter there, the rest is on the Intel Hub
+  var D = null, ALL = false, HOME = !document.body.classList.contains('ih-page');   // Dec 24 (owner): also a tab on the front page: shorter there, the rest is on the Intel Hub
   var day = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : ''; };
   var fday = function (d) { return day(d + 'T17:00:00Z'); }, ref = function (f) { return (f.sites.kalshi || f.sites[Object.keys(f.sites)[0]]).mid; };
   var chip = function (s, url, txt) { return '<a class="s ' + s + '" href="' + E(url) + '" target="_blank" rel="noopener">' + NAME[s] + ' ' + txt + '</a>'; };

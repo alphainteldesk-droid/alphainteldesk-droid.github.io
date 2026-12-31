@@ -132,7 +132,7 @@
     .bar { flex-direction:column; align-items:flex-start; }
   }
 </style>
-<style>   /* Nov 29 (James): the full Intel Hub page. Each card is its own ~680px box, so the hub's sizes (cqw) match the homepage */
+<style>   /* Nov 29 (owner): the full Intel Hub page. Each card is its own ~680px box, so the hub's sizes (cqw) match the homepage */
   main.wrap.ihw { max-width:1400px !important; }   /* same width as the homepage hub and scanners (site.css caps text pages at 1120) */
   .ih-page main .wr-pane p, .ih-page main .wr-det p { max-width:none; }
   .ih-page .wrp { position:static; width:auto; height:auto; container-type:normal; background:none; border:none; box-shadow:none; padding:0; margin-top:14px; }
@@ -146,7 +146,7 @@
   .ih-page .wr-list { height:auto; max-height:none; overflow:visible; padding-right:0; }   /* Dec 23: no 360px cap on phones (boxes spilled over each other) */
   .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:1 1 0; min-height:0; overflow-y:auto; padding-right:6px; }   /* fill the card beside them, scroll inside */
   .ih-page .wr-body { grid-auto-flow:row dense; }
-  .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { grid-column:1; }   /* Dec 3 (James): GPU, Trending, Week in History */
+  .ih-page .wr-pane[data-w="gpu"], .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { grid-column:1; }   /* Dec 3 (owner): GPU, Trending, Week in History */
   .ih-page .wr-pane[data-w="bond"] { grid-column:2; grid-row:span 3; }                                                       /* stacked on the left, BONDS beside them */
   .ih-page .wr-pane[data-w="trend"], .ih-page .wr-pane[data-w="hist"] { min-height:0; }
   .ih-page .wr-pane[data-w="trend"] #wr-trend, .ih-page .wr-pane[data-w="hist"] #wr-hist { flex:none; max-height:none; overflow:visible; }
@@ -171,11 +171,11 @@
     .ih-page .wr-det { inset:8% 4% auto; width:auto; } }
 </style>
 <link rel="stylesheet" href="/intel-hub.css?v=20">
-<style>   /* Dec 17 (James): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
-  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (James): Conflict Radar and Gas share a row, so Bonds and Alpha Pulse start level */
-  .ih-col { align-self:stretch; }   /* Dec 19 (James): both columns end level: the last box in the shorter column grows to meet the other */
+<style>   /* Dec 17 (owner): tighter page. Two independent columns (no row gaps), Trending inside Conflict Radar, Week in History under the map */
+  .ih-page .wr-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }   /* Dec 17 (owner): Conflict Radar and Gas share a row, so Bonds and Alpha Pulse start level */
+  .ih-col { align-self:stretch; }   /* Dec 19 (owner): both columns end level: the last box in the shorter column grows to meet the other */
   .ih-page .ih-col > .wr-pane:last-child { flex:1 1 auto; }
-  .ih-page .wr-pane > * { zoom:1.156; }   /* Dec 19 (James): text in every box a little bigger (cqw sizes follow the box, so the inside is zoomed) */
+  .ih-page .wr-pane > * { zoom:1.156; }   /* Dec 19 (owner): text in every box a little bigger (cqw sizes follow the box, so the inside is zoomed) */
   .ih-col { display:flex; flex-direction:column; gap:18px; min-width:0; }
   .ih-page .ih-col .wr-pane { grid-column:auto !important; grid-row:auto !important; }
   .ih-page #wr-news, .ih-page #wr-trend, .ih-page #wr-hist { flex:none !important; max-height:none !important; overflow:visible !important; }
@@ -191,15 +191,15 @@
   details.ih-ex[open] { padding-bottom:4px; }
   @media (max-width:900px) { .ih-page .wr-body { grid-template-columns:1fr; } .ih-h2 { font-size:15px; } }
 </style>
-<style>   /* Dec 23 (James): six boxes, all the same size, three rows of two. A box that's opened (+ show) only stretches its own row */
+<style>   /* Dec 23 (owner): six boxes, all the same size, three rows of two. A box that's opened (+ show) only stretches its own row */
   .ih-page .wr-body > .wr-pane { grid-column:auto !important; grid-row:auto !important; }
   @media (min-width:901px) { .ih-page .wr-body > .wr-pane { min-height:1076px; }
     .ih-page .wr-body > .wr-pane:not([data-w="news"]) > .wr-list { flex:1; display:flex; flex-direction:column; justify-content:space-between; } .ih-page .wr-list > .gp-more { align-self:flex-start; } }
 </style>
-<style>   /* Dec 17 (James): the command center above replaces the heat-map card; the old pane stays (hidden) for the full evidence pop-up */
+<style>   /* Dec 17 (owner): the command center above replaces the heat-map card; the old pane stays (hidden) for the full evidence pop-up */
   .ih-page .wr-pane[data-w="map"] { display:none; }
 </style>
-<style>   /* Dec 1 (James): everything on the Intel Hub one step bigger (titles, cards, notes, pop-ups); the site menu stays the same */
+<style>   /* Dec 1 (owner): everything on the Intel Hub one step bigger (titles, cards, notes, pop-ups); the site menu stays the same */
   body.ih-page .wr-det { zoom:1.08; }
 </style>
 
@@ -211,7 +211,7 @@
 <link rel="stylesheet" href="/site.css?v=22">
 <link rel="stylesheet" href="/desk.css?v=41">
 <script src="/sites.js?v=2" defer></script>
-<style>   /* Dec 26, 2026 (James's redesign) */
+<style>   /* Dec 26, 2026 (owner's redesign) */
 .ih-2 { display:flex; flex-direction:column; gap:18px; margin-top:18px; } .ih-2 > section { border-radius:14px; padding:18px 20px 6px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px; margin:0 !important; min-width:0; }
 .ih-m { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:18px 28px; } .ih-m > * { min-width:0; align-self:start; } .ih-m .hs { margin-top:14px; } #ab { display:flex; flex-direction:column; gap:16px; }
 .hl { display:block; padding:7px 0; color:var(--tx); text-decoration:none; line-height:1.35; } .hl:hover { color:var(--ac); }
@@ -221,7 +221,7 @@
 .f4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; } .bx2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; } .bx2 > div { background:var(--bg); border-radius:11px; padding:16px; } .bx2 strong { font-size:18px; } .bx2 p { margin:6px 0 0; color:var(--tx2); }
 .chips4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .chips4 button { text-align:left; padding:14px; border-radius:11px; border:2px solid var(--ln); background:transparent; color:var(--tx); font:400 15px/1.4 "Space Grotesk",sans-serif; display:flex; flex-direction:column; gap:2px; cursor:pointer; } .chips4 button[aria-pressed="true"] { border-color:var(--ac); background:var(--sel); } .chips4 strong { font-size:17px; } .chips4 .b { font-size:28px; line-height:1.15; } .chips4 span { color:var(--tx2); }
 .gb { display:flex; align-items:flex-end; gap:clamp(6px,1.4vw,18px); height:210px; } .gb > div { flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; text-align:center; } .gb strong { font-size:clamp(13px,1.3vw,18px); line-height:1.5; } .gb i { background:#1f7391; border-radius:5px 5px 0 0; } .gb span { color:var(--mu); font-size:15px; line-height:1.7; white-space:nowrap; }
-/* Dec 27 (James): livelier. Radar sweep, pulsing areas, a tour of the map, small charts on every tile. All of it stops for people who ask for less motion */
+/* Dec 27 (owner): livelier. Radar sweep, pulsing areas, a tour of the map, small charts on every tile. All of it stops for people who ask for less motion */
 .hmx { position:relative; border-radius:10px; overflow:hidden; }
 .dk .hm-d.pl::before, .dk .hm-d.pl::after { content:""; position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%; border:2px solid var(--c); opacity:0; animation:png var(--s,2.6s) ease-out infinite; } .dk .hm-d.pl::after { animation-delay:calc(var(--s,2.6s) / 2); }
 @keyframes png { 0% { transform:scale(1); opacity:.9; } 100% { transform:scale(3.1); opacity:0; } }
@@ -232,7 +232,7 @@
 .spk { position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; display:block; } .spk path.l { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; } .spk path.f { opacity:.2; }
 .dk .ptabs .tb { position:relative; overflow:hidden; padding-bottom:50px; } .dk .ptabs .tb[aria-selected="true"] { box-shadow:0 0 18px rgba(44,199,242,.25); } .ptabs .tb .mn { display:block; }
 .vb { display:flex; align-items:flex-end; gap:4px; height:130px; margin-top:8px; } .vb i { flex:1 1 0; min-width:2px; border-radius:3px 3px 0 0; background:linear-gradient(#2cc7f2,#0f5f86); transform-origin:bottom; animation:gr .7s ease-out both; } .vb i.t { background:linear-gradient(#ff8a33,#a84a10); } .vx { display:flex; justify-content:space-between; color:var(--mu); font-size:15px; margin-top:6px; }
-/* Dec 27 (James): Alpha Arcade live (Lag Radar, money bars) and the All signals */
+/* Dec 27 (owner): Alpha Arcade live (Lag Radar, money bars) and the All signals */
 .al-s { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; } .al-s .fx1 { min-width:0; } .al-s small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .al-s a { color:var(--tx); text-decoration:none; } .al-s a:hover small { color:var(--ac); } .dk .al-s small.up { color:var(--up); } .dk .al-s small.dn { color:var(--dn); }
 .al-2 { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px 36px; padding-top:6px; } .al-2 > div { min-width:0; } .dk .al-2 h3.ps { margin:0; font-size:19px; } .al-n { margin:4px 0 12px; }
 .chp { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; } .chp button { min-height:36px; padding:0 12px; border:1px solid var(--bd); border-radius:9px; background:transparent; color:var(--tx); font:600 14px "Space Grotesk",sans-serif; cursor:pointer; } .chp button span { color:var(--mu); font-weight:500; } .chp button[aria-pressed="true"] { border-color:var(--ac); background:var(--sel); }
@@ -246,16 +246,16 @@
 @media (max-width:1000px) { .al-2 { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:640px) { .al-s { grid-template-columns:repeat(2,minmax(0,1fr)); } .lg { grid-template-columns:minmax(0,1fr) auto; } .lg-b { grid-column:1/-1; grid-row:2; } #flow-w { min-width:0; } }
 @media (prefers-reduced-motion:reduce) { .lg-x i, .dk .fl, .fl-b i, .fl-l i, .fl-l b { transition:none; } }
-/* Dec 27 (James): a town's stories */
+/* Dec 27 (owner): a town's stories */
 .rg-d .ev { cursor:pointer; } .rg-n { pointer-events:none; } .rg-n button { pointer-events:auto; border:0; padding:0; background:none; color:inherit; font:inherit; text-shadow:inherit; cursor:pointer; } .rg-n button:hover b { text-decoration:underline; }
 .dk .rg-p { position:absolute; left:10px; bottom:10px; z-index:4; width:min(400px,calc(100% - 20px)); max-height:calc(100% - 20px); overflow:auto; padding:10px 14px; border:2px solid #ff6a58; border-radius:10px; background:rgba(5,11,22,.95); } .dk .rg-p[hidden] { display:none; } .rg-p > div { display:flex; align-items:center; gap:10px; } .rg-p > div strong { font-size:18px; } .rg-p > div button { margin-left:auto; width:36px; height:36px; border:0; background:none; color:var(--tx); font-size:24px; line-height:1; cursor:pointer; } .dk .rg-p a { display:block; padding:8px 0; border-top:1px solid var(--ln); color:var(--tx); text-decoration:none; line-height:1.35; } .dk .rg-p a:hover { color:var(--ac); } .dk .rg-p a span { display:block; font-size:14px; } .rg-p p { margin:0; padding:6px 0; }
-/* Dec 27 (James): detailed regional maps in place of the one world map */
+/* Dec 27 (owner): detailed regional maps in place of the one world map */
 .rg { position:relative; display:block; width:100%; aspect-ratio:1.6; overflow:hidden; background:#071322; } .rg img, .rg-d { position:absolute; inset:0; width:100%; height:100%; display:block; } .rg-n { position:absolute; inset:0; }
 .rg-d .fi { fill:#ffb04d; opacity:.6; } .rg-d .ev { fill:#ff4d3d; fill-opacity:.26; stroke:#ff6a58; stroke-width:2; } .rg-d .ec { fill:#fff; } .rg-d .ac { fill:#7fe3ff; stroke:#04121f; stroke-width:1; } .rg-d .pu { fill:none; stroke:#ff6a58; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rgp 2.6s ease-out infinite; } @keyframes rgp { from { transform:scale(.6); opacity:.9; } to { transform:scale(1.9); opacity:0; } }
 .dk .rg-n span { position:absolute; display:block; white-space:nowrap; line-height:16px; font-size:13px; text-shadow:0 0 3px #050b16,0 0 3px #050b16,0 1px 5px #050b16; } .dk .rg-n .rg-e { font-size:15px; line-height:20px; color:#ffb3a8; font-weight:700; } .rg-n .rg-e b { color:#fff; } .dk .rg-n .rg-t { color:#c4d3e3; } .dk .rg-n .rg-c { color:#8ea6bf; font-size:12px; font-weight:600; letter-spacing:.14em; } .rg-n i { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background:#c4d3e3; }
 .rg-l { display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px; color:var(--tx2); font-size:15px; } .rg-l span { display:inline-flex; align-items:center; gap:8px; } .rg-l i { width:14px; height:14px; border-radius:50%; } .rg-l .k-e { background:rgba(255,77,61,.35); border:2px solid #ff6a58; } .rg-l .k-f { width:9px; height:9px; background:#ffb04d; }
 .dk .mv button.m { padding:0 0 10px; } .mv .rg-s { aspect-ratio:2.5; } .mv .rg-s img { object-fit:cover; } .mv button.m > span:not(.rg) { padding:8px 12px 0; } .dk .mv button.m > strong { padding-left:12px; } .mv .rg-s { border-bottom:1px solid var(--ln); }
-/* Dec 27 (James): the area boxes sit above the map, so the map and brief open right under them. Phones: one row to swipe */
+/* Dec 27 (owner): the area boxes sit above the map, so the map and brief open right under them. Phones: one row to swipe */
 @media (max-width:1000px) { .mv { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding:3px 0 5px; scrollbar-width:thin; scrollbar-color:#2f4a68 transparent; } .dk .mv button.m { flex:0 0 158px; scroll-snap-align:start; } .mv button.m small { display:block; margin:0; padding:0 12px; } }
 @media (prefers-reduced-motion:reduce) { .rg-d .pu { animation:none; } }
 @keyframes gr { from { transform:scaleY(0); } } @keyframes gw { from { width:0; } } .ab-b i b { animation:gw .6s ease-out; }
@@ -305,7 +305,7 @@
     </div>
   </section>
   <div class="pn hub1 tkc"><div class="nw-n" id="tick" role="region" aria-label="News" hidden></div><div class="clk" id="clk" aria-label="World clocks"></div><div class="tape"><div id="tape" aria-label="US stock market hours"></div>
-<!-- Live prices: TradingView free widget (James, Dec 27: the old ticker and symbols, back) -->
+<!-- Live prices: TradingView free widget (owner, Dec 27: the old ticker and symbols, back) -->
 <div class="tvtape" aria-label="Live market tape">
 <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>

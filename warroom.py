@@ -1,4 +1,4 @@
-"""War Room (Nov 24, 2026, James): connect the dots between independent signals per hotspot and score them 0-100.
+"""War Room (Nov 24, 2026, owner): connect the dots between independent signals per hotspot and score them 0-100.
 
 Signals per hotspot (each scored against its own normal, learned in warroom_hist.json):
   flights  - military aircraft near the region (adsb.lol + adsb.fi, open data); notable types count extra
@@ -9,7 +9,7 @@ Signals per hotspot (each scored against its own normal, learned in warroom_hist
   ships    - IMF PortWatch transit calls through the region's chokepoints vs their 30-day normal (a drop = stress)
   airspace - Dec 12, 2026: ALL planes over Iran / Israel vs normal for the hour (a drop = stress); learning for its first 14 days
 Heat = 25% "how much is going on" (level, compared across hotspots) + 75% "how unusual is it" (vs its own normal).
-Nov 27 (James): escalation must be earned. ELEVATED needs 2+ signals clearly above normal, HOT needs 3+; a level has to
+Nov 27 (owner): escalation must be earned. ELEVATED needs 2+ signals clearly above normal, HOT needs 3+; a level has to
 show on 2 updates in a row before the label goes up, and comes down one step at a time. Peace/talks news does not count.
 Also writes the Chokepoint Watch (PortWatch, incl. the 7-day average the Alpha Hormuz market settles on) and
 the USDC-on-Algorand tracker (issued supply as defined in the Alpha market's own rules).
@@ -52,14 +52,14 @@ SLOW = NOW - (prev.get("slow_at") or 0) > 55 * 60 or "--all" in sys.argv
 # ---------------------------------------------------------------- hotspots
 # boxes = (lat_min, lat_max, lon_min, lon_max) watched for military aircraft
 # geos = Google Trends countries; terms = words that tie a story / search / market to the hotspot
-# Dec 27 (James): the list lives in war_areas.py: the nine core areas plus every other trouble spot we watch. All go through the same
+# Dec 27 (owner): the list lives in war_areas.py: the nine core areas plus every other trouble spot we watch. All go through the same
 # signals and rules; an area is shown on the site only while Alpha Arcade, Polymarket or Kalshi has an open market about it.
 import war_areas
 HOTSPOTS = [dict(h) for h in war_areas.CORE + war_areas.NEW]
 CORE_IDS = {h["id"] for h in war_areas.CORE}
 NEW_IDS = {h["id"] for h in HOTSPOTS} - CORE_IDS
 GDELT_CONFLICT = ("(military OR strike OR missile OR attack OR troops OR drone OR warship OR invasion OR airstrike "
-                  "OR cyberattack OR \"cyber attack\" OR hackers OR ransomware)"   # Nov 25 (James): cyber incidents count too
+                  "OR cyberattack OR \"cyber attack\" OR hackers OR ransomware)"   # Nov 25 (owner): cyber incidents count too
                   " -\"peace talks\" -\"peace deal\" -\"peace plan\" -\"peace agreement\" -negotiations")   # Nov 27: talks are not escalation
 # conflict words in the languages of the watched countries (Trends titles come in local scripts)
 CONFLICT_WORDS = [
@@ -76,7 +76,7 @@ CONFLICT_WORDS = [
     "जंग", "युद्ध", "मिसाइल", "हमला", "ड्रोन", "سرحد",                                                          # Hindi / Urdu
     "guerra", "ataque", "misil", "bombardeo", "militar", "ejército", "invasión",                           # Spanish
     "wojna", "atak", "rakieta", "dron",                                                                    # Polish
-    # Nov 25 (James): cyber incidents and hacks add to the heat like any other conflict signal
+    # Nov 25 (owner): cyber incidents and hacks add to the heat like any other conflict signal
     "cyberattack", "cyberattacks", "cyber attack", "cyber attacks", "cyber-attack", "cyber-attacks", "cyberwar",
     "hacker", "hackers", "hacked", "hacking", "ransomware", "malware", "ddos", "breach", "breached", "cyber", "cyber espionage",
     "סייבר", "האקרים", "سيبراني", "قراصنة", "سایبری", "هکر", "هکرها", "кибератака", "кибератаки", "хакеры",
@@ -91,7 +91,7 @@ NOTABLE = {  # aircraft types that matter to analysts (weight 3), ICAO type code
 }
 
 
-# Nov 24 (James): the War Room must keep learning. warroom_config.json adds words, filters and hotspots without
+# Nov 24 (owner): the War Room must keep learning. warroom_config.json adds words, filters and hotspots without
 # touching this code: {"hotspots": {"gulf": {"add_terms": "...", "exclude": "...", "oil": 1}}, "new_hotspots": [...],
 #  "add_conflict_words": [...], "ignore": "words that never count anywhere", "weights": {"news": 1.5}, "floor": {...}}
 CFG = load("warroom_config.json", {})
@@ -105,7 +105,7 @@ for h in HOTSPOTS:
     h["oil"] = x.get("oil", h.get("oil", OIL_LINK.get(h["id"], 0)))
     h.setdefault("choke", []); h.setdefault("geos", []); h.setdefault("boxes", [])
 CONFLICT_WORDS += CFG.get("add_conflict_words") or []
-# Dec 2 (James): sports filter. A Thailand v Cambodia football story ("War Elephants", "attack", "strike") lit the
+# Dec 2 (owner): sports filter. A Thailand v Cambodia football story ("War Elephants", "attack", "strike") lit the
 # Thailand & Cambodia dot. A trending search counts nowhere if the search or its linked articles read as sport.
 # warroom_config.json "sports_words" adds more.
 SPORTS_WORDS = ("football, soccer, fc, vs, striker, goalkeeper, midfielder, defender, kick-off, kickoff, fixture, fixtures, "
@@ -114,14 +114,14 @@ SPORTS_WORDS = ("football, soccer, fc, vs, striker, goalkeeper, midfielder, defe
                 "serie a, bundesliga, uefa, fifa, nba, nfl, nhl, mlb, cricket, rugby, tennis, ufc, boxing, olympics, "
                 "penalty shootout, hat-trick, hat trick, scoreline")
 SPORTS_WORDS += "".join(", " + w for w in (CFG.get("sports_words") or "").split(",") if w.strip())
-# Nov 24 (James): dots appear wherever signals converge, not only on the 8 watched hotspots. Places outside them
+# Nov 24 (owner): dots appear wherever signals converge, not only on the 8 watched hotspots. Places outside them
 # (lat, lon, words); warroom_config.json "places" adds more. Iran, Israel, Ukraine etc. stay with their hotspots.
 PLACES = [                                               # Dec 27: the rest became full areas (war_areas.py). These three sit inside the Gulf and Ukraine maps
     ("Iraq", 33, 43.5, "iraq, iraqi, baghdad, erbil, kurdistan"),
     ("Belarus", 53.5, 28, "belarus, belarusian, minsk, lukashenko"),
     ("Moldova", 47, 28.8, "moldova, moldovan, transnistria"),
 ] + [tuple(x) for x in CFG.get("places") or []]
-# Dec 8 (James, heat-map text audit): searches that contain a war word but aren't conflict. Found Dec 4-8: "звёздные войны"
+# Dec 8 (owner, heat-map text audit): searches that contain a war word but aren't conflict. Found Dec 4-8: "звёздные войны"
 # (Star Wars, Russia), "bono de guerra" (Venezuela's government cash payment), "太平洋戦争" (the Pacific War, trending for
 # the Pearl Harbor anniversary), "مسيرة الاتحاد" (UAE National Day "Union March"; مسيرة also means drone), "بيرلا حرب"
 # (a person: Harb = war), "lebanon debate". Films/TV/games, history and anniversaries, parades and national days,
@@ -153,7 +153,7 @@ def hit(text, h):
     return matches(text, h["terms"]) and not matches(text, h["exclude"]) and not matches(text, IGNORE)
 
 
-# Nov 27 (James): peace / talks words. A headline or search with these and no hard violence word does not count as conflict.
+# Nov 27 (owner): peace / talks words. A headline or search with these and no hard violence word does not count as conflict.
 PEACE_WORDS = ["ceasefire", "cease-fire", "truce", "peace", "talks", "negotiation", "negotiations", "negotiators", "summit", "deal",
                "agreement", "diplomacy", "diplomatic", "envoy", "sanctions", "перемирие", "переговоры", "мир", "перемир'я", "переговори",
                "هدنة", "مفاوضات", "اتفاق", "آتش‌بس", "مذاکره", "הפסקת אש", "משא ומתן", "停火", "和谈", "和談", "휴전", "停戦", "alto el fuego", "negociaciones"]
@@ -212,7 +212,7 @@ def normal(key, min_points=12):
 
 
 def normal_tod(key, min_points=12, window_h=1.5):
-    """Dec 1 (James): 'normal' for this time of day (readings within +-1.5 h of now's clock hour, any day).
+    """Dec 1 (owner): 'normal' for this time of day (readings within +-1.5 h of now's clock hour, any day).
     Gulf flights run ~11 at 2 AM ET and ~0 at 4 PM ET, so one all-day median made nights look alarming.
     Falls back to the all-day median until there are enough same-time readings."""
     hr = (NOW % 86400) / 3600
@@ -222,7 +222,7 @@ def normal_tod(key, min_points=12, window_h=1.5):
 
 
 def recent_avg(key, cur, mins=70):
-    """Dec 1 (James): average of this run and the runs in the last ~70 min, so one plane passing can't swing the bar."""
+    """Dec 1 (owner): average of this run and the runs in the last ~70 min, so one plane passing can't swing the bar."""
     xs = [v for t, v in hist["obs"].get(key, []) if NOW - t <= mins * 60] + [cur]
     return sum(xs) / len(xs)
 
@@ -235,7 +235,7 @@ def unusual(cur, base, floor=1.0):
     return max(0.0, min(1.0, math.log2(r) / math.log2(3))) if r > 1 else 0.0
 
 
-# Dec 27 (James): "only can go on the map if at least one of the 3 have a market associated with it". Polymarket and Kalshi: war_odds.json
+# Dec 27 (owner): "only can go on the map if at least one of the 3 have a market associated with it". Polymarket and Kalshi: war_odds.json
 # (written by match_markets.py just before this). Alpha Arcade: its live list. If the list is missing, whatever was shown stays shown.
 _am = (load("war_odds.json", {}) or {}).get("areas")
 _al = [m for m in (load("alpha_live.json", {}) or {}).get("markets") or [] if not m.get("hidden")]
@@ -247,7 +247,7 @@ print("WR areas with an open market: %d of %d. No market, off the map: %s" % (su
 
 # ---------------------------------------------------------------- 1. military flights (every run, ~1 s)
 ac, seen, per_feed = [], set(), {}
-# Dec 1 (James): airplanes.live added as a third free feed. Dec 2: removed, it answers 403 Forbidden to GitHub's
+# Dec 1 (owner): airplanes.live added as a third free feed. Dec 2: removed, it answers 403 Forbidden to GitHub's
 # servers on every run (never worked once) and cost ~6 s a run. adsb.lol + adsb.fi cover the same open ADS-B data.
 for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"):
     d = get(u, 25, tries=1)
@@ -267,13 +267,13 @@ for h in HOTSPOTS:
     for k, _ in note:
         kinds[k] = kinds.get(k, 0) + 1
     flights[h["id"]] = {"n": len(near), "notable": kinds, "w": w}
-    try:                                                 # Dec 27 (James): their positions, rounded and without identities, for the regional maps
+    try:                                                 # Dec 27 (owner): their positions, rounded and without identities, for the regional maps
         import war_pts
         war_pts.planes(h["id"], [[round(a["lat"], 1), round(a["lon"], 1), NOTABLE.get(a.get("t")) or "military plane"] for a in near if a.get("alt_baro") != "ground"][:40])
     except Exception as err:
         print("  Plane positions failed:", err)
 
-# ---------------------------------------------------------------- 1a. planes on station (Dec 19, 2026, James)
+# ---------------------------------------------------------------- 1a. planes on station (Dec 19, 2026, owner)
 # Tankers, spy planes, AWACS and big drones that STAY near an area (seen inside its boxes on 3+ updates spanning 40+ min
 # within 2 h) are flying an orbit: refuelling tracks, surveillance racetracks, the set-up for a strike package. One pass
 # is just transit. Kept per aircraft for 3 h (no identities published, only counts and types).
@@ -301,7 +301,7 @@ for k, v in lo_.items():
             station[area][kind] = station[area].get(kind, 0) + 1
 print("WR planes on station:", {k: v for k, v in station.items() if v})
 
-# ---------------------------------------------------------------- 1b. airspace (Dec 12, 2026, James)
+# ---------------------------------------------------------------- 1b. airspace (Dec 12, 2026, owner)
 # ALL planes (airliners too) broadcasting inside a country's outline, vs what's normal there at this time of day.
 # Airliners leave a sky before strikes (Iran closed its airspace in June 2025; Polymarket runs "Iran full airspace
 # closure by...?"). An emptying sky = stress, like ships staying away from a chokepoint. adsb.lol point queries
@@ -358,7 +358,7 @@ print("WR airspace:", {v["name"]: v["n"] for v in sky.values()}, "· Frankfurt r
 
 # ---------------------------------------------------------------- 2. news surge (GDELT, hourly)
 news = prev.get("news_raw") or {}
-# Nov 29 (James): GDELT's raw 15-minute files first (gdelt_files.py: no search API, so no 429s), with local "on the
+# Nov 29 (owner): GDELT's raw 15-minute files first (gdelt_files.py: no search API, so no 429s), with local "on the
 # ground" reports per area. The search-API query below stays as a backup for areas the files can't read yet.
 gd_state, gd_local, gd_ok = prev.get("gd_state") or {}, {}, set()
 try:
@@ -373,7 +373,7 @@ except Exception as _e:
 todo = sorted([h for h in HOTSPOTS if h["id"] not in gd_ok],
               key=lambda h: (news.get(h["id"]) or {}).get("at", 0))[:1 if "--all" not in sys.argv else 8]
 def news_normal(days):
-    """Nov 27 (James): GDELT sometimes loses most of a day's stories. Days below 30% of a typical busy day (75th
+    """Nov 27 (owner): GDELT sometimes loses most of a day's stories. Days below 30% of a typical busy day (75th
     percentile) are treated as broken and left out, so they can't drag 'normal' down and make every region look 3x."""
     xs = sorted(days)
     if not xs:
@@ -437,7 +437,7 @@ if SLOW:
             for t, nt in per.get(g, []):
                 if is_sport(t + " " + nt):                   # Dec 2: sports searches never count
                     continue
-                # Dec 1 (James): the search ITSELF must be about conflict or name the area (a football club or TV show
+                # Dec 1 (owner): the search ITSELF must be about conflict or name the area (a football club or TV show
                 # whose linked articles happen to mention the war no longer counts)
                 if not matches(t, IGNORE) and not matches(t, h["exclude"]) and not peace_only(t) and (is_conflict(t) or (hit(t, h) and is_conflict(nt))):
                     hits.append({"geo": g, "q": t})
@@ -458,7 +458,7 @@ movers = (load("movers.json", {}) or {}).get("movers") or []
 alpha = (load("alpha_live.json", {}) or {}).get("markets") or []
 matches_ = (load("matches.json", {}) or {}).get("matches") or []
 ahist = load("alpha_hist.json", [])
-# Dec 5 (James, heat-map review): an Alpha price that changed with no trades is a quote, not a move. 11 days of data:
+# Dec 5 (owner, heat-map review): an Alpha price that changed with no trades is a quote, not a move. 11 days of data:
 # Levant's market signal was mostly "Next Israeli government formed by...?" at $0 volume. Traded = all-time volume up
 # $5+ over 24 h, from most_traded.py's true-volume tracker (alpha_tot); without it, Alpha's own 24 h figure.
 _atot = (load("most_traded.json", {}) or {}).get("alpha_tot") or {}
@@ -474,14 +474,14 @@ def alpha_traded(m):
 
 # Dec 5: election / government-formation markets track politics, not escalation; they stay out of the heat-map signal
 # (still listed on the page). Levant's ELEVATED readings leaned on "Next Israeli government formed by...?".
-# Dec 8 (James, heat-map review with 14 days of data): a market move only heats a region when it points toward conflict.
+# Dec 8 (owner, heat-map review with 14 days of data): a market move only heats a region when it points toward conflict.
 # Before, any big move counted: "Russia military action against EU country" falling 30c, or a ceasefire market rising,
 # made Ukraine and the Gulf look hotter (about half of their market readings Dec 5-8 were calming moves).
 PEACE = re.compile(r"(?i)\b(cease-?fire|truce|peace|deal|agreement|accord|talks|summit|normali[sz]\w*|return\w* to normal|re-?open\w*|"
                    r"end(?:s|ed)? (?:of|to) (?:the )?(?:\w+ )?(?:war|blockade|conflict|fighting|hostilities|siege|occupation|invasion)|"
                    r"(?:war|conflict|fighting|hostilities)\b[^?]{0,25}\bends?|lift\w*|withdraw\w*|release\w*|recogni[sz]\w*|continues?|"
                    r"agree\w*|disarm\w*|"
-                   # Dec 19 (James, recalibration): a prisoner exchange or a diplomatic meeting rising is a step toward calm.
+                   # Dec 19 (owner, recalibration): a prisoner exchange or a diplomatic meeting rising is a step toward calm.
                    # 11 Dec 13-19 Ukraine "toward conflict" readings were "Russia x Ukraine prisoner exchange" up 36-38c.
                    r"prisoners?|exchange\w*|swap\w*|diplomat\w*|meet\w*|negotiat\w*|de-?escalat\w*|humanitarian)\b")
 NO_DIRECTION = re.compile(r"(?i)\bvisit\w*\b")          # a leader's trip: no escalation direction
@@ -496,7 +496,7 @@ def escalation(r):
     return max(0.0, -mv if PEACE.search(t) else mv)
 
 
-# Dec 12 (James, formula review): + leader-out / government-type markets. "Netanyahu out by...?" +18 to +40c and "What kind
+# Dec 12 (owner, formula review): + leader-out / government-type markets. "Netanyahu out by...?" +18 to +40c and "What kind
 # of government will Israel form?" were the Levant's top "moves toward conflict" Dec 8-12.
 NOT_CONFLICT = re.compile(r"(?i)\b(elections?|elected|government formed|form(?:s|ing)? (?:a|the|next) government|coalition|"
                           r"out (?:by|as|of office)|resign\w*|step(?:s)? down|leave office|ousted|impeach\w*|kind of government|"
@@ -570,7 +570,7 @@ for h in HOTSPOTS:
 
 # ---------------------------------------------------------------- 6. chokepoints (IMF PortWatch, hourly)
 choke = prev.get("chokepoints") or {}
-# Dec 22 (James: shipping sat on Dec 13): the IMF publishes once a week (usually Tuesday, days through Sunday) and its server
+# Dec 22 (owner: shipping sat on Dec 13): the IMF publishes once a week (usually Tuesday, days through Sunday) and its server
 # often answers "too many requests". Now: ONE request for all four sea lanes (was four), retries inside the run, and a new try
 # every ~20 min run (not hourly) when the last try failed or a new batch is due. "ship_feed" records it for the watchdog.
 PORTS = ("Strait of Hormuz", "Bab el-Mandeb Strait", "Suez Canal", "Panama Canal")
@@ -629,7 +629,7 @@ if SLOW or ship_feed.get("error") or ship_age() >= 8:
                      "series": [[r["d"], r["n"], m, r.get("tk")] for r, m in zip(rows[-60:], ma7[-60:])]}
     ship_feed = {"tried": NOW, "ok_at": NOW if not bad else ship_feed.get("ok_at"), "error": bad}
     print("WR PortWatch:", "ok" if not bad else "FAILED (%s), next run tries again" % bad, "| oldest lane is %d days old" % ship_age())
-    # Dec 10 (James): backup for Hormuz. straits.live republishes PortWatch's daily Hormuz transits (free, no key; cite IMF).
+    # Dec 10 (owner): backup for Hormuz. straits.live republishes PortWatch's daily Hormuz transits (free, no key; cite IMF).
     # If it has a newer day than we got from PortWatch (PortWatch slow or down), add that day and redo the 7-day average.
     try:
         sl = get("https://straits.live/status", 30) or {}
@@ -711,7 +711,7 @@ if SLOW and KEY:
     except Exception as e:
         print("  WR live ships failed:", str(e)[:120])
 
-# Dec 3 (James): live Hormuz from hormuz.now (free, CC BY 4.0, credit + link). PortWatch (what the markets settle on) runs
+# Dec 3 (owner): live Hormuz from hormuz.now (free, CC BY 4.0, credit + link). PortWatch (what the markets settle on) runs
 # ~4-7 days late; hormuz.now publishes its own live AIS count next to PortWatch's for each day, so the overlap tells us how
 # its counts compare. Days PortWatch hasn't published yet are filled with live counts x that ratio = an ESTIMATE.
 hzn = prev.get("hormuz_now") or {}
@@ -751,7 +751,7 @@ for m in alpha:
         hormuz_mkts.append({"title": m["title"], "url": "https://www.alphaarcade.com/market/" + m["slug"], "vol": round(m.get("volume") or 0),
                             "target": int(tgt.group(1)) if tgt else None, "options": alpha_prices(m)})
 hormuz_mkts.sort(key=lambda r: -r["vol"])
-# Nov 28 (James): shipping markets on all three sites for the SHIPPING TRAFFIC tab (cross-site rows from matches.json)
+# Nov 28 (owner): shipping markets on all three sites for the SHIPPING TRAFFIC tab (cross-site rows from matches.json)
 ship_mkts = []
 try:
     _SH = re.compile(r"hormuz|suez|red sea|houthi|bab el|panama canal|shipping lane|strait", re.I)
@@ -795,7 +795,7 @@ if SLOW:
         print("  WR USDC failed:", str(e)[:80])
 
 # ---------------------------------------------------------------- 7. oil, VIX, gold (desk.json quotes, every run)
-# Nov 24 (James): money moves before headlines. Oil speaks for the oil regions; VIX (fear) and gold (safe haven) are
+# Nov 24 (owner): money moves before headlines. Oil speaks for the oil regions; VIX (fear) and gold (safe haven) are
 # world-wide, so together they make a "fear gauge" that lifts every hotspot already showing activity.
 Q = (load("desk.json", {}) or {}).get("quotes") or {}
 def qv(k, f="price"):
@@ -885,11 +885,11 @@ for h in HOTSPOTS:
          "markets": escalation(mk[i]["big"]) if mk[i]["big"] else 0}
     fh = [v for t, v in hist["obs"].get(i + ":flights", [])]
     if len(fh) >= 100 and not any(fh) and not flights[i]["w"]:
-        del c["flights"]                                     # Dec 1 (James): no plane ever seen here (Red Sea): the bar can't speak, leave it out
+        del c["flights"]                                     # Dec 1 (owner): no plane ever seen here (Red Sea): the bar can't speak, leave it out
         flights[i]["dark"] = True
     if i in news:
         c["news"] = news[i]["day"]
-    # Dec 12 (James, formula review): +5 ships/day floor. Hormuz runs ~3/day, so 1.7 vs 3 read as a 43% drop (72/100) and
+    # Dec 12 (owner, formula review): +5 ships/day floor. Hormuz runs ~3/day, so 1.7 vs 3 read as a 43% drop (72/100) and
     # kept "shipping" clearly up in 71% of Gulf readings Nov 24-Dec 12. Big lanes (Suez ~43/day) barely change.
     drops = [1 - (choke[n]["ma7"] + 5) / (choke[n]["normal90"] + 5) for n in h["choke"] if n in choke and choke[n]["normal90"]]
     if drops:
@@ -913,7 +913,7 @@ for h in HOTSPOTS:
     mk_norm[i] = normal(i + ":markets")                  # Nov 27: each region's usual biggest daily move
     remember(i + ":markets", c["markets"])
 
-# Dec 17 (James): four extra confirming signals (extra_signals.py): satellite fires, travel advisories, internet outages,
+# Dec 17 (owner): four extra confirming signals (extra_signals.py): satellite fires, travel advisories, internet outages,
 # Wikipedia readers. They can ADD heat when they fire (u >= 0.3) and count toward the 2/3-signal rule; they never pull a score down.
 try:
     import extra_signals as XS
@@ -929,7 +929,7 @@ for h in HOTSPOTS:                                          # Dec 19: planes on 
     kinds_ = ", ".join("%d %s%s" % (v, k, "s" if v > 1 else "") for k, v in sorted(station[i].items(), key=lambda kv: -kv[1]))
     xs.setdefault(i, {})["station"] = {"v": n_, "u": u, "url": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"]),
         "t": ("Planes holding on station nearby for 40+ min: " + kinds_) if n_ else "No tankers or spy planes holding on station nearby"}
-# Dec 25 (James): strike odds. The likeliest new-military-action market about the area (war_odds.py: Polymarket + Kalshi,
+# Dec 25 (owner): strike odds. The likeliest new-military-action market about the area (war_odds.py: Polymarket + Kalshi,
 # deadline within 45 days). 5c or less adds nothing, 30c+ = full. An absolute level on purpose, not "vs this area's normal":
 # an area can be dangerous for weeks without a big move today. Adds heat, never pulls a score down.
 _wo = load("war_odds.json", {}) or {}
@@ -943,7 +943,7 @@ for h in HOTSPOTS if NOW - (_wo.get("at") or 0) <= 6 * 3600 else []:
 print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in xs.items() if r})
 
 hot = []
-MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (James): 75% of each signal = unusual for THIS region
+MIX = float(CFG.get("mix_unusual", 0.75))                 # Nov 27 (owner): 75% of each signal = unusual for THIS region
 RANK, TH = ["CALM", "ACTIVE", "ELEVATED", "HOT"], [0, 25, 50, 75]
 PREVH = {x.get("id"): x for x in (prev.get("watch") or []) + (prev.get("hotspots") or [])}
 FLOOR = dict({"flights": 12, "news": 60, "trends": 4, "radar": 4, "markets": 15, "ships": 60, "oil": 4, "airspace": 60}, **(CFG.get("floor") or {}))   # "a lot" for each signal
@@ -968,21 +968,21 @@ for h in HOTSPOTS:
             if oil_norm is not None and c[k] > 0:                      # Nov 27: and vs a usual day's oil move
                 u = min(u, unusual(c[k], oil_norm, floor=0.75)) if c[k] < 5 else u
         elif k == "flights":
-            # Dec 8 (James, 14-day review): floor 2 like searches/headlines. With floor 1, a region that usually has 0
+            # Dec 8 (owner, 14-day review): floor 2 like searches/headlines. With floor 1, a region that usually has 0
             # planes read "clearly up" at 2 planes: 20-38% of the time; floor 2 = 4-13% (Ukraine 22%).
             u = unusual(c[k], normal_tod(i + ":flights"), floor=2.0)
             if u is None:                                          # Dec 25: a new area has no flight history yet (crashed here)
                 calib.append(k); u = level * 0.5
         else:
             u = unusual(c[k], normal(i + ":" + k), floor=float(CFG.get("count_floor", 2)))
-            # Dec 5 (James, heat-map review): searches and headlines are small counts that are usually 0, so with floor 1 a
+            # Dec 5 (owner, heat-map review): searches and headlines are small counts that are usually 0, so with floor 1 a
             # single item read as "clearly above normal" (26 of the ELEVATED readings sampled). Floor 2: 1 item still adds
             # (~0.37), 2+ items count as clearly up.
             if u is None:
                 calib.append(k); u = level * 0.5                       # until we know "normal", lean on the level
         parts[k] = round(100 * ((1 - MIX) * level + MIX * u))
         us[k] = u
-    # Dec 1 (James): cross-check a flight spike against a different kind of evidence. Backed by conflict news or Conflict
+    # Dec 1 (owner): cross-check a flight spike against a different kind of evidence. Backed by conflict news or Conflict
     # Radar running above normal = "confirmed by news"; not backed = the flight bar counts at half.
     fcheck = None
     if us.get("flights", 0) >= 0.5:
@@ -996,7 +996,7 @@ for h in HOTSPOTS:
     learn = (sky.get(i) or {}).get("learning", True)
     wt = {k: WEIGHTS.get(k, 1) * (h["oil"] if k == "oil" else 1) * (0 if k == "airspace" and learn else 1) for k in parts}
     score = round(sum(parts[k] * wt[k] for k in parts) / sum(wt.values())) if parts and sum(wt.values()) else 0
-    # Dec 27 (James: "more accurate and realistic"): heat seen from space is mostly farm burning and gas flares (1,405 spots kept Taiwan's box hot
+    # Dec 27 (owner: "more accurate and realistic"): heat seen from space is mostly farm burning and gas flares (1,405 spots kept Taiwan's box hot
     # over burning fields in Vietnam). A jump counts only while conflict news in the area is above its normal too.
     fx = (xs.get(i) or {}).get("fires")
     if fx and (fx["u"] or 0) >= 0.3 and not (i in news and (news[i]["day"] + 5) / (news[i]["normal"] + 5) >= 1.3):
@@ -1067,9 +1067,9 @@ for h in HOTSPOTS:
     for r in dates[i][:2]:
         when = "today" if r["days"] == 0 else ("in %d day%s" % (r["days"], "s" * (r["days"] != 1)) if r["days"] > 0 else "%d day%s ago" % (-r["days"], "s" * (r["days"] != -1)))
         why.append({"k": "date", "t": {"anniversary": "Anniversary: ", "scheduled": "Scheduled: ", "black swan": "Black swan on this date: "}[r["kind"]] + "%s, %s" % (r["what"], when)})
-    # Nov 27 (James): escalation must be earned. Signals "clearly up" = at least half-way to 3x their own normal.
+    # Nov 27 (owner): escalation must be earned. Signals "clearly up" = at least half-way to 3x their own normal.
     strong = sorted([k for k, u in us.items() if u >= 0.5 and k != "oil" and not (k == "airspace" and learn)
-                     # Dec 19 (James, recalibration): Dec 13-19, 10-18% of all readings had flights "clearly up" with no news behind
+                     # Dec 19 (owner, recalibration): Dec 13-19, 10-18% of all readings had flights "clearly up" with no news behind
                      # them (most of the flight agreements). An unbacked spike still adds heat (at half) but can't be one of the 2/3.
                      and not (k == "flights" and "half" in str(flights[i].get("check")))], key=lambda k: -us[k])   # oil is world-wide, not this region's own signal
     if "odds" in strong and "markets" in strong:               # Dec 25: both read prediction markets = one signal, not two
@@ -1095,7 +1095,7 @@ for h in HOTSPOTS:
     else:
         shown = raw
     shown = min(shown, 1 if len(strong) < 2 else 2 if len(strong) < 3 else 3)   # the 2/3-signal rule always wins
-    # Dec 25 (James): traders pricing a 15%+ chance of new military action within 45 days is not calm, however quiet the day.
+    # Dec 25 (owner): traders pricing a 15%+ chance of new military action within 45 days is not calm, however quiet the day.
     od_ = (xs.get(i) or {}).get("odds")
     if od_ and od_["v"] >= 15 and shown == 0:
         shown = 1
@@ -1116,11 +1116,11 @@ for h in HOTSPOTS:
                 "raw_score": raw_score, "raw_level": raw, "strong": strong, "baseline_days": bdays,
                 "why": why, "calibrating": calib, "markets": mk[i], "flights": f, "sky": sky.get(i), "news": news.get(i), "trends": trends.get(i) or [],
                 "radar": radar[i][:3], "dates": dates[i], "lift": {"fear": lift_fear, "date": lift_date},
-                "radar_n": len(radar[i]), "oil_w": h["oil"], "choke": h["choke"],   # Dec 1 (James): for the plain-English bar notes
-                "local": gd_local.get(i) or []})            # Nov 29 (James): local press reports from GDELT's files
+                "radar_n": len(radar[i]), "oil_w": h["oil"], "choke": h["choke"],   # Dec 1 (owner): for the plain-English bar notes
+                "local": gd_local.get(i) or []})            # Nov 29 (owner): local press reports from GDELT's files
 hot.sort(key=lambda x: -x["score"])
 
-# Nov 29 (James): which way each hotspot is moving. The score is saved every run (score:<id>, 35 days); the page shows the
+# Nov 29 (owner): which way each hotspot is moving. The score is saved every run (score:<id>, 35 days); the page shows the
 # change since about a day and a week ago plus a 7-day line. The first days come from warroom_score_seed.json (scores rebuilt
 # from warroom.json's history), used once while a hotspot has no saved scores of its own.
 try:
@@ -1142,10 +1142,10 @@ for h_ in hot:
         if NOW - t <= 7 * 86400:
             day.setdefault(int((NOW - t) // 86400), []).append(v)   # each day's average, oldest day first
     h_["trend"] = {"d1": None if d1 is None else h_["score"] - d1, "d7": None if d7 is None else h_["score"] - d7,
-                   "h6": None if d6h is None else h_["score"] - d6h,      # Dec 19 (James): "heating in the last 6 h" before the day catches up
+                   "h6": None if d6h is None else h_["score"] - d6h,      # Dec 19 (owner): "heating in the last 6 h" before the day catches up
                    "spark": [round(sum(day[k]) / len(day[k])) for k in sorted(day, reverse=True)], "since": int(min(t for t, v in s_))}
 print("WR trend:", [(h_["id"], h_["trend"]["h6"], h_["trend"]["d1"], h_["trend"]["d7"]) for h_ in hot])
-# Dec 19 (James): context, not scored. ISW's daily assessments (free to read) for the areas it covers.
+# Dec 19 (owner): context, not scored. ISW's daily assessments (free to read) for the areas it covers.
 ISW = {"ukraine": ("Russia & Ukraine", "https://understandingwar.org/analysis/russia-ukraine/"),
        "levant": ("Middle East", "https://understandingwar.org/analysis/middle-east/"),
        "gulf": ("Middle East (Iran Update)", "https://understandingwar.org/analysis/middle-east/"),
@@ -1178,7 +1178,7 @@ if SLOW and "per" in dir():
     em_trends = {}
     for p_ in PLACES:
         em_trends[p_[0]] = [{"geo": g, "q": t} for g in ("US", "GB") for t, nt in per.get(g, [])
-                            # Dec 2 (James): same rule as the hotspots since Dec 1, the search ITSELF must name the place
+                            # Dec 2 (owner): same rule as the hotspots since Dec 1, the search ITSELF must name the place
                             # (a "selena grande" search whose articles mentioned a Thailand v Cambodia football match counted)
                             if matches(t, p_[3]) and not matches(t, IGNORE) and is_conflict(t + " " + nt)
                             and not peace_only(t) and not is_sport(t + " " + nt)][:3]
@@ -1223,7 +1223,7 @@ watch = [{k: h_.get(k) for k in ("id", "name", "score", "level", "raw_level", "s
 hot = [h_ for h_ in hot if h_["id"] in _show]
 print("WR watched, no market:", [(x["name"], x["score"], x["level"]) for x in watch])
 hist["state"] = {"gd_state": gd_state, "xs_state": xs_state, "news_raw": news, "trends_raw": trends, "em_trends": em_trends}
-try:                                                     # Dec 3 (James): Intel Hub BONDS tab (never fails the job)
+try:                                                     # Dec 3 (owner): Intel Hub BONDS tab (never fails the job)
     import bonds
     bonds_out = bonds.build(prev.get("bonds"))
 except Exception as err:
@@ -1238,7 +1238,7 @@ out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
 print("WR heat:", [(x["id"], x["score"], x["level"]) for x in hot])
-try:                                                     # Dec 27 (James): regional maps (war_pts.json)
+try:                                                     # Dec 27 (owner): regional maps (war_pts.json)
     import war_pts
     war_pts.save(NOW, HOTSPOTS, _show)
 except Exception as err:

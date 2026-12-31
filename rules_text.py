@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dec 23 (James): the FULL official rules of the pairs we compare -> rules_text.json, for the twice-a-day rules check.
+"""Dec 23 (owner): the FULL official rules of the pairs we compare -> rules_text.json, for the twice-a-day rules check.
 
 The checker can't open polymarket.com or kalshi.com, but this job already reads both sites' public feeds, rules included.
 Kept: every pair with Alpha Arcade, and Polymarket-Kalshi pairs 2c+ apart, biggest difference first. The rules are the exact

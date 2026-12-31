@@ -1,4 +1,4 @@
-"""Dec 27, 2026 (James): every area the heat map watches. "Wherever the heat is, we need that area."
+"""Dec 27, 2026 (owner): every area the heat map watches. "Wherever the heat is, we need that area."
 
 CORE = the nine areas watched since November (their scoring is untouched). NEW = every other trouble spot, scored with the same signals,
 the same "2 signals for ELEVATED, 3 for HOT" rule and the same own-normal comparison. An area is SHOWN only while Alpha Arcade,
@@ -46,7 +46,7 @@ CORE = [
      "boxes": [(5, 19, -85, -58), (19, 27, -73.9, -58)], "geos": ["VE", "CO"],
      "gdelt": '(Venezuela OR Maduro OR Caracas)',
      "terms": "venezuela, venezuelan, maduro, caracas", "choke": ["Panama Canal"]},
-    # Dec 25 (James): Cuba is its own area. Inside the Venezuela dot its signals were averaged with Venezuela's and
+    # Dec 25 (owner): Cuba is its own area. Inside the Venezuela dot its signals were averaged with Venezuela's and
     # Colombia's. The box holds the island, Guantanamo and the Florida Straits; it stops at 25N, south of Miami.
     {"id": "cuba", "name": "Cuba & the Florida Straits", "lat": 21.8, "lon": -79,
      "boxes": [(19, 25, -85.5, -73.9)], "geos": [],

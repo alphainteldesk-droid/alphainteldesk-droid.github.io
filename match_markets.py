@@ -245,7 +245,7 @@ def load_alpha():
             continue
         opts = m.get("options") or []
         vol = float(m.get("volume") or 0)
-        # Dec 1 (James): Alpha's top-level "volume" is 0 on most multi-answer markets (43 of 145, incl. its busiest,
+        # Dec 1 (owner): Alpha's top-level "volume" is 0 on most multi-answer markets (43 of 145, incl. its busiest,
         # Anthropic valuation); the real total is the sum of the answers' volumes. Without this, those markets
         # failed the $50 volume floor and never reached the Gap Scanner.
         vol = max(vol, sum(float(o.get("volume") or 0) for o in opts))
@@ -335,7 +335,7 @@ def poly_event(ev):
             if m.get("closed") or m.get("acceptingOrders") is False:
                 continue
             if str(m.get("umaResolutionStatus") or "").lower() == "disputed":
-                continue                               # Dec 24 (James OK): an outcome in a UMA dispute (Satoshi, Dec 5 transfer)
+                continue                               # Dec 24 (owner OK): an outcome in a UMA dispute (Satoshi, Dec 5 transfer)
                                                        # can settle unlike any other site, so it is compared with none
             try:
                 names = json.loads(m.get("outcomes") or "[]")
@@ -537,7 +537,7 @@ def label_date(label, ref=None):
     """'December 31' / 'Dec 31, 2026' / 'Before Jan 1, 2027' / 'Before 2027' / 'In 2026' -> timestamp, else None."""
     t = (label or "").lower()
     my = re.fullmatch(r"\s*(before|by|in|end of|through)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)\s*", t)
-    if my:                                           # Dec 12 (James): "Before July 2027" (Kalshi) = by June 30, 2027; "In July 2027"
+    if my:                                           # Dec 12 (owner): "Before July 2027" (Kalshi) = by June 30, 2027; "In July 2027"
         mo, yr = MONTHS[my.group(2)], int(my.group(3))   # = by July 31. Was read as "July 20" (the 20 of 2027 taken as the day).
         first = datetime(yr, mo, 1, tzinfo=timezone.utc)
         if my.group(1) == "before":
@@ -661,9 +661,9 @@ _MOVE = re.compile(r"(?i)^\s*(?:(?P<n1>\d+)(?P<p1>\+)?\s*bps?\s+(?P<d1>increase|
 
 
 def rate_move(label):
-    """Dec 12 (James): a central-bank decision outcome as (direction, size): Polymarket "25 bps increase" = Kalshi
+    """Dec 12 (owner): a central-bank decision outcome as (direction, size): Polymarket "25 bps increase" = Kalshi
     "Hike 25bps" / "Hike 1-25bps"; "50+ bps increase" = "Hike more than 25bps"; "No change" = "Maintain current rate".
-    Dec 30 (James): Polymarket rounds a move to the nearest 25 bps but Kalshi's "1-25" / "more than 25" buckets are exact
+    Dec 30 (owner): Polymarket rounds a move to the nearest 25 bps but Kalshi's "1-25" / "more than 25" buckets are exact
     ranges (a 35 bps hike is Poly "25 bps increase" but Kalshi "more than 25"), so those are kept apart; holds still pair."""
     t = (label or "").strip()
     if _HOLD.match(t):
@@ -694,7 +694,7 @@ _STRICT = re.compile(r"(?i)^\s*(?:above|over|more than|greater than|>)\s*(\d+)\s
 
 
 def whole_bound(label):
-    """Dec 20 (James): ('incl', N) for "39+" / "at least 39" / "39 or more"; ('strict', N) for "Above 39" / "Over 39";
+    """Dec 20 (owner): ('incl', N) for "39+" / "at least 39" / "39 or more"; ('strict', N) for "Above 39" / "Over 39";
     None for anything else (money, %, decimals, arrows). On a whole-number score "39+" means 39 or higher, but Kalshi's
     "Above 39" means 40 or higher: pairing them made a fake 20-31c Avengers: Doomsday Rotten Tomatoes gap (Dec 17-19;
     Poly 40+ was 41.5c vs Kalshi Above 39 at 43c, the real twin)."""
@@ -711,12 +711,12 @@ def plain(label):
 
 
 def unequal(label):
-    """Dec 31 (James): "P \u2260 NP" is the opposite of "P = NP". words() drops the sign, so the two looked the same."""
+    """Dec 31 (owner): "P \u2260 NP" is the opposite of "P = NP". words() drops the sign, so the two looked the same."""
     return bool(re.search(r"\u2260|!=|=\u0338|\bnot equal\b|\bunequal\b", label or "", re.I))
 
 
 def one_each(om):
-    """Dec 31 (James): two answers can't be the same contract ("LeBron James" and "James Talarico" both got Kalshi's Talarico).
+    """Dec 31 (owner): two answers can't be the same contract ("LeBron James" and "James Talarico" both got Kalshi's Talarico).
     The closest name keeps it, the others get no price from that site. No clear winner: nobody keeps it."""
     by = {}
     for l, k in om.items():
@@ -739,7 +739,7 @@ def one_each(om):
 
 def map_outcome(label, outs, ends=None, a_end=0):
     """Which outcome on the other site is the same as this Alpha outcome?"""
-    if label_date(label) is None or re.search(r"\b20\d\d\b", label):      # Dec 31 (James): the same name, letter for letter, always wins
+    if label_date(label) is None or re.search(r"\b20\d\d\b", label):      # Dec 31 (owner): the same name, letter for letter, always wins
         hits = [k for k in outs if plain(k) == plain(label)]        # (a date without a year can mean two different years)
         if len(hits) == 1:
             return hits[0]
@@ -764,12 +764,12 @@ def map_outcome(label, outs, ends=None, a_end=0):
     k = by_date_label(label, outs, ends, a_end)
     if k:
         return k
-    rm = rate_move(label)                              # Dec 12 (James): "25 bps increase" = "Hike 25bps"
+    rm = rate_move(label)                              # Dec 12 (owner): "25 bps increase" = "Hike 25bps"
     if rm is not None:
         hits = [k for k in outs if rate_move(k) == rm]
         if len(hits) == 1:
             return hits[0]
-    cn = _count(label)                                 # Dec 12 (James): Alpha "1 (25 bps)" = Kalshi "Exactly 1 cut"
+    cn = _count(label)                                 # Dec 12 (owner): Alpha "1 (25 bps)" = Kalshi "Exactly 1 cut"
     if cn is not None:
         hits = [k for k in outs if _count(k) == cn]
         if len(hits) == 1:
@@ -893,27 +893,27 @@ SOURCES = [
     ("S&P Global", "data", r"s&p global"), ("Satoshi Index", "crypto", r"satoshi index"),
     ("Green Party (England & Wales)", "gov", r"green party of england"),
     ("Stablecoin issuers", "crypto", r"resolution source:[^.]*\b(?:tether|usdc|circle)\b"),
-    # Dec 8 (grade check Dec 7, James approved): Epoch AI benchmarks; EU named as the resolution source
+    # Dec 8 (grade check Dec 7, owner approved): Epoch AI benchmarks; EU named as the resolution source
     ("Epoch AI", "data", r"epoch ai\b|epoch\.ai|epochai\.org"),
     ("European Union", "gov", r"resolution source:[^.]*\b(?:eu|european union|european commission)\b"),
-    # Dec 10 grade check (James approved): home-value indexes, Swiss votes, UK councils, Moonshot AI
+    # Dec 10 grade check (owner approved): home-value indexes, Swiss votes, UK councils, Moonshot AI
     ("Parcl Labs", "data", r"parcl labs"), ("Zillow", "data", r"\bzillow\b"),
     ("Swiss Federal Chancellery", "election", r"swiss federal chancellery|swiss federal statistical office"),
     ("Local council", "election", r"resolution source:[^.]*\b(?:city|borough|county|district) council\b|city of [a-z]+ council"),
     ("Moonshot AI", "data", r"moonshot ai\b"),
-    # Dec 14 grade check (James approved): housing/stats/Nobel/UN/parliaments
+    # Dec 14 grade check (owner approved): housing/stats/Nobel/UN/parliaments
     ("Freddie Mac", "data", r"freddie mac"), ("INEGI", "gov", r"\binegi\b|mexican national institute of stat"),
     ("Forbes", "news", r"resolution source:[^.]*\bforbes\b|according to forbes"),
     ("Nobel Committee", "data", r"nobel committee|nobel prize organization|nobelprize\.org"),
     ("United Nations", "gov", r"resolution source: (?:the )?(?:un|united nations)\b"),
     ("National parliament", "gov", r"parliament of finland|finnish government|\briigikogu\b|government of estonia|berlin house of representatives|\bnitijela\b|resolution source: (?:the )?national assembly"),
-    # Dec 17 grade check (James approved): Hong Kong weather, Taiwan government
+    # Dec 17 grade check (owner approved): Hong Kong weather, Taiwan government
     ("Hong Kong Observatory", "gov", r"hong kong observatory"),
     ("Taiwan Presidential Office", "gov", r"president of the republic of china|executive yuan"),
-    # Dec 20 grade check (James approved): Bitcoin dominance, Canadian jobs, trade press
+    # Dec 20 grade check (owner approved): Bitcoin dominance, Canadian jobs, trade press
     ("TradingView", "data", r"tradingview"), ("Statistics Canada", "gov", r"statistics canada"),
     ("Variety / THR", "news", r"resolution source:[^.]*\b(?:variety|hollywood reporter)\b"),
-    # Dec 27 grade check (James approved): Cloudflare outages, Nasdaq prices
+    # Dec 27 grade check (owner approved): Cloudflare outages, Nasdaq prices
     ("Cloudflare Radar", "data", r"cloudflare radar"), ("Nasdaq", "data", r"resolution source[^.]*\bnasdaq\b(?! private)"),
 ]
 CANCEL = r"50[-/ ]?50|fifty[- ]fifty|refund|\bvoid|cancel|postpone|annul|abandon|last (?:traded|fair)(?: market)? price"   # Dec 14: Kalshi death clause; Dec 17: "last fair market price"
@@ -939,7 +939,7 @@ def _settle_row(text):
 
 
 def settle_info(text):
-    """Nov 15 (James): who decides the result, and is it clear-cut? -> {"g": clear|mixed|judgement|none, "src": "..."}"""
+    """Nov 15 (owner): who decides the result, and is it clear-cut? -> {"g": clear|mixed|judgement|none, "src": "..."}"""
     t = text or ""
     names = [x.strip() for x in (SETTLE_KAL.search(t).group(1).split(",") if SETTLE_KAL.search(t) else []) if x.strip()]
     if not names:                           # Kalshi lists its own; otherwise the sources we recognise in the rules
@@ -1098,7 +1098,7 @@ def score(a, e, alt_ok=False):
     omap = one_each({l: map_outcome(l, e["outcomes"], e.get("ends"), a["end"]) for l in a["outcomes"]})
     lead = lead_of(a["outcomes"])
     if lead.lower() == "yes" and omap.get(lead) is None and not sd:
-        k = name_answer(a["title"], e)                          # Nov 29 (James): "SpaceX largest IPO..." Yes = "SpaceX" on
+        k = name_answer(a["title"], e)                          # Nov 29 (owner): "SpaceX largest IPO..." Yes = "SpaceX" on
         if k:                                                   # "Largest IPO by market cap in 2026?"
             omap[lead] = k
     s = name + (20 if omap.get(lead) is not None else 0)
@@ -1139,14 +1139,14 @@ def score(a, e, alt_ok=False):
     for trap, why in STAGE_TRAPS:
         if bool(trap(a["title"])) != bool(trap(e["title"])):
             flags.append(why)
-            s = min(s, 89)                             # Dec 20 (James): "OpenAI IPO by" vs Kalshi "When will OpenAI
+            s = min(s, 89)                             # Dec 20 (owner): "OpenAI IPO by" vs Kalshi "When will OpenAI
                                                        # officially announce an IPO?" sat as a SAME 100 top gap for 4 days
                                                        # (16-32c): an announcement comes first, so Kalshi is always higher.
                                                        # Capped at SIMILAR: badge shown, never in the gap math
-    for why in rule_traps(a, e):                       # Dec 20 rules check (James approved): traps in the rules text / ticker
+    for why in rule_traps(a, e):                       # Dec 20 rules check (owner approved): traps in the rules text / ticker
         flags.append(why)
         s = min(s, 89)
-    if hours != 9999 and hours > 3 * 365 * 24:        # Dec 20 (James): ends 3+ years apart = a different contest ("next Israeli
+    if hours != 9999 and hours > 3 * 365 * 24:        # Dec 20 (owner): ends 3+ years apart = a different contest ("next Israeli
         return 0, flags, {}                            # PM" after the 2026 vote vs after the NEXT election, 2129 days; UK PM in 2026)
     return s, flags, omap
 
@@ -1154,47 +1154,47 @@ def score(a, e, alt_ok=False):
 ANNOUNCE = re.compile(r"(?i)\bannounc")
 _NOMINATED = re.compile(r"(?i)\bnominat")
 _CONFIRMED = re.compile(r"(?i)\bconfirm")
-# Dec 20 (James): automatic wording check. Each trap is a step that comes BEFORE the event (announced, nominated) or a
+# Dec 20 (owner): automatic wording check. Each trap is a step that comes BEFORE the event (announced, nominated) or a
 # different finish line; a pair where only one title names that step is two different questions.
 STAGE_TRAPS = [
     (ANNOUNCE.search, "one site settles on an announcement, the other on the event itself"),
     (lambda t: _NOMINATED.search(t) and not _CONFIRMED.search(t), "one site settles on a nomination, the other on a confirmation"),
 ]
-# Dec 20 rules check (James approved): same titles, but the RULES differ. Huang (Kalshi "must actually leave ... rather than
+# Dec 20 rules check (owner approved): same titles, but the RULES differ. Huang (Kalshi "must actually leave ... rather than
 # merely announcing"), Rubio (Kalshi ticker KXRUBIOANNOUNCEOUT), Avengers ("officially announced" vs "not in wide release"),
 # shutdown (Kalshi KXGOVTSHUTLENGTH is a length ladder), Iran deal (Kalshi alone needs sanctions relief), Cabinet (Kalshi
 # alone excludes death).
 RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:that )?(?:he|she|they|it) will|is officially announced|"
                            r"regardless of (?:the effective date|whether|when the specified person)")
 RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release|"
-                         r"ceases? to hold\b|announcements? of a future departure do(?:es)? not qualify")   # Dec 28 (James OK): Lisa Cook
+                         r"ceases? to hold\b|announcements? of a future departure do(?:es)? not qualify")   # Dec 28 (owner OK): Lisa Cook
 RULE_SANCTION = re.compile(r"(?i)\bsanction")
 RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|will) not count")
-# Dec 23 (James approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
+# Dec 23 (owner approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
 # announcement (Polymarket: "effective within 18 months"). Eisenkot, Huang, Waltz and Gofman all failed the full read on it.
 RULE_WITHIN = re.compile(r"(?i)\b(?:effective|takes? effect)\b[^.]{0,40}?\bwithin (\d+|[a-z]+) months?\b")
-# Dec 25 (James approved): "US takes a stake" - Kalshi pays on an announced plan ("announced it is taking"), Polymarket
+# Dec 25 (owner approved): "US takes a stake" - Kalshi pays on an announced plan ("announced it is taking"), Polymarket
 # needs a completed deal or binding agreement. Kathmandu mayor - merger tie-break alphabetical vs listed order.
 RULE_INTENT = re.compile(r"(?i)announced (?:that )?it is taking|announced it will take")
 RULE_BINDING = re.compile(r"(?i)binding (?:acquisition )?agreement|completed (?:qualifying )?acquisition")
 RULE_MERGE_ABC = re.compile(r"(?i)merge[^.]{0,250}?alphabetical")
 RULE_MERGE_ORD = re.compile(r"(?i)merge[^.]{0,250}?in the order")
-# Dec 27 (James approved): Balearic PP - Kalshi counts a joint list only if the party is named first, Polymarket any joint list
+# Dec 27 (owner approved): Balearic PP - Kalshi counts a joint list only if the party is named first, Polymarket any joint list
 RULE_JOINT_FIRST = re.compile(r"(?i)joint list[^.]{0,160}named first")
 RULE_JOINT_ANY = re.compile(r"(?i)joint candidate list")
-# Dec 26 (James approved): "Who will Trump pardon": Kalshi counts only grants "in 2027 (ET)", Polymarket from market creation,
+# Dec 26 (owner approved): "Who will Trump pardon": Kalshi counts only grants "in 2027 (ET)", Polymarket from market creation,
 # so a late-2026 grant settles them differently (only while that year hasn't started). 2028 president: Kalshi pays on the
 # next person inaugurated, Polymarket/Alpha on the AP/Fox/NBC race call.
 RULE_INYEAR = re.compile(r"(?i)\bin (20\d\d) \(ET\)")
 RULE_FROMOPEN = re.compile(r"(?i)between market creation and [A-Z][a-z]+ \d{1,2}, (20\d\d)")
 RULE_INAUG = re.compile(r"(?i)next person inaugurated")
 RULE_CALL = re.compile(r"(?i)call the race")
-# Dec 28 (James OK): visits - Kalshi says a stop where the person stays aboard is not a visit (Lai Ching-te, Pahlavi)
+# Dec 28 (owner OK): visits - Kalshi says a stop where the person stays aboard is not a visit (Lai Ching-te, Pahlavi)
 RULE_STAYABOARD = re.compile(r"(?i)remains? (?:in|aboard) (?:an|the) (?:airplane|aircraft)|remaining aboard")
-# Dec 30 (James OK): impeachment votes - Polymarket fixes party at taking office, Kalshi uses the roll-call listing
+# Dec 30 (owner OK): impeachment votes - Polymarket fixes party at taking office, Kalshi uses the roll-call listing
 RULE_PARTY_FIXED = re.compile(r"(?i)later change in party affiliation|when they took office")
 RULE_PARTY_ROLL = re.compile(r"(?i)listed as (?:republicans?|democrats?) in the clerk")
-# Dec 31 (James OK): Bitcoin $100k - Alpha pays on a closing price, Polymarket on a 1-minute candle high
+# Dec 31 (owner OK): Bitcoin $100k - Alpha pays on a closing price, Polymarket on a 1-minute candle high
 RULE_CLOSE = re.compile(r"(?i)\bclosing price\b")
 RULE_WICK = re.compile(r"(?i)\bcandle\b[^.]{0,120}?\bhigh\b|\"high\" price")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
@@ -1207,13 +1207,13 @@ def rule_traps(a, e):
        (RULE_ANNOUNCE.search(rb) and RULE_ACTUAL.search(ra) and not RULE_ANNOUNCE.search(ra)):
         out.append("rules: one site pays on an announcement, the other on the event itself")
     tick = e["url"].rsplit("/", 1)[-1].lower() if "kalshi.com" in (e.get("url") or "") else ""
-    if "fomcdissent" in tick and re.search(r"(?i)fed funds rate decision", ra + rb):   # Dec 31 (James OK): Kalshi counts balance-sheet dissents
+    if "fomcdissent" in tick and re.search(r"(?i)fed funds rate decision", ra + rb):   # Dec 31 (owner OK): Kalshi counts balance-sheet dissents
         out.append("Kalshi also counts dissents on the balance sheet, the other site only on the rate")
     if "announce" in tick and not ANNOUNCE.search(a["title"]) and not RULE_ANNOUNCE.search(ra):
         out.append("Kalshi settles on an announcement")
     if "length" in tick and not re.search(r"(?i)how long|length|days", a["title"]):
         out.append("Kalshi market is about how long it lasts")
-    lack = e if RULE_SANCTION.search(ra) else a        # Dec 27 (James OK): no flag when the side without the word is Alpha's cut-off feed
+    lack = e if RULE_SANCTION.search(ra) else a        # Dec 27 (owner OK): no flag when the side without the word is Alpha's cut-off feed
     if bool(RULE_SANCTION.search(ra)) != bool(RULE_SANCTION.search(rb)) and not (
             "alphaarcade.com" in (lack.get("url") or "") and len(lack.get("rules") or "") >= RULES_CUT):
         out.append("one site requires sanctions relief")
@@ -1224,7 +1224,7 @@ def rule_traps(a, e):
         if wa and wb:
             clash = wa.group(1).lower() != wb.group(1).lower()
         else:
-            side = e if wa else a                      # Dec 27 (James OK): the cut-off allowance is for Alpha's feed only;
+            side = e if wa else a                      # Dec 27 (owner OK): the cut-off allowance is for Alpha's feed only;
             clash = "alphaarcade.com" not in (side.get("url") or "") or len(rb if wa else ra) < RULES_CUT   # Cho Jung-tai (Kalshi) slipped through
         if clash:
             out.append("only one site needs the exit to take effect within %s months" % (wa or wb).group(1))
@@ -1378,7 +1378,7 @@ def sporty(e):
         or bool(sides(e["title"]))
 
 
-REVIEW = []      # Dec 12 (James): near-miss / SIMILAR pairs with both rules texts, written to match_review.json every run
+REVIEW = []      # Dec 12 (owner): near-miss / SIMILAR pairs with both rules texts, written to match_review.json every run
 
 
 def review(kind, a_title, a_url, a_rules, e, s, fl, om, prices=None, fp=None):
@@ -1424,7 +1424,7 @@ def same_keys_loose(t1, t2):
 
 
 def family_note(p, e, fl, fp):
-    """Dec 12 (James): families of pairs whose rules were read on Dec 12 and match apart from one known difference.
+    """Dec 12 (owner): families of pairs whose rules were read on Dec 12 and match apart from one known difference.
     Returns the note to show (the pair then counts as SAME, grade B), or None. Each needs: same title words, a source
     that isn't different, and the end date as the only flag (or no flag)."""
     if fp.get("src") == "differ" or (fl and not all("end dates differ" in x for x in fl)):
@@ -1458,7 +1458,7 @@ CEREMONY = re.compile(r"(?i)\b(\d{1,3})(?:st|nd|rd|th)\s+(?:annual\s+)?(academy 
 
 
 def award_twin(p, e, fl, fp):
-    """Dec 12 (James): an award category listed on both sites. Rules read for all 26 pairs on Dec 12: same ceremony, same
+    """Dec 12 (owner): an award category listed on both sites. Rules read for all 26 pairs on Dec 12: same ceremony, same
     category, same official source; Polymarket pays one winner in a tie (alphabetical), Kalshi pays every winner.
     True only when the titles have the same key words, the same ceremony number is in both rules texts, the source
     matches and the end date is the only flag."""
@@ -1500,7 +1500,7 @@ def poly_kalshi(poly, kalshi, used):
             continue
         lead = lead_of(outs)
         fp = fine_print(p["rules"], e["rules"])
-        note = family_note(p, e, fl, fp) if s < 90 else None   # Dec 12 (James): award / election / of-the-year families,
+        note = family_note(p, e, fl, fp) if s < 90 else None   # Dec 12 (owner): award / election / of-the-year families,
         if note:                                       # rules read: SAME, grade B, the one known difference shown on the gap
             s, fl = 90, []
             fp = dict(fp, note=note)
@@ -1634,7 +1634,7 @@ def movers(alpha, sites):
         for k, c in (achg.get(a["id"]) or {}).items():
             p = a["outcomes"][k]
             if p is None or p == 50 or round(p - c, 1) == 50:
-                continue                                 # Dec 27 (James): 50.0c is Alpha's placeholder when nobody is quoting, not a move
+                continue                                 # Dec 27 (owner): 50.0c is Alpha's placeholder when nobody is quoting, not a move
             rows.append(("alpha", a, k, a["outcomes"][k], c, a["volume24h"]))
     for site in ("polymarket", "kalshi"):
         for e in sites[site]:
@@ -1716,7 +1716,7 @@ def calendar_links(alpha, sites):
             continue
         days = CAL_SETTLE_POLITICS if c.get("cat") == "politics" else CAL_SETTLE_DAYS
         if isinstance(c.get("settle_days"), int) and 0 < c["settle_days"] <= 90:
-            days = c["settle_days"]   # Dec 1 (James OK): per-event window for year-end markets that close weeks later
+            days = c["settle_days"]   # Dec 1 (owner OK): per-event window for year-end markets that close weeks later
         stop = when + days * 86400
         if c.get("end"):                                    # multi-day events (summits): count from the last day
             try:
@@ -1766,7 +1766,7 @@ def calendar_links(alpha, sites):
     print("Calendar links: %d events linked" % len(out))
 
 
-EXP_LO, EXP_HI, EXP_SPREAD, EXP_DAYS, EXP_PER_EVENT = 80, 98.5, 4, 180, 2   # Nov 15: 30 -> 180 days, 85 -> 80 cents (James: Expiry Hub)
+EXP_LO, EXP_HI, EXP_SPREAD, EXP_DAYS, EXP_PER_EVENT = 80, 98.5, 4, 180, 2   # Nov 15: 30 -> 180 days, 85 -> 80 cents (owner: Expiry Hub)
 EXP_MIN_VOL = {"polymarket": 20000, "kalshi": 5000, "alpha": 50}
 EXP_SKIP = ("weather", "climate")      # daily temperature and rain brackets: hundreds of rows, little interest
 
@@ -1825,7 +1825,7 @@ def expiry_returns(alpha, sites):
     what you make after the fee IF it resolves that way (it pays $1), and the same figure per year (simple, not
     compounded). Uses the real ASK for Yes and 100 minus the real BID for No, never the midpoint; bid and ask must
     be within 4 cents. Alpha Arcade has no bid/ask in our feed, so its rows use the last price, are marked "est",
-    and need a trade in the last 5 days (James, Nov 14: 5 days until Alpha Arcade has more volume; the Gap Scanner
+    and need a trade in the last 5 days (owner, Nov 14: 5 days until Alpha Arcade has more volume; the Gap Scanner
     keeps its own 48 h rule). No sports."""
     now = n.timestamp()
     iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1855,7 +1855,7 @@ def expiry_returns(alpha, sites):
                 "fs": "site" if own or site == "alpha" else "est", "fr": round(r, 4),
                 "id": (e.get("book") or {}).get(label) if site != "alpha" else (e.get("apps") or {}).get(label),
                 "q": (e.get("qs") or {}).get(label) or "",
-                "st": _settle_row(e.get("rules") or "")}   # Alpha: needs the full rules from the Courier (300-char cut removed Nov 15)   # Nov 15 (James): the site's full question for this contract, shown in plain words   # Nov 15: Kalshi ticker / Polymarket Yes token, for the track record   # where the fee came from (watchdog counts the estimates)
+                "st": _settle_row(e.get("rules") or "")}   # Alpha: needs the full rules from the Courier (300-char cut removed Nov 15)   # Nov 15 (owner): the site's full question for this contract, shown in plain words   # Nov 15: Kalshi ticker / Polymarket Yes token, for the track record   # where the fee came from (watchdog counts the estimates)
 
     for site in ("polymarket", "kalshi"):
         for e in sites.get(site) or []:
@@ -1891,7 +1891,7 @@ def expiry_returns(alpha, sites):
         keep += sorted([x for x in rows if lo <= x["days"] < hi], key=lambda x: (x["site"] != "alpha", -x["volume"]))[:150]
     rows = sorted(keep, key=lambda x: x["days"])
     fees = {}
-    for x in rows:                                     # which fee rates were used: the watchdog alerts James when a new one shows up
+    for x in rows:                                     # which fee rates were used: the watchdog alerts owner when a new one shows up
         k = x["site"] + (" est" if x["fs"] == "est" else "")
         fees.setdefault(k, {})
         fees[k][str(x["fr"])] = fees[k].get(str(x["fr"]), 0) + 1
@@ -1918,7 +1918,7 @@ def main():
         print("Alpha-first lookup failed:", err)
     print("Matcher: %d Alpha Arcade markets | %d Polymarket events | %d Kalshi events"
           % (len(alpha), len(sites["polymarket"]), len(sites["kalshi"])))
-    try:                                           # Nov 28 (James): Intel Hub GPU PRICES tab (market-implied, not Ornn data)
+    try:                                           # Nov 28 (owner): Intel Hub GPU PRICES tab (market-implied, not Ornn data)
         import gpu
         gsites = sites
         kg = [e for e in sites.get("kalshi") or [] if gpu.gpu_of(e.get("title") or "") and gpu._AVG.search(e.get("title") or "")]
@@ -1949,7 +1949,7 @@ def main():
     except Exception as err:
         print("Movers failed:", err)
     try:
-        import war_odds                                # Dec 25 (James): strike odds for the heat map
+        import war_odds                                # Dec 25 (owner): strike odds for the heat map
         if sites.get("polymarket"):
             war_odds.build(sites, n.timestamp())
     except Exception as err:
@@ -2073,7 +2073,7 @@ def main():
     out += pk
 
     out.sort(key=lambda r: (r["label"] != "SAME", -(r["gap"] or 0)))
-    try:                                           # Dec 12 (James): the scheduled scan keeps its own review list
+    try:                                           # Dec 12 (owner): the scheduled scan keeps its own review list
         seen_r, rv = set(), []
         for r in sorted(REVIEW, key=lambda r: -r["score"]):
             key = (r["url"], r["other_url"])
@@ -2087,7 +2087,7 @@ def main():
     except Exception as err:
         print("Match review failed:", err)
     differ = []
-    try:                                           # Dec 22 (James): pairs our rules check found DIFFERENT leave every feature at once
+    try:                                           # Dec 22 (owner): pairs our rules check found DIFFERENT leave every feature at once
         import rules_check
         out, differ = rules_check.clean(out)
         for r in differ:
@@ -2098,12 +2098,12 @@ def main():
                "counts": {"alpha": len(alpha), "polymarket": len(sites["polymarket"]), "kalshi": len(sites["kalshi"]),
                           "matched": len(out), "poly_kalshi": len(pk)}},
               open("matches.json", "w"), indent=1)        # counts: read by watchdog.py (Nov 12)
-    try:                                           # Dec 23 (James): full official rules for the pairs we compare, for the rules check
+    try:                                           # Dec 23 (owner): full official rules for the pairs we compare, for the rules check
         import rules_text
         rules_text.build(out, alpha, sites)
     except Exception as err:
         print("Rules text failed:", err)
-    try:                                           # Dec 23 (James): Intel Hub MOVIES (market prices only)
+    try:                                           # Dec 23 (owner): Intel Hub MOVIES (market prices only)
         import movies
         movies.build(alpha, sites, get=get)
     except Exception as err:

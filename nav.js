@@ -6,7 +6,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return;
   var b = document.querySelector('.hd-m'), n = document.getElementById('menu'); if (b && n && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
-/* Nov 28, 2026 (James): every page's heading block (tag, title, intro lines) is centered on the page. Marks the
+/* Nov 28, 2026 (owner): every page's heading block (tag, title, intro lines) is centered on the page. Marks the
    elements at the top of <main class="wrap"> up to the first box, table or section heading; site.css centers them.
    Leading tag labels are grouped on one centered line. Runs again when a page fills itself in (Market of the Week). */
 (function () {

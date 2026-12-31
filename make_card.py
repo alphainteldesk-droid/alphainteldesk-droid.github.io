@@ -149,7 +149,7 @@ def next_event(cal):
 
 
 def confirmed(gl):
-    """Dec 21 (James): never feature an unchecked gap. Rules read on both sites (make_gaps.py "checked") and $100+ tradeable."""
+    """Dec 21 (owner): never feature an unchecked gap. Rules read on both sites (make_gaps.py "checked") and $100+ tradeable."""
     return [x for x in gl if x.get("checked") and ((x.get("fill") or {}).get("usd") or 0) >= 100]
 
 

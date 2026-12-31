@@ -52,12 +52,12 @@ def trends(geo, n=3):
 # ---------- Conflict Radar ----------
 CONFLICT_Q = ("(war OR military OR troops OR missile OR airstrike OR drone OR ceasefire OR invasion OR "
               "sanctions OR clashes OR insurgents OR shelling OR \"peace talks\" OR coup OR \"naval drills\" OR blockade OR "
-              "cyberattack OR \"cyber attack\" OR hackers OR ransomware) when:1d")   # Nov 25 (James): + cyber incidents
+              "cyberattack OR \"cyber attack\" OR hackers OR ransomware) when:1d")   # Nov 25 (owner): + cyber incidents
 CONFLICT_WORDS = ("war", "military", "troops", "missile", "strike", "drone", "ceasefire", "invasion", "invade",
                   "sanction", "clash", "attack", "shelling", "peace", "coup", "army", "navy", "rebel", "militant",
                   "hostage", "nuclear", "border", "offensive", "bomb", "killed", "forces", "drill", "naval",
                   "warship", "tension", "blockade", "escalat", "retaliat", "occupation",
-                  "cyber", " hack", "ransomware", "malware", "ddos", "data breach")   # Nov 25 (James): cyber incidents
+                  "cyber", " hack", "ransomware", "malware", "ddos", "data breach")   # Nov 25 (owner): cyber incidents
 NOT_CONFLICT = ("nfl", "nba", "mlb", "nhl", "game", "season", "coach", "box office", "movie", "trailer",
                 "video game", "star wars", "price war", "culture war", "bidding war", "recipe", "stock",
                 "holy war", "rivalry", "podcast", "lifestyle", "fashion", "album", "byu", "playoff", "tournament",
@@ -67,13 +67,13 @@ NOT_CONFLICT = ("nfl", "nba", "mlb", "nhl", "game", "season", "coach", "box offi
                 # ("school" alone stays allowed: "airstrike hits school" is real conflict news)
                 "tuition", "base schools", "scholarship", "first responder", "veterans day",
                 "[interview]", "[opinion]", "(opinion)", "opinion:",
-                # Dec 13 (James): consumer / hobby drones and gadget shopping, not conflict (Amazon Ring's indoor
+                # Dec 13 (owner): consumer / hobby drones and gadget shopping, not conflict (Amazon Ring's indoor
                 # security drone). Words like "deal", "review" and "amazon" stay allowed: "ceasefire deal", "Pentagon
                 # review", "Amazon hit by cyberattack" are real.
                 "amazon ring", "ring's", "home security", "smart home", "indoor drone", "drone delivery",
                 "delivery drone", "drone show", "light show", "drone racing", "hobbyist", "camera drone", "selfie",
                 "gift guide", "black friday", "cyber monday", "prime day", "unboxing", "best drones", "dji mini",
-                # Dec 17 (James: "refine the filter for actual conflicts"): crime, traffic, ceremonies and home-front
+                # Dec 17 (owner: "refine the filter for actual conflicts"): crime, traffic, ceremonies and home-front
                 # military admin/culture stories that slipped through ("home invasion", traffic "sanctions",
                 # "Military Appreciation Day", enlistment oaths, an armed forces "cultural overhaul")
                 "home invasion", "burglar", "robbery", "carjack", "homeowner", "hit-and-run", "motorist", "impaired",
@@ -94,7 +94,7 @@ PAYWALLED_NAMES = ("wsj", "wall street journal", "washington post", "new york ti
                    "nikkei", "south china morning post", "japan times", "seeking alpha", "marketwatch")
 
 
-# Dec 17 (James): a headline that names no conflict region must carry a hard conflict word to stay on the radar.
+# Dec 17 (owner): a headline that names no conflict region must carry a hard conflict word to stay on the radar.
 # Region-less items were almost all noise (US home-front admin, crime, ceremonies); real ones say missile, airstrike...
 HARD = re.compile(r"\b(missiles?|air ?strikes?|drone strikes?|shell(?:ed|ing)|warships?|(?<!home )invasion|invade[sd]?|coup|"
                   r"blockade|ceasefire|truce|cyber ?attacks?|ransomware|insurgen\w*|militants?|hostages?|troops|naval|"
@@ -109,7 +109,7 @@ _KEY_STOP = {"after", "from", "with", "says", "said", "over", "into", "amid", "t
 
 
 def story_key(low):
-    """Dec 13 (James: "tighten"): word roots of a headline, so the same story told two ways counts as one
+    """Dec 13 (owner: "tighten"): word roots of a headline, so the same story told two ways counts as one
     ("Gaza baby saved by C-section after Israeli airstrike kills mother" = "Gaza doctors save baby ... killed in
     Israeli air strike"). First 4 letters of each word (save/saved, kill/kills/killed), "air strike" = "airstrike"."""
     low = re.sub(r"\bair strikes?\b", "airstrike", low)
@@ -245,7 +245,7 @@ NEWS_FEEDS = [
     ("The Guardian", "https://www.theguardian.com/business/rss"),
     ("DW", "https://rss.dw.com/xml/rss-en-world"),
 ]
-# Dec 26 (James): official releases, straight from the source. They skip the word filter: every one of them can move a market.
+# Dec 26 (owner): official releases, straight from the source. They skip the word filter: every one of them can move a market.
 OFFICIAL_FEEDS = [
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/speeches.xml"),

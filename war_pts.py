@@ -1,4 +1,4 @@
-"""Dec 27, 2026 (James): WHERE things are happening, for the regional maps on the Intel Hub (war_pts.json).
+"""Dec 27, 2026 (owner): WHERE things are happening, for the regional maps on the Intel Hub (war_pts.json).
 
 The heat map already downloads these with their coordinates and only counted them. Here they are kept:
   ev - conflict reports by town, last 24 h: GDELT events (show of force, assault, fighting, mass violence) placed in a city

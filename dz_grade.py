@@ -1,4 +1,4 @@
-"""Nov 27 (James): Danger Zone grade v2. "Better grades for markets that close."
+"""Nov 27 (owner): Danger Zone grade v2. "Better grades for markets that close."
 
 The first 70 settled results showed the old grade (Liquidity + Rules) barely separated winners from losers, and that 11
 of the 12 misses were one of four kinds: count / range markets (tweet counts), price-path markets (how low will Bitcoin
@@ -10,11 +10,11 @@ now has four parts:
   Type       - what kind of market it is (market_type below)
   Flip risk  - how big the price cushion is against how much the price has been moving (flip below; replaces "Chop")
 
-Nov 27 update (James): counting, price-target and live-vote markets are no longer listed at all (exit_grade.curate), so
+Nov 27 update (owner): counting, price-target and live-vote markets are no longer listed at all (exit_grade.curate), so
 the grade is Liquidity + Rules + Cushion (flip() below, shown on the site as "Cushion"): the average, rounded toward the
 weaker, and a very thin cushion (D) caps it at C. market_type() is still used for that filter. Every row also gets a "story" (story_keys): contracts that ride on the same news. The top 50 keeps one per story.
 
-Nov 29 update (James), v3: the grade is Rules + Cushion + Story (Story counts twice). Story = does one named news story decide it (A no, C yes).
+Nov 29 update (owner), v3: the grade is Rules + Cushion + Story (Story counts twice). Story = does one named news story decide it (A no, C yes).
 Liquidity left the letter (it's still the EXIT bar on every row): in our first 81 results the busiest order books missed
 most, so it was pulling good contracts down and propping risky ones up. Weekly AAA gas/diesel markets are a "Measured
 average", not a price path, so they can be listed again (6 of 6 paid out; Cushion covers how much they move).
@@ -50,7 +50,7 @@ def market_type(r):
         return "D", "Live vote", "decided by a live vote or a judges' call on the night; these have missed most often for their price"
     if COUNT.search(t) or RANGE_OUT.search(o):
         return "D", "Count or range", "one more post, one more point or a few dollars can flip it; count and range markets are our most common miss"
-    if AVG.search(t):                                # Nov 29 (James): AAA weekly gas/diesel = a slow published average
+    if AVG.search(t):                                # Nov 29 (owner): AAA weekly gas/diesel = a slow published average
         return "B", "Measured average", "settled on a published average (AAA) that moves a cent or two a day; the Cushion check covers how much it moves"
     if PRICE.search(tc):
         return "D", "Price path", "rides on a price that can move fast (crypto, stocks, commodities); one bad day can end it"
@@ -81,7 +81,7 @@ def flip(r):
     if falling:
         g = LET[max(1, N[g] - 1)]
     level = {"A": "LOW", "B": "LOW", "C": "MEDIUM", "D": "HIGH"}[g]
-    word = {"A": "Comfortable", "B": "Comfortable", "C": "Thin", "D": "Very thin"}[g]   # Nov 27 (James): plain words
+    word = {"A": "Comfortable", "B": "Comfortable", "C": "Thin", "D": "Very thin"}[g]   # Nov 27 (owner): plain words
     txt = ("%.0f¢ above the 50/50 line. Prices like this usually move about %.0f¢ before they settle. %s"
            % (cushion, expect, word))
     if falling:
@@ -149,7 +149,7 @@ def same_story(a, b, ta=None, tb=None):
 # ---------------------------------------------------------------- story (v3, Nov 29)
 SCORE = re.compile(r"rotten tomatoes|metacritic|\bimdb\b|box office|opening weekend", re.I)   # a published score, not a headline
 def story_part(r):
-    """Nov 29 (James): does one news story decide this? Our first 81 results: all 33 contracts on a measured number with
+    """Nov 29 (owner): does one news story decide this? Our first 81 results: all 33 contracts on a measured number with
     no named person, company or country (weekly shipping traffic, AAA gas, review scores, token usage) paid out; the 48
     tied to a named story paid out 71%, and all 14 misses were among them (4 on one Jensen Huang headline).
     A = a measured number or a scheduled official release, C = rides on a named news story. -> (letter, name, text)."""
@@ -171,28 +171,28 @@ def grade(r):
         parts["liq"] = e["g"] if e.get("usd") else "D"
     if s.get("g") in RULES:
         parts["rules"] = RULES[s["g"]]
-    tg, tname, ttxt = market_type(r)                # Nov 27 (James): kept for the record only; risky kinds aren't listed
+    tg, tname, ttxt = market_type(r)                # Nov 27 (owner): kept for the record only; risky kinds aren't listed
     f = flip(r)
     if f:
         parts["flip"], why["flip"] = f["g"], f["t"]
     if "liq" not in parts or "rules" not in parts:
         return None
-    sg, sname, stxt = story_part(r)                 # Nov 29 (James): v3 = Rules + Cushion + Story. Liquidity stays on the row
+    sg, sname, stxt = story_part(r)                 # Nov 29 (owner): v3 = Rules + Cushion + Story. Liquidity stays on the row
     parts["story"], why["story"] = sg, stxt          # (EXIT bar) but is no longer in the letter: in our first 81 results the
     used = [parts[k] for k in ("rules", "flip", "story") if k in parts]   # busiest books missed MOST (liquidity A paid 71%, D 100%)
-    used.append(sg)                                  # Nov 29 (James): Story counts twice. Named-story contracts paid 71% (all 14 misses),
+    used.append(sg)                                  # Nov 29 (owner): Story counts twice. Named-story contracts paid 71% (all 14 misses),
                                                      # so at best they reach B, and only with clear rules and a comfortable cushion
     g = LET[math.floor(sum(N[v] for v in used) / len(used))]              # average, rounded toward the weaker
     if parts.get("flip") == "D" and N[g] > N["C"]:        # a very thin cushion caps the grade at C
         g = "C"
-    if parts.get("rules") == "D" and N[g] > N["C"]:       # Dec 12 (James): Source D (a judgement call, settled on a consensus of
+    if parts.get("rules") == "D" and N[g] > N["C"]:       # Dec 12 (owner): Source D (a judgement call, settled on a consensus of
         g = "C"                                           # "credible reporting") caps at C: 2 of 4 paid under v3, 81% vs 88% all-time
     return {"g": g, "parts": parts, "why": why, "type": tname, "flip": f, "story_name": sname, "v": 3}
 
 
 # ---------------------------------------------------------------- exit watch
 def exit_watch(r, listed):
-    """Nov 27 (James): facts that say "take another look", never "sell". listed = this contract's track-record entry
+    """Nov 27 (owner): facts that say "take another look", never "sell". listed = this contract's track-record entry
     (price when we first listed it "a", its cushion letter then "fg", the most buy orders seen since "exm")."""
     out, z = [], r.get("dz") or {}
     f = z.get("flip") or {}
@@ -210,7 +210,7 @@ def exit_watch(r, listed):
     return out
 
 
-TWIN_GAP = 5.0          # Dec 8 (James): flag when another site has the same contract 5c+ cheaper
+TWIN_GAP = 5.0          # Dec 8 (owner): flag when another site has the same contract 5c+ cheaper
 
 
 def twin_index():
@@ -242,7 +242,7 @@ def twin_index():
 
 def cheaper_elsewhere(r, idx):
     """{"site", "px", "diff", "lead", "v_other", "v_here"} if another site prices this exact side 5c+ below our listed ask.
-    Dec 8 (James): a gap only says the sites disagree, not which one is right. lead = the cheaper site traded more in
+    Dec 8 (owner): a gap only says the sites disagree, not which one is right. lead = the cheaper site traded more in
     the last 24 h (a busy market usually moves first, so this price may follow); otherwise the cheaper site may simply be
     behind the news. The track record logs both cases to test it."""
     best = None
@@ -272,7 +272,7 @@ def apply(rows):
         if d:
             r["dz"] = d
             n += 1
-            c = cheaper_elsewhere(r, tw)                # Dec 8 (James): another market rates it less certain
+            c = cheaper_elsewhere(r, tw)                # Dec 8 (owner): another market rates it less certain
             if c:
                 d["twin"] = c
                 ntw += 1

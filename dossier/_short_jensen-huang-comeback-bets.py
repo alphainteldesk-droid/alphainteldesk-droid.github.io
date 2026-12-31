@@ -52,7 +52,7 @@ def para(im, x, y, s, font, fill, alpha, maxw=900, lh=1.25, anchor="la", dy=0):
         text(im, (x, y + i * font.size * lh), ln, font, fill, alpha, anchor, dy)
 
 def cta(sc, t, t0):
-    """YouTube end card (James, Nov 24, 2026: on every YouTube video)."""
+    """YouTube end card (owner, Nov 24, 2026: on every YouTube video)."""
     a = fade(t, t0)
     if a <= 0:
         return

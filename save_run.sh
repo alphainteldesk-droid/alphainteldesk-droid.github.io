@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Dec 27, 2026: the last step of "Update markets". Saves this run's data files, then writes the numbers into the NEWEST pages.
 # Before, a run that started before a page edit put its own older copy of the page back on top of the edit
-# (James's "world events" button text was undone that way). The data files (already "git add"ed) still win over older ones.
+# (owner's "world events" button text was undone that way). The data files (already "git add"ed) still win over older ones.
 main() {
   local P="index.html gap-scanner.html expiry-returns.html" a b i
   a=$(grep -o 'card\.jpg?v=[0-9A-Za-z]*' index.html | head -1); b=$(grep -o 'card-gaps\.jpg?v=[0-9A-Za-z]*' gap-scanner.html | head -1)   # this run's share pictures (make_card.py)

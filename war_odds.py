@@ -1,4 +1,4 @@
-"""Dec 25, 2026 (James): the odds of a strike, for the heat map. match_markets.py calls build() with the full Polymarket and
+"""Dec 25, 2026 (owner): the odds of a strike, for the heat map. match_markets.py calls build() with the full Polymarket and
 Kalshi lists it already holds; warroom.py matches the rows to its areas. The "market moves" signal only sees today's change;
 this one sees how high the odds already are.
 
@@ -31,7 +31,7 @@ def ok_label(label, title):
 
 def build(sites, now, out="war_odds.json"):
     rows, areas = [], {}
-    try:                                                   # Dec 27 (James): which areas have an open market (war_areas.py): the rest stay off the map
+    try:                                                   # Dec 27 (owner): which areas have an open market (war_areas.py): the rest stay off the map
         import war_areas
         try:
             cfg = json.load(open("warroom_config.json"))

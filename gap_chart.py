@@ -1,4 +1,4 @@
-"""Nov 21 (James): Live Gap Chart. Real price history for every gap on the Gap Scanner (gaps.json order;
+"""Nov 21 (owner): Live Gap Chart. Real price history for every gap on the Gap Scanner (gaps.json order;
 [0] = today's biggest, shown on the homepage first screen and the top of the Gap Scanner page).
 
 Writes gap_chart.json for the animated chart on the Gap Scanner page:

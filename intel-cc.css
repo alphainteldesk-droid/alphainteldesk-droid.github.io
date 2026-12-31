@@ -12,7 +12,7 @@
 .cc-main { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr); gap:14px; margin-top:14px; align-items:start; }
 .cc-card { background:rgba(5,11,22,.93); border:1px solid rgba(240,97,109,.4); border-radius:8px; padding:14px 16px; }
 .cc-map { position:relative; padding:0; overflow:hidden; background:radial-gradient(ellipse at 50% 40%, #0f1d30 0%, #050b16 75%); }
-.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:800 / 383; }   /* Dec 22 (James): taller map, area list sits lower */
+.cc-map svg.cc-w { display:block; width:100%; height:auto; aspect-ratio:800 / 383; }   /* Dec 22 (owner): taller map, area list sits lower */
 .cc-map .cc-land { opacity:.85; }
 .cc-grid line { stroke:rgba(120,150,184,.07); stroke-width:1; }
 .cc-dot { cursor:pointer; outline:none; }
@@ -54,7 +54,7 @@
 .cc-mk .s { flex:none; font:600 .76rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.06em; border:1px solid var(--line); border-radius:4px; padding:2px 5px; color:var(--cyan); }
 .cc-more { display:block; width:100%; margin-top:12px; padding:9px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--cyan); font:600 .8rem "Space Grotesk",system-ui,sans-serif; letter-spacing:.04em; cursor:pointer; }
 .cc-more:hover { border-color:var(--cyan); }
-.cc-src { font-size:.78rem; color:#a6b4c6; margin:44px auto 0; text-align:center; max-width:640px; }   /* Dec 17 (James): centred under the map + area list */
+.cc-src { font-size:.78rem; color:#a6b4c6; margin:44px auto 0; text-align:center; max-width:640px; }   /* Dec 17 (owner): centred under the map + area list */
 @media (max-width:1100px) { .cc-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:900px) { .cc-main { grid-template-columns:1fr; } }
 @media (max-width:640px) { .cc-list { grid-template-columns:1fr; } .cc-tile b { font-size:1.35rem; } .cc-hint { display:none; } .cc-dot text { font-size:18px; } }
@@ -63,16 +63,16 @@
 .cc-brief .cc-mk b, .cc-why { overflow-wrap:anywhere; }
 @media (max-width:640px) { .cc-row .cc-sp { display:none; } .cc-tile span { font-size:.76rem; } }
 @media (max-width:640px) { .cc-leg { position:static; padding:8px 12px 10px; } }
-/* Dec 17 (James): tighter brief, signal bars two to a row on wide screens */
+/* Dec 17 (owner): tighter brief, signal bars two to a row on wide screens */
 .cc-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
 @media (max-width:640px) { .cc-bars { grid-template-columns:1fr; } }
-.cc-map .cc-bord { opacity:.7; }   /* Dec 17 (James): country borders */
-/* Dec 17 (James): one area per row under the map, full names, trend line and 24h change lined up on the right */
+.cc-map .cc-bord { opacity:.7; }   /* Dec 17 (owner): country borders */
+/* Dec 17 (owner): one area per row under the map, full names, trend line and 24h change lined up on the right */
 .cc-list { grid-template-columns:1fr; gap:2px; }
 .cc-row { padding:6px 10px; }
 .cc-row > span { flex:1 1 auto; } .cc-row .cc-sp { margin-left:auto; width:120px; } .cc-row .cc-ch { width:5.5em; text-align:right; }
 @media (max-width:640px) { .cc-row .cc-sp { display:none; } }
-/* Dec 23 (James): bigger numbers on the heat map, list and brief; the brief is as tall as the map column (no gap under it) */
+/* Dec 23 (owner): bigger numbers on the heat map, list and brief; the brief is as tall as the map column (no gap under it) */
 .cc-tile b { font-size:2.3rem; line-height:1.1; } .cc-tile b small { font-size:.95rem; }
 .cc-dot text { font-size:19px; stroke-width:4px; }
 .cc-row > b { font-size:1.55rem; line-height:1; width:1.75em; } .cc-row .cc-ch { font-size:1.05rem; }
@@ -84,9 +84,9 @@
 .cc-brief > .cc-why:last-of-type { margin-bottom:14px; }
 @media (max-width:640px) { .cc-tile b small { display:block; font-size:.85rem; margin:2px 0 0; overflow:hidden; text-overflow:ellipsis; } }
 @media (max-width:640px) { .cc-row > span em { display:none; } }   /* the colour already says it; leaves room for the full name */
-.cc-mk .s.alpha { color:#c9d4e2; border-color:rgba(120,150,184,.6); } .cc-mk .s.polymarket { color:#2cc7f2; border-color:rgba(44,199,242,.6); } .cc-mk .s.kalshi { color:#3ddc97; border-color:rgba(61,220,151,.6); }   /* Dec 23 (James): each site keeps its own color */
-.cc-hint, .cc-leg { background:rgba(5,11,22,.86); border-radius:4px; padding:4px 8px; }   /* Dec 25 (James): dark backing so map lines do not run through the words */
+.cc-mk .s.alpha { color:#c9d4e2; border-color:rgba(120,150,184,.6); } .cc-mk .s.polymarket { color:#2cc7f2; border-color:rgba(44,199,242,.6); } .cc-mk .s.kalshi { color:#3ddc97; border-color:rgba(61,220,151,.6); }   /* Dec 23 (owner): each site keeps its own color */
+.cc-hint, .cc-leg { background:rgba(5,11,22,.86); border-radius:4px; padding:4px 8px; }   /* Dec 25 (owner): dark backing so map lines do not run through the words */
 @media (max-width:640px) { .cc-leg { background:none; padding:8px 12px 10px; } }
 
-.cc-dot .cc-nm { font-size:14px; }   /* Dec 25 (James): area names on the map */
+.cc-dot .cc-nm { font-size:14px; }   /* Dec 25 (owner): area names on the map */
 @media (max-width:640px) { .cc-dot .cc-nm { display:none; } }

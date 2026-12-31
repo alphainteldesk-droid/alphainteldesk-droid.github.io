@@ -1,9 +1,9 @@
-:root { --fs-s:13px; --fs-b:15px; }   /* Dec 23 (James): one text size everywhere: 15px main, 13px small, like the Area Brief */
+:root { --fs-s:13px; --fs-b:15px; }   /* Dec 23 (owner): one text size everywhere: 15px main, 13px small, like the Area Brief */
 body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoomed x1.156, so these show as 13 and 15 */
 /* Intel Hub styles, shared by the homepage (desk panel) and /intel-hub.html (Nov 29, 2026: moved out of index.html unchanged).
    Sizes use cqw = % of the hub box width, so the hub looks the same wherever its box is about 675px wide. */
 /* same left edge and width as the scanners box below (.split: max 1400px, 16px padding, 18px gap) */
-.wrp { position:absolute; left:calc((100% - min(100%, 1400px)) / 2 + 16px); top:0; width:calc((min(100%, 1400px) - 50px) / 2); height:100%; container-type:inline-size;   /* James: flush with the tickers above and below */ box-sizing:border-box; z-index:3; display:flex; flex-direction:column;
+.wrp { position:absolute; left:calc((100% - min(100%, 1400px)) / 2 + 16px); top:0; width:calc((min(100%, 1400px) - 50px) / 2); height:100%; container-type:inline-size;   /* owner: flush with the tickers above and below */ box-sizing:border-box; z-index:3; display:flex; flex-direction:column;
   background:rgba(5,11,22,.93); border:1px solid rgba(240,97,109,.55); border-width:0 1px; border-radius:0; box-shadow:0 0 24px rgba(240,97,109,.14), inset 0 0 22px rgba(240,97,109,.04);
   padding:9px 12px; color:#eef3f9; font:500 13px/1.3 "Space Grotesk",system-ui,sans-serif; }
 .wr-hd { display:flex; align-items:center; gap:1.575cqw; }
@@ -63,7 +63,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .wr-mk em { font-style:normal; color:#2cc7f2; font-weight:700; white-space:nowrap; } .wr-mk small { font-weight:600; } .up { color:#3ddc97; } .dn { color:#f0616d; }
 .wr-mk .s { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.18cqw 0.675cqw; border-radius:2px; color:#eef3f9; background:#c9d4e2; }
 .wr-mk .s.polymarket { color:#eef3f9; background:#22384f; } .wr-mk .s.kalshi { color:#eef3f9; background:#22384f; } .wr-mk .s.alpha { color:#eef3f9; background:#22384f; }
-/* heat scale: a strip under the map (Nov 24, James) */
+/* heat scale: a strip under the map (Nov 24, owner) */
 .wr-scale { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.575cqw; align-items:center; padding:0.337cqw 0.45cqw 0; }
 .wr-sc-t { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.08em; color:#c9d4e2; grid-row:1 / 3; }
 .wr-sc-b { position:relative; height:1.238cqw; margin-top:4.05cqw; border-radius:0.675cqw; background:linear-gradient(90deg,#5aa9ff 0%,#5aa9ff 22%,#f5a3a3 32%,#f0616d 57%,#ff2f3f 80%,#c93c48 100%); }
@@ -77,7 +77,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .wr-sh b { font-weight:700; } .wr-sh span { text-align:right; font-weight:700; color:#fff; } .wr-sh em { font-style:normal; text-align:right; font-weight:700; color:#c9d4e2; }
 .wr-sp { width:100%; height:3.6cqw; display:block; } .wr-shm { grid-column:1 / -1; font-size:var(--fs-s); color:#2cc7f2; }
 @media (max-width: 760px) { .wr-sh { grid-template-columns:110px minmax(0,1fr) 54px 92px; font-size:var(--fs-b); gap:6px; } .wr-sp { height:22px; } .wr-shm { font-size:var(--fs-b); } }
-/* Nov 28 (James): SHIPPING TRAFFIC cards */
+/* Nov 28 (owner): SHIPPING TRAFFIC cards */
 #wr-ship .lb { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.07em; color:#c9d4e2; margin:1.238cqw 0 0.562cqw; }
 .sx-c { display:grid; grid-template-columns:1fr 1fr; gap:1.35cqw; }
 .sx-card { border:1px solid rgba(120,150,184,.22); border-radius:4px; padding:1.125cqw 1.35cqw; background:rgba(5,11,22,.55); display:flex; flex-direction:column; gap:0.675cqw; }
@@ -107,7 +107,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .wr-fr { display:flex; flex-direction:column; gap:0.9cqw; } .wr-big span { display:block; font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.06em; color:#c9d4e2; }
 .wr-big b { font:800 3.375cqw "Space Grotesk",sans-serif; color:#fff; margin-right:0.9cqw; } .wr-big small { font-size:var(--fs-s); font-weight:700; }
 .wr-pp b { font-size:2.25cqw; margin-right:0.675cqw; } .wr-pp.up b { color:#f0616d; } .wr-pp.down b { color:#3ddc97; }
-/* Nov 28 (James): GAS PRICES additions (year-ago, oil supply risk, traders' forecast, futures chart) */
+/* Nov 28 (owner): GAS PRICES additions (year-ago, oil supply risk, traders' forecast, futures chart) */
 .wr-big small.gx-ya { display:block; font-size:var(--fs-s); color:#c9d4e2; font-weight:600; margin-top:0.225cqw; }
 .gx-risk { display:flex; flex-wrap:wrap; gap:0.45cqw 0.675cqw; align-items:center; } .gx-risk > span { flex:1 1 100%; font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.06em; color:#c9d4e2; }
 .gx-risk small { flex:1 1 100%; font-size:var(--fs-s); color:#a6b4c6; } .gx-r { font-size:var(--fs-s); text-decoration:none; color:#eef3f9; border:1px solid rgba(120,150,184,.3); border-radius:3px; padding:0.18cqw 0.585cqw; white-space:nowrap; }
@@ -118,7 +118,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .gx-n { font-size:var(--fs-s); color:#a6b4c6; margin:0.45cqw 0 0; line-height:1.4; }
 @media (max-width: 760px) { .wr-big small.gx-ya { font-size:var(--fs-s); } .gx-risk > span, .gx-risk small { font-size:var(--fs-s); } .gx-r { font-size:var(--fs-s); padding:1px 6px; }
   .gx-fc { grid-template-columns:1fr; gap:6px; } .gx-fc a { padding:8px 10px; } .gx-fc span { font-size:var(--fs-s); } .gx-fc b { font-size:22px; } .gx-fc em { font-size:var(--fs-b); } .gx-fc small { font-size:var(--fs-s); } .gx-n { font-size:var(--fs-s); } }
-/* Nov 28 (James): GPU PRICES tab: market-implied monthly averages from Alpha Arcade, Kalshi and Polymarket */
+/* Nov 28 (owner): GPU PRICES tab: market-implied monthly averages from Alpha Arcade, Kalshi and Polymarket */
 #wr-gpu .lb { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.07em; color:#c9d4e2; margin:1.238cqw 0 0.562cqw; }
 .gp-g { display:flex; gap:0.675cqw; flex-wrap:wrap; margin:0.45cqw 0; } .gp-g button { background:none; border:1px solid rgba(120,150,184,.35); color:#c9d4e2;
   font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.36cqw 1.012cqw; border-radius:3px; cursor:pointer; }
@@ -131,7 +131,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .gp-cw { position:relative; } .gp-hit { cursor:pointer; }
 .gp-tip { position:absolute; pointer-events:none; background:#0f1d30; border:1px solid rgba(120,150,184,.45); border-radius:4px; padding:0.675cqw 1.125cqw; white-space:nowrap; box-shadow:0 4px 18px rgba(0,0,0,.6); z-index:3; border-color:#c9d4e2; }
 .gp-tip small { display:block; font-size:var(--fs-b); color:#eef3f9; } .gp-tip b { display:block; font:800 3.15cqw "Space Grotesk",sans-serif; }
-.gp-hit:hover { stroke:#fff; stroke-width:2.5; }   /* Nov 28 (James): bigger pop-up + a ring on the dot under the mouse */
+.gp-hit:hover { stroke:#fff; stroke-width:2.5; }   /* Nov 28 (owner): bigger pop-up + a ring on the dot under the mouse */
 @media (max-width: 760px) { .gp-tip { padding:4px 8px; } .gp-tip small { font-size:var(--fs-s); } .gp-tip b { font-size:17px; } }
 .gp-more { margin:0.9cqw 0 0.225cqw; background:none; border:1px solid rgba(120,150,184,.5); color:#c9d4e2; font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.05em; padding:0.45cqw 1.125cqw; border-radius:3px; cursor:pointer; }
 .gp-more:hover { background:rgba(120,150,184,.08); } @media (max-width: 760px) { .gp-more { font-size:var(--fs-s); padding:5px 10px; } }
@@ -144,19 +144,19 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
   .wr-ev { font-size:var(--fs-b); padding-left:16px; } .wr-mk { font-size:var(--fs-b); gap:6px; padding:6px 0; } .wr-mk .s { font-size:var(--fs-s); padding:1px 4px; }
   .wr-fl { grid-template-columns:1fr; } .wr-big span { font-size:var(--fs-s); } .wr-big b { font-size:22px; } .wr-big small { font-size:var(--fs-b); } .wr-pp b { font-size:16px; }
 }
-/* Nov 29 (James): gas PACE CHECK line */
+/* Nov 29 (owner): gas PACE CHECK line */
 .gx-pace { margin:0 0 0.9cqw; font-size:var(--fs-s); line-height:1.45; color:#eef3f9; } .gx-pace b { color:#fff; }
 .gx-pace small { display:block; font-size:var(--fs-s); color:#a6b4c6; margin-top:0.225cqw; }
 @media (max-width: 760px) { .gx-pace { font-size:var(--fs-b); margin-bottom:8px; } .gx-pace small { font-size:var(--fs-s); } }
-/* Nov 29 (James): link from the homepage hub to the full page (/intel-hub.html) */
+/* Nov 29 (owner): link from the homepage hub to the full page (/intel-hub.html) */
 .wr-open { margin-left:auto; font:800 var(--fs-b) "Space Grotesk",sans-serif; letter-spacing:.06em; color:#eef3f9; background:#0f7ba6; border:1px solid #0f7ba6; border-radius:5px;
-  padding:0.6cqw 1.6cqw; white-space:nowrap; box-shadow:0 0 14px rgba(44,199,242,.45); animation:wrob 2.8s ease-in-out infinite; }   /* Dec 17 (James): bigger, filled, so people see it */
+  padding:0.6cqw 1.6cqw; white-space:nowrap; box-shadow:0 0 14px rgba(44,199,242,.45); animation:wrob 2.8s ease-in-out infinite; }   /* Dec 17 (owner): bigger, filled, so people see it */
 .wr-open:hover { background:#2cc7f2; color:#eef3f9; text-decoration:none; box-shadow:0 0 22px rgba(120,150,184,.7); }
 @keyframes wrob { 50% { box-shadow:0 0 22px rgba(120,150,184,.75); } }
 @media (prefers-reduced-motion:reduce) { .wr-open { animation:none; } }
 .ih-page .wr-open { display:none; }
 @media (max-width: 760px) { .wr-open { font-size:var(--fs-b); padding:6px 12px; } }
-/* Nov 29 (James): heat map trend (arrow + 24h change, 7-day line), every-area list on the full page, oil tanker table */
+/* Nov 29 (owner): heat map trend (arrow + 24h change, 7-day line), every-area list on the full page, oil tanker table */
 .wr-tr { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.04em; margin-left:0.45cqw; white-space:nowrap; }
 .wr-tr.up { color:#f0616d; } .wr-tr.dn { color:#3ddc97; } .wr-tr.fl { color:#a6b4c6; }
 .wr-trl { width:100%; height:2.7cqw; display:block; }
@@ -175,7 +175,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 @media (max-width: 760px) { .wr-tr { font-size:var(--fs-s); } .wr-trl { height:18px; } .wr-trd svg { height:30px; } .wr-trd span { font-size:var(--fs-b); }
   .wr-all .lb { font-size:var(--fs-s); } .wr-ar { grid-template-columns:32px minmax(0,1fr) 70px 70px; font-size:var(--fs-b); gap:8px; } .wr-ar > b { font-size:15px; } .wr-ar i { font-size:var(--fs-s); } .wr-ar em .wr-tr { font-size:var(--fs-s); }
   .tk-h { font-size:var(--fs-s); } .tk-r { font-size:var(--fs-b); gap:6px; } .tk-r > span small { font-size:var(--fs-s); } .tk-sp { height:18px; } }
-/* Nov 29 (James): ON THE GROUND local press list in each area's pop-up */
+/* Nov 29 (owner): ON THE GROUND local press list in each area's pop-up */
 .wr-lp { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.125cqw; padding:0.675cqw 0; border-bottom:1px solid rgba(120,150,184,.14); color:#eef3f9; text-decoration:none; font-size:var(--fs-b); }
 .wr-lp:hover { background:rgba(120,150,184,.05); text-decoration:none; } .wr-lp b { color:#2cc7f2; font-weight:700; white-space:nowrap; }
 .wr-lp span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .wr-lp small { grid-column:1 / -1; color:#a6b4c6; font-size:var(--fs-s); }
@@ -200,10 +200,10 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 .sx-lv > small { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.07em; color:#c9d4e2; } .sx-lv b { color:#fff; } .sx-lv i { font-style:normal; color:#a6b4c6; }
 .sx-lv div small { font-size:var(--fs-s); font-weight:600; margin-left:0.3cqw; } .sx-lv small.up { color:#f0616d; } .sx-lv small.dn { color:#3ddc97; } .sx-lv .src { font-size:var(--fs-s); color:#a6b4c6; } .sx-lv .src a { color:#a6b4c6; }
 @media (max-width:760px) { .sx-lv { font-size:var(--fs-b); gap:2px; padding-top:6px; } .sx-lv > small, .sx-lv div small { font-size:var(--fs-s); } .sx-lv .src { font-size:var(--fs-s); } }
-/* Dec 22 (James): no names on the heat scale (they overlapped when scores were close); the map and the circles name every area */
+/* Dec 22 (owner): no names on the heat scale (they overlapped when scores were close); the map and the circles name every area */
 .wr-sc-b i em { display:none; } .wr-sc-b { margin-top:1.2cqw; }
 @media (max-width: 760px) { .wr-sc-b { margin-top:10px; } }
-/* ALPHA ARCADE PULSE box (homepage tab + Intel Hub). Dec 23 (James): took the Shipping Traffic spot */
+/* ALPHA ARCADE PULSE box (homepage tab + Intel Hub). Dec 23 (owner): took the Shipping Traffic spot */
   #wr-alpha .lb { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.07em; color:#c9d4e2; margin:1.238cqw 0 0.562cqw; }
   #wr-alpha .sx-n em.up { color:#3ddc97; } #wr-alpha .sx-n em.dn { color:#f0616d; }
   #wr-alpha .sx-l a { color:var(--alpha,#c9d4e2); text-decoration:none; } #wr-alpha .sx-l a:hover { text-decoration:underline; }
@@ -222,7 +222,7 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
   @media (max-width:760px) { #wr-alpha .ap-g { grid-template-columns:1fr 1fr; gap:8px; } #wr-alpha .ap-t { padding:8px 10px; } #wr-alpha .ap-l { font-size:var(--fs-s); } #wr-alpha .ap-b { font-size:22px; }
     #wr-alpha .ap-c, #wr-alpha .ap-c small, #wr-alpha .ap-s { font-size:var(--fs-s); } #wr-alpha .ap-t .sx-sp { height:26px; } }
   @media (max-width:760px) { #wr-alpha .lb { font-size:var(--fs-s); margin:10px 0 4px; } #wr-alpha .ap-df { font-size:var(--fs-s); padding:1px 4px; } }
-/* MOVIES (Dec 23, James): same rows, chips and labels as the other Intel Hub boxes */
+/* MOVIES (Dec 23, owner): same rows, chips and labels as the other Intel Hub boxes */
 #wr-movie .lb { font:800 var(--fs-s) "Space Grotesk",sans-serif; letter-spacing:.07em; color:#c9d4e2; margin:1.238cqw 0 0.562cqw; }
 #wr-movie .mv-r { grid-template-columns:27cqw minmax(0,1fr) 23cqw; }
 .mv-t { position:relative; display:block !important; height:3.6cqw; border-left:1px solid rgba(120,150,184,.3); border-right:1px solid rgba(120,150,184,.3); background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(120,150,184,.16) calc(20% - 1px) 20%); }
@@ -236,4 +236,4 @@ body.ih-page .wr-pane { --fs-s:11.25px; --fs-b:13px; }   /* the hub page is zoom
 #wr-alpha .ap-g.ap-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:760px) { #wr-alpha .ap-g.ap-g3 { grid-template-columns:repeat(3,minmax(0,1fr)); } #wr-alpha .ap-g3 .ap-b { font-size:15.5px; } #wr-alpha .ap-g3 .ap-t { padding:8px; } }
 .bd-ch text { font-size:16px !important; } .ih-page .ih-h { font-size:max(17px,2.6cqw); } .ih-page .ih-h2 { font-size:max(15px,2.2cqw); }
-.wr-pane .mv-ax, .wr-pane .mv-ax span { font-size:var(--fs-b); font-weight:700; color:#eef3f9; } .wr-pane .mv-ax span { height:1.5em; }   /* James: the 0-100 scale, bigger */
+.wr-pane .mv-ax, .wr-pane .mv-ax span { font-size:var(--fs-b); font-weight:700; color:#eef3f9; } .wr-pane .mv-ax span { height:1.5em; }   /* owner: the 0-100 scale, bigger */

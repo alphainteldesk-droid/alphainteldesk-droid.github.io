@@ -1,5 +1,5 @@
 # Alpha Intel Desk: recap.py (Nov 22, 2026). The Sunday weekly recap, "This week on the desk".
-# James decided (Nov 22): Telegram = posted automatically; X = a ready-to-paste draft sent to James (he has X Premium: long posts OK)
+# owner decided (Nov 22): Telegram = posted automatically; X = a ready-to-paste draft sent to owner (he has X Premium: long posts OK)
 # (the workflow opens a GitHub issue with it, which GitHub pushes to his phone/email); no Reddit for now.
 #
 #   python3 recap.py          -> preview only: prints both versions, writes recap_x.md, posts nothing
@@ -50,7 +50,7 @@ log = load("week_gaps.json", {})
 if POST and (not log or min(v["first"] for v in log.values()) > now - 5 * 86400):
     print("Weekly recap skipped: the gap log has under 5 days of data (it started Nov 22, 2026). First recap: Sun Nov 29.")
     sys.exit(0)
-# Dec 21 (James): only gaps whose rules were read on both sites (verified_pairs.json "same", checked within the last 14 days)
+# Dec 21 (owner): only gaps whose rules were read on both sites (verified_pairs.json "same", checked within the last 14 days)
 SITES = {"Polymarket": "polymarket", "Kalshi": "kalshi", "Alpha Arcade": "alpha"}
 
 
@@ -147,7 +147,7 @@ tg.append("<i>Not financial advice.</i>")
 tg_text = "\n".join(tg)
 
 
-# ---------- X (plain text; James has X Premium, so no 280 limit) ----------
+# ---------- X (plain text; owner has X Premium, so no 280 limit) ----------
 # The first ~280 characters show before "Show more" in the timeline, so the strongest lines go first.
 def xlen(s):   # X's own counting: Latin text and basic punctuation count 1; emoji, arrows, "…" and the rest count 2
     one = lambda p: p <= 4351 or 8192 <= p <= 8205 or 8208 <= p <= 8223 or 8242 <= p <= 8247

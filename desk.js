@@ -16,7 +16,7 @@
   A.vol = function (s, v) { v = +v || 0; var n = v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US'); return s === 'kalshi' ? n + ' contracts' : '$' + n; };
   A.dash = function (s) { return String(s).replace('-', '–') + '¢'; };
 
-  /* Dec 26 (James): the live odds beside a headline. Which market fits is worked out by news_odds.py */
+  /* Dec 26 (owner): the live odds beside a headline. Which market fits is worked out by news_odds.py */
   A.odds = function (o, quiet) { return !o || o.p == null || !A.NM[o.site] ? '' : '<a class="od" href="' + A.url(o.url) + '" target="_blank" rel="noopener"' + (quiet ? ' tabindex="-1"' : '') + ' title="' + E(o.t + ' ' + Math.round(o.p) + '¢ on ' + A.NM[o.site]) + '">' + E(o.t) + ' <strong>' + Math.round(o.p) + '¢</strong></a>'; };
 
   /* ---- news ticker: a red BREAKING tag in front of each story that is 30 minutes old or less ---- */
@@ -24,15 +24,15 @@
     if (!box) return;
     box.innerHTML = '<strong>Latest</strong><div class="nw-v"><div class="nw-r"></div></div>';
     var last = '';
-    /* Dec 27 (James): red only while a story is 30 minutes old or less; checked every 15 seconds, and a story with a time in the future never counts */
+    /* Dec 27 (owner): red only while a story is 30 minutes old or less; checked every 15 seconds, and a story with a time in the future never counts */
     /* Dec 27: CNBC sent out a Dec 23 story again as new. An address dated 2+ days ago is never "breaking" */
     function again(u) { var m = /\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(u || ''); return !!m && Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3]) > 2 * 864e5; }
     function fresh(t) { var a = Date.now() - t; return a >= -6e4 && a <= 30 * 6e4; }
-    function label() { [].forEach.call(box.querySelectorAll('.nw-r a'), function (a) { a.classList.toggle('hot', fresh(+a.getAttribute('data-t'))); });      // Dec 27 (James): as on the old site, only the word BREAKING is red, in a small tag in front of its own story
+    function label() { [].forEach.call(box.querySelectorAll('.nw-r a'), function (a) { a.classList.toggle('hot', fresh(+a.getAttribute('data-t'))); });      // Dec 27 (owner): as on the old site, only the word BREAKING is red, in a small tag in front of its own story
       }
     function load() {
       A.get('/desk.json').then(function (d) {
-        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);      // Dec 27 (James): headlines only here, no markets
+        var n = (d.news || []).filter(function (x) { return x.title && /^https?:/.test(x.url || ''); }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 12);      // Dec 27 (owner): headlines only here, no markets
         if (!n.length) return;
         label();
         var k = n.map(function (x) { return x.url; }).join(); if (k === last) return; last = k;
@@ -43,8 +43,8 @@
     load(); setInterval(load, 5 * 60000); setInterval(label, 15000);
   };
 
-  /* ---- world clocks: list = [[city, time zone]]. Homepage, and under the news on the Intel Hub (James, Dec 27) ---- */
-  /* list = [[city, time zone, longitude]], west to east. On wide screens the sun and moon ride above the cities (James's World Bar, back Dec 27):
+  /* ---- world clocks: list = [[city, time zone]]. Homepage, and under the news on the Intel Hub (owner, Dec 27) ---- */
+  /* list = [[city, time zone, longitude]], west to east. On wide screens the sun and moon ride above the cities (owner's World Bar, back Dec 27):
      the sun over the place where it is noon now, the moon over the place where it is overhead, drawn in its real phase. Phones get a small sun or moon per city */
   A.clocks = function (box, list) { if (!box) return; box.classList.add('sky');
     var SUN = '<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><g stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"><path d="M11 1.5v2.500M11 18v2.500M1.500 11H4M18 11h2.500M4.300 4.300l1.700 1.700M16 16l1.700 1.700M4.300 17.700L6 16M16 6l1.700-1.700"/></g><circle cx="11" cy="11" r="5" fill="#ffb703"/></svg>'.replace(/\.(\d)00/g, '.$1');

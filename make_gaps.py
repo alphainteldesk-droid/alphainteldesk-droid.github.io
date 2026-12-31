@@ -24,9 +24,9 @@ MIN_NET_GAP = 1.0                     # points left after estimated fees
 MIN_VOLUME = {"alpha": 50, "polymarket": 5000, "kalshi": 500}   # $ / $ / contracts traded
 MAX_SPREAD = 10                       # Nov 14: cents between best bid and ask; wider = the midpoint is not a price anyone can trade
 MIN_HOURS_LEFT = 2                    # markets about to close move too fast to compare
-TOP = 12                              # Dec 1 (James): 10 -> 12 so the extra Alpha rows don't push out Polymarket-Kalshi gaps
+TOP = 12                              # Dec 1 (owner): 10 -> 12 so the extra Alpha rows don't push out Polymarket-Kalshi gaps
 MIN_ALPHA_ROWS = 6                    # Alpha Arcade is our edge: keep up to this many Alpha rows (2c+ after fees) in the top 12 (Dec 1: 4 -> 6)
-# James, Nov 8: gaps priced on ALL THREE sites come first (tagged all3); two-site gaps fill in after them,
+# owner, Nov 8: gaps priced on ALL THREE sites come first (tagged all3); two-site gaps fill in after them,
 # so the homepage box is always full and the full page shows "On all 3 sites" then "More price gaps (2 sites)".
 
 SPORT_TAGS = ("sport", "esports", "soccer", "football", "nfl", "nba", "mls", "nhl", "mlb", "ufc",
@@ -76,7 +76,7 @@ RANK = {"match": 0, "similar": 1, "unknown": 2, "differ": 3}
 
 
 def site_pairs(row, ps):
-    """Dec 19 (James): each pair of sites with a price: buy YES on the cheaper, NO on the dearer, gap after fees, grade.
+    """Dec 19 (owner): each pair of sites with a price: buy YES on the cheaper, NO on the dearer, gap after fees, grade.
     The page shows a visitor the best pair among the sites they trade on."""
     out, ks = [], [k for k in ("polymarket", "kalshi", "alpha") if ps.get(k) is not None]
     for i in range(len(ks)):
@@ -99,7 +99,7 @@ def fine_grade(row, lo, hi):
     src = max((f["src"] for f in fps), key=RANK.get)
     srcs = sorted({n for f in fps for n in f["srcs"]})
     void = "check" if any(f["void"] == "check" for f in fps) else "same" if all(f["void"] == "same" for f in fps) else "none"
-    note = next((f["note"] for f in fps if f.get("note")), None)   # Dec 12 (James): a known rules difference (award ties,
+    note = next((f["note"] for f in fps if f.get("note")), None)   # Dec 12 (owner): a known rules difference (award ties,
     grade = "A" if src == "match" and void != "check" and not note else "B"   # election results, joint winners)
     fine = {"src": src, "srcs": srcs[:4], "void": void}
     if note:
@@ -109,18 +109,18 @@ def fine_grade(row, lo, hi):
     return grade, fine
 
 
-CHECK_DAYS = 14                          # Dec 20 (James): a rules check counts for 2 weeks, then the daily check redoes it
+CHECK_DAYS = 14                          # Dec 20 (owner): a rules check counts for 2 weeks, then the daily check redoes it
 
 
 def mark_checked(gaps_list):
-    """Dec 20 (James): gaps whose rules a person/Claude read on both sites and found the same question get
+    """Dec 20 (owner): gaps whose rules a person/Claude read on both sites and found the same question get
     g["checked"] = "YYYY-MM-DD". verified_pairs.json: {"<title>|<outcome>": {"date", "sites": [..], "note"}}, written by the
     every-other-day Gap Scanner check. A check covers only the sites it read, and runs out after CHECK_DAYS."""
     try:
         ver = json.load(open("verified_pairs.json")).get("pairs", {})
     except Exception:
         return
-    # Dec 21 (James): "different" covers every date/outcome of that question (the wording is the event's, not one date's), for
+    # Dec 21 (owner): "different" covers every date/outcome of that question (the wording is the event's, not one date's), for
     # the sites that were read. An outcome with its own entry keeps its own verdict; "only": true limits a verdict to its outcome.
     fam = {}
     for k, v in ver.items():
@@ -147,7 +147,7 @@ def mark_checked(gaps_list):
             x["checked"] = v["date"]
             x["checked_sites"] = sorted(v["sites"])
             if v.get("card"):
-                x["check_note"] = v["card"]          # Dec 21 (James): a wording difference visitors should see on the card
+                x["check_note"] = v["card"]          # Dec 21 (owner): a wording difference visitors should see on the card
 
 
 def fair_price(row, ps):
@@ -210,13 +210,13 @@ def lean_ok(row):
 
 
 _BOOKS = {}
-ALPHA_RESERVED_MIN = 2.0               # Nov 21 (James): an Alpha gap only gets the reserved spot at 2c+ after fees
-MIN_TOP_FILL = 100                     # Dec 1 (James): the top gap must be fillable for $100+ at real prices
+ALPHA_RESERVED_MIN = 2.0               # Nov 21 (owner): an Alpha gap only gets the reserved spot at 2c+ after fees
+MIN_TOP_FILL = 100                     # Dec 1 (owner): the top gap must be fillable for $100+ at real prices
 MIN_BOOK_USD = 10                      # Nov 21: Alpha book price must have at least $10 of orders behind it
 
 
 def alpha_book_mid(alpha, outcome):
-    """Nov 21 (James: the same Alpha gap sat on the board for days): Alpha's feed price can stay frozen even
+    """Nov 21 (owner: the same Alpha gap sat on the board for days): Alpha's feed price can stay frozen even
     after trades, so check it against the real on-chain order book (fillable._alpha, as the Danger Zone does).
     -> midpoint of the best Yes bid and ask with $10+ behind each, in cents; False = no buyer or no seller, or wider than
     MAX_SPREAD (no real price); None = book could not be read (keep the feed price)."""
@@ -236,7 +236,7 @@ def alpha_book_mid(alpha, outcome):
     def level(orders, bid=False):                   # first price with $10+ behind it (a $1 order is not a price)
         tot = 0.0
         for px, q in orders:
-            # Dec 22 (James): a 7¢ bid for 100 shares is $7 to its owner but $93 to whoever trades against it: count the larger
+            # Dec 22 (owner): a 7¢ bid for 100 shares is $7 to its owner but $93 to whoever trades against it: count the larger
             tot += (max(px, 1 - px) if bid else px) * q
             if tot >= MIN_BOOK_USD:
                 return 100 * px
@@ -336,7 +336,7 @@ def gaps(matches, alpha_fresh):
                         "grade": fine_grade(row, lo, hi)[0], "fine": fine_grade(row, lo, hi)[1],
                         "rate_low": fee_rate(lo, row), "rate_high": fee_rate(hi, row),
                         "category": (row.get("categories") or ["Other"])[0],
-                        # Dec 19 (James): every pair of sites on this outcome, for the Gap Scanner's "I trade on" picker
+                        # Dec 19 (owner): every pair of sites on this outcome, for the Gap Scanner's "I trade on" picker
                         "pairs": site_pairs(row, ps)}
         if best:
             out.append(best)
@@ -350,7 +350,7 @@ def gaps(matches, alpha_fresh):
     three = [g for g in out if g["all3"]]              # every all-three-sites gap, always shown first
     rest = [g for g in out if not g["all3"]]
     has_a = [g for g in rest if g["prices"].get("alpha") is not None]
-    keep = [g for g in has_a if g["net"] >= ALPHA_RESERVED_MIN][:MIN_ALPHA_ROWS]   # Nov 21 (James): reserved spot needs 2c+
+    keep = [g for g in has_a if g["net"] >= ALPHA_RESERVED_MIN][:MIN_ALPHA_ROWS]   # Nov 21 (owner): reserved spot needs 2c+
     keep += [g for g in rest if g not in keep][:TOP - len(keep)]
     keep.sort(key=lambda g: -g["net"])
     return three + keep
@@ -434,8 +434,8 @@ def calendar(matches):
                       "allday": bool(c.get("allday")), "est": bool(c.get("est")), "impact": int(c.get("impact", 1)),
                       "links": direct.get(c["date"] + "|" + c["name"]),
                       "market": None if direct.get(c["date"] + "|" + c["name"]) else (market_card(linked[0]) if linked else None)})
-    items += history_dates()                         # Nov 24 (James): every War Room date + black swan on the calendar
-    try:                                             # Dec 23 (James): movie score days, one line per day (movies.py)
+    items += history_dates()                         # Nov 24 (owner): every War Room date + black swan on the calendar
+    try:                                             # Dec 23 (owner): movie score days, one line per day (movies.py)
         by = {}
         for x in json.load(open("movies.json", encoding="utf-8")).get("scores") or []:
             if x.get("close"):
@@ -510,9 +510,9 @@ _INSIDE = re.compile(r"\bJames (?:Dec|Jan|chose|ruled|approved|accepted|OK)|past
 
 
 def plain_note(note, most=300):
-    """Dec 31 (James): the visitor's version of a verified_pairs.json note. Whole sentences only, without our sources and working remarks."""
+    """Dec 31 (owner): the visitor's version of a verified_pairs.json note. Whole sentences only, without our sources and working remarks."""
     t = re.split(r"\s*\bSources?:", note or "")[0]
-    t = re.sub(r"\s*\([^()]*(?:James|ruling|entry|rules_text|same issue)[^()]*\)", "", t)
+    t = re.sub(r"\s*\([^()]*(?:owner|ruling|entry|rules_text|same issue)[^()]*\)", "", t)
     out = ""
     for x in re.split(r"(?<=[a-z0-9)'\"%])\. (?=[A-Z0-9'])", t.strip()):
         x = x.strip().rstrip(".")
@@ -525,7 +525,7 @@ def plain_note(note, most=300):
 
 
 def add_reads(rows):
-    """Dec 31 (James): show the full reads on the Rules page. Each row gets "read" (which answers we read in full, the verdict, the day, why),
+    """Dec 31 (owner): show the full reads on the Rules page. Each row gets "read" (which answers we read in full, the verdict, the day, why),
     and the page gets "fake": pairs with different prices that look like a gap but aren't, because the rules differ. -> (fake, how many read)"""
     import private_topics
     ver, by = rules_check.load(), {}
@@ -650,10 +650,10 @@ def main():
         g.sort(key=lambda x: (not x.get("all3"), bool(x.get("fill")) and not x["fill"].get("usd")))
     except Exception as err:
         print("Fillable step failed:", err)
-    # Nov 29 (James) STANDING RULE: the day's biggest gap at the top of the homepage (and the Gap Scanner) includes Alpha
+    # Nov 29 (owner) STANDING RULE: the day's biggest gap at the top of the homepage (and the Gap Scanner) includes Alpha
     # Arcade whenever it can: the best gap where Alpha is the cheap or the expensive side, at the same 2c+ after fees an
     # Alpha row needs for its reserved spot, and not one the order books show can't be traded right now ($0), goes first.
-    # Dec 1 (James): the top spot goes to the best gap a trader can ACTUALLY take, not the best midpoint gap: it needs
+    # Dec 1 (owner): the top spot goes to the best gap a trader can ACTUALLY take, not the best midpoint gap: it needs
     # $MIN_TOP_FILL+ fillable at real buy/sell prices (when the books were read), and is ranked by the real average gap
     # over that size (fill["avg"]). An Alpha Arcade gap also needs an Alpha trade in the last 24 h (a stale Alpha price
     # can look like a 20c+ gap). Order of the rest of the board is unchanged.
@@ -673,7 +673,7 @@ def main():
     for x in [x for x in g if x.get("rules_differ")]:   # Dec 20: a pair the rules check found to be two different questions
         print("Gaps: removed %s / %s: %s" % (x["title"][:40], x["outcome"][:20], x["rules_differ"]))
         g.remove(x)
-    # Dec 21 (James): the homepage card NEVER shows an unchecked gap. "top" in gaps.json names the gap it may show: rules
+    # Dec 21 (owner): the homepage card NEVER shows an unchecked gap. "top" in gaps.json names the gap it may show: rules
     # read on both sites (verified_pairs.json "same") and $MIN_TOP_FILL+ fillable. None = the card says so. The Gap Scanner
     # board still leads with its best gap either way (each row carries its own RULES CHECKED tag, or none).
     confirmed = any(x.get("checked") and top_ok(x) for x in g)
@@ -696,7 +696,7 @@ def main():
     if top:
         g.remove(top)
         g.insert(0, top)
-    # Dec 21 (James): never a blank card. "last_top" = the last gap the homepage card showed, frozen as it was, so the card can
+    # Dec 21 (owner): never a blank card. "last_top" = the last gap the homepage card showed, frozen as it was, so the card can
     # show it marked as past when nothing qualifies. Dropped if a later rules check finds the two questions different.
     try:
         last_top = json.load(open("gaps.json")).get("last_top")
@@ -719,7 +719,7 @@ def main():
         was = old.get((x["title"], x["outcome"])) or {}
         x["chg"] = {s: round(p - was[s], 1) for s, p in x["prices"].items()
                     if p is not None and was.get(s) is not None and abs(p - was[s]) >= 0.5}
-    # Nov 24 (James): Alpha Arcade markets traded in the last 24 h that the other sites also price, gap or not,
+    # Nov 24 (owner): Alpha Arcade markets traded in the last 24 h that the other sites also price, gap or not,
     # so the Alpha column isn't empty. Only markets with real Alpha trading today (an untraded Alpha price is often a placeholder).
     shown = set(x["title"] for x in g if x["prices"].get("alpha") is not None)
     import rules_check
@@ -731,7 +731,7 @@ def main():
         if (not a or is_sports(r.get("categories") or []) or COMBO.search(r.get("title") or "") or r["title"] in shown
                 or (a.get("volume24h") or 0) < 1 or ps.get("alpha") is None or len([v for v in ps.values() if v is not None]) < 2):
             continue
-        # Dec 22 (James): only SAME sites are compared here, and each row says RULES CONFIRMED or RULES PENDING
+        # Dec 22 (owner): only SAME sites are compared here, and each row says RULES CONFIRMED or RULES PENDING
         ps = {k: v for k, v in ps.items() if k == "alpha" or (v is not None and (r["sites"].get(k) or {}).get("label") == "SAME"
                                                               and not (r["sites"].get(k) or {}).get("flags"))}
         if len(ps) < 2:
@@ -745,7 +745,7 @@ def main():
                      "checked": rules_check.confirmed(r["title"], r.get("outcome"), list(ps), ver_),
                      "diff": round(max(abs(ps["alpha"] - v) for k, v in ps.items() if k != "alpha" and v is not None), 1),
                      "vol24": a.get("volume24h") or 0})
-        # Dec 23 (James): these rows get the same A/B grade as the gaps (the weaker one when Alpha is compared with two sites)
+        # Dec 23 (owner): these rows get the same A/B grade as the gaps (the weaker one when Alpha is compared with two sites)
         gr = [fine_grade(r, "alpha", k)[0] for k in ps if k != "alpha"]
         side[-1]["grade"] = max(gr) if gr and all(gr) else None
     side = sorted(side, key=lambda r: -r["vol24"])[:10]
