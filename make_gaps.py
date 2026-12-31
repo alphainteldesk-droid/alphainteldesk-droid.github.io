@@ -608,6 +608,8 @@ def rule_risk(matches):
             if row.get("rules_note") and {a, b} == set(row["rules_sites"]):   # Dec 22: read in full, found different
                 bad = [t for t in bad if t[0] != "RULES DIFFER"]      # Dec 31: the full read says it better than the automatic flag
                 bad.insert(0, ["RULES DIFFER", plain_note(row["rules_note"]) or "we read both sets of rules, and they can pay out differently"])
+            if any(t[0] == "RULES DIFFER" for t in bad):      # Dec 31: a card can't say "rules differ" and "identical rules"
+                ok = [t for t in ok if t[0] != "IDENTICAL RULES"]
             rows.append({"title": row["title"], "outcome": o, "close": settle_date.settle(row["title"], o, row.get("close")), "a": a, "b": b,
                          "urls": [sites[a]["url"], x["url"]], "prices": [pa, pb],
                          "level": "differ" if bad else "check" if warn else "clear",
