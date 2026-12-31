@@ -506,7 +506,7 @@ DEADLINE_Q = re.compile(r"\bby\b|\bbefore\b|\buntil\b|\bthrough\b|\bin 20\d\d\b|
 
 
 _INSIDE = re.compile(r"\bJames (?:Dec|Jan|chose|ruled|approved|accepted|OK)|pasted by|rules_text|alpha_live|\.json|\bentry\b|\bruling\b|mirrors?\b|[Rr]e-read|stale|empty-book|^Applies to|^Covers every|^Only \$|"
-                     r"safer option|\bslug\b|fillable|can still be compared|no gap b")
+                     r"[Ss]afer option|\baccepted\b|^Ruled |^Dec \d+: different|^Decision|[Dd]o not change back|read in full|\bslug\b|fillable|can still be compared|no gap b")
 
 
 def plain_note(note, most=300):
