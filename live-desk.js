@@ -33,14 +33,28 @@
   /* since your last visit: kept in this browser only. A visit ends after 20 quiet minutes */
   var seenAt = 0; try { var now0 = Date.now(), lv = +localStorage.getItem('aid_seen') || 0; if (lv && now0 - lv > 12e5) sessionStorage.setItem('aid_prev', lv); seenAt = (+sessionStorage.getItem('aid_prev') || 0) / 1000;
     var stamp = function () { try { if (!document.hidden) localStorage.setItem('aid_seen', Date.now()); } catch (e) { } }; stamp(); setInterval(stamp, 60000); } catch (e) { }
-  var wires = $('.lf-w'), out = $('.ld-r'), nx = $('.ld-n'), hub = $('.lf-h'), W1 = [], W2 = [], W3 = [];
+  var seen = !('IntersectionObserver' in window), wires = $('.lf-w'), out = $('.ld-r'), say1 = $('.ld-r p'), door = $('.ld-h'), pipe = $('.ld-p'), W4 = [], nx = $('.ld-n'), hub = $('.lf-h'), W1 = [], W2 = [], W3 = [];
   var span = function () { var z = R[R.length - 1][0]; return [z - 86400, z]; };
   /* ---- wires: measured from the page, so they meet the words at any width ---- */
-  function wire() { var o = wires.getBoundingClientRect(), at = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, x: (b.left + b.right) / 2 - o.left, y: (b.top + b.bottom) / 2 - o.top }; }, h = at($('.lf-h img')), rows = box.querySelectorAll('.lf-r'), cells = box.querySelectorAll('.lf-c > span'), low = at($('.lf-h span')).b + 5; W1 = []; W2 = []; W3 = [];
+  function wire() { var o = wires.getBoundingClientRect(), at = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, x: (b.left + b.right) / 2 - o.left, y: (b.top + b.bottom) / 2 - o.top }; }, h = at($('.lf-h img')), rows = box.querySelectorAll('.lf-r'), cells = box.querySelectorAll('.lf-c > span'), low = at($('.lf-h span')).b + 5; W1 = []; W2 = []; W3 = []; W4 = [];
     rows.forEach(function (r) { var s = at(r.querySelector('.lf-l')), f = at(r.querySelector('button')), m = s.r + 4 + (h.l - s.r) / 2, k = h.r + (f.l - h.r) / 2; W1.push('M' + (s.r + 4) + ' ' + s.y + 'C' + m + ' ' + s.y + ' ' + m + ' ' + h.y + ' ' + (h.l - 2) + ' ' + h.y); W2.push('M' + (h.r + 2) + ' ' + h.y + 'C' + k + ' ' + h.y + ' ' + k + ' ' + f.y + ' ' + f.l + ' ' + f.y); });
     cells.forEach(function (c) { var q = at(c), y = q.t - 12, g = q.x < h.x ? -1 : 1, e = Math.min(8, Math.abs(h.x - q.x) / 2); W3.push('M' + h.x + ' ' + low + 'V' + (y - e) + 'Q' + h.x + ' ' + y + ' ' + (h.x + g * e) + ' ' + y + 'H' + (q.x - g * e) + 'Q' + q.x + ' ' + y + ' ' + q.x + ' ' + (y + e) + 'V' + q.t); });
+    /* Dec 31 (owner's drawing): the boxes are linked left to right, and a wide pipe runs from the last one into the Intel Hub button */
+    for (var i = 0; i < cells.length - 1; i++) W4.push('M' + at(cells[i]).r + ' ' + at(cells[i]).y + 'H' + at(cells[i + 1]).l);
+    fit();
     var late = [0, 1.37, 2.74, .91, 2.28, .45], line = function (d, n, o) { return '<path' + (o ? ' class="o"' : '') + ' d="' + d + '"/><path class="zp' + (o ? ' o' : '') + '" pathLength="100" style="animation-delay:-' + late[n] + 's" d="' + d + '"/>'; };      // the Hub's own stagger
-    var html = W1.concat(W2).map(function (d, n) { return line(d, n % 6); }).join('') + W3.map(function (d, n) { return line(d, n, true); }).join(''); if (wires.getAttribute('data-n') !== '' + html.length + html.slice(0, 80)) { wires.setAttribute('data-n', '' + html.length + html.slice(0, 80)); wires.innerHTML = html; } }      // same lines: leave the lights running
+    var html = W1.concat(W2).map(function (d, n) { return line(d, n % 6); }).join('') + W3.map(function (d, n) { return line(d, n, true); }).join('') + W4.map(function (d, n) { return line(d, n, true).replace('class="zp o"', 'class="zp o ln"').replace(/-[\d.]+s/, (n * .5 - 3.2) + 's'); }).join(''); if (wires.getAttribute('data-n') !== '' + html.length + html.slice(0, 80)) { wires.setAttribute('data-n', '' + html.length + html.slice(0, 80)); wires.innerHTML = html; } }      // same lines: leave the lights running
+  /* ---- the pipe: light pouring down into the Intel Hub button, and code raining inside the button (owner, Dec 31: "like the movie Matrix"). For looks only: random, never real data ---- */
+  var PW = 8, PH = 0, x2 = null, MW = 0, MH = 0, x3 = null, DR = [], tick = 0, at0 = 0, rain = $('.ld-m'), ABC = '0123456789ABCDEFGHJKLMNPRSTVXYZ#$%&@+=<>/', pick = function () { return ABC.charAt(Math.random() * ABC.length | 0); };
+  function size(c, w, h) { var k = Math.min(2, window.devicePixelRatio || 1), x; c.width = w * k; c.height = h * k; c.style.height = h + 'px'; x = c.getContext('2d'); x.scale(k, k); return x; }
+  function flow(hi, x) { if (hi < 12) { pipe.style.display = 'none'; return; } pipe.style.display = ''; pipe.style.left = x + 'px'; if (hi !== PH) { PH = hi; x2 = size(pipe, PW, PH); }
+    var w = door.clientWidth, h = door.clientHeight; if (rain && (w !== MW || h !== MH)) { MW = w; MH = h; x3 = size(rain, w, h); DR = []; for (var c = 0; c < w / 9; c++) DR.push({ y: Math.random() * 14 - 7, v: 5 + Math.random() * 6, s: Array.apply(null, Array(Math.ceil(h / 10) + 1)).map(pick) }); }
+    ink(0); }
+  function ink(dt) { at0 += dt; if (x2) { x2.clearRect(0, 0, PW, PH); for (var n = -1; n < PH / 26 + 1; n++) { var y = n * 26 + at0 * 52 % 26, q = Math.max(0, Math.min(1, y / PH)), rgb = Math.round(255 - 211 * q) + ',' + Math.round(138 + 61 * q) + ',' + Math.round(51 + 191 * q), g = x2.createLinearGradient(0, y - 20, 0, y); g.addColorStop(0, 'rgba(' + rgb + ',0)'); g.addColorStop(.8, 'rgba(' + rgb + ',.95)'); g.addColorStop(1, '#ffffff'); x2.fillStyle = g; x2.fillRect(1.5, y - 20, PW - 3, 20); } }
+    if (x3) { x3.clearRect(0, 0, MW, MH); x3.font = '700 10px "JetBrains Mono",Menlo,monospace'; x3.textAlign = 'center'; DR.forEach(function (d, c) { d.y += d.v * dt; if (d.y > d.s.length + 7) { d.y = -Math.random() * 4; d.v = 5 + Math.random() * 6; } if (dt && Math.random() < .12) d.s[Math.random() * d.s.length | 0] = pick();
+      d.s.forEach(function (t, r) { var a = d.y - r; if (a < 0 || a > 7) return; x3.fillStyle = a < 1 ? 'rgba(232,251,255,.85)' : 'rgba(44,199,242,' + (.6 * (1 - a / 7)).toFixed(2) + ')'; x3.fillText(t, c * 9 + 5, r * 10 + 9); }); }); } }
+  if (!still) (function run(t) { if (seen && !document.hidden && t - tick > 32) { ink(Math.min(.1, (t - tick) / 1000)); tick = t; } requestAnimationFrame(run); })(0);
+  function fit() { var c = $('.lf-c > span:last-child').getBoundingClientRect(), d = door.getBoundingClientRect(); flow(Math.round(d.top - c.bottom), (c.left + c.right) / 2 - d.left); }
   /* ---- words ---- */
   function text() { if (!R.length) return; var z = R[R.length - 1], l = play ? R.filter(function (r) { return r[0] <= play; }) : R, up = [];
     ['gap', 'dz', 'war', 'desk'].forEach(function (k) { if (D[k] && D[k].updated) up.push(A.mins(D[k].updated)); }); var age = Math.round(Date.now() / 60000 - z[0] / 60);      // the log itself has gone quiet: say so, never look live
@@ -52,11 +66,12 @@
     else { var nw = seenAt ? R.filter(function (r) { return r[0] > seenAt; }) : [], mm = Math.round(Date.now() / 60000 - seenAt / 60);
       if (nw.length) h = ['<span class="or">Since your last visit, ' + (mm < 90 ? mm + ' min ago' : mm < 2880 ? Math.round(mm / 60) + ' h ago' : Math.round(mm / 1440) + ' days ago') + '</span>', '<b>' + n0(sum(nw, col(10))) + '</b> odds changed, <b>' + n0(sum(nw, col(13))) + '</b> grades new or changed, <b>' + n0(sum(nw, col(20))) + '</b> new headlines' + (z[14] ? '. Top gap <b>' + z[14].toFixed(1) + '¢</b>' : '')];
       else h = ['Where does it all go?', '<b>' + big(sum(R, function (r) { return r[1] + r[2] + r[3]; })) + '</b> market checks in 24 hours. Next stop: sorted, filtered and scored on the Intel Hub']; }
-    var html = '<p><strong>' + h[0] + '</strong>' + h[1] + '</p><a href="/intel-hub.html">Intel Hub →</a>'; if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); out.innerHTML = html; }
+    var html = '<strong>' + h[0] + '</strong>' + h[1]; if (out.getAttribute('data-h') !== html) { out.setAttribute('data-h', html); say1.innerHTML = html; }
+    fit();
  }
   function draw() { if (R.length) { text(); } }
   /* ---- touch it ---- */
-  var over = false, seen = !('IntersectionObserver' in window), wait = Date.now() + 1200, back = 0, reading = false, id = 0;
+  var over = false, wait = Date.now() + 1200, back = 0, reading = false, id = 0;
   function halt() { id++; play = 0; }
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || !R.length) return; var k = b.getAttribute('data-k'); halt(); feed = feed === k ? '' : k; back = feed ? Date.now() + 5000 : 0; draw(); if (window.gtag) gtag('event', 'live_desk', { pick: k }); });
   box.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') over = true; }); box.addEventListener('pointerleave', function () { over = false; });
@@ -74,5 +89,6 @@
   function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0; R = l.filter(function (r) { return r[0] > end - 86400; }); wire(); if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
     Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (k === 'war' && d.hotspots) AREAS = d.hotspots.length; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
   load(); setInterval(load, 2 * 60000); setInterval(function () { if (!document.hidden && !play) draw(); }, 30000);
+  if (window.ResizeObserver) new ResizeObserver(function () { wire(); }).observe(out);      // the words under the boxes grew or shrank: measure the pipe again
   var rs; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(wire, 200); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(wire);
 })();
