@@ -1,8 +1,8 @@
 /* Dec 29, 2026 (James): the live flow at the top of the homepage. "Use the same animation as the Intel Hub page, but add a new section to it, the front part ... the times and frequency
-   we collect the data from our news sources, and then that transfers into the feeds part". So: where we look and how often (how many times in 24 hours, and how long ago) -> the logo, Collect Check Update -> the feeds.
+   we collect the data from our news sources, and then that transfers into the feeds part". So: where we look and how often (how much in 24 hours) -> the logo, Collect Check Update -> the feeds.
    The Intel Hub page carries on from the feeds: Sort Filter Score is ITS middle, never used here (James). The orange lines are the checks we run on every update. The numbers are real collections from desk_log.json (desk_log.py adds a row per update). It loops: 24 hours in 32 seconds, then rests on the totals.
    The lights on the lines run exactly like the Intel Hub's: one per line, 3.2 seconds to cross (James, Dec 30: "slow down the animation to the same speed as the one in the Intel hub page").
-   Dec 30 (James): the little graph lines are gone ("you cant really tell what they are"): an icon, how many times a day, and "min ago" instead.
+   Dec 30 (James): the little graph lines are gone ("you cant really tell what they are"): an icon and how much we checked instead.
    A pick stays 5 seconds, then the overall view comes back. Computers and tablets only. Loads before home.js. */
 (function () {
   var A = window.AID, box = document.getElementById('ld'); if (!A) return;
@@ -18,6 +18,9 @@
   var F = [
     { k: 'al', n: col(16), add: 1, w: 'odds changes' }, { k: 'pk', n: function (r) { return r[17] == null ? null : r[17] + r[18]; }, add: 1, w: 'odds changes' }, { k: 'nw', n: col(4), add: 0, w: 'war stories' },
     { k: 'air', n: col(5), add: 0, w: 'in the air' }, { k: 'sat', n: col(6), add: 0, w: 'spotted' }, { k: 'mk', n: col(7), add: 0, w: 'prices' }];
+  /* the left side: how much we checked in 24 hours, added up over the collections that brought new data (James, Dec 30: times a day and "min ago" don't do anything, "they are all the same"). 27 = the heat map's areas, set from warroom.json */
+  var AREAS = 27, one = function () { return 1; }, mk = '<span class="lg-l">market </span>checks';
+  var GOT = [[col(1), mk], [function (r) { return r[2] + r[3]; }, mk], [function () { return AREAS; }, '<span class="lg-l">area </span>checks'], [col(5), 'planes<span class="lg-l"> logged</span>'], [one, '<span class="lg-l">satellite </span>readings'], [col(7), '<span class="lg-l">price </span>checks']];
   var C = [['odds', col(10)], ['gap', col(19)], ['gr', col(12)], ['ru', col(15)]];
   var top = function (d, f) { return d && d.hotspots.slice().sort(function (a, b) { return f(b) - f(a); })[0]; }, day = function (h) { return (h.news || {}).day || 0; }, fly = function (h) { return (h.flights || {}).n || 0; };
   var SAY = {
@@ -41,10 +44,8 @@
   /* ---- words ---- */
   function text() { if (!R.length) return; var z = R[R.length - 1], l = play ? R.filter(function (r) { return r[0] <= play; }) : R, up = [];
     ['gap', 'dz', 'war', 'desk'].forEach(function (k) { if (D[k] && D[k].updated) up.push(A.mins(D[k].updated)); }); var age = Math.round(Date.now() / 60000 - z[0] / 60);      // the log itself has gone quiet: say so, never look live
-    var fresh = up.length ? Math.min.apply(null, up) : age;
-    nx.textContent = age > 90 ? 'Last update ' + say(age) : (up.length ? 'Updated ' + say(fresh) + ', ' : '') + R.length + ' times in 24 hours';
-    F.forEach(function (f, i) { var b = box.querySelector('[data-k="' + f.k + '"]'), q = l.filter(function (r) { return f.n(r) != null; }).pop(), v = f.add ? sum(l, f.n) : q ? f.n(q) : null; b.setAttribute('aria-pressed', f.k === feed); var has = function (r) { return r[8] >> i & 1; }, last = R.filter(has).pop();      // in the newest update = the header's own minutes, so the two never disagree
-      box.querySelector('.lf-r[data-i="' + i + '"] .lf-n').innerHTML = '<b>' + l.filter(has).length + '</b> times<span class="lg-l"> a day</span>' + (last ? '<span class="ago">, ' + say(last === z && age <= 90 ? fresh : Math.round(Date.now() / 60000 - last[0] / 60)) + '</span>' : ''); b.querySelector('small').innerHTML = v == null ? '' : '<b>' + n0(v) + '</b> ' + f.w; });
+    nx.textContent = age > 90 ? 'Last update ' + say(age) : (up.length ? 'Updated ' + say(Math.min.apply(null, up)) + ', ' : '') + R.length + ' times in 24 hours';
+    F.forEach(function (f, i) { var b = box.querySelector('[data-k="' + f.k + '"]'), q = l.filter(function (r) { return f.n(r) != null; }).pop(), v = f.add ? sum(l, f.n) : q ? f.n(q) : null; b.setAttribute('aria-pressed', f.k === feed); var g = GOT[i]; box.querySelector('.lf-r[data-i="' + i + '"] .lf-n').innerHTML = '<b>' + n0(sum(l.filter(function (r) { return r[8] >> i & 1; }), g[0])) + '</b> ' + g[1]; b.querySelector('small').innerHTML = v == null ? '' : '<b>' + n0(v) + '</b> ' + f.w; });
     C.forEach(function (c) { box.querySelector('[data-c="' + c[0] + '"]').textContent = n0(sum(l, c[1])); });
     var h, i = F.map(function (f) { return f.k; }).indexOf(feed);
     if (i >= 0) h = SAY[feed](z);
@@ -71,7 +72,7 @@
     if (!over && n >= wait) sweep(); }, 200);
   /* ---- data ---- */
   function load() { A.get('/desk_log.json').then(function (d) { var l = d.rows || [], end = l.length ? l[l.length - 1][0] : 0; R = l.filter(function (r) { return r[0] > end - 86400; }); wire(); if (!play) draw(); }).catch(function (e) { if (window.console) console.warn('desk log', e); });
-    Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
+    Object.keys(FILE).forEach(function (k) { A.get('/' + FILE[k] + '.json').then(function (d) { D[k] = d; if (k === 'war' && d.hotspots) AREAS = d.hotspots.length; if (!play) text(); }).catch(function (e) { if (window.console) console.warn('live desk', k, e); }); }); }
   load(); setInterval(load, 2 * 60000); setInterval(function () { if (!document.hidden && !play) draw(); }, 30000);
   var rs; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(wire, 200); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(wire);
 })();
