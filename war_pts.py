@@ -69,9 +69,19 @@ def headline(url):
     return t[:150]
 
 
+# Dec 31 (owner, news audit): words GDELT's place finder reads as a town. Shahed (the drone) -> a village in Iran, Zvezda
+# (Russian TV / "star") -> a village in Ukraine, Fitna ("Fitna al-Khawarij", Pakistan's name for the TTP) -> a town in
+# Pakistan, George Washington (the US carrier) -> a town in Cuba. The story still counts for the area; only the dot is skipped.
+NOT_PLACES = {"shahed", "zvezda", "fitna", "george washington", "geran", "iskander", "kinzhal", "kalibr", "oreshnik", "tomahawk",
+              "patriot", "storm shadow", "lancet", "bayraktar", "ronald reagan", "abraham lincoln", "gerald ford", "nimitz",
+              "harry truman", "carl vinson", "theodore roosevelt", "dwight eisenhower"}
+
+
 def event(hid, ts, geo_type, lat, lon, place, url, key=None):
     """One conflict event from a 15-minute file. geo_type: 3 = US city, 4 = city elsewhere."""
     if str(geo_type) not in ("3", "4") or not place or (hid, place, key or url) in _seen:
+        return
+    if _plain(place.split(",")[0]).strip() in NOT_PLACES:
         return
     _seen.add((hid, place, key or url))
     hour = str(int(ts) // 3600)
@@ -104,10 +114,27 @@ ABOUT = re.compile(r"(?i)\b(strikes?|struck|attack\w*|kill\w*|war|wars|warship\w
                    r"shell\w*|raid\w*|clash\w*|invasion|invad\w*|ceasefire|truce|hostages?|rockets?|airstrikes?|fighting|offensive|casualt\w*|dead|deadly|hezbollah\w*|hamas|houthis?|irgc|guantanamo|nuclear|sanctions?|troop|tanks?|jets?|air force|aggression)\b")
 
 
-def stories(urls, place):
-    """Up to 4 linked stories for a town: newest first, ones naming the town ahead of the rest, one per outlet, no repeats."""
+# Dec 31 (owner, news audit): opinion columns are not reports of fighting ("Has World War III already begun", a Cuba column
+# placed in Gaza); a story naming ANOTHER watched area but not this town or area was placed here by mistake; strikes that
+# aren't fighting (hunger strike, a court striking down a law) don't count.
+OPINION = re.compile(r"(?i)/(?:opinions?|commentary|columns?|columnists?|editorials?|op-?eds?|views|perspectives?|analysis-opinion)/")
+
+
+def _names(h, place, terms):
+    t = " %s " % _plain(h)
+    return any(" %s " % w in t for w in [_plain(place)] + [_plain(x).strip() for x in (terms or "").split(",")] if w.strip())
+
+
+NOT_FIGHT = re.compile(r"(?i)\b(?:hunger|labou?r|general|rail|teachers?|doctors?|nurses?|workers?)[' ]?s? strikes?\b|\bstr(?:uck|ikes?) down\b|\bstrike (?:a |the )?deal\b")
+
+
+def stories(urls, place, terms="", others=""):
+    """Up to 4 linked stories for a town: newest first, ones naming the town ahead of the rest, one per outlet, no repeats.
+    No opinion columns, no non-fighting strikes, none that name only another watched area."""
     key, out, seen, per = _plain(place), [], set(), set()
-    rows = [(key in _plain(headline(u) or ""), t, u) for u, t in urls if ABOUT.search(headline(u) or "")]
+    rows = [(key in _plain(headline(u) or ""), t, u) for u, t in urls if ABOUT.search(headline(u) or "")
+            and not OPINION.search(u) and not NOT_FIGHT.search(headline(u) or "")
+            and (_names(headline(u), place, terms) or not _names(headline(u), "", others))]
     for named, t, u in sorted(rows, key=lambda r: (-r[0], -r[1])):
         o, h = outlet(u), headline(u)
         if not o or not h or o in per or h.lower()[:40] in seen:
@@ -116,6 +143,37 @@ def stories(urls, place):
         seen.add(h.lower()[:40])
         out.append([o, h, u, t])
     return out[:4]
+
+
+_TITLES = {}                                    # url -> [real headline or "", time read]; kept in war_pts_state.json "_titles"
+
+
+def real_titles(urls, budget=24, wait=5):
+    """Dec 31 (owner, news audit): the story's real headline from its own page (og:title, else <title>), read once and
+    kept 3 days. The address-based headline stays as the fallback when the site refuses or has no title."""
+    import html as _h
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [u for u in dict.fromkeys(urls) if u not in _TITLES][:budget]
+
+    def one(u):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; AlphaIntelDesk/1.0; +https://alphainteldesk.com)"})
+            with urllib.request.urlopen(req, timeout=wait) as r:
+                page = r.read(200000).decode("utf-8", "ignore")
+        except Exception:
+            return u, ""
+        m = (re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']{8,300})', page, re.I)
+             or re.search(r'<meta[^>]+content=["\']([^"\']{8,300})["\'][^>]+property=["\']og:title', page, re.I)
+             or re.search(r"<title[^>]*>([^<]{8,300})</title>", page, re.I))
+        t = re.sub(r"\s+", " ", _h.unescape(m.group(1))).strip() if m else ""
+        t = re.sub(r"\s+[|\u2013\u2014-]\s+[^|\u2013\u2014-]{2,40}$", "", t)     # " | Al Jazeera", " - Reuters"
+        return u, t[:200]
+    if todo:
+        with ThreadPoolExecutor(8) as ex:
+            for u, t in ex.map(one, todo):
+                _TITLES[u] = [t, int(time.time())]
+        print("WR headlines read: %d new, %d found" % (len(todo), sum(1 for u in todo if _TITLES[u][0])))
 
 
 def _plain(s):
@@ -128,6 +186,7 @@ def save(now, hotspots, show=None):
         st = json.load(open(STATE))
     except Exception:
         st = {}
+    _TITLES.update({u: v for u, v in (st.pop("_titles", None) or {}).items() if now - v[1] < 3 * 86400})
     if st.pop("_v", None) != 2:              # Dec 27: towns are counted in stories now (news_filter.py); start from the last day counted that way
         try:
             st = json.load(open("gd_pts_seed.json"))
@@ -155,6 +214,8 @@ def save(now, hotspots, show=None):
         tot = {}
         for places in (st.get(hid) or {}).values():
             for nm, (la, lo, n, u) in places.items():
+                if _plain(nm).strip() in NOT_PLACES:
+                    continue
                 x = tot.setdefault(nm, [nm, la, lo, 0, []])
                 x[3] += n
                 x[4] += u
@@ -169,11 +230,20 @@ def save(now, hotspots, show=None):
             else:
                 m.append(x)
         ev = sorted((x for x in m if x[3] >= 2), key=lambda x: -x[3])[:16]      # one or two reports are often a wrongly placed story
-        ev = [[x[0], x[1], x[2], x[3], stories(x[4], x[0])] for x in ev]
+        ev = [[x[0], x[1], x[2], x[3], stories(x[4], x[0], h.get("terms"), ", ".join(y.get("terms") or "" for k, y in ids.items() if k != hid))] for x in ev]
+        try:
+            real_titles([s_[2] for x in ev for s_ in x[4]], budget=max(0, 60 - sum(1 for v in _TITLES.values() if now - v[1] < 600)))
+        except Exception as err:
+            print("  Headlines failed:", err)
+        for x in ev:
+            for s_ in x[4]:
+                t = (_TITLES.get(s_[2]) or [""])[0]
+                if t:
+                    s_[1] = t
         b = h["boxes"]
         fr = (min(x[0] for x in b), max(x[1] for x in b), min(x[2] for x in b), max(x[3] for x in b)) if b else (0, 1, 0, 1)
         fi = _group(_fires[hid], fr) if hid in _fires else (prev.get(hid) or {}).get("fi") or []
         areas[hid] = {"ev": ev, "fi": fi, "ac": _planes.get(hid) or []}
     json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "areas": areas}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
-    json.dump(dict(st, _v=2), open(STATE, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(dict(st, _v=2, _titles=_TITLES), open(STATE, "w"), ensure_ascii=False, separators=(",", ":"))
     print("WR map points:", {k: (len(v["ev"]), len(v["fi"]), len(v["ac"])) for k, v in areas.items()})

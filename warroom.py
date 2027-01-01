@@ -301,6 +301,53 @@ for k, v in lo_.items():
             station[area][kind] = station[area].get(kind, 0) + 1
 print("WR planes on station:", {k: v for k, v in station.items() if v})
 
+# ---------------------------------------------------------------- 1a2. landings (Dec 31, 2026, owner)
+# Tankers, airlifters, bombers and other notable types that come DOWN in an area: on the ground after being seen in the air
+# within 3 h, or on final approach (below 2,500 ft, descending, under 250 kt). Tankers landing in Tel Aviv before strikes
+# show up here before the news. Each plane counts once per 6 h; kept per aircraft for 3 h (no identities published,
+# only counts, types and rounded positions). Scored below against each area's own normal; only adds heat.
+LAND_KINDS = {"tanker", "airlifter", "bomber", "AWACS", "spy plane", "command plane", "sub hunter"}
+
+
+def _down(a):
+    alt, rate = a.get("alt_baro"), a.get("baro_rate", a.get("geom_rate"))
+    if alt == "ground":
+        return "ground"
+    try:
+        if float(alt) <= 2500 and rate is not None and float(rate) <= -300 and float(a.get("gs") or 999) < 250:
+            return "final"
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+la_ = hist.setdefault("land", {"seen": {}, "ev": []})
+for a in ac:
+    kind, k = NOTABLE.get(a.get("t")), a.get("hex")
+    if kind not in LAND_KINDS or not k:
+        continue
+    area = next((h["id"] for h in HOTSPOTS if any(b[0] <= a["lat"] <= b[1] and b[2] <= a["lon"] <= b[3] for b in h["boxes"])), None)
+    if not area:
+        continue
+    st = _down(a)
+    if st is None:
+        la_["seen"][k] = round(NOW)                      # in the air over a watched area
+        continue
+    flew = k in la_["seen"] and NOW - la_["seen"][k] <= 3 * 3600
+    if (st == "final" or flew) and not any(e[1] == k and NOW - e[0] < 6 * 3600 for e in la_["ev"]):
+        la_["ev"].append([round(NOW), k, area, kind, round(a["lat"], 1), round(a["lon"], 1)])
+la_["seen"] = {k: t for k, t in la_["seen"].items() if NOW - t <= 3 * 3600}
+la_["ev"] = [e for e in la_["ev"] if NOW - e[0] <= 24 * 3600]
+landed = {h["id"]: [e for e in la_["ev"] if e[2] == h["id"] and NOW - e[0] <= 6 * 3600] for h in HOTSPOTS}
+try:                                                     # landed planes as dots on the regional maps too
+    import war_pts
+    for i_, evs_ in landed.items():
+        if evs_:
+            war_pts.planes(i_, [x for x in war_pts._planes.get(i_) or [] if "landed" not in x[2]][:40] + [[e[4], e[5], e[3] + ", landed in the last 6 h"] for e in evs_])
+except Exception as err:
+    print("  Landing positions failed:", err)
+print("WR landings (6 h):", {k: len(v) for k, v in landed.items() if v})
+
 # ---------------------------------------------------------------- 1b. airspace (Dec 12, 2026, owner)
 # ALL planes (airliners too) broadcasting inside a country's outline, vs what's normal there at this time of day.
 # Airliners leave a sky before strikes (Iran closed its airspace in June 2025; Polymarket runs "Iran full airspace
@@ -920,6 +967,20 @@ try:
     xs, xs_state = XS.run(HOTSPOTS, prev, get, NOW, SLOW, remember, normal, unusual, hist["obs"])
 except Exception as _e:
     print("  XS failed:", str(_e)[:120]); xs, xs_state = {}, prev.get("xs_state") or {}
+for h in HOTSPOTS:                                          # Dec 31: landings (section 1a2)
+    i = h["id"]
+    evs_ = landed.get(i) or []
+    n_ = len(evs_)
+    base = normal(i + ":landed", 24)
+    remember(i + ":landed", n_)
+    u = unusual(n_, base, floor=2.0) if base is not None else None   # like station: 1 where there are usually none adds a little, 2+ = clearly up
+    kc_ = {}
+    for e in evs_:
+        kc_[e[3]] = kc_.get(e[3], 0) + 1
+    kinds_ = ", ".join("%d %s%s" % (v, k, "s" if v > 1 else "") for k, v in sorted(kc_.items(), key=lambda kv: -kv[1]))
+    xs.setdefault(i, {})["landed"] = {"v": n_, "u": u, "url": "https://globe.adsb.lol/?lat=%s&lon=%s&zoom=5&mil=1" % (h["lat"], h["lon"]),
+        "t": ("Military planes that landed here in the last 6 h: %s%s" % (kinds_, " (normally ~%s)" % base if base is not None else ""))
+             if n_ else "No tankers, airlifters or bombers landed here in the last 6 h"}
 for h in HOTSPOTS:                                          # Dec 19: planes on station (section 1a)
     i = h["id"]
     n_ = sum(station[i].values())
@@ -1007,7 +1068,7 @@ for h in HOTSPOTS:
         parts[k], us[k] = round(100 * v["u"]), v["u"]
         if v["u"] >= 0.3:
             wt[k] = WEIGHTS.get(k, 1)
-    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station", "odds")):
+    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station", "landed", "odds")):
         score = max(score, round(sum(parts[k] * wt[k] for k in wt) / sum(wt.values())))
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
@@ -1102,7 +1163,7 @@ for h in HOTSPOTS:
         why.append({"k": "gate", "t": "Kept at ACTIVE: strike odds are 15¢ or higher"})
     score = max(TH[shown], min(score, (TH[shown + 1] - 1) if shown < 3 else 100))   # number stays inside its label's band
     lvl = RANK[shown]
-    names = {"odds": "strike odds", "station": "planes on station", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
+    names = {"odds": "strike odds", "station": "planes on station", "landed": "landings", "flights": "military flights", "news": "news", "trends": "searches", "radar": "Conflict Radar", "markets": "market moves", "ships": "shipping", "oil": "oil", "airspace": "airspace", "fires": "satellite fires", "advisory": "travel advisories", "netout": "internet outages", "wiki": "Wikipedia readers"}
     if gate and shown == raw:
         why.append({"k": "gate", "t": "Held below %s: %s (now: %s)" % ("HOT" if "HOT" in gate else "ELEVATED", gate,
                     ", ".join(names[k] for k in strong) or "none")})
@@ -1233,7 +1294,7 @@ out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "watch": watch,
        "bonds": bonds_out, "hormuz_now": hzn, "aircraft": len(ac),
-       "sources": "Military aircraft and planes on station: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
+       "sources": "Military aircraft, planes on station and landings: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))
