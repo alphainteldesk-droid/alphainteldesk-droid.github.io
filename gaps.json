@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:31:17Z",
+ "updated": "2027-01-01T17:50:25Z",
  "note": "Matches are automatic. Always check each site's rules before you trade. Fees are estimates; prices are midpoints and don't include the bid/ask spread.",
  "alpha_fresh": true,
  "top": "Cuban regime falls by...?|June 30, 2027",
@@ -28,7 +28,7 @@
   "checked": "2026-12-26",
   "check_note": null,
   "usd": 174,
-  "seen": "2027-01-01T17:31:17Z"
+  "seen": "2027-01-01T17:50:25Z"
  },
  "gaps": [
   {
@@ -59,11 +59,11 @@
    },
    "volumes": {
     "alpha": 4588,
-    "polymarket": 6450140
+    "polymarket": 6455419
    },
    "volumes24": {
     "alpha": 0,
-    "polymarket": 498320
+    "polymarket": 503054
    },
    "raw": 15.2,
    "fees": 1.6,
@@ -108,7 +108,7 @@
     "usd": 174,
     "shares": 200,
     "exec": 13.0,
-    "t": 1798824681,
+    "t": 1798825828,
     "buy": {
      "site": "polymarket",
      "yes": 19.0,
@@ -135,7 +135,7 @@
      "usd": 174,
      "shares": 200,
      "exec": 13.0,
-     "t": 1798824681,
+     "t": 1798825828,
      "buy": {
       "site": "polymarket",
       "yes": 19.0,
@@ -198,7 +198,7 @@
    },
    "volumes24": {
     "alpha": 447,
-    "polymarket": 4604
+    "polymarket": 4271
    },
    "raw": 7.5,
    "fees": 1.7,
@@ -240,10 +240,10 @@
     }
    ],
    "fill": {
-    "usd": 189,
-    "shares": 200,
+    "usd": 94,
+    "shares": 100,
     "exec": 4.8,
-    "t": 1798824681,
+    "t": 1798825828,
     "buy": {
      "site": "polymarket",
      "yes": 64.0,
@@ -254,23 +254,18 @@
      "no": 29.5,
      "fee": 1.46
     },
-    "avg": 3.6,
-    "profit": 7,
-    "ladder": [
-     [
-      100,
-      3.9
-     ]
-    ],
+    "avg": 4.8,
+    "profit": 5,
+    "ladder": [],
     "ok": true,
     "why": null
    },
    "pair_fills": {
     "polymarket>alpha": {
-     "usd": 189,
-     "shares": 200,
+     "usd": 94,
+     "shares": 100,
      "exec": 4.8,
-     "t": 1798824681,
+     "t": 1798825828,
      "buy": {
       "site": "polymarket",
       "yes": 64.0,
@@ -281,14 +276,9 @@
       "no": 29.5,
       "fee": 1.46
      },
-     "avg": 3.6,
-     "profit": 7,
-     "ladder": [
-      [
-       100,
-       3.9
-      ]
-     ],
+     "avg": 4.8,
+     "profit": 5,
+     "ladder": [],
      "ok": true,
      "why": null
     }
@@ -298,10 +288,130 @@
     "alpha",
     "polymarket"
    ],
-   "chg": {
-    "polymarket": -0.5
-   },
+   "chg": {},
    "first": 1796701698
+  },
+  {
+   "title": "Government shutdown by...?",
+   "outcome": "March 20, 2027",
+   "close": "2027-03-21T03:59:00Z",
+   "row_close": "2027-03-21T03:59:00Z",
+   "prices": {
+    "polymarket": 49.0,
+    "kalshi": 54.5,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 49.0,
+    "url": "https://polymarket.com/event/government-shutdown-by"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 54.5,
+    "url": "https://kalshi.com/markets/kxgovtshutdown"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/government-shutdown-by",
+    "kalshi": "https://kalshi.com/markets/kxgovtshutdown"
+   },
+   "volumes": {
+    "polymarket": 1625271,
+    "kalshi": 39510
+   },
+   "volumes24": {
+    "polymarket": 1290,
+    "kalshi": 2293
+   },
+   "raw": 5.5,
+   "fees": 2.0,
+   "net": 3.5,
+   "all3": false,
+   "fee_low": 0.25,
+   "fee_high": 1.74,
+   "fair": 49.1,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "OMB / OPM"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.01,
+   "rate_high": 0.07,
+   "category": "house",
+   "pairs": [
+    {
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 5.5,
+     "fees": 2.0,
+     "net": 3.5,
+     "fee_low": 0.25,
+     "fee_high": 1.74,
+     "rate_low": 0.01,
+     "rate_high": 0.07,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "OMB / OPM"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 17,
+    "shares": 18,
+    "exec": 2.0,
+    "t": 1798825829,
+    "buy": {
+     "site": "polymarket",
+     "yes": 50.0,
+     "fee": 0.25
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 46.0,
+     "fee": 1.74
+    },
+    "avg": 1.7,
+    "profit": 0,
+    "ladder": [],
+    "ok": true,
+    "why": null
+   },
+   "pair_fills": {
+    "polymarket>kalshi": {
+     "usd": 17,
+     "shares": 18,
+     "exec": 2.0,
+     "t": 1798825829,
+     "buy": {
+      "site": "polymarket",
+      "yes": 50.0,
+      "fee": 0.25
+     },
+     "sell": {
+      "site": "kalshi",
+      "no": 46.0,
+      "fee": 1.74
+     },
+     "avg": 1.7,
+     "profit": 0,
+     "ladder": [],
+     "ok": true,
+     "why": null
+    }
+   },
+   "chg": {
+    "kalshi": 0.5
+   },
+   "first": 1798793367
   },
   {
    "title": "Will the RSA-1024 challenge number be factored by...?",
@@ -330,11 +440,11 @@
     "kalshi": "https://kalshi.com/markets/kxrsa1024"
    },
    "volumes": {
-    "polymarket": 136104,
+    "polymarket": 136124,
     "kalshi": 12594
    },
    "volumes24": {
-    "polymarket": 203,
+    "polymarket": 223,
     "kalshi": 0
    },
    "raw": 6.0,
@@ -380,7 +490,7 @@
     "usd": 19,
     "shares": 20,
     "exec": 1.1,
-    "t": 1798824683,
+    "t": 1798825829,
     "buy": {
      "site": "polymarket",
      "yes": 41.0,
@@ -402,7 +512,7 @@
      "usd": 19,
      "shares": 20,
      "exec": 1.1,
-     "t": 1798824683,
+     "t": 1798825829,
      "buy": {
       "site": "polymarket",
       "yes": 41.0,
@@ -425,130 +535,8 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {
-    "kalshi": -1.0
-   },
-   "first": 1796095169
-  },
-  {
-   "title": "Government shutdown by...?",
-   "outcome": "March 20, 2027",
-   "close": "2027-03-21T03:59:00Z",
-   "row_close": "2027-03-21T03:59:00Z",
-   "prices": {
-    "polymarket": 49.0,
-    "kalshi": 54.0,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 49.0,
-    "url": "https://polymarket.com/event/government-shutdown-by"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 54.0,
-    "url": "https://kalshi.com/markets/kxgovtshutdown"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/government-shutdown-by",
-    "kalshi": "https://kalshi.com/markets/kxgovtshutdown"
-   },
-   "volumes": {
-    "polymarket": 1625271,
-    "kalshi": 39510
-   },
-   "volumes24": {
-    "polymarket": 1290,
-    "kalshi": 2275
-   },
-   "raw": 5.0,
-   "fees": 2.0,
-   "net": 3.0,
-   "all3": false,
-   "fee_low": 0.25,
-   "fee_high": 1.74,
-   "fair": 49.1,
-   "grade": "A",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "OMB / OPM"
-    ],
-    "void": "none"
-   },
-   "rate_low": 0.01,
-   "rate_high": 0.07,
-   "category": "house",
-   "pairs": [
-    {
-     "buy": "polymarket",
-     "sell": "kalshi",
-     "raw": 5.0,
-     "fees": 2.0,
-     "net": 3.0,
-     "fee_low": 0.25,
-     "fee_high": 1.74,
-     "rate_low": 0.01,
-     "rate_high": 0.07,
-     "grade": "A",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "OMB / OPM"
-      ],
-      "void": "none"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 17,
-    "shares": 18,
-    "exec": 2.0,
-    "t": 1798824684,
-    "buy": {
-     "site": "polymarket",
-     "yes": 50.0,
-     "fee": 0.25
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 46.0,
-     "fee": 1.74
-    },
-    "avg": 1.7,
-    "profit": 0,
-    "ladder": [],
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "polymarket>kalshi": {
-     "usd": 17,
-     "shares": 18,
-     "exec": 2.0,
-     "t": 1798824684,
-     "buy": {
-      "site": "polymarket",
-      "yes": 50.0,
-      "fee": 0.25
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 46.0,
-      "fee": 1.74
-     },
-     "avg": 1.7,
-     "profit": 0,
-     "ladder": [],
-     "ok": true,
-     "why": null
-    }
-   },
    "chg": {},
-   "first": 1798793367
+   "first": 1796095169
   },
   {
    "title": "Marco Rubio announces a presidential run by...?",
@@ -582,7 +570,7 @@
    },
    "volumes24": {
     "polymarket": 1738,
-    "kalshi": 751
+    "kalshi": 756
    },
    "raw": 4.0,
    "fees": 1.0,
@@ -633,7 +621,7 @@
     "usd": 1,
     "shares": 1,
     "exec": 1.1,
-    "t": 1798824685,
+    "t": 1798825829,
     "buy": {
      "site": "polymarket",
      "yes": 12.0,
@@ -655,7 +643,7 @@
      "usd": 1,
      "shares": 1,
      "exec": 1.1,
-     "t": 1798824685,
+     "t": 1798825829,
      "buy": {
       "site": "polymarket",
       "yes": 12.0,
@@ -673,10 +661,122 @@
      "why": null
     }
    },
-   "chg": {
-    "polymarket": 0.5
-   },
+   "chg": {},
    "first": 1797820743
+  },
+  {
+   "title": "OpenAI or Anthropic announces recursive self-improvement by...?",
+   "outcome": "December 31, 2027",
+   "close": "2028-01-01T04:59:00Z",
+   "row_close": "2028-01-01T04:59:00Z",
+   "prices": {
+    "polymarket": 42.5,
+    "kalshi": 65.0,
+    "alpha": null
+   },
+   "low": {
+    "site": "polymarket",
+    "name": "Polymarket",
+    "price": 42.5,
+    "url": "https://polymarket.com/event/openai-or-anthropic-announces-recursive-self-improvement-by"
+   },
+   "high": {
+    "site": "kalshi",
+    "name": "Kalshi",
+    "price": 65.0,
+    "url": "https://kalshi.com/markets/kxrsiannounce"
+   },
+   "urls": {
+    "polymarket": "https://polymarket.com/event/openai-or-anthropic-announces-recursive-self-improvement-by",
+    "kalshi": "https://kalshi.com/markets/kxrsiannounce"
+   },
+   "volumes": {
+    "polymarket": 14388,
+    "kalshi": 5491
+   },
+   "volumes24": {
+    "polymarket": 1146,
+    "kalshi": 40
+   },
+   "raw": 22.5,
+   "fees": 2.8,
+   "net": 19.7,
+   "all3": false,
+   "fee_low": 1.22,
+   "fee_high": 1.59,
+   "fair": 47.0,
+   "grade": "A",
+   "fine": {
+    "src": "match",
+    "srcs": [
+     "OpenAI"
+    ],
+    "void": "none"
+   },
+   "rate_low": 0.05,
+   "rate_high": 0.07,
+   "category": "AI",
+   "pairs": [
+    {
+     "buy": "polymarket",
+     "sell": "kalshi",
+     "raw": 22.5,
+     "fees": 2.8,
+     "net": 19.7,
+     "fee_low": 1.22,
+     "fee_high": 1.59,
+     "rate_low": 0.05,
+     "rate_high": 0.07,
+     "grade": "A",
+     "fine": {
+      "src": "match",
+      "srcs": [
+       "OpenAI"
+      ],
+      "void": "none"
+     }
+    }
+   ],
+   "fill": {
+    "usd": 0,
+    "shares": 0,
+    "exec": -5.8,
+    "t": 1798825828,
+    "buy": {
+     "site": "polymarket",
+     "yes": 65.0,
+     "fee": 1.14
+    },
+    "sell": {
+     "site": "kalshi",
+     "no": 38.0,
+     "fee": 1.65
+    },
+    "ok": false,
+    "why": "polymarket book 65.0 vs listed 42.5"
+   },
+   "pair_fills": {
+    "polymarket>kalshi": {
+     "usd": 0,
+     "shares": 0,
+     "exec": -5.8,
+     "t": 1798825828,
+     "buy": {
+      "site": "polymarket",
+      "yes": 65.0,
+      "fee": 1.14
+     },
+     "sell": {
+      "site": "kalshi",
+      "no": 38.0,
+      "fee": 1.65
+     },
+     "ok": false,
+     "why": "polymarket book 65.0 vs listed 42.5"
+    }
+   },
+   "chg": {},
+   "first": 1798825842
   },
   {
    "title": "2027 Mississippi Governor Democratic Nominee",
@@ -763,7 +863,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.6,
-    "t": 1798824682,
+    "t": 1798825828,
     "buy": {
      "site": "kalshi",
      "yes": 6.6,
@@ -782,7 +882,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.6,
-     "t": 1798824682,
+     "t": 1798825828,
      "buy": {
       "site": "kalshi",
       "yes": 6.6,
@@ -888,7 +988,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.5,
-    "t": 1798824682,
+    "t": 1798825828,
     "buy": {
      "site": "polymarket",
      "yes": 7.0,
@@ -907,7 +1007,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.5,
-     "t": 1798824682,
+     "t": 1798825828,
      "buy": {
       "site": "polymarket",
       "yes": 7.0,
@@ -927,9 +1027,7 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {
-    "kalshi": 0.5
-   },
+   "chg": {},
    "first": 1798416671
   },
   {
@@ -960,7 +1058,7 @@
    },
    "volumes": {
     "polymarket": 11554,
-    "kalshi": 1647
+    "kalshi": 2829
    },
    "volumes24": {
     "polymarket": 11554,
@@ -972,7 +1070,7 @@
    "all3": false,
    "fee_low": 0.02,
    "fee_high": 0.46,
-   "fair": 2.5,
+   "fair": 2.6,
    "grade": "B",
    "fine": {
     "src": "unknown",
@@ -1009,7 +1107,7 @@
     "usd": 0,
     "shares": 0,
     "exec": null,
-    "t": 1798824683,
+    "t": 1798825828,
     "ok": false,
     "why": "book missing"
    },
@@ -1018,7 +1116,7 @@
      "usd": 0,
      "shares": 0,
      "exec": null,
-     "t": 1798824683,
+     "t": 1798825828,
      "ok": false,
      "why": "book missing"
     }
@@ -1054,11 +1152,11 @@
    },
    "volumes": {
     "polymarket": 23813,
-    "kalshi": 102168
+    "kalshi": 102169
    },
    "volumes24": {
     "polymarket": 977,
-    "kalshi": 7500
+    "kalshi": 7586
    },
    "raw": 3.5,
    "fees": 0.3,
@@ -1105,7 +1203,7 @@
     "usd": 0,
     "shares": 0,
     "exec": 0.6,
-    "t": 1798824683,
+    "t": 1798825829,
     "buy": {
      "site": "kalshi",
      "yes": 5.0,
@@ -1124,7 +1222,7 @@
      "usd": 0,
      "shares": 0,
      "exec": 0.6,
-     "t": 1798824683,
+     "t": 1798825829,
      "buy": {
       "site": "kalshi",
       "yes": 5.0,
@@ -1226,7 +1324,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -1.5,
-    "t": 1798824684,
+    "t": 1798825829,
     "buy": {
      "site": "polymarket",
      "yes": 76.0,
@@ -1245,7 +1343,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -1.5,
-     "t": 1798824684,
+     "t": 1798825829,
      "buy": {
       "site": "polymarket",
       "yes": 76.0,
@@ -1265,126 +1363,8 @@
     "kalshi",
     "polymarket"
    ],
-   "chg": {
-    "kalshi": -0.5
-   },
-   "first": 1798398506
-  },
-  {
-   "title": "Mongolia Presidential Election Winner",
-   "outcome": "Norovyn Altankhuyag",
-   "close": "2027-02-26T04:59:00Z",
-   "row_close": "2027-02-26T04:59:00Z",
-   "prices": {
-    "polymarket": 40.5,
-    "kalshi": 45.5,
-    "alpha": null
-   },
-   "low": {
-    "site": "polymarket",
-    "name": "Polymarket",
-    "price": 40.5,
-    "url": "https://polymarket.com/event/mongolia-presidential-election-winner"
-   },
-   "high": {
-    "site": "kalshi",
-    "name": "Kalshi",
-    "price": 45.5,
-    "url": "https://kalshi.com/markets/kxmongoliapres"
-   },
-   "urls": {
-    "polymarket": "https://polymarket.com/event/mongolia-presidential-election-winner",
-    "kalshi": "https://kalshi.com/markets/kxmongoliapres"
-   },
-   "volumes": {
-    "polymarket": 10900,
-    "kalshi": 39882
-   },
-   "volumes24": {
-    "polymarket": 7187,
-    "kalshi": 2044
-   },
-   "raw": 5.0,
-   "fees": 2.0,
-   "net": 3.0,
-   "all3": false,
-   "fee_low": 0.24,
-   "fee_high": 1.74,
-   "fair": 43.6,
-   "grade": "B",
-   "fine": {
-    "src": "match",
-    "srcs": [
-     "Election authority"
-    ],
-    "void": "check",
-    "note": "results: one site may settle on a media call, the other on the official count"
-   },
-   "rate_low": 0.01,
-   "rate_high": 0.07,
-   "category": "Asia",
-   "pairs": [
-    {
-     "buy": "polymarket",
-     "sell": "kalshi",
-     "raw": 5.0,
-     "fees": 2.0,
-     "net": 3.0,
-     "fee_low": 0.24,
-     "fee_high": 1.74,
-     "rate_low": 0.01,
-     "rate_high": 0.07,
-     "grade": "B",
-     "fine": {
-      "src": "match",
-      "srcs": [
-       "Election authority"
-      ],
-      "void": "check",
-      "note": "results: one site may settle on a media call, the other on the official count"
-     }
-    }
-   ],
-   "fill": {
-    "usd": 0,
-    "shares": 0,
-    "exec": -2.0,
-    "t": 1798824684,
-    "buy": {
-     "site": "polymarket",
-     "yes": 43.0,
-     "fee": 0.25
-    },
-    "sell": {
-     "site": "kalshi",
-     "no": 57.0,
-     "fee": 1.72
-    },
-    "ok": true,
-    "why": null
-   },
-   "pair_fills": {
-    "polymarket>kalshi": {
-     "usd": 0,
-     "shares": 0,
-     "exec": -2.0,
-     "t": 1798824684,
-     "buy": {
-      "site": "polymarket",
-      "yes": 43.0,
-      "fee": 0.25
-     },
-     "sell": {
-      "site": "kalshi",
-      "no": 57.0,
-      "fee": 1.72
-     },
-     "ok": true,
-     "why": null
-    }
-   },
    "chg": {},
-   "first": 1798756274
+   "first": 1798398506
   },
   {
    "title": "2027 Minnesota Senate Republican Nominee",
@@ -1469,7 +1449,7 @@
     "usd": 0,
     "shares": 0,
     "exec": -4.4,
-    "t": 1798824685,
+    "t": 1798825829,
     "buy": {
      "site": "polymarket",
      "yes": 8.8,
@@ -1488,7 +1468,7 @@
      "usd": 0,
      "shares": 0,
      "exec": -4.4,
-     "t": 1798824685,
+     "t": 1798825829,
      "buy": {
       "site": "polymarket",
       "yes": 8.8,
@@ -1520,14 +1500,14 @@
    "prices": {
     "polymarket": 89.5,
     "kalshi": null,
-    "alpha": 89.2
+    "alpha": 89.9
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/us-cuba-effective-ceasefire-continues-through",
     "polymarket": "https://polymarket.com/event/us-cuba-effective-ceasefire-continues-through"
    },
    "checked": "2027-01-01",
-   "diff": 0.3,
+   "diff": 0.4,
    "vol24": 5704,
    "grade": "A"
   },
@@ -1554,16 +1534,16 @@
    "outcome": "January 31, 2027",
    "close": "2027-02-01T04:59:00Z",
    "prices": {
-    "polymarket": 19.0,
+    "polymarket": 18.5,
     "kalshi": null,
-    "alpha": 19.0
+    "alpha": 19.5
    },
    "urls": {
     "alpha": "https://www.alphaarcade.com/market/us-announces-evacuation-of-havana-embassy-by",
     "polymarket": "https://polymarket.com/event/us-announces-evacuation-of-havana-embassy-by"
    },
    "checked": "2026-12-30",
-   "diff": 0.0,
+   "diff": 1.0,
    "vol24": 1300,
    "grade": "A"
   },
@@ -1608,7 +1588,7 @@
    "outcome": "Yes",
    "close": "2027-04-01T03:59:00Z",
    "prices": {
-    "polymarket": 2.6,
+    "polymarket": 2.5,
     "kalshi": null,
     "alpha": 2.5
    },
@@ -1617,7 +1597,7 @@
     "polymarket": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
    },
    "checked": "2026-12-24",
-   "diff": 0.1,
+   "diff": 0.0,
    "vol24": 598,
    "grade": "A"
   },
@@ -1644,7 +1624,7 @@
    "outcome": "December 31, 2029",
    "close": "2030-01-01T04:59:00Z",
    "prices": {
-    "polymarket": 35.0,
+    "polymarket": 35.5,
     "kalshi": null,
     "alpha": 38.0
    },
@@ -1653,7 +1633,7 @@
     "polymarket": "https://polymarket.com/event/will-the-us-nationalize-ai-compute-by"
    },
    "checked": "2026-12-28",
-   "diff": 3.0,
+   "diff": 2.5,
    "vol24": 500,
    "grade": "B"
   },
@@ -1680,7 +1660,7 @@
    "outcome": "June 30, 2027",
    "close": "2027-07-01T03:59:00Z",
    "prices": {
-    "polymarket": 24.5,
+    "polymarket": 26.5,
     "kalshi": null,
     "alpha": 25.7
    },
@@ -1689,7 +1669,7 @@
     "polymarket": "https://polymarket.com/event/nvidia-resumes-china-ai-chip-shipments-by"
    },
    "checked": "2026-12-23",
-   "diff": 1.2,
+   "diff": 0.8,
    "vol24": 20,
    "grade": "A"
   }
@@ -1747,8 +1727,8 @@
     60.0
    ],
    "to": [
-    19.0,
-    19.0
+    18.5,
+    19.5
    ],
    "net": 2.8,
    "peak": 4.5,
@@ -1776,29 +1756,29 @@
    "shut": 1798404898
   },
   {
-   "title": "People's Sexiest Man Alive 2027",
-   "outcome": "Michael B. Jordan",
+   "title": "FY2027 NDAA becomes law by...?",
+   "outcome": "March 31, 2027",
    "sites": [
-    "polymarket",
-    "kalshi"
+    "kalshi",
+    "polymarket"
    ],
    "from": [
-    24.5,
-    29.0
+    48.0,
+    54.5
    ],
    "to": [
-    26.0,
-    27.5
+    37.5,
+    38.0
    ],
-   "net": 2.9,
-   "peak": 11.5,
-   "t0": 1798250362,
-   "shut": 1798340694
+   "net": 4.5,
+   "peak": 15.5,
+   "t0": 1798181731,
+   "shut": 1798266176
   }
  ],
  "track": {
   "since": "2026-11-07",
-  "tracked": 490,
+  "tracked": 491,
   "open": 98,
   "week_old": 184,
   "half": {
