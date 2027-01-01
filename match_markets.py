@@ -1172,7 +1172,8 @@ STAGE_TRAPS = [
 # shutdown (Kalshi KXGOVTSHUTLENGTH is a length ladder), Iran deal (Kalshi alone needs sanctions relief), Cabinet (Kalshi
 # alone excludes death).
 RULE_ANNOUNCE = re.compile(r"(?i)resolves? on the announcement|or announces? (?:that )?(?:he|she|they|it) will|is officially announced|"
-                           r"regardless of (?:the effective date|whether|when the specified person)")
+                           r"regardless of (?:the effective date|whether|when the specified person|when the announced)|"
+                           r"even if the announced change takes effect")   # Dec 31 (owner OK): Hegseth, Ken Martin
 RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than merely announc|ceases? to be\b|in wide release|"
                          r"ceases? to hold\b|announcements? of a future departure do(?:es)? not qualify")   # Dec 28 (owner OK): Lisa Cook
 RULE_SANCTION = re.compile(r"(?i)\bsanction")
@@ -1204,6 +1205,9 @@ RULE_PARTY_ROLL = re.compile(r"(?i)listed as (?:republicans?|democrats?) in the 
 # Dec 31 (owner OK): Bitcoin $100k - Alpha pays on a closing price, Polymarket on a 1-minute candle high
 RULE_CLOSE = re.compile(r"(?i)\bclosing price\b")
 RULE_WICK = re.compile(r"(?i)\bcandle\b[^.]{0,120}?\bhigh\b|\"high\" price")
+# Dec 31 (owner OK): Anthropic valuation - Polymarket's low (↓) options pay at or below the amount, Alpha's rules only say
+# "reaches or exceeds" for every option
+RULE_BELOW = re.compile(r"(?i)\bbelow\b|\bor lower\b|\bor less\b")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1213,6 +1217,8 @@ def rule_traps(a, e):
     if (RULE_ANNOUNCE.search(ra) and RULE_ACTUAL.search(rb) and not RULE_ANNOUNCE.search(rb)) or \
        (RULE_ANNOUNCE.search(rb) and RULE_ACTUAL.search(ra) and not RULE_ANNOUNCE.search(ra)):
         out.append("rules: one site pays on an announcement, the other on the event itself")
+    if any(o.startswith("↓") for o in (a.get("outcomes") or {})) and bool(RULE_BELOW.search(ra)) != bool(RULE_BELOW.search(rb)):
+        out.append("rules: only one site says a ↓ option pays on a value below the amount")
     tick = e["url"].rsplit("/", 1)[-1].lower() if "kalshi.com" in (e.get("url") or "") else ""
     if "fomcdissent" in tick and re.search(r"(?i)fed funds rate decision", ra + rb):   # Dec 31 (owner OK): Kalshi counts balance-sheet dissents
         out.append("Kalshi also counts dissents on the balance sheet, the other site only on the rate")
