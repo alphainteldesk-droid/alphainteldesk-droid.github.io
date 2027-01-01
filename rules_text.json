@@ -547,6 +547,32 @@
 }
 }
 },
+"FDA approves Retatrutide by...?|December 31, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "0e8b8f7b2d",
+"outcome": "Before Jan 1, 2028",
+"rules": "If the FDA approves retatrutide (LY3437943) for marketing before Jan 1, 2028, then the market resolves to Yes.\n\nAn approval is defined as:\n\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute approvals that trigger the Payout Criterion:\n\nStandard approval (traditional approval based on clinical benefit)\nAccelerated approval (based on surrogate endpoints)\nApproval with Risk Evaluation and Mitigation Strategy (REMS)\nApproval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do NOT constitute approvals:\n\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nEmergency Use Authorization (EUA) without full approval\nApproval only for export or for use outside the United States\n\nIf the FDA issues a Complete Response Letter before Jan 1, 2028, the market will resolve to No unless the FDA subsequently approves retatrutide (LY3437943) after addressing the CRL concerns and before Jan 1, 2028.\n\nIf the FDA convenes an Advisory Committee that votes against approval but the FDA approves retatrutide (LY3437943) anyway before Jan 1, 2028, the market will resolve to Yes.\n\nIf retatrutide (LY3437943) receives accelerated approval that is later withdrawn before Jan 1, 2028, the market will resolve based on whether the initial accelerated approval occurred after Issuance (Yes), regardless of the subsequent withdrawal.\n\nIf the drug sponsor withdraws the application before FDA action and before Jan 1, 2028, the market will resolve to No immediately.",
+"since": "2027-01-01",
+"title": "Will the FDA approve retatrutide?",
+"url": "https://kalshi.com/markets/kxfdaretatrutide"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f16bc6a21c",
+"outcome": "December 31, 2027",
+"rules": "Retatrutide is an investigational drug developed by Eli Lilly for obesity and related conditions. As of market creation, it is in late-stage clinical trials and is not approved for any use.\n\nThis market will resolve to \"Yes\" if the U.S. Food and Drug Administration (FDA) grants full or conditional approval for Eli Lilly’s retatrutide (including any brand name or identifier such as LY3437943) for any use between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nAn approval is defined as:\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute qualifying approvals:\nStandard approval (traditional approval based on clinical benefit), Accelerated approval (based on surrogate endpoints), Approval with Risk Evaluation and Mitigation Strategy (REMS), Approval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do not constitute qualifying approvals:\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nApproval only for export or for use outside the United States\nEmergency Use Authorization (EUA) without full approval\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\n\nIf the listed drug is approved before the end of the specified period, the market will resolve to \"Yes,\" regardless of potential Advisory Committee votes against approval or later withdrawal of approval.\n\nConditional approvals may include post-marketing requirements or commitments and still qualify.\n\nThe date of approval is the date of the FDA's approval letter. An approval dated by the specified date will count if it is confirmed by official information or a consensus of credible reporting by 11:59 PM ET on the seventh calendar day after the specified date.\n\nThe primary resolution source will be official information from the FDA; however, a consensus of credible reporting will also be used.",
+"since": "2027-01-01",
+"title": "FDA approves Retatrutide by...?",
+"url": "https://polymarket.com/event/fda-approves-retatrutide-by"
+}
+}
+},
 "FDA approves Retatrutide by...?|June 30, 2027": {
 "sites": {
 "kalshi": {
@@ -1249,32 +1275,6 @@
 }
 }
 },
-"Oscars 2027: Best Actor Winner|John Malkovich": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "8093b42fc8",
-"outcome": "John Malkovich",
-"rules": "If John Malkovich has won Best Actor at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-31",
-"title": "Oscar Winner: Best Actor",
-"url": "https://kalshi.com/markets/kxoscaracto"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "3a2e61cd9d",
-"outcome": "John Malkovich",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed actor who wins the 99th Academy Award for Best Actor. \n\nIf an actor is not officially nominated for the Academy Award for Best Actor when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated actor whose listed last name comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-31",
-"title": "Oscars 2027: Best Actor Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-actor-winner-20260727174302919"
-}
-}
-},
 "Oscars 2027: Best Actress Winner|Julianne Moore": {
 "sites": {
 "kalshi": {
@@ -1376,32 +1376,6 @@
 "since": "2027-01-01",
 "title": "Oscars 2027: Best Makeup and Hairstyling Winner",
 "url": "https://polymarket.com/event/oscars-2027-best-makeup-and-hairstyling-winner-1754500000000"
-}
-}
-},
-"Oscars 2027: Best Original Screenplay Winner|Wild Horse Nine": {
-"sites": {
-"kalshi": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "7583182430",
-"outcome": "Wild Horse Nine",
-"rules": "If Wild Horse Nine has won Best Original Screenplay at the 99th Academy Awards, then the market resolves to Yes.\n\nThe 99th Academy Awards are expected to be held in March 2027.\n\nThis market and these products have not been endorsed by the Oscars. Any references to Oscars, or any associated marks are descriptive only and do not indicate an endorsement of this product or any affiliation between Oscars and Kalshi.",
-"since": "2026-12-29",
-"title": "Oscar Winner: Best Original Screenplay",
-"url": "https://kalshi.com/markets/kxoscarsplay"
-},
-"polymarket": {
-"changed": null,
-"cut": false,
-"exact": true,
-"hash": "723dd33469",
-"outcome": "Wild Horse Nine",
-"rules": "The Academy Awards are presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS) to honor outstanding artistic and technical achievements in film. For the 99th Academy Awards in 2027, nominations are scheduled to be announced on January 21, followed by the ceremony on March 14, 2027.\n\nThis market will resolve according to the listed film that wins the 99th Academy Award for Best Original Screenplay.\n\nIf a film is not officially nominated for the Academy Award for Best Original Screenplay when the 2027 nominees are announced, the corresponding market will immediately resolve to \"No\".\n\nIn case of a tie for the winner, this market will resolve in favor of the nominated film whose listed title comes first in alphabetical order.\n\nIf, for any reason, no winner is declared by June 30, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be official information from the Academy Awards and AMPAS, including data from their website (e.g., https://www.oscars.org/) and the live broadcast of the award ceremony; however, a consensus of credible reporting may also be used.",
-"since": "2026-12-29",
-"title": "Oscars 2027: Best Original Screenplay Winner",
-"url": "https://polymarket.com/event/oscars-2027-best-original-screenplay-winner-1754500000000"
 }
 }
 },
@@ -1743,6 +1717,32 @@
 }
 }
 },
+"SpaceX Starship Florida Launch by…?|February 28, 2027": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f9ace1d27c",
+"outcome": "Before Mar 1, 2027",
+"rules": "If the SpaceX Starship has launched from Florida before Mar 1, 2027, then the market resolves to Yes.",
+"since": "2027-01-01",
+"title": "When will SpaceX's Starship launch from Florida?",
+"url": "https://kalshi.com/markets/kxstarshipfl"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "9b1203fd20",
+"outcome": "February 28, 2027",
+"rules": "If the SpaceX Starship successfully launches from a launch pad in Florida by the listed date, 11:59 PM ET, this market will resolve to “Yes”. Otherwise, this market will resolve to “No.”\n\nThe outcome of any launch will be corroborated by examining official video provided by SpaceX (https://www.youtube.com/c/SpaceX), as well as secondary video feeds and/or written reports if necessary.\n\nAny subsequent anomaly (e.g., an explosion) after the launch will have no bearing on the outcome. Any renaming of the Starship vehicle will have no bearing on the outcome.\n\nThe resolution source for this market will be official information from SpaceX, however, a consensus of credible reporting will also be used.",
+"since": "2027-01-01",
+"title": "SpaceX Starship Florida Launch by…?",
+"url": "https://polymarket.com/event/spacex-starship-florida-launch-by-20260617154757803"
+}
+}
+},
 "TIME Person of the Year 2027|Mojtaba Khamenei": {
 "sites": {
 "kalshi": {
@@ -1925,6 +1925,32 @@
 }
 }
 },
+"What price will XRP hit in January?|↑ 0.80": {
+"sites": {
+"kalshi": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f9b2550a33",
+"outcome": "Above $0.80",
+"rules": "If the price of XRP after issuance and through 11:59 PM ET on Jan 31, 2027 is ever above $\n0.80, then the market resolves to Yes.\n\nAt each minute throughout the market duration, a settlement value is calculated using every minute-by-minute CF XRPUSD_RTI price for XRP. For each of these individual minute-by-minute checks, the top 20% and bottom 20% of the cumulative dataset are removed before calculating the average of the remaining values. If the trimmed mean associated with any single minute during the period is above the threshold, the market resolves to Yes. This methodology reduces the impact of extreme price spikes or drops. The measurement period runs from when the market is issued until the specified end time. If CF Benchmarks data is unavailable or incomplete at the expiration time, affected strikes resolve to No. For cryptocurrencies with multiple versions, the Exchange will specify which version or ticker is being tracked.",
+"since": "2027-01-01",
+"title": "How high will XRP get in January?",
+"url": "https://kalshi.com/markets/kxxrpmaxmon"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "aa02613165",
+"outcome": "↑ 0.80",
+"rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final High price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT High prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+"since": "2027-01-01",
+"title": "What price will XRP hit in January?",
+"url": "https://polymarket.com/event/what-price-will-xrp-hit-in-january-2027"
+}
+}
+},
 "What price will XRP hit in January?|↑ 1.40": {
 "sites": {
 "kalshi": {
@@ -1948,6 +1974,32 @@
 "since": "2027-01-01",
 "title": "What price will XRP hit in January?",
 "url": "https://polymarket.com/event/what-price-will-xrp-hit-in-january-2027"
+}
+}
+},
+"What will Anthropic (ANT) hit before 2028?|↑ $300": {
+"sites": {
+"alpha": {
+"changed": null,
+"cut": false,
+"exact": false,
+"hash": "158a042f63",
+"outcome": "↑ $300",
+"rules": "These markets will resolve to 'Yes' if, on any trading day between market creation and December 31, 2027, Anthropic's (Nasdaq: ANT) highest price during the regular trading session is equal to or greater than the listed price (for ↑ markets), or its lowest price during the regular trading session is equal to or less than the listed price (for ↓ markets), as shown in the 'High' and 'Low' columns of Nasdaq's ANT historical data page (https://www.nasdaq.com/market-activity/stocks/ant/historical). Otherwise, these markets will resolve to 'No.'\nAnthropic's Class A shares began trading on the Nasdaq Stock Market under the ticker 'ANT' on November 19, 2026.\nIn the event of a stock split, reverse stock split or similar corporate action affecting ANT between market creation and December 31, 2027, the listed price will be adjusted proportionally, and resolution will be based on split-adjusted prices.\nIf Anthropic is acquired by or merges into another company and ANT ceases trading before December 31, 2027, only trading days on which ANT traded will be considered.\nThe resolution source for these markets is Nasdaq, specifically the 'High' and 'Low' prices for Anthropic (ANT) shown on Nasdaq's ANT historical data page (https://www.nasdaq.com/market-activity/stocks/ant/historical). If the primary listing exchange for Anthropic's Class A shares changes, the prices published by the new primary listing exchange will be used. If, for any reason, the prices published by the primary listing exchange are not accessible, a credible source reporting ANT's regular-session daily high and low prices will be used.",
+"since": "2027-01-01",
+"title": "What will Anthropic (ANT) hit before 2028?",
+"url": "https://www.alphaarcade.com/market/what-will-anthropic-ant-hit-before-2028"
+},
+"polymarket": {
+"changed": null,
+"cut": false,
+"exact": true,
+"hash": "f7a651ccfe",
+"outcome": "↑ $300",
+"rules": "This market will resolve to \"Yes\" if, on any trading day between market creation and December 31, 2027, Anthropic's (Nasdaq: ANT) highest price during the regular trading session is equal to or greater than the listed price, as shown in the \"High\" column of Nasdaq's ANT historical data page (https://www.nasdaq.com/market-activity/stocks/ant/historical). Otherwise, this market will resolve to \"No.\"\n\nAnthropic's Class A shares began trading on the Nasdaq Stock Market under the ticker \"ANT\" on November 19, 2026.\n\nIn the event of a stock split, reverse stock split or similar corporate action affecting ANT between market creation and December 31, 2027, the listed price will be adjusted proportionally, and resolution will be based on split-adjusted prices.\n\nIf Anthropic is acquired by or merges into another company and ANT ceases trading before December 31, 2027, only trading days on which ANT traded will be considered.\n\nThe resolution source for this market is Nasdaq, specifically the \"High\" prices for Anthropic (ANT) shown on Nasdaq's ANT historical data page (https://www.nasdaq.com/market-activity/stocks/ant/historical). If the primary listing exchange for Anthropic's Class A shares changes, the prices published by the new primary listing exchange will be used. If, for any reason, the prices published by the primary listing exchange are not accessible, a credible source reporting ANT's regular-session daily high prices will be used.",
+"since": "2027-01-01",
+"title": "What will Anthropic (ANT) hit before 2028?",
+"url": "https://polymarket.com/event/what-will-anthropic-ant-hit-before-2028"
 }
 }
 },
@@ -2524,5 +2576,5 @@
 }
 }
 },
-"updated": "2027-01-01T22:32:19Z"
+"updated": "2027-01-01T22:52:16Z"
 }
