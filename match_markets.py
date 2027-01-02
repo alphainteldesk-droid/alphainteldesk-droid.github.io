@@ -1791,7 +1791,7 @@ def calendar_links(alpha, sites):
 def year_dates(alpha, sites, out="year_odds.json"):
     """Jan 2, 2027 (owner): live odds for the 2027 big dates page. Reads year_dates.json, finds each event's own market on every site and writes
     year_odds.json, which make_gaps.py puts into calendar.json. Kept inside this run: nothing new for the workflow to save."""
-    norm = lambda o: re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", str(o)).encode("ascii", "ignore").decode().lower())
+    norm = lambda o: re.sub(r"(?<=\d)billion", "b", re.sub(r"[^a-z0-9.]+", "", unicodedata.normalize("NFKD", str(o)).encode("ascii", "ignore").decode().lower())).replace(".", "")     # "$147.5 billion" = "$147.5B"
     fed = lambda o: "Hold" if re.search(r"(?i)no change|maintain|hold|unchanged", o) else "Hike" if re.search(r"(?i)hike|increase", o) else "Cut" if re.search(r"(?i)cut|decrease", o) else None
     res = {}
     for ev in json.load(open("year_dates.json", encoding="utf-8"))["events"]:
