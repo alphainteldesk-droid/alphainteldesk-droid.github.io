@@ -178,7 +178,7 @@ def main():
             title, oc = t.get("title") or "", (t.get("outcome") or "").lower()
             d = early.toward(title) * (1 if oc == "yes" else -1 if oc == "no" else 0)
             for h in war_areas.CORE + war_areas.NEW if d else []:
-                if war_areas.about(title, h):
+                if early.in_area(title, h):
                     code = hashlib.sha1((t.get("proxy_wallet") or "").encode()).hexdigest()[:10]
                     age = wallets.get(t.get("proxy_wallet") or "") or {}
                     row = [code, h["id"], d, round(float(t["size"]) * float(t["price"])), int(t["timestamp"]), int(bool(age.get("first")) and NOW - age["first"] <= P["wallet_days"] * 86400)]

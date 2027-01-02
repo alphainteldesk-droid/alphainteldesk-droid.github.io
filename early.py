@@ -58,6 +58,15 @@ def toward(title):
     return -1 if _R["PEACE"].search(title or "") else 1
 
 
+MORE = re.compile(r"(?i)\b(leadership|regime|embassy|evacuat\w*|martial law|coup|assassinat\w*|killed|captured|in (?:us )?custody|nuclear)\b")
+
+
+def in_area(title, h):
+    """war_areas.about() plus the questions it leaves out: "Iran leadership change by...?" was the biggest Iran mover on Jan 1 and was tied to no area."""
+    import war_areas as W
+    return W.about(title, h) or bool(MORE.search(title or "") and not W.BAD.search(title or "") and W.names(title, h["terms"]) and not W.names(title, h.get("exclude") or ""))
+
+
 def snapshot(alpha, sites, now, out=SNAP):
     import war_areas
     try:
@@ -68,7 +77,7 @@ def snapshot(alpha, sites, now, out=SNAP):
     for site, L in (("polymarket", sites.get("polymarket") or []), ("kalshi", sites.get("kalshi") or []), ("alpha", alpha or [])):
         for e in L:
             t = e.get("title") or ""
-            at = [h["id"] for h in areas if war_areas.about(t, h)]
+            at = [h["id"] for h in areas if in_area(t, h)]
             d = toward(t) if at else 0
             if not d:
                 continue
@@ -177,7 +186,7 @@ def run(st, now, hot, ep, areas_shown):
     lag = {}
     for r in load("alpha_desk.json", {}).get("lag") or []:  # recorded, no points: it says where a visitor could still trade, not what will happen
         for h in war_areas.CORE + war_areas.NEW:
-            if war_areas.about(r.get("t"), h) and abs(r.get("dp") or 0) >= 3 and abs(r.get("da") or 0) < 2:
+            if in_area(r.get("t"), h) and abs(r.get("dp") or 0) >= 3 and abs(r.get("da") or 0) < 2:
                 lag[h["id"]] = max(lag.get(h["id"], 0), round(abs(r.get("d") or 0), 1))
     ctx = {"bets": B, "strong": {h["id"]: h.get("strong") or [] for h in hot}, "lag": lag}
     rows, cur, log = [], st.setdefault("cur", {}), st.setdefault("log", [])
