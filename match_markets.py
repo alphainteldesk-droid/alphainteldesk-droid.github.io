@@ -1788,6 +1788,66 @@ def calendar_links(alpha, sites):
     print("Calendar links: %d events linked" % len(out))
 
 
+def year_dates(alpha, sites, out="year_odds.json"):
+    """Jan 2, 2027 (owner): live odds for the 2027 big dates page. Reads year_dates.json, finds each event's own market on every site and writes
+    year_odds.json, which make_gaps.py puts into calendar.json. Kept inside this run: nothing new for the workflow to save."""
+    norm = lambda o: re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", str(o)).encode("ascii", "ignore").decode().lower())
+    fed = lambda o: "Hold" if re.search(r"(?i)no change|maintain|hold|unchanged", o) else "Hike" if re.search(r"(?i)hike|increase", o) else "Cut" if re.search(r"(?i)cut|decrease", o) else None
+    res = {}
+    for ev in json.load(open("year_dates.json", encoding="utf-8"))["events"]:
+        m = ev.get("m")
+        if not m:
+            continue
+        when = datetime.strptime(ev["date"], f).replace(tzinfo=timezone.utc).timestamp()
+        got = {}
+        for site, L in (("polymarket", sites.get("polymarket") or []), ("kalshi", sites.get("kalshi") or []), ("alpha", alpha or [])):
+            if m.get("only") and site not in m["only"]:
+                continue
+            best = None
+            for e in L:
+                t, end = (e.get("title") or "").lower(), e.get("end") or 0
+                if not any(all(w in t for w in s) for s in m["title"]) or any(w in t for w in m.get("not") or []) or not when - 2 * 86400 <= end <= when + m.get("end", 30) * 86400:
+                    continue
+                ps = {o: p for o, p in (e.get("outcomes") or {}).items() if p is not None and ((e.get("spr") or {}).get(o) or 0) <= 10}
+                if ps and (best is None or (e.get("volume") or 0) > (best[0].get("volume") or 0)):
+                    best = (e, ps)
+            if best:
+                got[site] = best
+        if not got:
+            continue
+        lead = got.get("polymarket") or got.get("kalshi") or got.get("alpha")
+        if m.get("fed"):                                    # the favored move: 25 bps and bigger ones added up
+            tot = {s: {} for s in got}
+            for s, (e, ps) in got.items():
+                for o, p in ps.items():
+                    if fed(o):
+                        tot[s][fed(o)] = tot[s].get(fed(o), 0) + p
+            names = sorted(next(iter(tot.values())), key=lambda k: -next(iter(tot.values()))[k])[:1]
+            rows = [{"o": k, "p": {s: round(min(v[k], 99.9), 1) for s, v in tot.items() if k in v}} for k in names]
+        else:
+            if m.get("pick"):
+                names = [m["pick"]]
+            elif m.get("mid"):                              # a ladder ("Above $150B"): the rung closest to 50
+                names = [min(lead[1], key=lambda o: abs(lead[1][o] - 50))]
+            else:
+                names = [o for o in sorted(lead[1], key=lambda o: -lead[1][o]) if norm(o) != "other"][:m.get("top", 1)]
+            rows = []
+            for o in names:
+                p = {}
+                for s, (e, ps) in got.items():
+                    hit = next((k for k in ps if norm(k) == norm(o)), None)
+                    if hit is None and m.get("pick") and len(ps) == 1 and norm(next(iter(ps))) == "yes" and m.get("yes") and m["yes"] in (e.get("title") or "").lower():
+                        hit = next(iter(ps))                # a plain yes/no market for that one date
+                    if hit is not None:
+                        p[s] = round(ps[hit], 1)
+                if p:
+                    rows.append({"o": m.get("say") or o, "p": p})
+        if rows:
+            res[ev["k"]] = {"label": m.get("label"), "rows": rows, "url": {s: e["url"] for s, (e, ps) in got.items() if any(s in r["p"] for r in rows)}, "at": n.strftime(f)}
+    json.dump(res, open(out, "w"), ensure_ascii=False)
+    print("2027 dates: %d events priced: %s" % (len(res), ", ".join("%s %s" % (k, "/".join("%s %s" % (r["o"], list(r["p"].values())) for r in v["rows"])) for k, v in res.items())))
+
+
 EXP_LO, EXP_HI, EXP_SPREAD, EXP_DAYS, EXP_PER_EVENT = 80, 98.5, 4, 180, 2   # Nov 15: 30 -> 180 days, 85 -> 80 cents (owner: Expiry Hub)
 EXP_MIN_VOL = {"polymarket": 20000, "kalshi": 5000, "alpha": 50}
 EXP_SKIP = ("weather", "climate")      # daily temperature and rain brackets: hundreds of rows, little interest
@@ -1981,6 +2041,10 @@ def main():
         early.snapshot(alpha, sites, n.timestamp())
     except Exception as err:
         print("Early signals snapshot failed:", err)
+    try:                                               # Jan 2, 2027 (owner): odds for the 2027 big dates page
+        year_dates(alpha, sites)
+    except Exception as err:
+        print("2027 dates failed:", err)
     try:
         calendar_links(alpha, sites)
     except Exception as err:

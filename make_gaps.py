@@ -760,7 +760,17 @@ def main():
                "top": top["title"] + "|" + top["outcome"] if confirmed and top else None, "last_top": last_top, "gaps": g, "alpha_side": side},
               open("gaps.json", "w"), indent=1)
     cal = calendar(mj["matches"])
-    json.dump({"updated": n.strftime(f), "note": NOTE, "items": cal}, open("calendar.json", "w"), indent=1)
+    year = {}                                        # Jan 2, 2027: odds for the 2027 big dates page (match_markets.py year_dates); a miss keeps the last reading for 24 h
+    try:
+        old = (json.load(open("calendar.json")) or {}).get("year") or {}
+        year = {k: v for k, v in old.items() if n - datetime.strptime(v["at"], f).replace(tzinfo=timezone.utc) < timedelta(hours=24)}
+    except Exception:
+        pass
+    try:
+        year.update(json.load(open("year_odds.json", encoding="utf-8")))
+    except Exception as err:
+        print("2027 dates: no new odds -", err)
+    json.dump({"updated": n.strftime(f), "note": NOTE, "items": cal, "year": year}, open("calendar.json", "w"), indent=1)
     print("Gaps: %d after filters (Alpha data fresh: %s)" % (len(g), alpha_fresh))
     for x in g:
         print("  net %4.1f (raw %4.1f - fees %3.1f) | %s | %s | low %s %s, high %s %s" % (
