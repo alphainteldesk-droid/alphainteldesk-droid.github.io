@@ -1178,6 +1178,8 @@ RULE_ACTUAL = re.compile(r"(?i)must actually (?:leave|occur|happen)|rather than 
                          r"ceases? to hold\b|announcements? of a future departure do(?:es)? not qualify")   # Dec 28 (owner OK): Lisa Cook
 RULE_SANCTION = re.compile(r"(?i)\bsanction")
 RULE_DEATH = re.compile(r"(?i)(?:result of|due to) death is not|death (?:does|will) not count")
+# Jan 2, 2027 (owner OK): Kalshi may settle a death in office at the last fair price (Clarence Thomas, Gofman, Cho Jung-tai)
+RULE_FAIRDEATH = re.compile(r"(?i)\bdeath\b[^\n]{0,160}?last fair price")   # no [^.]: "(i.e., ...)" has dots
 # Dec 23 (owner approved): "will X leave by" pairs where only one site needs the exit to take effect within N months of the
 # announcement (Polymarket: "effective within 18 months"). Eisenkot, Huang, Waltz and Gofman all failed the full read on it.
 RULE_WITHIN = re.compile(r"(?i)\b(?:effective|takes? effect)\b[^.]{0,40}?\bwithin (\d+|[a-z]+) months?\b")
@@ -1231,6 +1233,9 @@ def rule_traps(a, e):
         out.append("one site requires sanctions relief")
     if bool(RULE_DEATH.search(ra)) != bool(RULE_DEATH.search(rb)):
         out.append("one site excludes leaving through death")
+    fa_, fb_ = RULE_FAIRDEATH.search(ra), RULE_FAIRDEATH.search(rb)
+    if bool(fa_) != bool(fb_) and not re.search(r"(?i)\bdeath\b|\bdies\b", rb if fa_ else ra):
+        out.append("one site may settle a death in office at the last fair price")
     wa, wb = RULE_WITHIN.search(ra), RULE_WITHIN.search(rb)
     if (wa or wb) and ra and rb:
         if wa and wb:
