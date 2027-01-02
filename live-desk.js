@@ -33,7 +33,7 @@
   /* since your last visit: kept in this browser only. A visit ends after 20 quiet minutes */
   var seenAt = 0; try { var now0 = Date.now(), lv = +localStorage.getItem('aid_seen') || 0; if (lv && now0 - lv > 12e5) sessionStorage.setItem('aid_prev', lv); seenAt = (+sessionStorage.getItem('aid_prev') || 0) / 1000;
     var stamp = function () { try { if (!document.hidden) localStorage.setItem('aid_seen', Date.now()); } catch (e) { } }; stamp(); setInterval(stamp, 60000); } catch (e) { }
-  var seen = !('IntersectionObserver' in window), wires = $('.lf-w'), out = $('.ld-r'), say1 = $('.ld-r p'), door = document.querySelector('.t-h'), pipe = door.querySelector('.ld-p'), W4 = [], nx = $('.ld-n'), hub = $('.lf-h'), W1 = [], W2 = [], W3 = [];
+  var seen = !('IntersectionObserver' in window), wires = $('.lf-w'), out = $('.ld-r'), say1 = $('.ld-r p'), door = document.querySelector('.t-h'), pipe = door.querySelector('.ld-p'), W4 = [], hub = $('.lf-h'), W1 = [], W2 = [], W3 = [];
   var span = function () { var z = R[R.length - 1][0]; return [z - 86400, z]; };
   /* ---- wires: measured from the page, so they meet the words at any width ---- */
   function wire() { var o = wires.getBoundingClientRect(), at = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, x: (b.left + b.right) / 2 - o.left, y: (b.top + b.bottom) / 2 - o.top }; }, h = at($('.lf-h img')), rows = box.querySelectorAll('.lf-r'), cells = box.querySelectorAll('.lf-c > span'), low = at($('.lf-h span')).b + 5; W1 = []; W2 = []; W3 = []; W4 = [];
@@ -66,7 +66,6 @@
   /* ---- words ---- */
   function text() { if (!R.length) return; var z = R[R.length - 1], l = play ? R.filter(function (r) { return r[0] <= play; }) : R, up = [];
     ['gap', 'dz', 'war', 'desk'].forEach(function (k) { if (D[k] && D[k].updated) up.push(A.mins(D[k].updated)); }); var age = Math.round(Date.now() / 60000 - z[0] / 60);      // the log itself has gone quiet: say so, never look live
-    nx.textContent = age > 90 ? 'Last update ' + say(age) : (up.length ? 'Updated ' + say(Math.min.apply(null, up)) + ', ' : '') + R.length + ' times in 24 hours';
     F.forEach(function (f, i) { var b = box.querySelector('[data-k="' + f.k + '"]'), q = l.filter(function (r) { return f.n(r) != null; }).pop(), v = f.add ? sum(l, f.n) : q ? f.n(q) : null; b.setAttribute('aria-pressed', f.k === feed); var g = GOT[i]; box.querySelector('.lf-r[data-i="' + i + '"] .lf-n').innerHTML = '<b>' + n0(sum(l.filter(function (r) { return r[8] >> i & 1; }), g[0])) + '</b> ' + g[1]; b.querySelector('small').innerHTML = v == null ? '' : '<b>' + n0(v) + '</b> ' + f.w; });
     C.forEach(function (c) { box.querySelector('[data-c="' + c[0] + '"]').textContent = n0(sum(l, c[1])); });
     var h, i = F.map(function (f) { return f.k; }).indexOf(feed);
