@@ -1971,6 +1971,11 @@ def main():
             war_odds.build(sites, n.timestamp())
     except Exception as err:
         print("War odds failed:", err)
+    try:                                               # Jan 1, 2027 (owner): prices for the early-signal log (early.py, read by warroom.py in this same update)
+        import early
+        early.snapshot(alpha, sites, n.timestamp())
+    except Exception as err:
+        print("Early signals snapshot failed:", err)
     try:
         calendar_links(alpha, sites)
     except Exception as err:

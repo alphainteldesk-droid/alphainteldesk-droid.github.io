@@ -7,7 +7,7 @@ Signals per hotspot (each scored against its own normal, learned in warroom_hist
   radar    - our Conflict Radar headlines (desk.json) about the region
   markets  - the biggest 24 h price move on the region's prediction markets (movers.json + Alpha history)
   ships    - IMF PortWatch transit calls through the region's chokepoints vs their 30-day normal (a drop = stress)
-  airspace - Dec 12, 2026: ALL planes over Iran / Israel vs normal for the hour (a drop = stress); learning for its first 14 days
+  jam      - Jan 1, 2027: GPS jamming, the share of planes reporting a poor position; learning for its first 14 days (airspace counts: off since then)
 Heat = 25% "how much is going on" (level, compared across hotspots) + 75% "how unusual is it" (vs its own normal).
 Nov 27 (owner): escalation must be earned. ELEVATED needs 2+ signals clearly above normal, HOT needs 3+; a level has to
 show on 2 updates in a row before the label goes up, and comes down one step at a time. Peace/talks news does not count.
@@ -376,32 +376,43 @@ def inside(la, lo, poly):
     return ok
 
 
+# Jan 1, 2027 (owner: stay under adsb.lol's 500 requests a day): the airspace count is OFF. Almost no receivers hear Iran (0.3 planes on average, of any kind)
+# or Israel (3), so it never could score, and it cost 9 of our 10 requests per update. Its place goes to GPS jamming.
 sky = {}
-_ref = get("https://api.adsb.lol/v2/point/50.03/8.57/100", 20, tries=1)
-_ref = len([p for p in _ref.get("ac") or [] if p.get("alt_baro") != "ground"]) if isinstance(_ref, dict) else None
-_refn = normal_tod("g:skyref")
-if _ref is None or (_refn and _ref < 0.3 * _refn):
-    print("  WR airspace: feed looks broken (Frankfurt reference %s planes, normally ~%s), skipped" % (_ref, _refn))
-    SKY_RUN = {}
-else:
-    remember("g:skyref", _ref, keep_days=60)
-    SKY_RUN = SKY
-for i, a in SKY_RUN.items():
-    seen_s, n, ok = set(), 0, True
-    for la, lo, r in a["circles"]:
+
+
+def jam_count(ac_):
+    """(planes that report NACp, planes whose NACp is poor). Airborne, own ADS-B position only: MLAT and ground traffic say nothing about GPS."""
+    n_ = bad_ = 0
+    for p in ac_:
+        if p.get("alt_baro") == "ground" or not str(p.get("type") or "").startswith("adsb") or p.get("nac_p") is None or (p.get("version") or 0) < 1:
+            continue
+        n_ += 1
+        bad_ += p["nac_p"] < 8
+    return n_, bad_
+
+
+# ---------------------------------------------------------------- 1c. GPS jamming (Jan 1, 2027, owner)
+# Every airliner broadcasts how accurate its own position is (NACp). Jammers and spoofers make that drop, so planes work as jamming sensors (same idea as
+# gpsjam.org). Share of planes in the circle with NACp below 8, over the last 24 h of hourly looks, one plane taken off for a faulty set; 20+ planes needed.
+# One circle per area, once an hour: 9 x 24 = 216 requests a day + about 77 for military planes. Shown, not scored, for the first 14 days.
+JAM = {"baltics": (56.0, 22.5, 250), "ukraine": (47.0, 27.5, 250), "levant": (32.5, 34.5, 200), "turkey": (39.5, 35.0, 250), "caucasus": (41.0, 45.0, 220),
+       "gulf": (25.5, 54.0, 250), "korea": (37.3, 126.8, 150), "taiwan": (24.0, 120.5, 200), "southasia": (31.5, 74.0, 220)}
+jam_st = hist.setdefault("jam", {})
+if SLOW:
+    for i, (la, lo, r) in JAM.items():
         d = get("https://api.adsb.lol/v2/point/%s/%s/%s" % (la, lo, r), 20, tries=1)
-        if not isinstance(d, dict):
-            ok = False
-            break
-        for p in d.get("ac") or []:
-            if p.get("lat") is None or p.get("hex") in seen_s or p.get("alt_baro") == "ground":
-                continue
-            seen_s.add(p.get("hex"))
-            if inside(p["lat"], p["lon"], a["poly"]):
-                n += 1
-    if ok:
-        sky[i] = {"name": a["name"], "n": n}
-print("WR airspace:", {v["name"]: v["n"] for v in sky.values()}, "· Frankfurt reference:", _ref)
+        if isinstance(d, dict):
+            n_, bad_ = jam_count(d.get("ac") or [])
+            jam_st.setdefault(i, []).append([round(NOW), n_, bad_])
+for i in list(jam_st):
+    jam_st[i] = [x for x in jam_st[i] if NOW - x[0] < 24 * 3600]
+jam = {}
+for i, L in jam_st.items():
+    n_, bad_ = sum(x[1] for x in L), sum(x[2] for x in L)
+    if n_ >= 20:
+        jam[i] = {"pct": round(100 * max(0, bad_ - 1) / n_, 1), "n": n_, "looks": len(L)}
+print("WR GPS jamming (% of planes with poor GPS, 24 h):", {i: (v["pct"], v["n"]) for i, v in jam.items()}, "looks", {i: [x[1:] for x in L[-1:]] for i, L in jam_st.items()})
 
 # ---------------------------------------------------------------- 2. news surge (GDELT, hourly)
 news = prev.get("news_raw") or {}
@@ -1001,6 +1012,13 @@ for h in HOTSPOTS if NOW - (_wo.get("at") or 0) <= 6 * 3600 else []:
         xs.setdefault(h["id"], {})["odds"] = {"v": r["price"], "u": clamp((r["price"] - 5) / 25), "url": r["url"],
             "t": "Highest odds of new military action: “%s” at %.0f¢ (%s)" % (r["title"] + (" · " + r["label"] if r["label"] else ""),
                  r["price"], {"polymarket": "Polymarket", "kalshi": "Kalshi"}[r["site"]])}
+for i, v in jam.items():                                     # Jan 1: GPS jamming (section 1c)
+    base, first_ = normal(i + ":jam", 24), min([t for t, _ in hist["obs"].get(i + ":jam", [])] or [NOW])
+    if SLOW:
+        remember(i + ":jam", v["pct"])
+    learn_ = base is None or NOW - first_ < 14 * 86400
+    xs.setdefault(i, {})["jam"] = {"v": v["pct"], "u": None if learn_ else unusual(v["pct"], base, floor=3.0), "url": "https://gpsjam.org/?lat=%s&lon=%s&z=4" % JAM[i][:2],
+        "t": "GPS trouble reported by %s%% of planes in the last 24 h%s%s" % (v["pct"], " (normally ~%s%%)" % base if base is not None else "", " · learning, not in the score yet" if learn_ else "")}
 print("WR extra:", {i: {k: (v["v"], v["u"]) for k, v in r.items()} for i, r in xs.items() if r})
 
 hot = []
@@ -1068,7 +1086,7 @@ for h in HOTSPOTS:
         parts[k], us[k] = round(100 * v["u"]), v["u"]
         if v["u"] >= 0.3:
             wt[k] = WEIGHTS.get(k, 1)
-    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station", "landed", "odds")):
+    if any(k in wt for k in ("fires", "advisory", "netout", "wiki", "station", "landed", "odds", "jam")):
         score = max(score, round(sum(parts[k] * wt[k] for k in wt) / sum(wt.values())))
     # dots that amplify, not create: the fear gauge and a key date lift a hotspot that already shows activity
     act = min(1.0, score / 40)
@@ -1290,11 +1308,27 @@ try:                                                     # Dec 3 (owner): Intel 
 except Exception as err:
     print("  Bonds failed:", err)
     bonds_out = prev.get("bonds")
-out = {"updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+first = prev.get("first")
+try:                                                     # Jan 1 (owner): "What moved first" timelines (first_moves.py)
+    import first_moves
+    fst = hist.get("first") or load("first_moves_seed.json", {})
+    hist["first"] = first_moves.step(fst, NOW, hot)
+    first = first_moves.summary(hist["first"], NOW)
+    first["now"] = first_moves.moving_now(hist["first"], NOW, [h for h in HOTSPOTS if h["mk"]], (load("movers.json", {}) or {}).get("movers") or [], war_areas.about)
+    print("WR what moved first:", {k: v for k, v in first.items() if k != "events"})
+except Exception as err:
+    print("  What moved first failed:", err)
+try:                                                     # Jan 1 (owner): early signals and the Signal Grade, collecting only (early.py). Never shown, never scored
+    import early
+    hist["early"] = early.run(hist.get("early") or {}, NOW, hot, (hist.get("first") or {}).get("ep") or {}, {h["id"] for h in HOTSPOTS if h["mk"]})
+except Exception as err:
+    print("  Early signals failed:", err)
+SHOW_FIRST = False                                       # Jan 1 (owner): "hold it until we get more data". True = the page gets "What moved first"
+out = {"first": first if SHOW_FIRST else None, "updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "watch": watch,
        "bonds": bonds_out, "hormuz_now": hzn, "aircraft": len(ac),
-       "sources": "Military aircraft, planes on station and landings: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
+       "sources": "Military aircraft, planes on station, landings and GPS trouble: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))

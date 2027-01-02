@@ -4,7 +4,7 @@
    intel-hub.js, alpha-pulse.js and movies.js: they fill the drop-downs. */
 (function () {
   var A = window.AID, E = A.esc, $ = A.$, HS = [], SEL = null, TAB = 'gas', GPU = null, CHIP = 'H100';
-  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', wiki: 'Wikipedia readers', station: 'Planes on station', landed: 'Landings', odds: 'Strike odds' };
+  var SIG = { flights: 'Military flights', news: 'Conflict news', trends: 'Searches', radar: 'Conflict Radar', markets: 'Market moves', ships: 'Shipping', oil: 'Oil', airspace: 'Airspace', fires: 'Satellite fires', advisory: 'Travel advisories', netout: 'Internet outages', jam: 'GPS jamming', wiki: 'Wikipedia readers', station: 'Planes on station', landed: 'Landings', odds: 'Strike odds' };
   var D = function (n, d) { return '$' + (+n).toFixed(d == null ? 2 : d); }, noon = function (d) { return new Date(d + (d.length === 7 ? '-15' : '') + 'T12:00:00Z'); };
   var fd = function (d, o) { return noon(d).toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); };
   var warn = function (n) { return function (e) { if (window.console) console.warn('Intel Hub: ' + n, e); }; };

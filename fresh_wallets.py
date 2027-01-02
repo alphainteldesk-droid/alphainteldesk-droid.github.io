@@ -166,6 +166,28 @@ def main():
                        "usd": round(float(t["size"]) * float(t["price"])), "first": age["first"], "n": age["n"],
                        "name": (t.get("name") or t.get("pseudonym") or "").strip()})
     recent = [r for r in recent if NOW - r["ts"] < 24 * 3600]
+    # Jan 1, 2027 (owner: "a trader who always bets on a certain conflict"): every $ trade above the line in a watched area's markets, any closing date, kept 60 days
+    # for early.py. [wallet code, area, +1 toward conflict / -1 toward calm, $, time, 1 = new wallet (known only once its age was checked)]
+    bets = st.get("bets") or []
+    try:
+        import hashlib
+        import early
+        import war_areas
+        have_b = {(b[0], b[1], b[4]) for b in bets}
+        for t in buys:
+            title, oc = t.get("title") or "", (t.get("outcome") or "").lower()
+            d = early.toward(title) * (1 if oc == "yes" else -1 if oc == "no" else 0)
+            for h in war_areas.CORE + war_areas.NEW if d else []:
+                if war_areas.about(title, h):
+                    code = hashlib.sha1((t.get("proxy_wallet") or "").encode()).hexdigest()[:10]
+                    age = wallets.get(t.get("proxy_wallet") or "") or {}
+                    row = [code, h["id"], d, round(float(t["size"]) * float(t["price"])), int(t["timestamp"]), int(bool(age.get("first")) and NOW - age["first"] <= P["wallet_days"] * 86400)]
+                    if (row[0], row[1], row[4]) not in have_b:
+                        bets.append(row)
+        bets = [b for b in bets if NOW - b[4] < 60 * 86400][-8000:]
+        print("Early signals: %d trades on file in watched areas" % len(bets))
+    except Exception as err:
+        print("Early signals, trader list failed:", str(err)[:120])
 
     # one alert per market side: every new wallet that came in within the waiting window of the first one
     have = {a["id"] for a in alerts}
@@ -216,7 +238,7 @@ def main():
                "stats": {"alerts": len(alerts), "open": len(alerts) - len(done), "settled": len(done), "won": won},
                "alerts": alerts}, open("fresh.json", "w"), separators=(",", ":"))
     keep = {a["cid"] for a in alerts if not a.get("result")} | {r["cid"] for r in recent}
-    json.dump({"since": int(NOW), "recent": recent,
+    json.dump({"since": int(NOW), "recent": recent, "bets": bets,
                "wallets": {w: c for w, c in wallets.items() if NOW - c["at"] < 3 * 86400},
                "markets": {c: m for c, m in markets.items() if c in keep or NOW - m["at"] < 6 * 3600}},
               open("fresh_state.json", "w"), separators=(",", ":"))
