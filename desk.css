@@ -207,3 +207,16 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 @keyframes ds-t { 0%,45%,100% { opacity:1; text-shadow:0 0 7px rgba(255,60,45,.95),0 0 24px rgba(255,45,32,.7); } 65%,80% { opacity:.25; text-shadow:none; } }
 @property --dsa { syntax:'<angle>'; inherits:false; initial-value:0deg; } @keyframes ds-a { to { --dsa:360deg; } }
 @media (prefers-reduced-motion:reduce) { .ds strong, .ds::before, .ds span i { animation:none !important; } }
+
+/* Jan 1 (owner): "The hottest markets today", a burning flame on each side of the heading (index.html .hot) */
+.hot { display:inline-flex; align-items:center; gap:9px; } .fire { flex:none; width:26px; height:33px; margin-top:-7px; overflow:visible; filter:drop-shadow(0 0 7px rgba(255,122,26,.6)); } .fire.r { scale:-1 1; }
+.fire > * { transform-box:view-box; transform-origin:16px 39px; } .f1 { animation:fi-a 1.1s ease-in-out infinite; } .f2 { animation:fi-b .83s ease-in-out infinite; } .f3 { animation:fi-a .61s ease-in-out infinite reverse; } .fire.r .f1 { animation-duration:1.27s; } .fire.r .f2 { animation-duration:.95s; }
+.f4 { fill:#ffb45c; opacity:0; animation:fi-s 1.7s ease-out infinite; } .f4.b { animation-delay:.8s; }
+@keyframes fi-a { 0%,100% { transform:scale(1,1) skewX(0); } 25% { transform:scale(.95,1.09) skewX(4deg); } 50% { transform:scale(1.04,.92) skewX(-3deg); } 75% { transform:scale(.97,1.06) skewX(-5deg); } }
+@keyframes fi-b { 0%,100% { transform:scale(1,.95) skewX(-3deg); } 35% { transform:scale(.93,1.12) skewX(5deg); } 70% { transform:scale(1.05,.97) skewX(-5deg); } }
+@keyframes fi-s { 0% { opacity:0; transform:translateY(4px); } 20% { opacity:1; } 100% { opacity:0; transform:translate(3px,-17px); } }
+@media (min-width:641px) { .hot br { display:none; } } @media (max-width:640px) { .hot { gap:12px; } .fire { width:36px; height:45px; margin-top:-4px; } }
+@media (prefers-reduced-motion:reduce) { .fire > * { animation:none; } }
+/* the line under it is centered under the title (431px wide on computers); phones center the whole heading */
+.hot-s { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:6px 0 14px; } .hot-s p { margin:0; width:431px; max-width:100%; text-align:center; margin-right:-52px; } .hot-s a { margin-left:auto; }
+@media (max-width:640px) { .hot-t { text-align:center; } .hot-s { flex-direction:column; align-items:center; } .hot-s p { width:auto; margin:0; text-wrap:balance; } .hot-s a { margin:0; } }
