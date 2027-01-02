@@ -61,7 +61,7 @@ if d:
     rows = []
     for ev in d:
         tags = " ".join((t.get("slug") or "") + " " + (t.get("label") or "") for t in ev.get("tags") or [])
-        if re.search(r"sport|soccer|football|basketball|baseball|hockey|tennis|golf|esports|mma|cricket|nfl|nba|mlb|nhl", tags, re.I) \
+        if re.search(r"sport|soccer|football|basketball|baseball|hockey|tennis|golf|esports|mma|cricket|(?<![a-z])(?:nfl|nba|mlb|nhl)(?![a-z])", tags, re.I) \
                 or SPORTS.search(ev.get("title") or ""):
             continue
         best, bp = None, -1

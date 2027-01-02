@@ -35,7 +35,9 @@ NAMES = {"alpha": "Alpha Arcade", "polymarket": "Polymarket", "kalshi": "Kalshi"
 
 
 def is_sports(cats):
-    return any(any(t in (c or "").lower() for t in SPORT_TAGS) for c in cats)
+    # Jan 1: short league names as whole words only ("Military Conflict" contains "nfl", "TV series" contains "serie")
+    return any(any((re.search(r"(?<![a-z])" + t + r"(?![a-z])", (c or "").lower()) if len(t) <= 3 or t == "serie" else t in (c or "").lower())
+                   for t in SPORT_TAGS) for c in cats)
 
 
 def fee_rate(site, row):
@@ -668,6 +670,9 @@ def main():
         return fl["avg"] if fl.get("avg") is not None else fl.get("exec") or 0
     def top_ok(x):
         fl = x.get("fill")
+        if "alpha" in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site")) \
+                and n.timestamp() - (last.get(x["urls"].get("alpha"), {}).get("last") or 0) > 24 * 3600:
+            return False                               # Jan 1 (owner): no Alpha trade in 24 h = never the top gap, whichever rule picks it
         return not fl or (fl.get("usd") or 0) >= MIN_TOP_FILL
     mark_checked(g)
     for x in [x for x in g if x.get("rules_differ")]:   # Dec 20: a pair the rules check found to be two different questions
@@ -690,7 +695,9 @@ def main():
             top["title"][:40], top["outcome"][:20], top["net"], real_gap(top)))
     else:
         ok = [x for x in top_pool if top_ok(x)]
-        top = max(ok, key=real_gap) if ok else (g[0] if g else None)
+        fresh = [x for x in g if "alpha" not in ((x.get("low") or {}).get("site"), (x.get("high") or {}).get("site"))
+                 or n.timestamp() - (last.get(x["urls"].get("alpha"), {}).get("last") or 0) <= 24 * 3600]
+        top = max(ok, key=real_gap) if ok else (fresh[0] if fresh else None)
         print("Gaps: no tradeable Alpha Arcade gap at %.0fc+ after fees; top gap = %s, %.1fc at real prices" % (
             ALPHA_RESERVED_MIN, (top or {}).get("title", "-")[:40], real_gap(top) if top else 0))
     if top:

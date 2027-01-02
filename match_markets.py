@@ -1389,7 +1389,9 @@ PK_MIN_POLY_VOLUME = 5000       # same floor make_gaps.py uses for Polymarket
 
 
 def sporty(e):
-    return any(any(t in (c or "").lower() for t in SPORTY) for c in e.get("categories") or []) \
+    # Jan 1: short league names as whole words only ("Military Conflict" contains "nfl")
+    return any(any((re.search(r"(?<![a-z])" + t + r"(?![a-z])", (c or "").lower()) if len(t) <= 3 else t in (c or "").lower())
+                   for t in SPORTY) for c in e.get("categories") or []) \
         or bool(sides(e["title"]))
 
 
@@ -1549,7 +1551,7 @@ def poly_kalshi(poly, kalshi, used):
 
 
 # ---------------- movers ----------------
-MOVE_MIN = 5                                        # points (cents) moved in 24h
+MOVE_MIN = {"polymarket": 5, "kalshi": 5, "alpha": 3}   # points (cents) moved in 24h. Jan 1 (owner): 3 for Alpha, to show more of it
 MOVE_VOL = {"polymarket": 25000, "kalshi": 15000, "alpha": 100}  # 24h volume: $ / contracts / $
 LADDER = re.compile(r"(?i)^\s*[↑↓▲▼⬆⬇]?\s*(above|below|over|under|between|at least|at most|more than|less than|fewer than|"
                     r"[$<>≥≤]\s*\d|\d[\d,.]*\s*(%|[kmb]\b|\+|$))")
@@ -1661,7 +1663,7 @@ def movers(alpha, sites):
                     rows.append((site, e, k, e["outcomes"].get(k), c, v))
     best, src = {}, {}
     for site, e, k, p, c, v in rows:
-        if p is None or not (5 <= p <= 95) or abs(c) < MOVE_MIN:
+        if p is None or not (5 <= p <= 95) or abs(c) < MOVE_MIN[site]:
             continue
         if LADDER.match(k or "") or PRICE_TITLE.search(e["title"]) or MARGIN_TITLE.search(e["title"]) or \
                 MARGIN_LABEL.search(k or "") or MENTION.search(e["title"]) or \

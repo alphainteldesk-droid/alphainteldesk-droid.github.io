@@ -8,15 +8,19 @@
   svg.setAttribute('class', 'tw'); svg.setAttribute('aria-hidden', 'true'); row.appendChild(svg);
   var add = function (c, d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); p.setAttribute('d', d); p.setAttribute('pathLength', 100); svg.appendChild(p); return p; };
   /* sides: 0 top, 1 right, 2 bottom, 3 left */
-  function mid(b, s) { return [[b.x + b.w / 2, b.y], [b.x + b.w, b.y + b.h / 2], [b.x + b.w / 2, b.y + b.h], [b.x, b.y + b.h / 2]][s]; }
-  function way(b, s, e, cw) { var r = b.r, x = b.x, y = b.y, X = x + b.w, Y = y + b.h, K = [[[X - r, y], [X, y + r]], [[X, Y - r], [X - r, Y]], [[x + r, Y], [x, Y - r]], [[x, y + r], [x + r, y]]], d = 'M' + mid(b, s);      // K[i] = the corner after side i, clockwise
+  function mid(b, s) { if (!s && b.px) return [b.px, b.y]; return [[b.x + b.w / 2, b.y], [b.x + b.w, b.y + b.h / 2], [b.x + b.w / 2, b.y + b.h], [b.x, b.y + b.h / 2]][s]; }
+  function way(b, s, e, cw) { var r = b.r, x = b.x, y = b.y, X = x + b.w, Y = y + b.h, K = [[[X - r, y], [X, y + r]], [[X, Y - r], [X - r, Y]], [[x + r, Y], [x, Y - r]], [[x, y + r], [x + r, y]]], v = cw ? 1 : -1, d = !s && b.px ? 'M' + (b.px + v * 6) + ' ' + (y - 8) + 'Q' + (b.px + v * 6) + ' ' + y + ' ' + (b.px + v * 14) + ' ' + y : 'M' + mid(b, s);      // the piped box: the light comes down the two sides of the pipe's mouth
+      // K[i] = the corner after side i, clockwise
     while (s !== e) { var c = cw ? K[s] : K[(s + 3) % 4].slice().reverse(); d += 'L' + c[0] + 'A' + r + ' ' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + c[1]; s = (s + (cw ? 1 : 3)) % 4; } return d + 'L' + mid(b, e); }
   function build() { var o = row.getBoundingClientRect(), B = [].map.call(row.querySelectorAll('a'), function (a) { var c = a.getBoundingClientRect(); return { x: c.left - o.left + 1, y: c.top - o.top + 1, w: c.width - 2, h: c.height - 2, r: Math.max(2, (parseFloat(getComputedStyle(a).borderTopLeftRadius) || 12) - 1) }; });
-    var key = JSON.stringify(B.map(function (b) { return [b.x, b.y, b.w, b.h].map(Math.round); })); if (B.length < 2 || key === old) return; old = key;
+    var pc = row.querySelector('.ld-p'), px = pc && pc.offsetParent && parseFloat(pc.style.left) ? parseFloat(pc.style.left) + 2 : 0, key = px + JSON.stringify(B.map(function (b) { return [b.x, b.y, b.w, b.h].map(Math.round); })); if (B.length < 2 || key === old) return; old = key;
     on.forEach(function (a) { a.cancel(); }); on = []; svg.textContent = '';
-    if (B.length === 4 && Math.abs(B[0].y - B[1].y) < 4 && B[2].y > B[0].y + 4) B = [B[0], B[1], B[3], B[2]];
+    /* Jan 1 (owner's drawing): the pipe from the animation lands in the Intel Hub box, so the light starts there: along the row, or round the four, or down the stack */
+    var hb = row.querySelector('.t-h'), H = B[[].indexOf.call(row.querySelectorAll('a'), hb)], piped = px > 0, two = B.some(function (b) { return H && b !== H && Math.abs(b.y - H.y) < 4; }) && B.some(function (b) { return H && Math.abs(b.y - H.y) > 4; });
+    if (H && piped) H.px = Math.min(H.x + H.w - H.r - 2, Math.max(H.x + H.r + 2, H.x - 1 + px));
+    if (two) { var U = B.filter(function (b) { return Math.abs(b.y - H.y) < 4; }).sort(function (a, b) { return b.x - a.x; }), L = B.filter(function (b) { return U.indexOf(b) < 0; }).sort(function (a, b) { return a.x - b.x; }); B = U.concat(L); } else B.sort(function (a, b) { return Math.abs(a.y - b.y) > 4 ? a.y - b.y : b.x - a.x; });
     var last = B.length - 1, face = function (a, b) { return Math.abs(a.y - b.y) < 4 ? (b.x > a.x ? 1 : 3) : 2; }, out = [], into = [], i;
-    for (i = 0; i < last; i++) { out[i] = face(B[i], B[i + 1]); into[i + 1] = (out[i] + 2) % 4; } into[0] = (out[0] + 2) % 4; out[last] = (into[last] + 2) % 4;
+    for (i = 0; i < last; i++) { out[i] = face(B[i], B[i + 1]); into[i + 1] = (out[i] + 2) % 4; } into[0] = piped ? 0 : (out[0] + 2) % 4; out[last] = (into[last] + 2) % 4;
     var T = 2 * (B.length * BOX + last * HOP), f = function (x) { return Math.min(1, Math.max(0, x / T)); };
     var run = function (e, K, o) { on.push(e.animate(K, Object.assign({ duration: T, iterations: Infinity }, o))); };
     /* fill a line from its start (or, on the way back, from its end), stay lit until `stay`, then fade */
@@ -32,6 +36,6 @@
         tip(d, t, t + BOX, false); tip(d, u, u + BOX, true); });
       if (i < last) { var a = t + BOX, z = u - HOP; fill(add('f w', W[i]), a, a + HOP, false, a + HOP + 250, 450); fill(add('f w', W[i]), z, z + HOP, true, z + HOP + 250, 450); tip(W[i], a, a + HOP, false); tip(W[i], z, z + HOP, true); } });
     on.forEach(function (a) { a.currentTime = performance.now() - t0; if (!seen) a.pause(); }); }
-  build(); if (window.ResizeObserver) new ResizeObserver(build).observe(row); else addEventListener('resize', build);
+  row.addEventListener('pipe', build); build(); if (window.ResizeObserver) new ResizeObserver(build).observe(row); else addEventListener('resize', build);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; on.forEach(function (a) { if (seen) a.play(); else a.pause(); }); }).observe(row);
 })();

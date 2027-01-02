@@ -252,7 +252,7 @@
       return filt === 'all' || x.site === filt || (filt === 'up' && x.change > 0) || (filt === 'down' && x.change < 0);
     });
     var b = document.getElementById('board');
-    b.innerHTML = list.length ? list.map(row).join('') : '<p class="note">No moves of 5¢+ with real trading here in the last 24 hours. Checked every 20 minutes.</p>';
+    b.innerHTML = list.length ? list.map(row).join('') : '<p class="note">No moves of 5¢+ (3¢+ on Alpha Arcade) with real trading here in the last 24 hours. Checked every 20 minutes.</p>';
     b.onclick = function (e) {
       var s = e.target.closest('.gp-sh'); if (!s) return;
       var x = list[+s.getAttribute('data-i')];
