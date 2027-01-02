@@ -1321,11 +1321,12 @@ except Exception as err:
     print("  What moved first failed:", err)
 try:                                                     # Jan 1 (owner): early signals and the Signal Grade, collecting only (early.py). Never shown, never scored
     import early
-    hist["early"] = early.run(hist.get("early") or {}, NOW, hot, (hist.get("first") or {}).get("ep") or {}, {h["id"] for h in HOTSPOTS if h["mk"]})
+    hist["early"] = early.run(hist.get("early") or {}, NOW, hot, (hist.get("first") or {}).get("ep") or {}, {h["id"] for h in HOTSPOTS if h["mk"]}, hist.get("jam"))
 except Exception as err:
     print("  Early signals failed:", err)
+SHOW_GRADES = False                                      # Jan 2 (owner previewed it): True = "What moved first" with Signal Grades on the Intel Hub
 SHOW_FIRST = False                                       # Jan 1 (owner): "hold it until we get more data". True = the page gets "What moved first"
-out = {"first": first if SHOW_FIRST else None, "updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+out = {"first": first if SHOW_FIRST or SHOW_GRADES else None, "grades": (hist.get("early") or {}).get("page") if SHOW_GRADES else None, "updated": datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "watch": watch,
        "bonds": bonds_out, "hormuz_now": hzn, "aircraft": len(ac),

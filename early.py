@@ -8,7 +8,7 @@ rows matter as much as the loud ones: they are the usual rate a grade has to bea
 State: warroom_hist.json "early". Change a weight or a rule = raise V, so old and new rows are never mixed.
 """
 import hashlib, json, re
-H, V = 3600, 1
+H, V = 3600, 2                                              # 2 = Jan 2: politics and "where will they meet" left out, one-hour blips left out, GPS history kept
 SNAP = "early_px.json"                                      # written and read inside one update, never saved to the site
 MAXP = {"speed": 20, "linked": 20, "near": 15, "money": 10, "traders": 15, "planes": 10, "searches": 10}
 GRADES = (("A", 70), ("B", 50), ("C", 30), ("D", 15))
@@ -46,12 +46,17 @@ def rules():
     return ns
 
 
+# Questions tied to an area that say nothing about fighting: elections, cabinets, courts, EU membership, budgets, recognition, and which place or country.
+SKIP = re.compile(r"(?i)^(?:where|which|how much)\b|×|\b(?:prime minister|presidential|president of|next government|new government|government sworn|cabinet|parliament|budget|schengen|join the e\.?u\.?|referendum|"
+                  r"nomination|file to run|parties|dissolved|prison|be arrested|arrested by|recogniz\w*|open its land border|ratify)\b")
 _R = None
 
 
 def toward(title):
     """+1 if a rising price means more conflict, -1 if it means calm, 0 if neither."""
     global _R
+    if SKIP.search(title or ""):
+        return 0
     _R = _R or rules()
     if _R["NO_DIRECTION"].search(title or "") or _R["NOT_CONFLICT"].search(title or ""):
         return 0
@@ -87,7 +92,7 @@ def snapshot(alpha, sites, now, out=SNAP):
                 v = (e.get("v24") or {}).get(lab) if site != "alpha" else e.get("volume24h")
                 if p is None or end < now + 12 * H or (sp is not None and sp > 10) or (site == "alpha" and p == 50):
                     continue
-                rows.append([at, site, t[:110], lab[:40], round(p, 1), round(v or 0), round(end), d])
+                rows.append([at, site, t[:110], lab[:40], round(p, 1), round(v or 0), round(end), d, e.get("url") or ""])
     rows.sort(key=lambda r: -r[5])
     n, keep = {}, []
     for r in rows:
@@ -116,7 +121,10 @@ def factors(px, now, area, ctx):
         one, three = _then(q["s"], now, H, 25 * 60), _then(q["s"], now, 3 * H, 40 * 60)
         c1 = (p - one[1]) * q["d"] if one else None
         c3 = (p - three[1]) * q["d"] if three else None
-        mv.append({"t": q["t"], "l": q["l"], "site": q["site"], "p": p, "v": v, "end": q["end"], "c1": c1, "c3": c3, "v3": three[2] if three else None, "ok": v >= MINV[q["site"]]})
+        mv.append({"u": q.get("u") or "", "d": q["d"], "t": q["t"], "l": q["l"], "site": q["site"], "p": p, "v": v, "end": q["end"], "c1": c1, "c3": c3, "v3": three[2] if three else None, "ok": v >= MINV[q["site"]]})
+    for m in mv:                                            # a one-hour jump that the 3-hour reading doesn't back up is a blip, or one thin trade
+        if m["c1"] is not None and m["c3"] is not None and m["c3"] < m["c1"] / 2:
+            m["c1"] = max(0, m["c3"])
     live = [m for m in mv if m["ok"]]
     f1, f3 = max([m["c1"] for m in live if m["c1"] is not None] or [0]), max([m["c3"] for m in live if m["c3"] is not None] or [0])
     P["speed"] = 20 if f1 >= 10 or f3 >= 15 else 10 if f1 >= 5 or f3 >= 8 else 0
@@ -124,6 +132,7 @@ def factors(px, now, area, ctx):
     q_ = {re.sub(r"[^a-z]+", " ", m["t"].lower()).strip() for m in up}      # different QUESTIONS, not the dates of one question
     P["linked"] = 20 if len(q_) >= 3 else 12 if len(q_) == 2 else 0
     near, far = [m["c3"] for m in live if m["c3"] is not None and m["end"] - now <= 14 * 24 * H], [m["c3"] for m in live if m["c3"] is not None and m["end"] - now > 30 * 24 * H]
+    seen["nf"] = round((max(near) - max(far)) * 10) if near and far else None
     if near and far:
         P["near"] = 15 if max(near) - max(far) >= 8 and max(near) >= 8 else 8 if max(near) - max(far) >= 4 and max(near) >= 4 else 0
     quiet = [m for m in live if m["v3"] and m["v"] >= 1.5 * m["v3"] and m["v"] - m["v3"] >= 2 * MINV[m["site"]] and abs(m["c3"] or 0) < 3 and 5 <= m["p"] <= 95]
@@ -135,8 +144,18 @@ def factors(px, now, area, ctx):
     P["searches"] = 10 if "trends" in strong else 0
     seen.update(c1=round(f1, 1), c3=round(f3, 1), q=len(q_), regulars=b.get("regulars", 0), new=b.get("new", 0), lag=(ctx.get("lag") or {}).get(area),
                 outages=int("netout" in strong), gps=int("jam" in strong), n=len(live))
-    top = max(live, key=lambda m: (m["c3"] or 0, m["v"]), default=None)
-    return P, seen, top
+    top = max(live, key=lambda m: (max(m["c1"] or 0, m["c3"] or 0), m["v"]), default=None)
+    best = {}
+    for m in live:                                          # for the page: the biggest mover of each question, real cents (not turned around)
+        c = m["c3"] if m["c3"] is not None else m["c1"] or 0
+        if abs(c) >= 3 and abs(c) > abs(best.get(m["t"], {"c": 0})["c"]):
+            best[m["t"]] = {"site": m["site"], "t": m["t"], "l": m["l"], "p": m["p"], "c": round(c * m["d"], 1), "up": c > 0, "u": m["u"], "v": m["v"]}
+    movers = sorted(best.values(), key=lambda m: (not m["up"], -abs(m["c"])))[:2]
+    for m in movers:                                        # the same question on Alpha Arcade, if it is listed there
+        al = next((q for q in px.values() if q["site"] == "alpha" and q["t"] == m["t"] and q["l"] == m["l"] and q["s"]), None)
+        if al and m["site"] != "alpha":
+            m["al"], m["au"] = al["s"][-1][1], al.get("u") or ""
+    return P, seen, top, movers
 
 
 def bets(rows, now):
@@ -154,7 +173,28 @@ def bets(rows, now):
     return out
 
 
-def run(st, now, hot, ep, areas_shown):
+def gps(st, jam, now):
+    """Keep GPS readings for 90 days, added up in 6-hour blocks (jam = warroom.py's hourly looks of the last 24 h). Returns per area: share of planes with poor
+    GPS in the last 6 h, planes, the area's own usual share (everything older than 24 h), and days on file. The CHANGE is the signal: the Gulf is jammed on most days."""
+    L, out = st.setdefault("gps", {}), {}
+    for a, looks in (jam or {}).items():
+        rows, last = L.setdefault(a, []), st.setdefault("gps_at", {}).get(a, 0)
+        for t, n, bad in looks:
+            if t <= last:
+                continue
+            b = int(t // (6 * H)) * 6 * H
+            if not rows or rows[-1][0] != b:
+                rows.append([b, 0, 0])
+            rows[-1][1] += n; rows[-1][2] += bad; st["gps_at"][a] = t
+        L[a] = rows = [x for x in rows if now - x[0] <= 90 * 24 * H]
+        rec, old = [x for x in looks if now - x[0] <= 6.2 * H], [x for x in rows if now - x[0] > 30 * H]
+        n, n0 = sum(x[1] for x in rec), sum(x[1] for x in old)
+        out[a] = {"pct": round(100 * sum(x[2] for x in rec) / n) if n >= 20 else None, "n": n, "usual": round(100 * sum(x[2] for x in old) / n0) if n0 >= 100 else None,
+                  "days": round((now - rows[0][0]) / (24 * H), 1) if rows else 0}
+    return out
+
+
+def run(st, now, hot, ep, areas_shown, jam=None):
     """st = the saved state. hot = the heat map's areas. ep = first_moves.py's alert episodes (for the outcomes)."""
     try:
         snap = json.load(open(SNAP))
@@ -163,10 +203,10 @@ def run(st, now, hot, ep, areas_shown):
     px = st.setdefault("px", {})
     st.setdefault("since", round(now))
     if now - snap["at"] < H:
-        for a, site, t, l, p, v, end, d in snap["rows"]:
+        for a, site, t, l, p, v, end, d, u in snap["rows"]:
             k = hashlib.sha1((site + t + l).encode()).hexdigest()[:10]
             q = px.setdefault(k, {"s": []})
-            q.update(a=a, site=site, t=t, l=l, end=end, d=d)
+            q.update(a=a, site=site, t=t, l=l, end=end, d=d, u=u)
             q["s"].append([round(now), p, v])
     for k in list(px):                                      # every reading for 4 h, then one an hour for 50 h
         s, keep, last = px[k]["s"], [], 0
@@ -189,16 +229,20 @@ def run(st, now, hot, ep, areas_shown):
             if in_area(r.get("t"), h) and abs(r.get("dp") or 0) >= 3 and abs(r.get("da") or 0) < 2:
                 lag[h["id"]] = max(lag.get(h["id"], 0), round(abs(r.get("d") or 0), 1))
     ctx = {"bets": B, "strong": {h["id"]: h.get("strong") or [] for h in hot}, "lag": lag}
+    G = gps(st, jam, now)
+    if st.get("v") != V:                                    # new rules: every area starts fresh, so old grades don't block new ones
+        st["v"], st["cur"] = V, {}
     rows, cur, log = [], st.setdefault("cur", {}), st.setdefault("log", [])
     for h in hot:
         a = h["id"]
         if a not in areas_shown:
             continue
-        P, seen, top = factors(px, now, a, ctx)
+        P, seen, top, mk = factors(px, now, a, ctx)
         s, c = sum(P.values()), cur.setdefault(a, {"best": 0, "at": 0, "q": 0})
         g = grade(s)
+        seen["gpsp"] = [(G.get(a) or {}).get("pct"), (G.get(a) or {}).get("usual")]      # recorded, no points until it proves itself
         news = any(k in ctx["strong"][a] for k in ("radar", "news"))
-        rows.append((a, s, g, P, seen, news))
+        rows.append((a, s, g, P, seen, news, mk))
         if now - c["at"] > 24 * H:
             c["best"] = 0                                   # a day without a higher grade: a new alert can start
         rise = s >= 15 and "-DCBA".index(g) > "-DCBA".index(grade(c["best"]))
@@ -210,10 +254,48 @@ def run(st, now, hot, ep, areas_shown):
             else:
                 c["q"] = round(now)
     settle(log, px, ep, now)
-    st["now"] = {a: [s, g, {k: v for k, v in P.items() if v}] for a, s, g, P, seen, n_ in rows if s}
-    print("Early signals (collecting):", sorted([(a, s, g, {k: v for k, v in P.items() if v}) for a, s, g, P, seen, n_ in rows if s], key=lambda r: -r[1])[:8],
+    st["now"] = {a: [s, g, {k: v for k, v in P.items() if v}] for a, s, g, P, seen, n_, mk in rows if s}
+    print("Early signals (collecting):", sorted([(a, s, g, {k: v for k, v in P.items() if v}) for a, s, g, P, seen, n_, mk in rows if s], key=lambda r: -r[1])[:8],
           "| log", len(log), "finished", sum(r["out"] is not None and "h" in r["out"] for r in log), "| prices", len(px))
+    tape(st, now, rows, ctx["strong"])
+    st["page"] = page(st, now, rows, {h["id"]: h["name"] for h in hot}, G)
     return st
+
+
+TAPE = ["t", "c1", "c3", "questions", "near minus far x10", "money", "regulars", "new wallets", "signals", "gps %", "gps usual %", "alpha lag", "news", "score"]
+
+
+def tape(st, now, rows, strong):
+    """One line an hour for every area with anything going on, kept 60 days: raw readings, not points, so any signal can be added, dropped or re-weighted later
+    and tested on the same past. An hour with no line = all quiet. st["hours"] counts the hours on file, so quiet time can be counted too."""
+    if now - st.get("tape_at", 0) < 55 * 60:
+        return
+    st["tape_at"], T = round(now), st.setdefault("tape", {})
+    st["hours"] = [x for x in st.get("hours") or [] if now - x <= 60 * 24 * H] + [round(now)]
+    for a, s, g, P, x, news, mk in rows:
+        sig = ",".join(sorted(strong.get(a) or []))
+        p, u = x["gpsp"]
+        v = [round(now), x["c1"], x["c3"], x["q"], x["nf"], int(P["money"] > 0), x["regulars"], x["new"], sig, p, u, x["lag"] or 0, int(news), s]
+        L = T.setdefault(a, [])
+        if sig or s or x["c1"] >= 2 or x["c3"] >= 2 or x["regulars"] or x["new"] or v[11]:
+            L.append(v)
+        T[a] = [y for y in L if now - y[0] <= 60 * 24 * H]
+
+
+def page(st, now, rows, names, G):
+    """What the site would show. Graded areas first, then anything whose best grade was in the last 24 h. Parts are lit or half lit; the points stay here."""
+    L = []
+    for a, s, g, P, seen, news, mk in rows:
+        best = max([r for r in st["log"] if r["a"] == a and r["v"] == V and r["why"] == "up" and now - r["t"] <= 24 * H], key=lambda r: r["s"], default=None)
+        if g == "-" and not best:
+            continue
+        j = G.get(a) or {}
+        L.append({"a": a, "name": names.get(a, a), "g": g, "s": s, "news": int(news), "on": {k: 2 if v >= 0.7 * MAXP[k] else 1 for k, v in P.items() if v}, "mk": mk,
+                  "best": {"g": best["g"], "t": best["t"], "news": best["news"]} if best and best["s"] > s else None,
+                  "gps": {k: j.get(k) for k in ("pct", "usual", "days")} if j.get("pct") is not None else None, "out": seen["outages"]})
+    L.sort(key=lambda x: (-x["s"], -(x["best"] or {"t": 0})["t"]))
+    done = [r for r in st["log"] if r["v"] == V and r["why"] == "up" and r["out"] and "h" in r["out"]]
+    return {"rows": L[:5], "since": st["since"], "logged": sum(r["v"] == V and r["why"] == "up" for r in st["log"]), "done": len(done), "need": NEED, "watched": len(rows), "table": table(st) if len(done) >= NEED else None}
 
 
 def settle(log, px, ep, now):
