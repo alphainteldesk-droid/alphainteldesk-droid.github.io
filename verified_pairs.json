@@ -1667,6 +1667,51 @@
     "kalshi"
    ],
    "note": "Both pay on La Bola Negra winning Best Adapted Screenplay at the 99th Academy Awards (Mar 14, 2027). Ties differ (Polymarket first title alphabetically), the rare Oscars tie case accepted Dec 20. Polymarket: not nominated = No, 'Other' if no winner by Jun 30, 2027. $0 fillable. Source: rules_text.json (both exact)."
+  },
+  "Marco Rubio announces a presidential run by...?|March 31, 2027": {
+   "date": "2027-01-01",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Both pay if Rubio himself publicly and explicitly announces he is running for President in 2028 by Mar 31, 2027, 11:59 PM ET (Kalshi: before Apr 1, 2027 ET, after Issuance); an announcement is enough whether or not he files. Kalshi spells out that an exploratory committee, 'considering a run', reports from others and a VP run don't count, and a later withdrawal still pays; Polymarket needs an explicit, unambiguous announcement of a run for President, which in practice rules out the same things. Sources: rules_text.json (Polymarket and Kalshi official feeds)."
+  },
+  "FDA approves Retatrutide by...?|June 30, 2027": {
+   "date": "2027-01-01",
+   "result": "same",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Both pay if the FDA issues an approval letter for retatrutide (LY3437943) between market creation/Issuance and Jun 30, 2027 (Polymarket 11:59 PM ET; Kalshi before Jul 1, 2027); same list of qualifying approvals (standard, accelerated, REMS, restricted) and non-approvals (CRL, tentative, EUA, expanded access, export only); an approval later withdrawn still pays on both. Polymarket alone spells out a 7-day window to confirm an approval dated by the deadline and Kalshi alone says a withdrawn application resolves No at once; neither can change the outcome. Sources: rules_text.json (Polymarket and Kalshi official feeds)."
+  },
+  "What price will XRP hit in January?|↑ 1.40": {
+   "date": "2027-01-01",
+   "result": "different",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Polymarket pays if any Binance XRP/USDT 1-minute candle High in January 2027 is $1.40 or MORE; Kalshi pays only if a trimmed-mean CF Benchmarks XRPUSD RTI value (top and bottom 20% of minute prices removed) is ever ABOVE $1.40 after issuance. Different source, a smoothed price vs a single candle's high, and 'equal or greater' vs 'above', so a brief spike can pay Polymarket but not Kalshi. Covers every price level. Sources: rules_text.json (Polymarket and Kalshi official feeds)."
+  },
+  "Government shutdown by...?|March 20, 2027": {
+   "date": "2027-01-01",
+   "result": "different",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Kalshi checks one moment: is the government at least partially shut down at 10:00 AM ET on Mar 20, 2027. Polymarket pays if a shutdown STARTS at any time by Mar 20, 2027, 11:59 PM ET. A shutdown in January or February that ends before Mar 20 pays Polymarket but not Kalshi; one starting after 10 AM on Mar 20 also splits them. Covers every date. Sources: rules_text.json (Polymarket and Kalshi official feeds)."
+  },
+  "OpenAI or Anthropic announces recursive self-improvement by...?|December 31, 2027": {
+   "date": "2027-01-01",
+   "result": "different",
+   "sites": [
+    "polymarket",
+    "kalshi"
+   ],
+   "note": "Same definition of recursive self-improvement and same deadline (Dec 31, 2027 ET), but who may announce it differs: Kalshi counts an official company communication OR any executive or research leader describing it as achieved; Polymarket needs the company or an official representative announcing it in an official capacity, and alone excludes statements that AI is assisting, accelerating or writing code for research. A research leader's interview claim could pay Kalshi and not Polymarket. Ruled different as the safer option; may be revisited. Sources: rules_text.json (Polymarket and Kalshi official feeds)."
   }
  }
 }
