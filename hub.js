@@ -148,12 +148,12 @@
     var up = (d.scores || []).filter(function (x) { return Date.parse(x.close) > Date.now() && x.sites; }).map(function (x) { var q = x.sites.kalshi || x.sites.polymarket || x.sites.alpha; return q && q.mid; }); mini('movies', spark(up, '#2cc7f2', 1));
     if (s) key('movies', s.mid, 'expected, ' + f.film); else key('movies', 'None', 'no open markets'); }).catch(warn('movies')); }
   function all() { war(); radar(); alpha(); movies(); A.get('/gas.json').then(gas).catch(warn('gas')); A.get('/gpu.json').then(function (d) { GPU = d; gpu(); }).catch(warn('gpu')); }
-  /* Jan 2, 2027 (owner): Rome, Moscow and Sydney added, and a second line per city: is its stock market open, or its area's conflict score (tap it to open the map) */
+  /* Jan 2, 2027 (owner): Rome, Moscow and Sydney added, and a second line per city: is its stock market open, or its area's conflict score (tap it to open the map). Los Angeles follows the New York market's hours */
   var SPOT = { 'Kyiv': 'ukraine', 'Moscow': 'ukraine', 'Tel Aviv': 'levant', 'Tehran': 'gulf' }, area = function (i) { return HS.filter(function (x) { return x.id === i; })[0]; };
-  function say(c) { var h = area(SPOT[c]), x = A.exchange(c), hm = function (m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h'; };
+  function say(c) { var h = area(SPOT[c]), x = A.exchange(c === 'Los Angeles' ? 'New York' : c), hm = function (m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h'; };
     if (SPOT[c]) return h ? '<button type="button" data-spot="' + SPOT[c] + '" title="' + E(h.name) + ' conflict score, 0 to 100"><b style="color:' + A.heat(h.score) + '">' + h.score + '</b> ' + A.level(h) + '</button>' : '';
     return !x ? '' : x.open ? '<i class="on"></i>Open, ' + hm(x.left) + ' left' : '<i></i>' + (x.lunch ? 'Lunch, ' + hm(x.inn) : x.inn < 1440 ? 'Opens in ' + hm(x.inn) : 'Stocks closed'); }
-  A.clocks($('clk'), [['New York', 'America/New_York', -74], ['London', 'Europe/London', 0], ['Rome', 'Europe/Rome', 12], ['Kyiv', 'Europe/Kyiv', 31], ['Tel Aviv', 'Asia/Jerusalem', 35], ['Moscow', 'Europe/Moscow', 38], ['Tehran', 'Asia/Tehran', 51], ['Hong Kong', 'Asia/Hong_Kong', 114], ['Tokyo', 'Asia/Tokyo', 140], ['Sydney', 'Australia/Sydney', 151]], say);
+  A.clocks($('clk'), [['Los Angeles', 'America/Los_Angeles', -118], ['New York', 'America/New_York', -74], ['London', 'Europe/London', 0], ['Rome', 'Europe/Rome', 12], ['Kyiv', 'Europe/Kyiv', 31], ['Tel Aviv', 'Asia/Jerusalem', 35], ['Moscow', 'Europe/Moscow', 38], ['Tehran', 'Asia/Tehran', 51], ['Hong Kong', 'Asia/Hong_Kong', 114], ['Tokyo', 'Asia/Tokyo', 140], ['Sydney', 'Australia/Sydney', 151]], say);
   $('clk').addEventListener('click', function (e) { var b = e.target.closest('[data-spot]'); if (b && area(b.getAttribute('data-spot'))) { stop(); pick(b.getAttribute('data-spot'), 1); } });
   /* under the clocks: is the US stock market open. The live prices beside it are TradingView's own ticker (intel-hub.html) */
   function tape() { var s = A.stocks(), dur = function (m) { return m < 60 ? m + ' min' : m < 2880 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : Math.floor(m / 1440) + ' days'; };
