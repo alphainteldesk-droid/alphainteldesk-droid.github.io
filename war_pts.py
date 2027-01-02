@@ -5,7 +5,7 @@ The heat map already downloads these with their coordinates and only counted the
        or town. Events GDELT could only place in a whole country or province are left out (they'd pile up in its middle).
        Counted as different articles, state-run outlets left out. Each town keeps links to stories from outlets in NAMES. These are automated readings of the news, not confirmed attacks.
   fi - satellite fire/heat spots (NASA FIRMS), last 24 h, grouped. Farm burning and gas flares show up too.
-  ac - military planes at the last update (adsb.lol + adsb.fi): type and position rounded to 0.1 degrees, no identities.
+  ac - military planes at the last update (adsb.lol): type and position rounded to 0.1 degrees, no identities.
 war_pts_state.json holds the last 24 h of reports between runs. Never raises: a failure leaves the maps without dots.
 """
 import json

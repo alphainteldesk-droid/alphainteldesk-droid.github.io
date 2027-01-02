@@ -1,7 +1,7 @@
 """War Room (Nov 24, 2026, owner): connect the dots between independent signals per hotspot and score them 0-100.
 
 Signals per hotspot (each scored against its own normal, learned in warroom_hist.json):
-  flights  - military aircraft near the region (adsb.lol + adsb.fi, open data); notable types count extra
+  flights  - military aircraft near the region (adsb.lol, open data); notable types count extra
   news     - GDELT 2.0: conflict stories about the region in the last 24 h vs its 4-week daily average
   trends   - Google Trends daily searches in the region's countries that are about conflict (multi-language)
   radar    - our Conflict Radar headlines (desk.json) about the region
@@ -248,8 +248,9 @@ print("WR areas with an open market: %d of %d. No market, off the map: %s" % (su
 # ---------------------------------------------------------------- 1. military flights (every run, ~1 s)
 ac, seen, per_feed = [], set(), {}
 # Dec 1 (owner): airplanes.live added as a third free feed. Dec 2: removed, it answers 403 Forbidden to GitHub's
-# servers on every run (never worked once) and cost ~6 s a run. adsb.lol + adsb.fi cover the same open ADS-B data.
-for u in ("https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"):
+# servers on every run (never worked once) and cost ~6 s a run. adsb.lol covers the same open ADS-B data.
+# Jan 2, 2027 (owner): adsb.fi dropped, its terms are for personal, non-commercial use. adsb.lol sees nearly the same planes and is open (ODbL).
+for u in ("https://api.adsb.lol/v2/mil",):
     d = get(u, 25, tries=1)
     got = [a for a in (d or {}).get("ac") or [] if a.get("lat") is not None]
     per_feed[u.split("/")[2]] = len(got) if d else "fail"
@@ -1328,7 +1329,7 @@ out = {"first": first if SHOW_FIRST else None, "updated": datetime.fromtimestamp
        "slow_at": NOW if SLOW else prev.get("slow_at"),
        "hotspots": hot, "chokepoints": choke, "ship_feed": ship_feed, "live_ships": live, "hormuz_markets": hormuz_mkts, "ship_markets": ship_mkts, "usdc": usdc, "macro": macro, "this_week": this_week, "emerging": emerging, "watch": watch,
        "bonds": bonds_out, "hormuz_now": hzn, "aircraft": len(ac),
-       "sources": "Military aircraft, planes on station, landings and GPS trouble: adsb.lol + adsb.fi (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
+       "sources": "Military aircraft, planes on station, landings and GPS trouble: adsb.lol (open data, ODbL) · News and local press: GDELT Project (event files) · Searches: Google Trends · "
                   "Shipping: IMF PortWatch" + (" (Hormuz latest day via straits.live)" if (choke.get("Strait of Hormuz") or {}).get("via") else "") + "; live Hormuz: hormuz.now (CC BY 4.0) · Fires: NASA FIRMS · Travel advisories: US State Dept · Internet outages: IODA (Georgia Tech) · Readers: Wikimedia pageviews · Oil, VIX, gold, gasoline futures: Yahoo Finance (delayed) · USDC: Algorand blockchain · Markets: Alpha Arcade, Polymarket, Kalshi"}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(hist, open(HIST, "w"), separators=(",", ":"))

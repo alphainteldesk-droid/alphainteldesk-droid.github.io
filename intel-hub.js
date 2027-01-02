@@ -92,7 +92,7 @@
     /* Dec 1 (owner): one plain-English line under every bar: what it measures, for THIS area */
     var nr = nw.day != null && nw.normal ? (nw.day + 5) / (nw.normal + 5) : null, ow = h.oil_w, ch = (h.choke || []).map(function (x) { return 'the ' + x; }).join(' and ') || 'the nearby shipping lanes';
     var EX = {
-      flights: 'Military planes broadcasting their position over this area (2 open flight-tracking feeds, adsb.lol and adsb.fi), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
+      flights: 'Military planes broadcasting their position over this area (open flight-tracking data, adsb.lol), compared with what is normal here at this time of day. Planes with transponders off are not seen.',
       news: 'Conflict events (fighting, attacks, protests, threats) that news outlets worldwide reported in this area in the last 24 hours, counted by the GDELT Project. One article can log several events, so this is not a count of stories.' +
         (nr != null ? ' Today: ' + (nr >= 1.3 ? nr.toFixed(1) + '× a normal day here.' : nr > 0.77 ? 'about a normal day here.' : 'below a normal day here.') : ''),
       trends: 'Google trending searches in the countries involved (plus the US and UK) that are about conflict in this area. People searching is often an early sign something is happening.',
