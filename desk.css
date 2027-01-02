@@ -226,3 +226,8 @@ body.dk { margin:0; background:var(--bg) !important; color:var(--tx); font-famil
 .ld-r, .hero .ld-r p { align-self:stretch; } .hero .ld-r p { padding-right:calc((100% - 54px)/4 + 8px); align-self:center; }
 @media (max-width:1100px) { .t4 a:nth-of-type(1) { order:0; } .t4 .t-h { order:1; } .t4 a:nth-of-type(2), .t4 a:nth-of-type(3) { order:2; } }
 @media (max-width:759px) { .t4 .t-h { order:-1; } .t-h .ld-p, .t-h .ld-m, .t4 a .ld-k { display:none; } }
+
+/* Jan 1 (owner): a red warning light on each side of "In the Danger Zone now". Slow on purpose: they take turns, 2.8 seconds */
+.dzl { display:inline-flex; align-items:center; gap:10px; } .rl { flex:none; width:26px; height:29px; margin-top:-5px; animation:rl 2.8s ease-in-out infinite; } .rl.b { animation-delay:-1.4s; }
+@keyframes rl { 0%,100% { filter:brightness(.5) drop-shadow(0 0 0 rgba(255,60,45,0)); } 50% { filter:brightness(1.15) drop-shadow(0 0 9px rgba(255,60,45,.95)); } }
+@media (max-width:379px) { .dk .dzl { gap:5px; } } @media (min-width:461px) { .dzl br { display:none; } } @media (max-width:460px) { .dzl { text-align:center; } .rl { width:30px; height:34px; margin-top:0; } } @media (prefers-reduced-motion:reduce) { .rl { animation:none; } }
