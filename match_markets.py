@@ -1205,6 +1205,10 @@ RULE_PARTY_ROLL = re.compile(r"(?i)listed as (?:republicans?|democrats?) in the 
 # Dec 31 (owner OK): Bitcoin $100k - Alpha pays on a closing price, Polymarket on a 1-minute candle high
 RULE_CLOSE = re.compile(r"(?i)\bclosing price\b")
 RULE_WICK = re.compile(r"(?i)\bcandle\b[^.]{0,120}?\bhigh\b|\"high\" price")
+# Jan 1, 2027 (owner OK): AI self-improvement - Kalshi counts any executive or research leader speaking, Polymarket only an
+# official representative in an official capacity
+RULE_ANYLEADER = re.compile(r"(?i)\b(?:executive|research leader)\b[^.]{0,40}speaking")
+RULE_OFFICIALCAP = re.compile(r"(?i)in an official capacity")
 RULES_CUT = 1990                                       # Alpha's feed cuts rules at 2,000 characters: a limit missing there may just be cut off
 
 
@@ -1256,6 +1260,9 @@ def rule_traps(a, e):
     if (RULE_CLOSE.search(ra) and RULE_WICK.search(rb) and not RULE_CLOSE.search(rb)) or \
        (RULE_CLOSE.search(rb) and RULE_WICK.search(ra) and not RULE_CLOSE.search(ra)):
         out.append("one site pays on a closing price, the other on an intraday high")
+    if (RULE_ANYLEADER.search(ra) and RULE_OFFICIALCAP.search(rb) and not RULE_ANYLEADER.search(rb)) or \
+       (RULE_ANYLEADER.search(rb) and RULE_OFFICIALCAP.search(ra) and not RULE_ANYLEADER.search(ra)):
+        out.append("one site counts any executive or research leader speaking, the other only an official announcement")
     return out
 
 
